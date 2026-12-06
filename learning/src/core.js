@@ -60,11 +60,13 @@
     /** Node box with id (for highlighting), centered label and optional sub-label. kind: compute|media|memory|net|client */
     box(id, x, y, w, h, label, opts = {}) {
       const kind = opts.kind ? ' kind-' + opts.kind : '';
-      const cy = opts.sub ? y + h / 2 - 7 : y + h / 2;
+      const nl = Math.max(...(typeof label === 'string' || label == null ? [label || ''] : [label.en || '', label.zh || '']).map(s => String(s).split('\n').length));
+      const block = nl * 14 + (opts.sub ? 13 : 0), top = y + h / 2 - block / 2;
+      const cy = top + nl * 7, sy = top + nl * 14 + 7;
       return `<g id="${id}" class="node${kind}" data-cx="${x + Math.min(16, w / 4)}" data-cy="${y + h / 2}">` +
         `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${opts.rx == null ? 8 : opts.rx}"/>` +
         Svg.text(x + w / 2, cy, label, 'nlabel', 'middle', 14) +
-        (opts.sub ? Svg.text(x + w / 2, y + h / 2 + 11, opts.sub, 'nsub', 'middle', 12) : '') +
+        (opts.sub ? Svg.text(x + w / 2, sy, opts.sub, 'nsub', 'middle', 12) : '') +
         `<path class="failmark" d="M${x + w - 18} ${y + 6} l12 12 M${x + w - 6} ${y + 6} l-12 12"/>` +
         `</g>`;
     },
