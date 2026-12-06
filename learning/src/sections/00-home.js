@@ -37,7 +37,7 @@
     kicker: { en: 'Start here', zh: '从这里开始' },
     title: { en: 'Storage, Everpure and its competitors — an interactive executive guide', zh: '存储、Everpure 与竞争对手——互动式高管指南' },
     navTitle: { en: 'Start here', zh: '从这里开始' },
-    lede: { en: 'About 90 minutes from “what is a storage array?” to “who wins which AI deal and why.” Everything is drawn from the Everpure Tech Atlas (public information as of 2026-11-01).', zh: '约 90 分钟，从“什么是存储阵列？”讲到“谁会赢下哪类 AI 订单、为什么”。所有内容均取自《Everpure 技术图谱》（截至 2026-11-01 的公开信息）。' },
+    lede: { en: 'About two hours end to end — including time with the interactive tools — from “what is a storage array?” to “who wins which AI deal and why.” A 45-minute fast track is below. Everything is drawn from the Everpure Tech Atlas (public information as of 2026-11-01).', zh: '全程约两小时（含互动工具的使用时间），从“什么是存储阵列？”讲到“谁会赢下哪类 AI 订单、为什么”。下方另有 45 分钟快速路线。所有内容均取自《Everpure 技术图谱》（截至 2026-11-01 的公开信息）。' },
     minutes: 5, chapters: [0.2, 58],
     subs: [
       { id: 'how', title: { en: 'How to use this guide', zh: '如何使用本指南' } },
@@ -70,8 +70,8 @@
           UI.table([{ en: 'Metric', zh: '指标' }, { en: 'Value', zh: '数值' }, { en: 'Context', zh: '背景' }], numbers) +
           UI.src({ en: 'Sources: atlas Ch 0.2 “If you only remember 10 numbers” (Everpure filings/releases, IDC via StorageReview, HPCwire, Blocks & Files, CNBC, Futurum). Say each number with its date.', zh: '来源：图谱第 0.2 章“如果只记 10 个数字”（Everpure 财报/公告、IDC（经 StorageReview）、HPCwire、Blocks & Files、CNBC、Futurum）。引用每个数字时请带上日期。' })) +
         UI.sub(SID, 'path', { en: 'Your learning path', zh: '学习路径' },
-          TB('<p>Roughly 90 minutes in total. Parts 1–3 build the vocabulary; 4–5 apply it to Everpure; 6–7 add the AI context; 8–9 cover competitors; Part 10 is the one-page summary you can review before meetings.</p>',
-            '<p>总计约 90 分钟。第 1–3 部分建立基本概念；第 4–5 部分应用于 Everpure；第 6–7 部分补充 AI 背景；第 8–9 部分讲竞争对手；第 10 部分是会前可快速回顾的一页纸总结。</p>') +
+          TB('<p>About two hours in total. Parts 1–3 build the vocabulary; 4–5 apply it to Everpure; 6–7 add the AI context; 8–9 cover competitors; Part 10 is the one-page summary you can review before meetings.</p><p><strong>45-minute fast track:</strong> Part 2 (dual-controller and DASE walkthroughs) → Part 4 (DirectFlash and FlashBlade//EXA) → Part 8 (VAST, WEKA, DDN) → Part 9 (the head-to-head explorer) → Part 10.</p>',
+            '<p>总计约两小时。第 1–3 部分建立基本概念；第 4–5 部分应用于 Everpure；第 6–7 部分补充 AI 背景；第 8–9 部分讲竞争对手；第 10 部分是会前可快速回顾的一页纸总结。</p><p><strong>45 分钟快速路线：</strong>第 2 部分（双控制器与 DASE 分步演示）→ 第 4 部分（DirectFlash 与 FlashBlade//EXA）→ 第 8 部分（VAST、WEKA、DDN）→ 第 9 部分（正面对比探索器）→ 第 10 部分。</p>') +
           `<div class="pathgrid">${path}</div>`);
     },
   });

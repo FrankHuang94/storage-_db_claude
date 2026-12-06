@@ -7,6 +7,8 @@ It is written for a corporate-development / strategy professional with a semicon
 
 > **Read it as a website:** the same content is published as an MkDocs site via GitHub Pages (see [Building the site](#building-the-site)). On github.com, every chapter renders natively, including Mermaid diagrams.
 >
+> **Interactive learning guide (EN / 中文):** [`learning/everpure-storage-learning-guide.html`](https://github.com/FrankHuang94/storage-_db_claude/blob/claude/affectionate-gates-srw7gi/learning/everpure-storage-learning-guide.html) is a single offline HTML file with architecture walkthroughs, calculators and a competitor explorer, focused on architectures, Everpure's technology and its competitors. Download it and open it in a browser (see [`learning/README.md`](https://github.com/FrankHuang94/storage-_db_claude/blob/claude/affectionate-gates-srw7gi/learning/README.md)).
+>
 > **简体中文参考译本 / Simplified Chinese reference edition:** the whole atlas (all 62 chapters, glossary, README/PROGRESS/CLAUDE and the `meta/` documents) is mirrored in Simplified Chinese under [`Chinese translation/`](https://github.com/FrankHuang94/storage-_db_claude/blob/claude/affectionate-gates-srw7gi/Chinese%20translation/README.md). It is for reference; the English text is authoritative.
 >
 > **Public information only.** Nothing here is confidential or speculates about non-public Everpure plans. Strategy content is framed as *options a strategy team might evaluate, based on public information*. Every time-sensitive number is footnoted with its source and date. Unverified items are marked `[VERIFY: …]` and collected in [`meta/open-questions.md`](https://github.com/FrankHuang94/storage-_db_claude/blob/claude/affectionate-gates-srw7gi/meta/open-questions.md).
