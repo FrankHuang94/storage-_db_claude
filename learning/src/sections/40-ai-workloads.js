@@ -248,8 +248,8 @@
 
   function gpuHTML() {
     return TB(
-      `<p>A GPU cluster is like a fab: a fixed-cost machine whose margin is set by utilization. It costs money by the hour whether or not it computes, so storage — a small share of capex — earns its keep by keeping GPUs busy. The plumbing question is how bytes get from the network into GPU memory. On a standard server they detour through host DRAM; <strong>GPUDirect Storage</strong> lets the NIC write straight into HBM. Step through both paths.</p>`,
-      `<p>GPU 集群就像一座晶圆厂：固定成本极高，利润由利用率决定。无论是否在计算，它都按小时烧钱，因此存储——只占资本开支的一小部分——的价值在于让 GPU 保持忙碌。管道层面的问题是：字节如何从网络进入 GPU 显存。在标准服务器上，它们要绕道主机 DRAM；<strong>GPUDirect Storage</strong> 则让网卡直接写入 HBM。下面分步对比两条路径。</p>`) +
+      `<p>A GPU cluster is like a fab: a fixed-cost machine whose margin is set by utilization. It costs money by the hour whether or not it computes, so storage — a small share of capex — earns its keep by keeping GPUs busy. The plumbing question is how bytes get from the network into GPU memory. On a standard server they detour through a ${G('ai1_bounce', 'bounce buffer')} in host DRAM; <strong>GPUDirect Storage</strong> lets the NIC write straight into HBM. Step through both paths.</p>`,
+      `<p>GPU 集群就像一座晶圆厂：固定成本极高，利润由利用率决定。无论是否在计算，它都按小时烧钱，因此存储——只占资本开支的一小部分——的价值在于让 GPU 保持忙碌。管道层面的问题是：字节如何从网络进入 GPU 显存。在标准服务器上，它们要绕道主机 DRAM 中的${G('ai1_bounce', '中转缓冲区')}；<strong>GPUDirect Storage</strong> 则让网卡直接写入 HBM。下面分步对比两条路径。</p>`) +
       `<div id="${SID}-wt-gds"></div>` +
       UI.callout('example',
         `<p><strong>The GPU-idle arithmetic.</strong> CoreWeave lists an 8× HGX H100 node at US$49.24 an hour — US$6.16 per GPU-hour; the market spans roughly US$1.49–6.98. A 1,024-GPU cluster at US$3.99 per GPU-hour costs 1,024 × 3.99 = <strong>US$4,086 an hour, about US$35.8M a year</strong>. Every 1% of idle time is ~US$358,000 a year, and at US$2.00–6.16 per GPU-hour every second the cluster waits on I/O costs US$0.57–1.75.</p>`,

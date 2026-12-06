@@ -36,44 +36,47 @@
   const elab = (x, y, l) => Svg.text(x, y, l, 'elabel', 'start');
   const foot = (x, y, l) => Svg.text(x, y, l, 'note', 'start');
 
-  function exaPanel(px, py) {
+  function exaPanel(px, py, k) {
     return Svg.group(px, py, PW, PH, 'Everpure FlashBlade//EXA') +
-      Svg.box(`${SID}-exa-cl`, px + 14, py + 26, 300, 34, { en: 'GPU servers · stock Linux pNFS client', zh: 'GPU 服务器 · 标准 Linux pNFS 客户端' }, { kind: 'client' }) +
-      Svg.edge(`${SID}-exa-e1`, [[px + 89, py + 60], [px + 89, py + 88]]) + elab(px + 97, py + 74, { en: 'layout', zh: '布局' }) +
-      Svg.box(`${SID}-exa-md`, px + 14, py + 88, 150, 44, { en: 'Metadata core', zh: '元数据核心' }, { kind: 'compute', sub: { en: 'Purity//FB · DFM blades', zh: 'Purity//FB · DFM 刀片' } }) +
-      Svg.edge(`${SID}-exa-e2`, [[px + 239, py + 60], [px + 239, py + 156]]) + elab(px + 247, py + 102, { en: 'RDMA data\n1 hop', zh: 'RDMA 数据\n1 跳' }) +
-      Svg.box(`${SID}-exa-dn`, px + 164, py + 156, 150, 42, { en: 'Data nodes', zh: '数据节点' }, { kind: 'media', sub: { en: 'Purity//DN · 3rd-party', zh: 'Purity//DN · 第三方服务器' } }) +
+      Svg.box(`${SID}${k}-exa-cl`, px + 14, py + 26, 300, 34, { en: 'GPU servers · stock Linux pNFS client', zh: 'GPU 服务器 · 标准 Linux pNFS 客户端' }, { kind: 'client' }) +
+      Svg.edge(`${SID}${k}-exa-e1`, [[px + 89, py + 60], [px + 89, py + 88]]) + elab(px + 97, py + 74, { en: 'layout', zh: '布局' }) +
+      Svg.box(`${SID}${k}-exa-md`, px + 14, py + 88, 150, 44, { en: 'Metadata core', zh: '元数据核心' }, { kind: 'compute', sub: { en: 'Purity//FB · DFM blades', zh: 'Purity//FB · DFM 刀片' } }) +
+      Svg.edge(`${SID}${k}-exa-e2`, [[px + 239, py + 60], [px + 239, py + 156]]) + elab(px + 247, py + 102, { en: 'RDMA data\n1 hop', zh: 'RDMA 数据\n1 跳' }) +
+      Svg.box(`${SID}${k}-exa-dn`, px + 164, py + 156, 150, 42, { en: 'Data nodes', zh: '数据节点' }, { kind: 'media', sub: { en: 'Purity//DN · 3rd-party', zh: 'Purity//DN · 第三方服务器' } }) +
       foot(px + 14, py + 216, { en: 'Dedicated metadata tier · bulk data: 1 hop', zh: '专用元数据层 · 大块数据：1 跳' });
   }
-  function vastPanel(px, py) {
+  function vastPanel(px, py, k) {
     return Svg.group(px, py, PW, PH, 'VAST Data') +
-      Svg.box(`${SID}-vast-cl`, px + 14, py + 26, 300, 34, { en: 'Clients · stock NFS / SMB / S3', zh: '客户端 · 标准 NFS / SMB / S3' }, { kind: 'client' }) +
-      Svg.edge(`${SID}-vast-e1`, [[px + 164, py + 60], [px + 164, py + 88]]) + elab(px + 172, py + 74, { en: 'hop 1', zh: '第 1 跳' }) +
-      Svg.box(`${SID}-vast-cn`, px + 14, py + 88, 300, 44, { en: 'CNodes (stateless)', zh: 'CNode（无状态）' }, { kind: 'compute', sub: { en: 'run every protocol and data service', zh: '运行所有协议和数据服务' } }) +
-      Svg.edge(`${SID}-vast-e2`, [[px + 164, py + 132], [px + 164, py + 156]]) + elab(px + 172, py + 144, { en: 'hop 2 · all-to-all NVMe-oF', zh: '第 2 跳 · 全互连 NVMe-oF' }) +
-      Svg.box(`${SID}-vast-db`, px + 14, py + 156, 300, 42, { en: 'DBoxes: SCM (metadata) + QLC (data)', zh: 'DBox：SCM（元数据）+ QLC（数据）' }, { kind: 'media', sub: { en: '~1% SCM · ~99% QLC', zh: '约 1% SCM · 约 99% QLC' } }) +
+      Svg.box(`${SID}${k}-vast-cl`, px + 14, py + 26, 300, 34, { en: 'Clients · stock NFS / SMB / S3', zh: '客户端 · 标准 NFS / SMB / S3' }, { kind: 'client' }) +
+      Svg.edge(`${SID}${k}-vast-e1`, [[px + 164, py + 60], [px + 164, py + 88]]) + elab(px + 172, py + 74, { en: 'hop 1', zh: '第 1 跳' }) +
+      Svg.box(`${SID}${k}-vast-cn`, px + 14, py + 88, 300, 44, { en: 'CNodes (stateless)', zh: 'CNode（无状态）' }, { kind: 'compute', sub: { en: 'run every protocol and data service', zh: '运行所有协议和数据服务' } }) +
+      Svg.edge(`${SID}${k}-vast-e2`, [[px + 164, py + 132], [px + 164, py + 156]]) + elab(px + 172, py + 144, { en: 'hop 2 · all-to-all NVMe-oF', zh: '第 2 跳 · 全互连 NVMe-oF' }) +
+      Svg.box(`${SID}${k}-vast-db`, px + 14, py + 156, 300, 42, { en: 'DBoxes: SCM (metadata) + QLC (data)', zh: 'DBox：SCM（元数据）+ QLC（数据）' }, { kind: 'media', sub: { en: '~1% SCM · ~99% QLC', zh: '约 1% SCM · 约 99% QLC' } }) +
       foot(px + 14, py + 216, { en: 'Metadata in shared SCM · bulk data: 2 hops', zh: '元数据位于共享 SCM · 大块数据：2 跳' });
   }
-  function wekaPanel(px, py) {
+  function wekaPanel(px, py, k) {
     return Svg.group(px, py, PW, PH, 'WEKA NeuralMesh') +
-      Svg.box(`${SID}-weka-cl`, px + 14, py + 26, 300, 34, { en: 'Clients + WEKA driver (fast path)', zh: '客户端 + WEKA 驱动（快速路径）' }, { kind: 'client' }) +
-      Svg.edge(`${SID}-weka-e1`, [[px + 164, py + 60], [px + 164, py + 88]]) + elab(px + 172, py + 74, 'DPDK / RDMA') +
-      Svg.box(`${SID}-weka-h`, px + 14, py + 88, 300, 44, { en: 'No metadata server', zh: '没有元数据服务器' }, { kind: 'net', sub: { en: 'hash(operation) → owning bucket', zh: 'hash(操作) → 所属桶' } }) +
-      [60, 164, 268].map((x, i) => Svg.edge(`${SID}-weka-f${i}`, [[px + x, py + 132], [px + x, py + 156]])).join('') +
-      [14, 118, 222].map((x, i) => Svg.box(`${SID}-weka-n${i}`, px + x, py + 156, 92, 42, { en: 'Node', zh: '节点' }, { kind: 'media', sub: { en: 'buckets + SSDs', zh: '桶 + SSD' } })).join('') +
+      Svg.box(`${SID}${k}-weka-cl`, px + 14, py + 26, 300, 34, { en: 'Clients + WEKA driver (fast path)', zh: '客户端 + WEKA 驱动（快速路径）' }, { kind: 'client' }) +
+      Svg.edge(`${SID}${k}-weka-e1`, [[px + 164, py + 60], [px + 164, py + 88]]) + elab(px + 172, py + 74, 'DPDK / RDMA') +
+      Svg.box(`${SID}${k}-weka-h`, px + 14, py + 88, 300, 44, { en: 'No metadata server', zh: '没有元数据服务器' }, { kind: 'net', sub: { en: 'hash(operation) → owning bucket', zh: 'hash(操作) → 所属桶' } }) +
+      [60, 164, 268].map((x, i) => Svg.edge(`${SID}${k}-weka-f${i}`, [[px + x, py + 132], [px + x, py + 156]])).join('') +
+      [14, 118, 222].map((x, i) => Svg.box(`${SID}${k}-weka-n${i}`, px + x, py + 156, 92, 42, { en: 'Node', zh: '节点' }, { kind: 'media', sub: { en: 'buckets + SSDs', zh: '桶 + SSD' } })).join('') +
       foot(px + 14, py + 216, { en: 'Metadata hashed across nodes · needs driver', zh: '元数据哈希分布于各节点 · 需安装驱动' });
   }
-  function ddnPanel(px, py) {
+  function ddnPanel(px, py, k) {
     return Svg.group(px, py, PW, PH, 'DDN EXAScaler (Lustre) + Infinia') +
-      Svg.box(`${SID}-ddn-cl`, px + 14, py + 26, 300, 34, { en: 'Clients · Lustre kernel client', zh: '客户端 · Lustre 内核客户端' }, { kind: 'client' }) +
-      Svg.edge(`${SID}-ddn-e1`, [[px + 89, py + 60], [px + 89, py + 88]]) + elab(px + 97, py + 74, { en: 'layout', zh: '布局' }) +
-      Svg.box(`${SID}-ddn-mds`, px + 14, py + 88, 150, 44, 'MDS / MDT', { kind: 'compute', sub: { en: 'metadata · DNE sharding', zh: '元数据 · DNE 分片' } }) +
-      Svg.edge(`${SID}-ddn-e2`, [[px + 239, py + 60], [px + 239, py + 156]]) + elab(px + 247, py + 102, { en: 'RDMA data\n1 hop', zh: 'RDMA 数据\n1 跳' }) +
-      Svg.box(`${SID}-ddn-inf`, px + 14, py + 156, 136, 42, { en: 'Infinia (separate)', zh: 'Infinia（独立引擎）' }, { kind: 'memory', sub: { en: 'S3 / KV-cache engine', zh: 'S3 / KV 缓存引擎' } }) +
-      Svg.box(`${SID}-ddn-oss`, px + 164, py + 156, 150, 42, { en: 'OSS appliances', zh: 'OSS 设备' }, { kind: 'media', sub: { en: 'AI400X-series', zh: 'AI400X 系列' } }) +
+      Svg.box(`${SID}${k}-ddn-cl`, px + 14, py + 26, 300, 34, { en: 'Clients · Lustre kernel client', zh: '客户端 · Lustre 内核客户端' }, { kind: 'client' }) +
+      Svg.edge(`${SID}${k}-ddn-e1`, [[px + 89, py + 60], [px + 89, py + 88]]) + elab(px + 97, py + 74, { en: 'layout', zh: '布局' }) +
+      Svg.box(`${SID}${k}-ddn-mds`, px + 14, py + 88, 150, 44, 'MDS / MDT', { kind: 'compute', sub: { en: 'metadata · DNE sharding', zh: '元数据 · DNE 分片' } }) +
+      Svg.edge(`${SID}${k}-ddn-e2`, [[px + 239, py + 60], [px + 239, py + 156]]) + elab(px + 247, py + 102, { en: 'RDMA data\n1 hop', zh: 'RDMA 数据\n1 跳' }) +
+      Svg.box(`${SID}${k}-ddn-inf`, px + 14, py + 156, 136, 42, { en: 'Infinia (separate)', zh: 'Infinia（独立引擎）' }, { kind: 'memory', sub: { en: 'S3 / KV-cache engine', zh: 'S3 / KV 缓存引擎' } }) +
+      Svg.box(`${SID}${k}-ddn-oss`, px + 164, py + 156, 150, 42, { en: 'OSS appliances', zh: 'OSS 设备' }, { kind: 'media', sub: { en: 'AI400X-series', zh: 'AI400X 系列' } }) +
       foot(px + 14, py + 216, { en: 'Lustre MDS + OSS · data: 1 hop · 2nd engine', zh: 'Lustre MDS + OSS · 数据：1 跳 · 第二引擎' });
   }
-  const archSvg = Svg.wrap(680, 488, exaPanel(6, 6) + vastPanel(346, 6) + wekaPanel(6, 250) + ddnPanel(346, 250));
+  // wide 2x2 layout for desktop; a stacked 1-column variant keeps labels legible on phones (toggled by the scoped CSS below)
+  const archSvg = Svg.wrap(680, 488, exaPanel(6, 6, 'w') + vastPanel(346, 6, 'w') + wekaPanel(6, 250, 'w') + ddnPanel(346, 250, 'w'), `${SID}-arch-wide`) +
+    Svg.wrap(340, 982, exaPanel(6, 6, 't') + vastPanel(6, 250, 't') + wekaPanel(6, 494, 't') + ddnPanel(6, 738, 't'), `${SID}-arch-tall`) +
+    `<style>.figure svg.${SID}-arch-tall{display:none}@media (max-width:600px){.figure svg.${SID}-arch-wide{display:none}.figure svg.${SID}-arch-tall{display:block;max-width:420px;margin:0 auto}}</style>`;
 
   // ================================================================ radar (data/ch45_radar.csv, atlas judgment, 1–5)
   const RADAR_AXES = [
@@ -99,7 +102,7 @@
     const draw = () => {
       host.innerHTML = `<div class="mx-controls"><span class="lbl">${T('Compare', '对比')}:</span>` +
         sets.map((s, i) => `<button type="button" data-k="${i}" class="${i === cur ? 'on' : ''}">${TX(s.label)}</button>`).join('') + `</div>` +
-        Charts.radar({ axes: RADAR_AXES, series: sets[cur].idx.map(i => RADAR_SERIES[i]), max: 5 });
+        `<div style="max-width:560px;margin:0 auto">${Charts.radar({ axes: RADAR_AXES, series: sets[cur].idx.map(i => RADAR_SERIES[i]), max: 5 })}</div>`;
     };
     host.addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if (!b) return; cur = +b.dataset.k; draw(); });
     draw();
@@ -377,7 +380,7 @@
   })();
 
   function card(o) {
-    return `<div class="row">` +
+    return `<div class="row" style="gap:10px 28px">` +
       `<div><div class="lbl">${T('Likely winner', '可能的赢家')}</div><div class="big">${TX(o.win)}</div></div>` +
       `<div><div class="lbl">${T('Runner-up', '第二名')}</div><div class="big">${TX(o.ru)}</div></div>` +
       `<div><div class="lbl">${T('FlashBlade//EXA position', 'FlashBlade//EXA 处境')}</div><div class="big">${TX(o.pos)}</div></div></div>` +
@@ -610,9 +613,12 @@
       x: NAND_Q, min: -25, max: 75, fmt: pct, height: 260,
       series: [
         { name: { en: 'Blended NAND', zh: '综合 NAND' }, values: blend, color: 'var(--accent)' },
-        { name: { en: 'Enterprise SSD (dashed; joins published quarters only)', zh: '企业级 SSD（虚线；仅连接已发布的季度）' }, values: essd, color: 'var(--accent-2)', dashed: true },
+        { name: { en: 'Enterprise SSD (dots only: quarters with a published figure)', zh: '企业级 SSD（仅标点：有发布数据的季度）' }, values: essd, color: 'var(--accent-2)', dashed: true },
       ],
-    });
+    })
+      // enterprise SSD has gaps: drop its connecting line and enlarge its dots so no trend is implied between published quarters
+      .replace(/<polyline fill="none" stroke="var\(--accent-2\)"[^>]*\/>/, '')
+      .replace(/r="3" fill="var\(--accent-2\)"/g, 'r="4.5" fill="var(--accent-2)"');
     const idx = Charts.line({
       title: { en: 'Compounded blended-NAND index, end-4Q22 = 100 (2Q25 held flat): atlas arithmetic on forecast midpoints', zh: '综合 NAND 复合指数，2022 年第四季度末 = 100（2Q25 持平处理）：本图谱基于预测中点的计算' },
       x: NAND_Q, min: 0, max: 500, fmt: v => Fmt.num(v, 0), height: 220,
@@ -621,8 +627,8 @@
     return TB(
       `<p><strong>The cycle.</strong> NAND is an oligopoly: five companies take about 88% of revenue, and top-five revenue hit $68.87B in 2Q26, up 77% in a single quarter. 2026 is a supply-side super-cycle. AI pulled enterprise SSD bits to about 48% of NAND shipments; suppliers scarred by the 2022–23 bust added wafers slowly, with meaningful new capacity not expected before late 2027–28; the nearline HDD shortage (lead times beyond 52 weeks) spilled demand into QLC; and supply moved into multi-year ${G('h2h_lta', 'LTAs')} with prepayments, floors and ceilings.</p><p><strong>The prices.</strong> TrendForce’s quarterly forecasts went from declines through 3Q23 to <strong>+57.5% in 1Q26</strong> (midpoint, revised up from +35.5%) and <strong>+72.5% in 2Q26</strong>, then a “slowing” +12.5% and +17.5% in 3Q26 and 4Q26, with enterprise SSD still accelerating (+23–28% for 4Q26). Compounded, contract prices end 2026 at roughly <strong>4.7×</strong> their mid-2025 level, the same order as the Everpure CEO’s April 2026 letter: input costs for many components up 300–900% since mid-2025. These are forecasts, not realised prices, and they were revised upward repeatedly.</p>`,
       `<p><strong>周期。</strong>NAND 是寡头市场：五家公司拿走约 88% 的收入，2Q26 前五大厂商收入达 $68.87B，单季增长 77%。2026 年是一轮供给侧超级周期。AI 把企业级 SSD 的位元占比拉高到 NAND 出货的约 48%；经历过 2022–23 年行业崩盘的供应商扩产谨慎，有意义的新产能预计要到 2027 年末至 2028 年才会到来；近线 HDD 短缺（交货周期超过 52 周）把需求溢出到 QLC；供应也转向附带预付款、价格下限与上限的多年期${G('h2h_lta', '长期协议')}。</p><p><strong>价格。</strong>TrendForce 的季度预测从 3Q23 之前的下跌，转为 <strong>1Q26 的 +57.5%</strong>（中点，由 +35.5% 上调）和 <strong>2Q26 的 +72.5%</strong>，随后 3Q26 和 4Q26 “放缓”至 +12.5% 和 +17.5%，而企业级 SSD 仍在加速（4Q26 为 +23–28%）。复合计算，2026 年末的合约价约为 2025 年年中水平的 <strong>4.7 倍</strong>，与 Everpure CEO 2026 年 4 月的信件处于同一量级：许多元器件的投入成本自 2025 年年中以来上涨了 300–900%。这些是预测而非实际成交价，并且被多次上调。</p>`) +
-      `<div class="figure">${qoq}${idx}</div>` +
-      UI.src({ en: 'Data: atlas ch48_nand_price.csv (TrendForce releases and syndicated coverage). The revised 4Q25 and 1Q26 figures and the 2Q26 figure come from secondary reports of TrendForce and are not confirmed against the original releases; the 3Q24 enterprise SSD point is an approximate realised ASP and the 4Q25 enterprise SSD point is a lower bound (“more than 25%”).', zh: '数据：图谱 ch48_nand_price.csv（TrendForce 发布及转载报道）。4Q25 和 1Q26 的上调值以及 2Q26 数据来自对 TrendForce 的二手报道，尚未与原始发布核对；3Q24 企业级 SSD 数据点为近似的实际平均售价，4Q25 企业级 SSD 数据点为下限（“超过 25%”）。' }) +
+      `<div class="figure"><div style="margin-bottom:18px">${qoq}</div>${idx}</div>` +
+      UI.src({ en: 'Data: atlas ch48_nand_price.csv (TrendForce releases and syndicated coverage). No blended figure was published for 2Q25, so the blue line bridges it. The revised 4Q25 and 1Q26 figures and the 2Q26 figure come from secondary reports of TrendForce and are not confirmed against the original releases; the 3Q24 enterprise SSD point is an approximate realised ASP and the 4Q25 enterprise SSD point is a lower bound (“more than 25%”).', zh: '数据：图谱 ch48_nand_price.csv（TrendForce 发布及转载报道）。2Q25 没有发布综合 NAND 数据，蓝线直接跨过该季度。4Q25 和 1Q26 的上调值以及 2Q26 数据来自对 TrendForce 的二手报道，尚未与原始发布核对；3Q24 企业级 SSD 数据点为近似的实际平均售价，4Q25 企业级 SSD 数据点为下限（“超过 25%”）。' }) +
       UI.callout('bridge',
         `<p>This is the DRAM playbook seen from downstream: a handful of IDMs, each node a capex cliff, so wafer starts are the swing factor. The difference in 2026 is that much of the supply was sold forward under multi-year contracts, which smooths prices for contracted buyers and makes spot supply choppier for everyone else.</p>`,
         `<p>这是从下游视角看到的 DRAM 剧本：少数几家 IDM，每代工艺节点都是一道资本支出悬崖，因此晶圆投片量是摇摆因素。2026 年的不同之处在于，大量供应已通过多年期合同提前售出，这让签约买方的价格更平稳，而其他人面对的现货供应则更加起伏。</p>`) +
