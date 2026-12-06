@@ -301,10 +301,10 @@
         `<p>一体机厂商相当于 <strong>IDM</strong>：掌握设计与集成，承担库存，赚取集成利润。纯软件厂商相当于 Arm 这样的 <strong>IP 授权商</strong>，在他人制造的硬件上收取高毛利的授权费。VAST 的 “Gemini” 模式则类似 <strong>fabless</strong>：VAST 规定硬件规格，由制造合作伙伴以成本价把硬件卖给客户，VAST 只确认软件收入。</p>`) +
       Charts.bar({
         height: 230, max: 1200,
-        title: { en: 'Illustrative US$1M system: revenue booked vs gross profit (atlas Ch 19)', zh: '示意：一套 US$1M 系统的确认收入与毛利润（图谱第 19 章）' },
+        title: { en: 'Illustrative US$1M system: revenue booked vs gross profit, US$ thousands (atlas Ch 19)', zh: '示意：一套 US$1M 系统的确认收入与毛利润，单位千美元（图谱第 19 章）' },
         categories: [{ en: 'Appliance vendor (66%)', zh: '一体机厂商（66%）' }, { en: 'Software-only vendor (88%)', zh: '纯软件厂商（88%）' }],
         series: [{ name: { en: 'Revenue booked', zh: '确认收入' }, values: [1000, 400], color: 'var(--c-everpure)' }, { name: { en: 'Gross profit', zh: '毛利润' }, values: [660, 352], color: 'var(--good)' }],
-        fmt: v => (v >= 1000 ? 'US$' + Fmt.num(v / 1000, v % 1000 ? 1 : 0) + 'M' : 'US$' + Fmt.num(v) + 'k'),
+        fmt: v => Fmt.num(v),
       }) +
       UI.callout('example',
         `<p>${UI.claim('illustrative')} On a US$1M system, an appliance vendor books US$1M at 66%: <strong>US$660k of gross profit</strong>. A software-only vendor might book US$400k at 88%: <strong>US$352k</strong>, with the OEM taking US$600k of hardware. Higher margin %, less gross profit per deal — but no inventory or NAND risk, and it ships on new CPUs immediately. Real anchors: Nutanix runs an 88.0% non-GAAP gross margin on US$2.55B of ARR growing 16% (FY2026); Everpure’s product gross margin was 66.2% and subscription 74.9% in Q2 FY27 (non-GAAP). Open source caps pricing from below: MinIO fenced its free tier with AGPLv3 (2021), a stripped community console (2025) and maintenance mode (December 2025).</p>`,
@@ -335,11 +335,13 @@
   }
 
   // ====================================================================== 4. METADATA + DURABILITY
-  const kbFmt = kb => (kb < 1000 ? Fmt.sig(kb, 3) + ' KB' : kb < 1e6 ? Fmt.sig(kb / 1e3, 3) + ' MB' : kb < 1e9 ? Fmt.sig(kb / 1e6, 3) + ' GB' : Fmt.sig(kb / 1e9, 3) + ' TB');
-  const cntEn = n => (n >= 1e9 ? Fmt.sig(n / 1e9, 3) + 'B' : n >= 1e6 ? Fmt.sig(n / 1e6, 3) + 'M' : n >= 1e4 ? Fmt.sig(n / 1e3, 3) + 'K' : Fmt.num(n));
-  const cntZh = n => (n >= 1e8 ? Fmt.sig(n / 1e8, 3) + ' 亿' : n >= 1e4 ? Fmt.sig(n / 1e4, 3) + ' 万' : Fmt.num(n));
-  const opsEn = m => (m >= 1e6 ? Fmt.sig(m / 1e6, 3) + 'M ops/s' : Fmt.sig(m / 1e3, 3) + 'K ops/s');
-  const opsZh = m => Fmt.sig(m / 1e4, 3) + ' 万次/秒';
+  const sig = (v, s) => Fmt.sig(v, s).replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, ''); // 3 significant digits, no trailing zeros
+  const kbFmt = kb => (kb < 1000 ? sig(kb, 3) + ' KB' : kb < 1e6 ? sig(kb / 1e3, 3) + ' MB' : kb < 1e9 ? sig(kb / 1e6, 3) + ' GB' : sig(kb / 1e9, 3) + ' TB');
+  const cntEn = n => (n >= 1e9 ? sig(n / 1e9, 3) + 'B' : n >= 1e6 ? sig(n / 1e6, 3) + 'M' : n >= 1e4 ? sig(n / 1e3, 3) + 'K' : Fmt.num(n));
+  const cntZh = n => (n >= 1e8 ? sig(n / 1e8, 3) + ' 亿' : n >= 1e4 ? sig(n / 1e4, 3) + ' 万' : Fmt.num(n));
+  const opsEn = m => (m >= 1e6 ? sig(m / 1e6, 3) + 'M ops/s' : sig(m / 1e3, 3) + 'K ops/s');
+  const opsZh = m => sig(m / 1e4, 3) + ' 万次/秒';
+  const niceMax4 = v => { const s = v / 4, p = Math.pow(10, Math.floor(Math.log10(s))), n = s / p; const m = [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].find(x => x >= n - 1e-9) || 10; return 4 * m * p; };
 
   const mdCalc = {
     title: { en: 'Small files vs throughput — illustrative model from atlas Ch 21', zh: '小文件与吞吐量——图谱第 21 章的示意模型' },
@@ -368,9 +370,9 @@
       const totalGB = N * S / 1e9, tTotal = totalGB / eff, tMeta = N * k / M, tData = totalGB / B;
       const fps = M / k;
       const pct = Fmt.pct(util, util < 0.01 ? 2 : 0);
-      const sizes = [4, 16, 64, 256, 1000, 4000, 16000, 64000, 256000, 1e6];
+      const sizes = [4, 32, 256, 2000, 16000, 128000, 1e6];
       const chart = Charts.line({
-        x: sizes.map(kbFmt), height: 220, fmt: x => Fmt.sig(x, 3),
+        x: sizes.map(kbFmt), height: 220, fmt: x => sig(x, 3), max: niceMax4(B * 1.05),
         title: { en: 'Effective throughput (GB/s) vs file size at your B, M and k', zh: '当前 B、M、k 下有效吞吐量（GB/s）随文件大小的变化' },
         series: [
           { name: { en: 'Effective throughput', zh: '有效吞吐量' }, values: sizes.map(s => Math.min(B, M * s * 1e3 / k / 1e9)), color: 'var(--accent)' },
