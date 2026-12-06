@@ -23,6 +23,7 @@
 
   // ---------------------------------------------------------------- small helpers
   const ul = (items) => '<ul>' + items.map(i => '<li>' + i + '</li>').join('') + '</ul>';
+  const fig = (svg, cap) => `<div style="max-width:700px;margin:0 auto">${UI.figure(svg, cap)}</div>`;
   const pill = (cls, en, zh) => `<span class="pill ${cls}">${T(en, zh)}</span>`;
 
   /** Row of headline figure cards in a vendor colour. items: [{v, l:{en,zh}, s:{en,zh}, c:'company'|'press'|'estimate'}] */
@@ -48,7 +49,7 @@
     let s = '';
     for (let t = 0; t <= 4; t++) {
       const x = labW + plotW * t / 4;
-      s += `<line class="grid" x1="${x}" y1="${top}" x2="${x}" y2="${top + n * rowH}"/>` + Svg.text(x, top + n * rowH + 14, fmt(max * t / 4), '', 'middle');
+      s += `<line class="grid" x1="${x}" y1="${top}" x2="${x}" y2="${top + n * rowH}"/>` + Svg.text(x, top + n * rowH + 14, (cfg.tickFmt || fmt)(max * t / 4), '', 'middle');
     }
     cfg.rows.forEach((r, i) => {
       const y = top + i * rowH, cy = y + rowH / 2, bw = Math.max(3, plotW * r.value / max);
@@ -79,7 +80,7 @@
     Svg.box('rv-win', 200, 176, 190, 56, { en: 'Wins at neoclouds\n& AI labs', zh: '赢下新兴 GPU 云\n与 AI 实验室' }, { kind: 'media' }) +
     Svg.edge('rv-ewc', [[390, 204], [440, 204]]) +
     Svg.box('rv-cap', 440, 176, 190, 56, { en: 'Capital, bookings,\nlogos', zh: '资本、订单、\n标杆客户' }, { kind: 'memory' }) +
-    Svg.edge('rv-fit', [[600, 232], [600, 318]], { label: { en: 'funds R&D', zh: '为研发供血' }, lx: 634, ly: 275 }) +
+    Svg.edge('rv-fit', [[600, 232], [600, 318]], { label: { en: 'funds R&D', zh: '为研发供血' }, lx: 564, ly: 275 }) +
     Svg.edge('rv-e4', [[120, 318], [230, 232]]) +
     Svg.edge('rv-e5', [[252, 318], [280, 232]]) +
     Svg.edge('rv-e7', [[400, 318], [330, 232]]) +
@@ -158,14 +159,16 @@
         `<strong>Valuations versus revenue.</strong> About US$36.6B of combined private valuation sits on roughly US$1.1B of revenue signals (worked below).`,
         `<strong>Customer concentration.</strong> CoreWeave’s agreement alone is about 29% of VAST’s US$4B cumulative bookings; DDN’s 2026 growth is reportedly tied to xAI and sovereign supercomputers. A pause in neocloud capex would hit all three at once.`,
         `<strong>NVIDIA is a ${G('rivals_kingmaker', 'kingmaker')}, and kingmakers change their minds.</strong> The equity and reference status that lifted VAST and WEKA now flow to everyone through STX; NVIDIA’s own software decides which KV-cache tiers matter.`,
-        `<strong>Enterprise AI is buying from incumbents.</strong> Dell says more than 5,000 customers are deploying its AI Factory; enterprises run inference and RAG next to existing data, so installed base and channel decide.`,
+        `<strong>Enterprise AI is buying from incumbents.</strong> IDC’s 2Q26 tracker: external storage +33.6%, Dell +42.5%, Everpure +50%. Dell says more than 5,000 customers are deploying its AI Factory; enterprises run inference and RAG next to existing data, so installed base and channel decide.`,
+        `<strong>Incumbents caught up architecturally.</strong> FlashBlade//EXA, NetApp AFX, Dell Lightning and HPE X10000 (2024–2026) each remove a talking point the challengers had in 2023 — see the walkthrough’s second mode.`,
         `<strong>${G('rivals_mlperf', 'MLPerf')} absences.</strong> None of the three entered MLPerf Storage v3.0 (Sep 2026), the first round with a KV-cache test. DDN entered v0.5–v2.0, WEKA v0.5 and v1.0, VAST never. Absence proves nothing about performance — but it leaves their inference claims vendor-tested.`,
         `<strong>The NAND shortage cuts against software-only vendors.</strong> Everpure made strategic NAND and component purchases in Q2 FY27 that pushed free cash flow negative — the position of an IDM with capacity in a foundry shortage, bought with working capital.`,
       ]), ul([
         `<strong>估值与收入。</strong>合计约 US$36.6B 的私募估值，建立在约 US$1.1B 的收入信号之上（见下方算例）。`,
         `<strong>客户集中度。</strong>仅 CoreWeave 协议一项就约占 VAST US$4B 累计订单额的 29%；据报道，DDN 2026 年的增长与 xAI 及主权超算项目挂钩。新兴 GPU 云资本开支一旦停顿，三家会同时受冲击。`,
         `<strong>NVIDIA 是${G('rivals_kingmaker', '“造王者”')}，而造王者会改变主意。</strong>当初助推 VAST 和 WEKA 的股权与参考地位，如今已通过 STX 惠及所有厂商；哪些 KV 缓存层级重要，由 NVIDIA 自己的软件决定。`,
-        `<strong>企业 AI 正在向传统厂商采购。</strong>Dell 称有超过 5,000 家客户正在部署其 AI Factory；企业在现有数据旁边运行推理和 RAG，因此装机基础和渠道起决定作用。`,
+        `<strong>企业 AI 正在向传统厂商采购。</strong>IDC 2Q26 数据：外部存储 +33.6%，Dell +42.5%，Everpure +50%。Dell 称有超过 5,000 家客户正在部署其 AI Factory；企业在现有数据旁边运行推理和 RAG，因此装机基础和渠道起决定作用。`,
+        `<strong>传统厂商在架构上已经追上。</strong>FlashBlade//EXA、NetApp AFX、Dell Lightning 和 HPE X10000（2024–2026 年）各自拿掉了挑战者在 2023 年的一个卖点——见上方演示的第二种模式。`,
         `<strong>${G('rivals_mlperf', 'MLPerf')} 缺席。</strong>三家均未参加 MLPerf Storage v3.0（2026 年 9 月），这是首次包含 KV 缓存测试的一轮。DDN 参加过 v0.5–v2.0，WEKA 参加过 v0.5 和 v1.0，VAST 从未提交。缺席不能证明性能如何——但这使它们关于推理的声明仍停留在厂商自测层面。`,
         `<strong>NAND 短缺对纯软件厂商不利。</strong>Everpure 在 Q2 FY27 进行了战略性 NAND 和元器件采购，导致自由现金流转负——相当于晶圆代工短缺时拥有自有产能的 IDM，代价是占用营运资本。`,
       ])) +
@@ -214,7 +217,7 @@
       Svg.box('vk-es', 112, 178, 560, 44, 'Element Store', { kind: 'compute', sub: { en: 'one structure for files, objects, tables and blocks', zh: '同一结构承载文件、对象、表和块' } }) +
       row(234, { en: 'Compute', zh: '计算节点' }) +
       b3(234, ['vk-cn', 'vk-cnx', 'vk-bf4'], ['CNode', 'CNode-X', 'BlueField-4 CNode'],
-        [{ en: 'stateless x86', zh: '无状态 x86' }, { en: 'GPUs · due later 2026', zh: '带 GPU · 2026 年稍后' }, { en: 'DPU in GPU server · 2H26', zh: 'GPU 服务器内 DPU · 2H26' }], [S, A, A]) +
+        [{ en: 'stateless server', zh: '无状态服务器' }, { en: 'GPUs · due later 2026', zh: '带 GPU · 2026 年稍后' }, { en: 'DPU in GPU server · 2H26', zh: 'GPU 服务器内 DPU · 2H26' }], [S, A, A]) +
       row(290, { en: 'Media', zh: '介质' }) +
       Svg.box('vk-db2', 112, 290, 560, 44, { en: 'DBoxes — shared media', zh: 'DBox——共享介质' }, { kind: 'media', sub: { en: 'SCM/SLC ≈1% + QLC ≈99%, reached over NVMe-oF', zh: 'SCM/SLC 约 1% + QLC 约 99%，经 NVMe-oF 访问' } })
     );
@@ -224,7 +227,7 @@
     const t1 = TB(
       `<p>Recap from Architectures I: VAST’s ${G('rivals_dase', 'DASE')} splits a cluster into <strong>CNodes</strong> — stateless servers that run every protocol and data service — and <strong>DBoxes</strong>, enclosures of SSDs. An NVMe-over-RDMA fabric connects the two tiers, so every CNode reaches every SSD. All state, metadata included, lives on shared media: a small storage-class-memory (SCM) tier — about 0.9% of raw in a DF-3060V2 DBox — and a large QLC tier. A write is acknowledged once it is mirrored into SCM on two enclosures; reduction and wide erasure coding happen later, when data migrates to QLC.</p>`,
       `<p>回顾“架构（上）”：VAST 的 ${G('rivals_dase', 'DASE')} 把集群分成 <strong>CNode</strong>——运行所有协议和数据服务的无状态服务器——和 <strong>DBox</strong>（SSD 机箱）。NVMe over RDMA 网络连接这两层，因此每个 CNode 都能访问每块 SSD。所有状态（包括元数据）都保存在共享介质上：一小层存储级内存（SCM）——在 DF-3060V2 DBox 中约占原始容量的 0.9%——以及一大层 QLC。写入在镜像到两个机箱的 SCM 后即确认；数据缩减和宽条带纠删码在稍后数据迁移到 QLC 时进行。</p>`) +
-      UI.figure(vastDaseSvg, { en: 'DASE in one picture (redrawn from atlas Ch 16/42): any CNode can serve any read; adding CNodes adds performance, adding DBoxes adds capacity and metadata space.', zh: 'DASE 一图看懂（据图谱第 16/42 章重绘）：任何 CNode 都能处理任何读请求；增加 CNode 提升性能，增加 DBox 提升容量和元数据空间。' }) +
+      fig(vastDaseSvg, { en: 'DASE in one picture (redrawn from atlas Ch 16/42): any CNode can serve any read; adding CNodes adds performance, adding DBoxes adds capacity and metadata space.', zh: 'DASE 一图看懂（据图谱第 16/42 章重绘）：任何 CNode 都能处理任何读请求；增加 CNode 提升性能，增加 DBox 提升容量和元数据空间。' }) +
       `<h4>${T('What VAST adds on top of the pattern', 'VAST 在这一模式之上增加了什么')}</h4>` +
       TB(ul([
         `<strong>One Element Store.</strong> Files, objects, block volumes and tables are all “elements” in one metadata structure in SCM. Multiprotocol is native, not gatewayed: an object written over S3 is the same element an NFS client sees as a file.`,
@@ -248,7 +251,7 @@
     const t2 = TB(
       `<p>VAST rebranded in May 2025 as the <strong>“AI Operating System”</strong>. The label is marketing; the components are concrete — and of very different maturity. Diligence should treat the storage-native half (proven at scale) and the compute and agent half (new, adoption mostly undisclosed) separately.</p>`,
       `<p>VAST 于 2025 年 5 月更名为 <strong>“AI Operating System”（AI 操作系统）</strong>。这个标签是营销说法；组件本身是具体的——但成熟度差别很大。尽职调查应把存储原生的一半（已在规模化中验证）和计算与智能体的一半（较新，采用情况大多未披露）分开看待。</p>`) +
-      UI.figure(vastStackSvg, { en: 'The VAST AI OS stack by maturity (redrawn from atlas Ch 42). Green = shipping; orange = announced or rolling out, as of Nov 2026.', zh: '按成熟度划分的 VAST AI OS 技术栈（据图谱第 42 章重绘）。绿色 = 已交付；橙色 = 已发布或正在推出（截至 2026 年 11 月）。' }) +
+      fig(vastStackSvg, { en: 'The VAST AI OS stack by maturity (redrawn from atlas Ch 42). Green = shipping; orange = announced or rolling out, as of Nov 2026.', zh: '按成熟度划分的 VAST AI OS 技术栈（据图谱第 42 章重绘）。绿色 = 已交付；橙色 = 已发布或正在推出（截至 2026 年 11 月）。' }) +
       UI.table([{ en: 'Component', zh: '组件' }, { en: 'What it does, in plain terms', zh: '通俗地说，它做什么' }, { en: 'First announced', zh: '首次发布' }, { en: 'Status (public sources)', zh: '状态（公开来源）' }], [
         ['DataStore', T('File, object and block personalities of the Element Store', 'Element Store 的文件、对象和块形态'), T('2019 (as Universal Storage)', '2019（以 Universal Storage 之名）'), st('good', 'Shipping', '已交付')],
         ['DataBase', T('Columnar tables stored in the Element Store, queried via Trino or Spark; now holds vectors and event topics', '直接存于 Element Store 的列式表，通过 Trino、Spark 查询；现在也承载向量和事件主题'), '2023', st('good', 'Shipping', '已交付')],
@@ -264,8 +267,8 @@
         `<p><strong>One write, three personalities (illustrative).</strong> Take a 10 PB image corpus. A conventional pipeline lands it in object storage, copies half into a parallel file system for training (5 PB of extra flash) and builds embeddings in a separate vector database. Embeddings for 2 billion images at 1,024 dimensions × 2 bytes come to only ≈ 4 TB. The win is not the vector bytes — it is deleting the 5 PB copy and the staleness between copies. The counter-argument: a specialised file system or vector database may be faster at its single job, and many enterprises already own a lakehouse.</p>`,
         `<p><strong>一次写入，三种形态（示意）。</strong>以 10 PB 图像语料为例。传统流水线先落到对象存储，再把一半复制到并行文件系统用于训练（多出 5 PB 闪存），并在单独的向量数据库中生成嵌入向量。20 亿张图像、1,024 维 × 2 字节的嵌入向量只有约 4 TB。收益不在向量本身——而在省掉 5 PB 副本以及副本之间的数据陈旧窗口。反方观点：专用文件系统或向量数据库在单一任务上可能更快，而且许多企业已经拥有湖仓。</p>`) +
       UI.callout('caution',
-        `<p>Don’t say “the AI OS is all shipping.” Several engines and CNode-X were announced in 2026 with GA targeted for later in the year. Buyers so far pay mainly for the storage-native layers (multiprotocol, global namespace, event triggers), not agent runtimes.</p>`,
-        `<p>不要说“AI OS 已全部交付”。多个引擎和 CNode-X 于 2026 年发布，正式上市目标在年内稍后。迄今为止，买家主要为存储原生层（多协议、全局命名空间、事件触发）付费，而不是为智能体运行时付费。</p>`);
+        `<p>Don’t say “the AI OS is all shipping.” Several engines and CNode-X were announced in 2026 with GA targeted for later in the year. The evidence so far points to buyers paying for the storage-native layers (multiprotocol, global namespace, event triggers) rather than agent runtimes.</p>`,
+        `<p>不要说“AI OS 已全部交付”。多个引擎和 CNode-X 于 2026 年发布，正式上市目标在年内稍后。迄今的证据表明，买家付费的是存储原生层（多协议、全局命名空间、事件触发），而不是智能体运行时。</p>`);
 
     const t3 = TB(
       `<p><strong>How VAST makes money.</strong> Since April 2021 (the ${G('rivals_gemini', 'Gemini model')}) VAST sells software, not hardware: customers buy certified servers and enclosures at cost from a manufacturing partner and pay VAST a capacity-priced subscription with support included; VAST says customers can renew at the same price for up to ten years${cl('company')}. It also sells through OEMs that bundle its software (HPE, Cisco, Supermicro) and cloud marketplaces. Per-TB prices are not public.</p><p>Two consequences. VAST’s gross margin should look like a software company’s, while the customer still carries the full hardware cost, including NAND, which VAST neither marks up nor controls. And bookings and CARR capture multi-year commitments that GAAP revenue would spread over time — <strong>they are not comparable with Everpure’s revenue or subscription ARR</strong>.</p>`,
@@ -335,7 +338,8 @@
         `<p>Don’t say “VAST powers xAI.” Both VAST and DDN claim a primary role at Colossus, and xAI has not published a split. Don’t say “VAST’s data reduction is 3:1” — that is near the customer <em>average</em>; the median is 1.75:1${cl('company')}, and the ratio depends entirely on the data.</p>`,
         `<p>不要说“xAI 用的是 VAST”。VAST 和 DDN 都声称在 Colossus 担任主要角色，xAI 并未公布份额。也不要说“VAST 的数据缩减比是 3:1”——那接近客户<em>平均值</em>；中位数是 1.75:1${cl('company')}，而且比率完全取决于数据本身。</p>`);
 
-    const t5 = UI.table([{ en: 'Dimension', zh: '维度' }, { en: 'VAST AI OS', zh: 'VAST AI OS' }, { en: 'Everpure FlashBlade//EXA', zh: 'Everpure FlashBlade//EXA' }], [
+    const sw = (c) => `<span class="swatch" style="background:${c}"></span>`;
+    const t5 = UI.table([{ en: 'Dimension', zh: '维度' }, sw(COL.vast) + 'VAST AI OS', sw(COL.ep) + 'Everpure FlashBlade//EXA'], [
       [T('Architecture', '架构'), T('DASE: stateless CNodes share all SSDs over NVMe-oF', 'DASE：无状态 CNode 通过 NVMe-oF 共享所有 SSD'), T('Metadata/data split: Purity//FB metadata core on DirectFlash blades + third-party Linux data nodes (GA Jun 2025). Not DASE.', '元数据/数据分离：DirectFlash 刀片上的 Purity//FB 元数据核心 + 第三方 Linux 数据节点（2025 年 6 月正式上市）。不是 DASE。')],
       [T('Data path', '数据路径'), T('Client → CNode → DBox (two fabric hops)', '客户端 → CNode → DBox（两次网络跳转）'), T('Client → data node directly over RDMA after a pNFS layout fetch', '客户端获取 pNFS 布局后，经 RDMA 直达数据节点')],
       [T('Media', '介质'), T('SCM/SLC + commodity QLC SSDs', 'SCM/SLC + 通用 QLC SSD'), T('Metadata on DirectFlash Modules; data nodes use third-party NVMe today (DFM data nodes planned, not confirmed)', '元数据在 DirectFlash 模块上；数据节点目前使用第三方 NVMe（DFM 数据节点在规划中，未确认）')],
@@ -425,7 +429,7 @@
 
   const amgSvg = Svg.wrap(640, 262,
     Svg.box('am-eng', 170, 8, 300, 44, { en: 'Inference engine under NVIDIA Dynamo', zh: 'NVIDIA Dynamo 下的推理引擎' }, { kind: 'client', sub: { en: 'vLLM · SGLang · TensorRT-LLM', zh: 'vLLM · SGLang · TensorRT-LLM' } }) +
-    Svg.edge('am-e0', [[250, 52], [160, 94]]) +
+    Svg.edge('am-e0', [[300, 52], [272, 94]]) +
     Svg.group(10, 72, 300, 180, { en: 'Inside each GPU server (private tiers)', zh: '每台 GPU 服务器内部（私有层级）' }) +
     Svg.box('am-g1', 30, 94, 260, 34, { en: 'G1 · GPU HBM — active KV', zh: 'G1 · GPU HBM——活跃 KV' }, { kind: 'memory' }) +
     Svg.edge('am-e12', [[160, 128], [160, 150]], { arrow: 'both' }) +
@@ -462,7 +466,7 @@
     const t3 = TB(
       `<p><strong>Augmented Memory Grid (AMG)</strong> is WEKA’s productised ${G('rivals_kv', 'KV-cache offload')}. KV blocks evicted from GPU memory go to a NeuralMesh “token warehouse” on pooled NVMe; when a later request shares the prefix, the blocks stream back over RDMA and GPUDirect Storage instead of being recomputed. Unveiled at GTC in March 2025, it became <strong>commercially available on 2025-11-18, with OCI as exclusive launch partner</strong> — months before NVIDIA standardised the tier.</p>`,
       `<p><strong>Augmented Memory Grid（AMG）</strong>是 WEKA 产品化的 ${G('rivals_kv', 'KV 缓存卸载')}方案。从 GPU 显存中逐出的 KV 块进入池化 NVMe 上的 NeuralMesh“token 仓库”；后续请求共享同一前缀时，这些块经 RDMA 和 GPUDirect Storage 流回，而不必重新计算。它于 2025 年 3 月在 GTC 亮相，<strong>2025-11-18 正式商用，OCI 为独家首发合作伙伴</strong>——比 NVIDIA 将这一层级标准化早了数月。</p>`) +
-      UI.figure(amgSvg, { en: 'Where AMG plugs in (redrawn from atlas Ch 43): NVIDIA Dynamo labels the tiers G1 (HBM), G2 (host DRAM), G3 (local SSD) and G4 (remote storage). AMG is a G4 built to perform like a fast G3 — a prefix computed on one GPU server can be reused by any other.', zh: 'AMG 的接入位置（据图谱第 43 章重绘）：NVIDIA Dynamo 把层级标为 G1（HBM）、G2（主机 DRAM）、G3（本地 SSD）和 G4（远端存储）。AMG 是按快速 G3 的性能打造的 G4——一台 GPU 服务器算出的前缀可被任何其他服务器复用。' }) +
+      fig(amgSvg, { en: 'Where AMG plugs in (redrawn from atlas Ch 43): NVIDIA Dynamo labels the tiers G1 (HBM), G2 (host DRAM), G3 (local SSD) and G4 (remote storage). AMG is a G4 built to perform like a fast G3 — a prefix computed on one GPU server can be reused by any other.', zh: 'AMG 的接入位置（据图谱第 43 章重绘）：NVIDIA Dynamo 把层级标为 G1（HBM）、G2（主机 DRAM）、G3（本地 SSD）和 G4（远端存储）。AMG 是按快速 G3 的性能打造的 G4——一台 GPU 服务器算出的前缀可被任何其他服务器复用。' }) +
       UI.callout('example',
         `<p><strong>Is “up to 20x faster TTFT” plausible? (illustrative, Llama-3-70B geometry, FP16 KV)</strong> Each token’s KV state is 2 × 80 layers × 8 KV heads × 128 dims × 2 bytes = 327,680 bytes ≈ <strong>320 KiB</strong>. A 128,000-token context is ≈ <strong>42 GB</strong> — more than half an 80 GB H100. Recomputing that prefill costs ≈ 2 × 70×10⁹ × 128,000 ≈ 1.8×10¹⁶ FLOPs: about <strong>5.6 s</strong> on eight H100s at ~400 TFLOP/s each. Reading 42 GB at 100 GB/s per server takes ≈ <strong>0.4 s</strong>. A ~13x gap — so 20x at 128K context is physically plausible; short prompts gain little.</p>`,
         `<p><strong>“TTFT 最多快 20 倍”可信吗？（示意，Llama-3-70B 结构，FP16 KV）</strong>每个 token 的 KV 状态为 2 × 80 层 × 8 个 KV 头 × 128 维 × 2 字节 = 327,680 字节 ≈ <strong>320 KiB</strong>。128,000 token 的上下文约 <strong>42 GB</strong>——超过一块 80 GB H100 的一半。重算这段预填充约需 2 × 70×10⁹ × 128,000 ≈ 1.8×10¹⁶ 次浮点运算：在八块各约 400 TFLOP/s 的 H100 上约 <strong>5.6 秒</strong>。以每台服务器 100 GB/s 读取 42 GB 约需 <strong>0.4 秒</strong>。约 13 倍的差距——因此 128K 上下文下的 20 倍在物理上可信；短提示词收益很小。</p>`) +
@@ -482,7 +486,7 @@
       title: { en: 'WEKA capital raised per round (US$M) — company-stated unless marked', zh: 'WEKA 各轮融资额（US$M）——除标注外均为公司自述' },
       categories: [{ en: 'Pre-C 2013–18\n(derived)', zh: 'C 轮前 2013–18\n（推算）' }, { en: 'C · May 2019', zh: 'C 轮 · 2019.5' }, { en: 'Jan 2022\n(label disputed)', zh: '2022.1\n（轮次说法不一）' }, { en: 'D · Nov 2022\n(US$0.75B, press)', zh: 'D 轮 · 2022.11\n（US$0.75B，媒体）' }, { en: 'E · May 2024\n(at US$1.6B)', zh: 'E 轮 · 2024.5\n（估值 US$1.6B）' }],
       series: [{ name: 'WEKA', values: [35, 31.7, 73, 135, 140], color: COL.weka }],
-      fmt: v => Fmt.num(v, v % 1 ? 1 : 0), max: 150, height: 250, unit: 'US$M',
+      fmt: v => Fmt.num(v, v % 1 ? 1 : 0), max: 160, height: 250, unit: 'US$M',
     }) +
       UI.src({ en: 'Data: data/ch43_funding.csv (as of 2026-11-01). Pre-C amount derived from WEKA’s stated US$66.7M total after the Series C. Series D valuation reported by Calcalist, not disclosed by WEKA. Series E combined primary and secondary (company-stated); the often-cited US$100M / US$40M split is not in WEKA’s release.', zh: '数据：data/ch43_funding.csv（截至 2026-11-01）。C 轮前金额由 WEKA 公布的 C 轮后累计 US$66.7M 推算。D 轮估值为 Calcalist 报道，WEKA 未披露。E 轮包含一级和二级交易（公司自述）；常被引用的 US$100M / US$40M 拆分并不在 WEKA 的新闻稿中。' }) +
       TB(`<p><strong>Revenue.</strong> WEKA said it passed <strong>US$100M ARR in 2024</strong>, after more than doubling revenue three years running${cl('company')}; Globes later cited US$100–150M ARR${cl('estimate')}. No company-stated figure for 2025 or 2026 was found. At the Series E, US$1.6B on ~US$100M ARR was ≈ <strong>16x</strong>; VAST’s valuation is now ~19 times WEKA’s.</p>`,
@@ -577,12 +581,12 @@
   );
 
   function ddnTabs() {
-    const t1 = UI.figure(ddnSvg, { en: 'DDN’s two engines (redrawn from atlas Ch 44): a mature Lustre engine tuned for bandwidth and a young key-value engine tuned for tenancy and inference, joined only at the control plane. *POSIX is in limited availability since Infinia 2.4 (Jul 2026).', zh: 'DDN 的两套引擎（据图谱第 44 章重绘）：一套为带宽调优的成熟 Lustre 引擎，一套为多租户和推理调优的年轻键值引擎，两者只在控制平面层相连。*自 Infinia 2.4（2026 年 7 月）起 POSIX 为有限可用。' }) +
+    const t1 = fig(ddnSvg, { en: 'DDN’s two engines (redrawn from atlas Ch 44): a mature Lustre engine tuned for bandwidth and a young key-value engine tuned for tenancy and inference, joined only at the control plane. *POSIX is in limited availability since Infinia 2.4 (Jul 2026).', zh: 'DDN 的两套引擎（据图谱第 44 章重绘）：一套为带宽调优的成熟 Lustre 引擎，一套为多租户和推理调优的年轻键值引擎，两者只在控制平面层相连。*自 Infinia 2.4（2026 年 7 月）起 POSIX 为有限可用。' }) +
       TB(`<p><strong>EXAScaler</strong> is DDN’s ${G('rivals_lustre', 'Lustre')} distribution plus management tooling, sold mostly as 2U all-NVMe “A³I” appliances. A metadata server (MDS) hands out a file’s layout once; the client then moves data directly and in parallel to many object storage servers (OSSs) over RDMA. Bulk bytes never pass the MDS, which is why bandwidth scales with the number of appliances. The costs are those of any parallel file system: a kernel client matched to every GPU server’s kernel, hot directories that bottleneck one metadata target, RAID under each target and little data reduction.</p><p><strong>Infinia</strong>, announced in 2023 and written from scratch, is a distributed key-value store built on a Bε-tree — a write-optimised B-tree that buffers updates in internal nodes and pushes them down in batches. S3, SDK, KV-cache and (since 2.4, limited) POSIX access sit on it as peer services. <strong>Tenancy lives in the keyspace</strong> (realm → cluster → tenant → subtenant → dataset), and each tenant gets a fixed share of performance and capacity; Infinia 2.4 provisions a tenant in about ten seconds via REST. DDN claims up to 10x data reduction${cl('vendor')} and says xAI runs a single 350 PB Infinia cluster${cl('company')}. GPUDirect Storage and POSIX ACLs were still roadmap items after 2.4.</p>`,
         `<p><strong>EXAScaler</strong> 是 DDN 的 ${G('rivals_lustre', 'Lustre')} 发行版加管理工具，主要以 2U 全 NVMe 的“A³I”一体机形式销售。元数据服务器（MDS）只在一开始交出文件布局；之后客户端直接、并行地经 RDMA 与多台对象存储服务器（OSS）收发数据。批量数据从不经过 MDS，这就是带宽随一体机数量扩展的原因。代价与所有并行文件系统相同：内核客户端要与每台 GPU 服务器的内核匹配、热点目录会卡住单个元数据目标、每个目标下面是 RAID，而且几乎没有数据缩减。</p><p><strong>Infinia</strong> 于 2023 年发布，从零写起，是构建在 Bε 树上的分布式键值存储——Bε 树是一种写优化的 B 树，在内部节点中缓冲更新，再批量下推。S3、SDK、KV 缓存以及（自 2.4 起有限可用的）POSIX 访问作为对等服务运行在其上。<strong>多租户就在键空间里</strong>（realm → cluster → tenant → subtenant → dataset），每个租户获得固定份额的性能和容量；Infinia 2.4 可通过 REST 在约十秒内开通一个租户。DDN 宣称数据缩减最高可达 10 倍${cl('vendor')}，并称 xAI 运行着单个 350 PB 的 Infinia 集群${cl('company')}。截至 2.4，GPUDirect Storage 和 POSIX ACL 仍在路线图上。</p>`) +
       UI.callout('bridge',
-        `<p>A Bε-tree does to metadata what a DRAM controller’s write queue does to scattered writes: it coalesces small random updates into large sequential bursts. And DDN as a whole is a <strong>foundry running a mature high-performance node and a new specialty node</strong>: the old node (EXAScaler) pays the bills and holds the reference customers; the new one (Infinia) is where demand is supposed to land, but it lacks yield history — and every engineer on it is one not working on the cash cow.</p>`,
-        `<p>Bε 树对元数据做的事，就像 DRAM 控制器的写队列对零散写入做的事：把小的随机更新合并成大的顺序突发。而整个 DDN 就像<strong>一家同时运营成熟高性能节点和新特色工艺节点的晶圆厂</strong>：老节点（EXAScaler）负责赚钱并握有参考客户；新节点（Infinia）是需求应当落地的地方，但缺乏良率历史——而且新节点上的每个工程师，都是没在“现金牛”上干活的人。</p>`);
+        `<p>A Bε-tree does to small random writes what a DRAM controller’s write queue does to scattered writes: it coalesces them into large sequential bursts. And DDN as a whole is a <strong>foundry running a mature high-performance node and a new specialty node</strong>: the old node (EXAScaler) pays the bills and holds the reference customers; the new one (Infinia) is where demand is supposed to land, but it lacks yield history — and every engineer on it is one not working on the cash cow.</p>`,
+        `<p>Bε 树对小的随机写入所做的，就像 DRAM 控制器的写队列对零散写入所做的：把它们合并成大的顺序突发。而整个 DDN 就像<strong>一家同时运营成熟高性能节点和新特色工艺节点的晶圆厂</strong>：老节点（EXAScaler）负责赚钱并握有参考客户；新节点（Infinia）是需求应当落地的地方，但缺乏良率历史——而且新节点上的每个工程师，都是没在“现金牛”上干活的人。</p>`);
 
     const t2 = UI.table([{ en: 'Product', zh: '产品' }, { en: 'What it is', zh: '是什么' }, { en: 'Launched', zh: '推出时间' }, { en: 'Headline figures (vendor-stated)', zh: '主要指标（厂商标称）' }], [
       ['AI400X', T('First A³I all-flash EXAScaler appliance', '首款 A³I 全闪存 EXAScaler 一体机'), T('c. 2019–2020', '约 2019–2020'), T('~7 PB behind NVIDIA Selene', '为 NVIDIA Selene 提供约 7 PB')],
@@ -693,7 +697,8 @@
   const tagC = { en: 'company-stated', zh: '公司自述' }, tagP = { en: 'reported by press', zh: '媒体报道' };
   const valChart = hbars({
     title: { en: 'Every private valuation mark, 2020–2026 (US$B post-money)', zh: '2020–2026 年所有私募估值标记（投后，US$B）' },
-    labelW: 196, plotW: 220, max: 30, fmt: v => 'US$' + (v < 1 ? v.toFixed(2) : v % 1 ? v.toFixed(1) : String(v)) + 'B',
+    labelW: 214, plotW: 208, max: 30, fmt: v => 'US$' + (v < 1 ? v.toFixed(2) : v % 1 ? v.toFixed(1) : String(v)) + 'B',
+    tickFmt: v => Fmt.num(v, v % 1 ? 1 : 0),
     rows: [
       { label: { en: 'VAST · Series C · Apr 2020', zh: 'VAST · C 轮 · 2020.4' }, value: 1.2, color: COL.vast, tag: tagC },
       { label: { en: 'VAST · Series D · May 2021', zh: 'VAST · D 轮 · 2021.5' }, value: 3.7, color: COL.vast, tag: tagC },
@@ -708,7 +713,7 @@
   });
   const multChart = hbars({
     title: { en: 'Valuation ÷ revenue signal — worked multiples (inputs self- or press-reported)', zh: '估值 ÷ 收入信号——倍数算例（输入均为自述或媒体报道）' },
-    labelW: 196, plotW: 200, max: 60, fmt: v => Fmt.num(v, v % 1 ? 1 : 0) + '×',
+    labelW: 214, plotW: 196, max: 60, fmt: v => Fmt.num(v, v % 1 ? 1 : 0) + '×',
     rows: [
       { label: { en: 'VAST · Series F · Apr 2026', zh: 'VAST · F 轮 · 2026.4' }, value: 60, color: COL.vast, tag: { en: 'US$30B ÷ CARR >US$0.5B', zh: 'US$30B ÷ CARR >US$0.5B' } },
       { label: { en: 'VAST · Series E · Dec 2023', zh: 'VAST · E 轮 · 2023.12' }, value: 45.5, color: COL.vast, tag: { en: 'US$9.1B ÷ ARR >US$0.2B', zh: 'US$9.1B ÷ ARR >US$0.2B' } },
@@ -728,13 +733,13 @@
     { key: 'vast', label: { en: 'VAST Data', zh: 'VAST Data' }, card: caseCard(COL.vast, 'VAST Data',
       [ul([
         'Breadth compounds: every engine runs on one Element Store, so each new layer raises switching costs.',
-        'A software model that it says is already cash-generative${C}, with CoreWeave as anchor and Google Cloud and Azure routes added.'.replace('${C}', cl('company')),
-        'NVIDIA is an investor and launch partner; an IPO would add acquisition currency.',
+        'A software model that it says is already cash-generative' + cl('company') + ', with CoreWeave as anchor and Google Cloud and Azure routes added.',
+        'NVIDIA is an investor and launch partner; the US$30B mark is valuation currency for M&A, and an IPO is possible though, the CEO says, not needed for funding.',
         'If CARR roughly doubles (consistent with its Rule of X), today’s 60× becomes ~30× forward.',
       ]), ul([
         '广度会复利：所有引擎都运行在同一个 Element Store 上，每增加一层都会抬高切换成本。',
         '其称已能产生现金的软件模式' + cl('company') + '，以 CoreWeave 为锚定客户，并新增 Google Cloud 和 Azure 渠道。',
-        'NVIDIA 是投资方和发布合作伙伴；IPO 将带来可用于并购的股票货币。',
+        'NVIDIA 是投资方和发布合作伙伴；US$30B 的估值可作为并购“货币”，IPO 也有可能，但 CEO 称融资上并不需要。',
         '若 CARR 大致翻倍（与其 Rule of X 一致），今天的 60 倍将变为约 30 倍的前瞻倍数。',
       ])],
       [ul([
@@ -756,11 +761,11 @@
       [ul([
         'The only one of the three that follows a customer anywhere: GPU servers, four clouds, customer hardware and next DPUs.',
         'First commercial KV-cache tier (AMG, Nov 2025) with an OCI reference; NeuralMesh 6 closes the multi-tenancy and data-reduction gaps.',
-        'If revenue really tripled in 2025 (reported by press, context unconfirmed), the US$1.6B mark is a single-digit multiple.',
+        'If revenue tripled in 2025, as the CEO was reported to expect (press; context unconfirmed), the 2024 mark would now be a single-digit multiple.',
       ]), ul([
         '三家中唯一能跟着客户去任何地方的：GPU 服务器、四大云、客户自有硬件，下一步还有 DPU。',
         '首个商用 KV 缓存层（AMG，2025 年 11 月）并有 OCI 参考案例；NeuralMesh 6 补上了多租户和数据缩减的短板。',
-        '如果 2025 年收入真的翻了三倍（媒体报道，背景未确认），US$1.6B 的估值只相当于个位数倍数。',
+        '若 2025 年收入如媒体报道的 CEO 预期那样增至三倍（媒体报道；背景未确认），2024 年的估值如今只相当于个位数倍数。',
       ])],
       [ul([
         'No priced round since May 2024 while VAST repriced to ~19× WEKA’s mark; capital asymmetry shows up in R&D and neocloud terms.',

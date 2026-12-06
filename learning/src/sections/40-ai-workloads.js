@@ -35,6 +35,16 @@
   const ctxLabel = t => (t >= 1048576 ? (t / 1048576) + 'M' : (t / 1024) + 'K');
   const sessionsOf = v => Math.max(1, Math.round(Math.pow(10, v)));
   const fmtX = r => (r < 0.01 ? '<0.01×' : r < 10 ? Fmt.sig(r, 2) + '×' : Fmt.num(r, 0) + '×');
+  const narrow = (html, px) => `<div style="max-width:${px || 760}px;margin:0 auto">${html}</div>`;
+  /** Compact HTML bar list (crisp at any width; used inside calculators). rows: [{l:{en,zh}, v, c}] */
+  const hbars = (title, rows, fmt) => {
+    const max = Math.max(...rows.map(r => r.v), 1e-9);
+    return `<div style="margin:2px 0 12px"><div class="small" style="font-weight:650;margin-bottom:6px">${TX(title)}</div>` +
+      rows.map(r => `<div style="display:grid;grid-template-columns:minmax(96px,36%) minmax(0,1fr);gap:8px;align-items:center;font-size:12.5px;margin:4px 0">` +
+        `<div style="color:var(--ink-2);line-height:1.3">${TX(r.l)}</div>` +
+        `<div style="display:flex;align-items:center;gap:6px;min-width:0"><span style="display:block;flex:0 1 auto;height:12px;border-radius:3px;background:${r.c || 'var(--c-everpure)'};width:${(Math.max(0.6, 100 * r.v / max) * 0.75).toFixed(2)}%"></span>` +
+        `<span style="font-weight:650;white-space:nowrap;font-variant-numeric:tabular-nums">${fmt(r.v)}</span></div></div>`).join('') + `</div>`;
+  };
 
   // ================================================================== 1. PIPELINE
   const TIERS = [
@@ -128,8 +138,11 @@
       fact({ en: 'Worked number', zh: '算例数字' }, s.num) +
       `</div><div class="lbl">${T('Typical storage tier', '典型存储层级')}</div><div style="margin:4px 0 10px">${tiers}</div>` +
       `<div class="lbl">${T('Where vendors capture value', '厂商在哪里获取价值')}</div>` +
-      UI.table([{ en: 'Buyer pays for', zh: '买方为何付费' }, { en: 'Everpure offering', zh: 'Everpure 产品' }, { en: 'Strongest alternatives', zh: '最强替代方案' }, { en: 'Who tends to win today', zh: '目前通常谁胜出' }],
-        [[s.value.pays, s.value.ep, s.value.alt, s.value.wins]]);
+      `<div class="grid c2" style="margin-top:6px;padding:10px 12px;border:1px dashed var(--line-2);border-radius:10px;background:var(--panel-2)">` +
+      fact({ en: 'Buyer pays for', zh: '买方为何付费' }, s.value.pays) +
+      fact({ en: 'Everpure offering', zh: 'Everpure 产品' }, s.value.ep) +
+      fact({ en: 'Strongest alternatives (steelman)', zh: '最强替代方案' }, s.value.alt) +
+      fact({ en: 'Who tends to win today', zh: '目前通常谁胜出' }, s.value.wins) + `</div>`;
   }
 
   // quadrant: I/O shape vs sensitivity (positions = atlas Fig 30.2, illustrative judgment)
@@ -166,7 +179,7 @@
       `<p>“AI storage” sounds like one market. It is at least <strong>eight workloads</strong> strung along a pipeline: data is ingested into a cheap object lake, curated, streamed into training, checkpointed, fine-tuned, served for inference, retrieved for RAG and chained by agents — whose outputs flow back into the lake. Each stage has its own I/O signature, its own storage tier and its own buyer. Pick a stage to see what it asks of storage and who gets paid.</p>`,
       `<p>“AI 存储”听起来像一个市场，实际上是沿着一条管道排列的至少<strong>八种工作负载</strong>：数据先被摄取进廉价的对象数据湖，经过整理，流入训练，保存检查点，再经过微调，用于推理服务、RAG 检索，并被智能体串联调用——智能体的产出又流回数据湖。每个阶段都有自己的 I/O 特征、自己的存储层级和自己的买方。选择一个阶段，看看它对存储提出什么要求、钱付给了谁。</p>`) +
       `<div id="${SID}-scn-pipe"></div>` +
-      UI.figure(quadSvg, { en: 'The stages scatter across all four quadrants (blue = throughput-bound, green = both, orange = latency-bound), which is why “AI storage” deals are really multi-tier deals. Positions are the atlas’s illustrative judgment (Ch 30).', zh: '各阶段分布在全部四个象限（蓝色 = 受吞吐量约束，绿色 = 两者兼有，橙色 = 受延迟约束），这正是“AI 存储”交易实际上是多层级交易的原因。位置为本图谱的示意判断（第 30 章）。' }) +
+      narrow(UI.figure(quadSvg, { en: 'The stages scatter across all four quadrants (blue = throughput-bound, green = both, orange = latency-bound), which is why “AI storage” deals are really multi-tier deals. Positions are the atlas’s illustrative judgment (Ch 30).', zh: '各阶段分布在全部四个象限（蓝色 = 受吞吐量约束，绿色 = 两者兼有，橙色 = 受延迟约束），这正是“AI 存储”交易实际上是多层级交易的原因。位置为本图谱的示意判断（第 30 章）。' }), 720) +
       TB(
         `<p>The stages pull a design in opposite directions. The lake wants the cheapest durable TB (HDD or QLC, wide erasure codes); the hot tier wants flash, RDMA and a metadata engine. Wide stripes suit multi-MB writes and punish 4 KB updates. A checkpoint is a few huge files; an image dataset is billions of tiny ones. POSIX offers rename and append; S3 offers immutable objects over HTTP. So <strong>capacity lives in object storage and performance lives in file and flash next to the GPU</strong> — although S3 over RDMA and multiprotocol platforms (VAST, FlashBlade) are blurring the line, and the useful distinction is becoming <em>tier</em>, not <em>protocol</em>.</p>`,
         `<p>各阶段把设计拉向相反的方向。数据湖要最便宜的持久化 TB（HDD 或 QLC、宽条带纠删码）；热层要闪存、RDMA 和元数据引擎。宽条带适合数 MB 的写入，却惩罚 4 KB 的更新。一个检查点只是几个巨大的文件；一个图像数据集却有数十亿个小文件。POSIX 提供重命名和追加；S3 提供通过 HTTP 访问的不可变对象。因此，<strong>容量在对象存储中，性能在 GPU 旁边的文件存储和闪存中</strong>——尽管 S3 over RDMA 和多协议平台（VAST、FlashBlade）正在模糊这条界线，有意义的区分正从<em>协议</em>变为<em>层级</em>。</p>`) +
@@ -244,8 +257,7 @@
       TB(
         `<p><strong>Where storage actually stalls a GPU.</strong> Most LLM training is compute-bound: a 70B model on 1,024 H100s at 40% utilization processes ~0.96 million tokens a second — about <strong>4 MB/s</strong> of token IDs for the whole cluster. Any NAS serves that. Storage stalls GPUs in four bursts instead: <strong>checkpoint saves</strong> (multi-TB writes), <strong>restores</strong> (every GPU reads its shard at once), <strong>multimodal loading</strong> (megabyte samples, where “data stalls” can dominate training time) and <strong>inference KV-cache loads</strong> (latency-critical, repeated for every returning user).</p>`,
         `<p><strong>存储究竟在哪里拖住 GPU。</strong>大多数 LLM 训练受算力约束：在 1,024 块 H100 上以 40% 利用率训练 70B 模型，每秒处理约 96 万个 token——整个集群只需约 <strong>4 MB/s</strong> 的 token ID。任何 NAS 都能应付。存储拖住 GPU 的是四类突发：<strong>检查点保存</strong>（数 TB 的写入）、<strong>恢复</strong>（所有 GPU 同时读取各自的分片）、<strong>多模态数据加载</strong>（MB 级样本，“数据停顿”可能主导训练时间），以及<strong>推理 KV 缓存加载</strong>（对延迟极敏感，每位回访用户都要重复一次）。</p>`) +
-      idleChart +
-      UI.src({ en: 'Idle cost = stall fraction × GPUs × 8,760 h × price. Note how asynchronous checkpointing (software) removes more of the cost than 5× faster storage (hardware).', zh: '空闲成本 = 停顿比例 × GPU 数 × 8,760 小时 × 价格。注意：异步检查点（软件）消除的成本比快 5 倍的存储（硬件）还多。' }) +
+      narrow(idleChart + UI.src({ en: 'Idle cost = stall fraction × GPUs × 8,760 h × price. Note how asynchronous checkpointing (software) removes more of the cost than 5× faster storage (hardware).', zh: '空闲成本 = 停顿比例 × GPU 数 × 8,760 小时 × 价格。注意：异步检查点（软件）消除的成本比快 5 倍的存储（硬件）还多。' })) +
       UI.acc({ en: 'Know the stack: Magnum IO, cuFile, NIXL, Dynamo', zh: '弄清技术栈：Magnum IO、cuFile、NIXL、Dynamo' },
         UI.table([{ en: 'Name', zh: '名称' }, { en: 'What it is', zh: '是什么' }], [
           ['Magnum IO', { en: 'NVIDIA’s umbrella for GPU I/O libraries (GPUDirect RDMA, GDS, NCCL, NVSHMEM, UCX), launched at SC19 in November 2019. Free software, not a product you buy.', zh: 'NVIDIA GPU I/O 软件库的总称（GPUDirect RDMA、GDS、NCCL、NVSHMEM、UCX），2019 年 11 月在 SC19 上推出。是免费软件，而不是可购买的产品。' }],
@@ -307,7 +319,7 @@
       TB(
         `<p><strong>Why 14 versus 16?</strong> Sixteen bytes per parameter is the <em>full training state</em> in GPU memory. Gradients (2 bytes) are transient and rarely saved, so a typical <em>persisted</em> checkpoint is ~14 bytes; dropping the bf16 copy (rebuilt from fp32 on load) gives 12. Either way, the weights an inference server loads are only about one-seventh of what a checkpoint writes: a 405B checkpoint is ~5.7–6.5 TB, not 810 GB. For mixture-of-experts models size follows <em>total</em> parameters, so a 1T MoE computes like a mid-size model but checkpoints like a 1T one.</p>`,
         `<p><strong>为什么是 14 而不是 16？</strong>每参数 16 字节是显存中的<em>完整训练状态</em>。梯度（2 字节）是临时数据，很少保存，因此典型的<em>持久化</em>检查点约为 14 字节；若不存 bf16 副本（加载时由 fp32 重建），则为 12 字节。无论哪种，推理服务器加载的权重都只占检查点写入量的约七分之一：405B 的检查点约 5.7–6.5 TB，而不是 810 GB。对混合专家（MoE）模型，大小取决于<em>总</em>参数量，因此 1T 的 MoE 计算量像中等模型，检查点却像 1T 模型。</p>`) +
-      UI.figure(syncSvg, { en: 'Synchronous saves idle every GPU for size ÷ bandwidth. Asynchronous saves pause only for a PCIe copy and move the storage write off the critical path — at the cost of a window in which the newest checkpoint is not yet durable.', zh: '同步保存让每块 GPU 空闲“大小 ÷ 带宽”这么久。异步保存只在 PCIe 拷贝期间暂停，把存储写入移出关键路径——代价是存在一个最新检查点尚未持久化的时间窗口。' }) +
+      narrow(UI.figure(syncSvg, { en: 'Synchronous saves idle every GPU for size ÷ bandwidth. Asynchronous saves pause only for a PCIe copy and move the storage write off the critical path — at the cost of a window in which the newest checkpoint is not yet durable.', zh: '同步保存让每块 GPU 空闲“大小 ÷ 带宽”这么久。异步保存只在 PCIe 拷贝期间暂停，把存储写入移出关键路径——代价是存在一个最新检查点尚未持久化的时间窗口。' })) +
       `<div id="${SID}-calc-ckpt"></div>` +
       TB(
         `<p><strong>Failures set the frequency.</strong> During a 54-day snapshot of Llama 3 405B pre-training on 16,384 H100s, Meta logged 466 interruptions: 47 planned and <strong>419 unexpected</strong>, about 78% attributed to confirmed or suspected hardware — one unexpected stop every ~3.1 hours. ${G('ai1_young', 'Young’s formula')} balances save time against rework. With 60-second synchronous saves, even the best interval (~19 min) wastes ~10.4% of the cluster; at 100,000 GPUs it would waste ~25.6%. ${G('ai1_async', 'Asynchronous saves')} keep overhead under 5%, but need steady drain bandwidth.</p>` +
@@ -369,13 +381,11 @@
             { label: { en: 'Share of time stalled', zh: '停顿时间占比' }, value: sp, tone: stall > 0.05 ? 'bad' : stall > 0.01 ? '' : 'good', sub: over ? { en: 'write is longer than the interval!', zh: '写入时间超过了间隔！' } : { en: 'saves only, before failures', zh: '仅保存，不含故障' } },
             { label: { en: 'Annual idle-GPU cost', zh: '年度 GPU 空闲成本' }, value: Fmt.usd(annual), tone: 'bad', sub: { en: `~${Fmt.usd(annualAsync)} with async saves`, zh: `异步保存约 ${Fmt.usd(annualAsync)}` } },
           ],
-          chart: Charts.bar({
-            horizontal: true, labelWidth: 190,
-            title: { en: 'Annual idle-GPU cost of checkpoint saves, this cluster', zh: '本集群检查点保存造成的年度 GPU 空闲成本' },
-            categories: [{ en: 'Sync, your bandwidth', zh: '同步，当前带宽' }, { en: 'Sync, 5× bandwidth', zh: '同步，5 倍带宽' }, { en: 'Async, ~2 s pause', zh: '异步，约 2 s 暂停' }],
-            series: [{ name: { en: 'US$ per year', zh: '美元/年' }, values: [annual, annualFast, annualAsync], color: 'var(--c-everpure)' }],
-            fmt: x => Fmt.usd(x),
-          }),
+          chart: hbars({ en: 'Annual idle-GPU cost of checkpoint saves, this cluster', zh: '本集群检查点保存造成的年度 GPU 空闲成本' }, [
+            { l: { en: 'Sync, your bandwidth', zh: '同步，当前带宽' }, v: annual, c: 'var(--bad)' },
+            { l: { en: 'Sync, 5× the bandwidth', zh: '同步，5 倍带宽' }, v: annualFast, c: 'var(--accent-2)' },
+            { l: { en: 'Async, ~2 s pause', zh: '异步，约 2 s 暂停' }, v: annualAsync, c: 'var(--good)' },
+          ], x => Fmt.usd(x)),
           explain: TB(
             `<p><strong>The arithmetic, live</strong> ${UI.claim('illustrative')}</p>` +
             `<div class="formula">size  = ${pS} parameters × ${v.bpp} bytes = ${size}\nwrite = ${Fmt.num(sizeGB)} GB ÷ ${Fmt.num(v.bw)} GB/s = ${durL(wS)}\nstall = ${durL(wS)} ÷ ${v.iv} min = ${sp} of wall-clock time\ncost  = ${Fmt.num(v.g)} GPUs × ${px} × 8,760 h × ${sp} = ${Fmt.usd(annual)} a year</div>` +
@@ -421,7 +431,7 @@
     Svg.text(347, 264, { en: 'below this line, KV is shared across servers and survives a restart', zh: '此线以下，KV 可跨服务器共享，重启后仍保留' }, 'elabel', 'middle') +
     Svg.edge(`${SID}-kv-dn`, [[14, 44], [14, 358]], { arrow: true }) +
     Svg.edge(`${SID}-kv-up`, [[30, 358], [30, 44]], { arrow: true }) +
-    Svg.text(347, 392, { en: '↓ (left arrow) offload / evict: LRU with a frequency filter\n↑ (right arrow) onload / prefetch on a prefix hit: NIXL, GDS, RDMA', zh: '↓（左箭头）卸载 / 淘汰：带频率过滤的 LRU\n↑（右箭头）前缀命中时回载 / 预取：NIXL、GDS、RDMA' }, 'elabel', 'middle')
+    Svg.text(347, 392, { en: 'outer arrow ↓ offload / evict (LRU with a frequency filter)\ninner arrow ↑ onload / prefetch on a prefix hit (NIXL, GDS, RDMA)', zh: '外侧箭头 ↓ 卸载 / 淘汰（带频率过滤的 LRU）\n内侧箭头 ↑ 前缀命中时回载 / 预取（NIXL、GDS、RDMA）' }, 'elabel', 'middle')
   );
 
   const KV_MODELS = {
@@ -469,7 +479,7 @@
       UI.callout('bridge',
         `<p>Decode is the low-arithmetic-intensity corner of a roofline plot, and the KV cache is its working set. Example: 16 sessions at 128K on a 70B model hold 687 GB of KV. Across eight B200s each GPU reads ~86 GB per step — about 11 ms at 8 TB/s of HBM bandwidth, versus ~1 ms for the weights. Streaming those 86 GB over a 50 GB/s link would take 1.7 s <em>per token</em>. Below HBM it behaves like any cache hierarchy: the block hash is the tag, eviction is LRU with a frequency filter, and a miss costs recompute time — never correctness.</p>`,
         `<p>解码处在屋顶线图中低算术强度的那一角，KV 缓存就是它的工作集。算例：70B 模型上 16 个 128K 会话持有 687 GB KV。分布到八块 B200 上，每块 GPU 每步读取约 86 GB——按 8 TB/s 的 HBM 带宽约需 11 ms，而读取权重仅需约 1 ms。若改从 50 GB/s 的链路流式读取这 86 GB，<em>每个 token</em> 需要 1.7 s。在 HBM 以下，它和任何缓存层级一样：块哈希就是标签（tag），淘汰策略是带频率过滤的 LRU，未命中的代价是重算时间——而绝不影响正确性。</p>`) +
-      UI.figure(tierSvg, { en: 'The KV hierarchy. NVIDIA Dynamo’s KV Block Manager names G1–G4 and NVIDIA labels the BlueField-4 CMX pod tier “G3.5”; CXL memory is not a KVBM tier but enlarges G2 (still DRAM, at roughly 20× flash’s cost per GB-hour). Order-of-magnitude values, 2026; reference node = DGX B200 class.', zh: 'KV 层级结构。NVIDIA Dynamo 的 KV Block Manager 定义了 G1–G4，NVIDIA 把 BlueField-4 CMX 的 pod 层称为“G3.5”；CXL 内存不是 KVBM 层级，而是扩大 G2（仍是 DRAM，每 GB·小时成本约为闪存的 20 倍）。数值为 2026 年的数量级；参考节点为 DGX B200 级。' }) +
+      narrow(UI.figure(tierSvg, { en: 'The KV hierarchy. NVIDIA Dynamo’s KV Block Manager names G1–G4 and NVIDIA labels the BlueField-4 CMX pod tier “G3.5”; CXL memory is not a KVBM tier but enlarges G2 (still DRAM, at roughly 20× flash’s cost per GB-hour). Order-of-magnitude values, 2026; reference node = DGX B200 class.', zh: 'KV 层级结构。NVIDIA Dynamo 的 KV Block Manager 定义了 G1–G4，NVIDIA 把 BlueField-4 CMX 的 pod 层称为“G3.5”；CXL 内存不是 KVBM 层级，而是扩大 G2（仍是 DRAM，每 GB·小时成本约为闪存的 20 倍）。数值为 2026 年的数量级；参考节点为 DGX B200 级。' }), 800) +
       `<div id="${SID}-calc-kv"></div>` +
       UI.callout('example',
         `<p><strong>Recompute or fetch?</strong> (Llama 3.1 70B, 128K context, 8-GPU B200-class node.) Rebuilding the KV takes ≈ 4.1×10¹⁶ FLOPs — ≈ 2.6 s and ≈ 21 GPU-seconds at an assumed 16 PFLOPS delivered. Fetching the 43 GB over eight 400 Gb/s NICs at ~80% efficiency (~320 GB/s) takes ≈ 0.13 s, with the GPUs free. Fetching wins above roughly <strong>2–5 GB/s per GPU</strong>, a low bar for RDMA flash — which is why KV offload works at all. The market already prices a hit: Anthropic bills cache reads at 0.1× the base input price, and DeepSeek prices a disk-cache hit at one-tenth of a miss ${UI.claim('company')}.</p>`,
@@ -553,13 +563,12 @@
             { label: { en: '× one node’s HBM', zh: '相当于单节点 HBM 的倍数' }, value: fmtX(ratio), tone: ratio > 1 ? 'bad' : 'good',
               sub: freeGB > 0 ? { en: `~${Fmt.num(fit)} sessions fit after weights`, zh: `扣除权重后约容纳 ${Fmt.num(fit)} 个会话` } : { en: 'weights alone overflow HBM', zh: '仅权重就超出 HBM' } },
           ],
-          chart: Charts.bar({
-            horizontal: true, labelWidth: 190,
-            title: { en: 'Your total KV vs one node’s memory tiers (DGX B200 DRAM and NVMe)', zh: '你的 KV 总量 vs 单节点各内存层（DGX B200 的 DRAM 与 NVMe）' },
-            categories: [{ en: 'Total KV (this scenario)', zh: 'KV 总量（本情景）' }, { en: 'Node HBM (selected)', zh: '节点 HBM（所选）' }, { en: 'Host DRAM (2 TB)', zh: '主机 DRAM（2 TB）' }, { en: 'Local NVMe (30.7 TB)', zh: '本地 NVMe（30.7 TB）' }],
-            series: [{ name: 'GB', values: [totGB, v.h, 2000, 30720], color: 'var(--c-everpure)' }],
-            fmt: x => Fmt.bytes(x),
-          }),
+          chart: hbars({ en: 'Your total KV vs one node’s memory tiers (DGX B200 DRAM and NVMe)', zh: '你的 KV 总量 vs 单节点各内存层（DGX B200 的 DRAM 与 NVMe）' }, [
+            { l: { en: 'Total KV, this scenario', zh: 'KV 总量（本情景）' }, v: totGB, c: ratio > 1 ? 'var(--bad)' : 'var(--good)' },
+            { l: { en: 'G1 · node HBM (selected)', zh: 'G1 · 节点 HBM（所选）' }, v: v.h, c: 'var(--accent-2)' },
+            { l: { en: 'G2 · host DRAM (2 TB)', zh: 'G2 · 主机 DRAM（2 TB）' }, v: 2000, c: 'var(--accent-2)' },
+            { l: { en: 'G3 · local NVMe (30.7 TB)', zh: 'G3 · 本地 NVMe（30.7 TB）' }, v: 30720, c: 'var(--c-everpure)' },
+          ], x => Fmt.bytes(x)),
           explain: TB(
             `<div class="formula">${fEn}\nKV/session = ${kibS} KiB × ${Fmt.num(tokens)} tokens = ${Fmt.bytes(sessGB)}\ntotal = ${Fmt.bytes(sessGB)} × ${Fmt.num(n)} sessions = ${Fmt.bytes(totGB)} → ${fmtX(ratio)} of ${Fmt.num(v.h)} GB node HBM</div>` +
             `<p>${hbmEn}</p>` +
@@ -607,18 +616,18 @@
       { name: { en: 'Total media', zh: '介质总成本' }, values: [66.3, 21.7, 4.1, 4.2], color: 'var(--c-everpure)' },
       { name: { en: 'of which DRAM', zh: '其中 DRAM' }, values: [63.2, 18.7, 1.0, 0.9], color: 'var(--accent-2)' },
     ],
-    fmt: v => '$' + (v >= 10 ? Fmt.num(v, 0) : Fmt.num(v, 1)) + 'k',
+    fmt: v => (v === 0 ? '$0' : '$' + (v >= 10 ? Fmt.num(v, 0) : Fmt.num(v, 1)) + 'k'),
   });
 
   function ragHTML() {
     return TB(
       `<p><strong>Retrieval-augmented generation (RAG)</strong> turns a company’s documents into an LLM’s working memory. Offline, documents are chunked, each chunk becomes an embedding vector (say 1,024 numbers), and the vectors are indexed. At question time the system embeds the question, finds the nearest chunks and pastes them into the prompt. Storage sits on three steps: vector search, chunk fetch and, increasingly, KV-cache reuse. Retrieval is latency-bound, not bandwidth-bound: fifty 2 KB chunks are only 100 KB, but each GET pays a full round trip.</p>`,
       `<p><strong>检索增强生成（RAG）</strong>把企业的文档变成大语言模型的工作记忆。离线时，文档被切块，每个文本块被转成一个嵌入向量（例如 1,024 个数字），再建立索引。提问时，系统把问题向量化，找到最接近的文本块，粘贴进提示词。存储位于其中三个步骤：向量检索、文本块读取，以及日益重要的 KV 缓存复用。检索受延迟约束，而不是受带宽约束：50 个 2 KB 的文本块只有 100 KB，但每次 GET 都要付出一次完整的往返时间。</p>`) +
-      UI.figure(ragSvg, { en: 'The RAG request path with an illustrative latency budget (Ch 33). Object-native search figures come from vendor documentation (e.g., Databricks ~250 ms for storage-optimized endpoints; AWS ~100 ms for hot S3 Vectors indexes).', zh: '带示意性延迟预算的 RAG 请求路径（第 33 章）。对象原生检索的数字来自厂商文档（例如 Databricks 存储优化端点约 250 ms；AWS 热 S3 Vectors 索引约 100 ms）。' }) +
+      narrow(UI.figure(ragSvg, { en: 'The RAG request path with an illustrative latency budget (Ch 33). Object-native search figures come from vendor documentation (e.g., Databricks ~250 ms for storage-optimized endpoints; AWS ~100 ms for hot S3 Vectors indexes).', zh: '带示意性延迟预算的 RAG 请求路径（第 33 章）。对象原生检索的数字来自厂商文档（例如 Databricks 存储优化端点约 250 ms；AWS 热 S3 Vectors 索引约 100 ms）。' }), 800) +
       UI.callout('example',
         `<p><strong>The 4 TB problem.</strong> 1 billion vectors × 1,024 dimensions × 4 bytes = 4.1×10¹² bytes ≈ <strong>4.1 TB</strong> raw, before an ${G('ai1_ann', 'HNSW')} graph adds ~264 GB of neighbour links. At ~US$14.5/GB for 2026 server DRAM, an all-in-memory replica carries ~US$63,000 of DRAM, plus ~US$3,000 for an fp32 copy on SSD. DiskANN keeps only 64-byte compressed (PQ) codes in DRAM — 64 GB, ~US$900 — and the 4.4 TB graph on SSD at ~US$0.75/GB (~US$3,300). That is <strong>~US$66k versus ~US$4k of media per replica, roughly 16×</strong>, and why billion-scale indexes are moving to flash and object storage. Embeddings can even outweigh the source: 10 TB of text becomes ~5 billion chunks and ~20 TB of vectors.</p>`,
         `<p><strong>4 TB 问题。</strong>10 亿个向量 × 1,024 维 × 4 字节 = 4.1×10¹² 字节 ≈ <strong>4.1 TB</strong> 原始数据，${G('ai1_ann', 'HNSW')} 图还要再加约 264 GB 的邻居链接。按 2026 年服务器 DRAM 约 US$14.5/GB 计算，一个全内存副本需承载约 US$63,000 的 DRAM，另加约 US$3,000 用于在 SSD 上保存 fp32 副本。DiskANN 只在 DRAM 中保留 64 字节的压缩（PQ）编码——64 GB，约 US$900——把 4.4 TB 的图放在约 US$0.75/GB 的 SSD 上（约 US$3,300）。即<strong>每个副本的介质成本约 US$66k 对约 US$4k，约 16 倍</strong>，这正是十亿级索引正迁移到闪存和对象存储的原因。嵌入向量甚至可能比源数据还大：10 TB 文本会变成约 50 亿个文本块、约 20 TB 向量。</p>`) +
-      vecChart +
+      narrow(vecChart) +
       UI.callout('bridge',
         `<p>An HNSW walk is linked-list pointer chasing: the next address depends on data not yet loaded, so it is latency-bound and prefetchers cannot help. DiskANN’s beam width is memory-level parallelism — a few SSD reads in flight per hop. ~30 dependent rounds × ~100 µs per NVMe read ≈ 3 ms per query; behind a networked array adding ~0.5 ms per round trip, ~15–18 ms; behind a 20 ms object GET, ~600 ms. Product quantization is weight quantization for vectors: 4,096 bytes → 64 bytes, with full-precision re-ranking from SSD to recover accuracy.</p>`,
         `<p>HNSW 游走就是链表指针追逐：下一个地址取决于尚未加载的数据，因此受延迟约束，预取器也无能为力。DiskANN 的束宽就是内存级并行度——每一跳同时发出几次 SSD 读取。约 30 轮相互依赖的读取 × 每次 NVMe 读取约 100 µs ≈ 每次查询 3 ms；若放在每次往返增加约 0.5 ms 的网络化阵列后面，约 15–18 ms；若放在 20 ms 的对象 GET 后面，约 600 ms。乘积量化（PQ）就是向量版的权重量化：4,096 字节 → 64 字节，再用 SSD 上的全精度向量重排序来找回精度。</p>`) +

@@ -523,3 +523,174 @@
         `<p>Threat to Everpure, roughly: <strong>Dell &gt; NetApp &gt; HPE &gt; Huawei (outside the US) &gt; IBM &gt; Hitachi</strong> ${UI.claim('judgment')}. Dell wins on bundling, NetApp on unified file and installed base, the rest in niches. Incumbents mostly win on the commercial bundle; Everpure mostly wins on architecture and operating model.</p>`,
         `<p>对 Everpure 的威胁排序大致为：<strong>Dell &gt; NetApp &gt; HPE &gt; Huawei（美国以外）&gt; IBM &gt; Hitachi</strong> ${UI.claim('judgment')}。Dell 胜在捆绑销售，NetApp 胜在统一文件存储和装机基础，其余厂商则在细分领域取胜。传统厂商主要靠商业捆绑取胜；Everpure 主要靠架构和运营模式取胜。</p>`);
   }
+
+  // ================================================================ subsection 4: market
+  function marketHTML() {
+    const shareChart = Charts.bar({
+      horizontal: true, labelWidth: 190,
+      title: { en: 'IDC external enterprise storage, vendor share of revenue (%), with 2Q26 YoY revenue growth', zh: 'IDC 外置企业存储：厂商收入份额（%），括号内为 2Q26 收入同比增速' },
+      categories: [{ en: 'Dell (+42.5%)', zh: 'Dell（+42.5%）' }, { en: 'Huawei (+29.4%)', zh: 'Huawei（+29.4%）' }, { en: 'NetApp (+35.7%)', zh: 'NetApp（+35.7%）' },
+        { en: 'Everpure (+50%)', zh: 'Everpure（+50%）' }, { en: 'HPE (+31.9%)', zh: 'HPE（+31.9%）' }, { en: 'Others (+27.1%, derived)', zh: '其他（+27.1%，推算）' }],
+      series: [
+        { name: { en: '2Q25 (derived from IDC growth, except Dell)', zh: '2Q25（除 Dell 外由 IDC 增速推算）' }, values: [22.3, 11.7, 9.5, 7.2, 6.9, 42.5], color: 'var(--line-2)' },
+        { name: { en: '2Q26 (IDC)', zh: '2Q26（IDC）' }, values: [23.8, 11.3, 9.6, 8.1, 6.8, 40.4], color: 'var(--accent)' },
+      ],
+      fmt: v => v.toFixed(1) + '%',
+    });
+    const sizeChart = Charts.bar({
+      title: { en: 'IDC external enterprise storage revenue by quarter, US$B (* derived from IDC growth rates or shares)', zh: 'IDC 外置企业存储收入（按季度，US$B；* 为由 IDC 增速或份额推算）' },
+      categories: ['3Q24', '4Q24*', '1Q25*', '2Q25*', '3Q25', '4Q25', '1Q26', '2Q26'],
+      series: [{ name: { en: 'Revenue', zh: '收入' }, values: [7.81, 9.16, 7.52, 7.74, 7.97, 9.7, 9.23, 10.34], color: C.exa }],
+      fmt: v => String(+v.toFixed(2)), unit: 'US$B', max: 12, height: 230,
+    });
+    return TB(
+      `<p>When someone says “the storage market”, they usually mean the ${G('h2h_ess', 'IDC external storage tracker')}: branded arrays sold by OEMs to enterprises, measured as vendor revenue. It was <strong>US$33.0B in calendar 2025 (+3.9%)</strong> and <strong>US$10.34B in 2Q26 (+33.6%)</strong>. Share is fragmented and stable: Dell 23.8%, Huawei 11.3%, NetApp 9.6%, Everpure 8.1%, HPE 6.8%, and about 40% with everyone else.</p>`,
+      `<p>人们说“存储市场”时，通常指的是 ${G('h2h_ess', 'IDC 外置存储追踪数据')}：由 OEM 销售给企业的品牌阵列，以厂商收入计。它在 <strong>2025 自然年为 US$33.0B（+3.9%）</strong>，<strong>2Q26 为 US$10.34B（+33.6%）</strong>。份额分散且稳定：Dell 23.8%、Huawei 11.3%、NetApp 9.6%、Everpure 8.1%、HPE 6.8%，约 40% 属于其他厂商。</p>`) +
+      `<div class="figure">${shareChart}</div>` +
+      TB(`<p>Everpure (+50%) and Dell (+42.5%) took share in 2Q26; Dell added about US$0.73B of revenue, Everpure about US$0.28B. But a year’s gain is under one share point, the year-ago shares other than Dell’s are derived (treat half-point moves as approximate), and IDC restates: its 1Q26 growth rate was revised from 22.7% to 28.7% a quarter later. Quarters are seasonal too (Q4 budgets, a weak Chinese Q1), so compare four-quarter totals.</p>`,
+        `<p>Everpure（+50%）和 Dell（+42.5%）在 2Q26 提升了份额；Dell 增加了约 US$0.73B 收入，Everpure 约 US$0.28B。但一年的提升不到一个百分点；除 Dell 外，上年同期份额均为推算值（半个百分点的变化应视为近似）；而且 IDC 会重述数据：其 1Q26 增速在一个季度后从 22.7% 被修订为 28.7%。各季度还有季节性（第四季度预算、中国第一季度偏弱），因此应比较四个季度的合计。</p>`) +
+      `<div class="figure">${sizeChart}</div>` +
+      UI.callout('example',
+        `<p><strong>Price, not units.</strong> Revenue growth = (1 + price-per-TB change) × (1 + capacity change) − 1. With 2Q26 revenue up 33.6%: if capacity shipped fell 10%, price per TB rose about <strong>48%</strong>; flat capacity means <strong>+34%</strong>; +10% capacity means +21%; and a normal pre-2026 year (+25%) would imply only +7%, which would need a historic demand surge. IDC says customers paid more for <em>less</em> capacity, so essentially all of the growth is price. Growth rates will compress mechanically once NAND contract prices plateau.</p>`,
+        `<p><strong>是价格，不是出货量。</strong>收入增速 = (1 + 每 TB 价格变化) × (1 + 容量变化) − 1。2Q26 收入增长 33.6%：若出货容量下降 10%，每 TB 价格约上涨 <strong>48%</strong>；容量持平则为 <strong>+34%</strong>；容量 +10% 则为 +21%；而按 2026 年以前的正常年份（+25%）计算，价格只需 +7%，但那需要一次历史性的需求激增。IDC 称客户花了更多的钱却买到<em>更少</em>的容量，因此增长基本全部来自价格。一旦 NAND 合约价格趋于平稳，增速就会机械性地回落。</p>`) +
+      UI.acc({ en: 'Go a bit deeper: four different “storage markets”', zh: '再深入一点：四种不同的“存储市场”' },
+        UI.table([{ en: 'Market', zh: '市场' }, { en: 'What it counts', zh: '统计范围' }, { en: 'Size signal', zh: '规模信号' }], [
+          [{ en: 'External enterprise storage (IDC)', zh: '外置企业存储（IDC）' }, { en: 'Branded arrays sold by OEMs into enterprise and public-sector datacentres', zh: 'OEM 销售给企业和公共部门数据中心的品牌阵列' }, { en: 'US$33.0B in 2025, +3.9%', zh: '2025 年 US$33.0B，+3.9%' }],
+          [{ en: 'Total enterprise storage', zh: '企业存储总量' }, { en: 'Adds server-based storage and ODM direct (systems ODMs build to a hyperscaler’s design)', zh: '加上基于服务器的存储和 ODM 直销（ODM 按超大规模云厂商设计制造的系统）' }, { en: 'ODM direct was US$3.9B a quarter, 27.7% of the total, in 3Q18; IDC no longer publicises the total', zh: '3Q18 时 ODM 直销已达每季度 US$3.9B、占总量 27.7%；IDC 已不再公开总量' }],
+          [{ en: 'Cloud storage services', zh: '云存储服务' }, { en: 'S3, Azure Blob, Google Cloud Storage: rented, not bought', zh: 'S3、Azure Blob、Google Cloud Storage：租用而非购买' }, { en: 'In cloud-provider revenue; big-four hyperscaler capex ~US$725B guided for 2026', zh: '计入云厂商收入；四大超大规模云厂商 2026 年资本支出指引约 US$725B' }],
+          [{ en: 'Media', zh: '介质' }, { en: 'The SSDs and HDDs themselves', zh: 'SSD 和 HDD 本身' }, { en: 'Top-five enterprise SSD vendors ~US$37.6B in 2Q26: 3.6× the external array market', zh: '2Q26 前五大企业级 SSD 厂商约 US$37.6B：是外置阵列市场的 3.6 倍' }],
+        ]) +
+        UI.callout('bridge',
+          `<p>Hyperscaler storage works like a captive fabless model: the hyperscaler does the design (software), the ODM is the foundry and NAND makers sell the wafers. An array vendor captures margin only by licensing something the hyperscaler cannot build cheaply, which is how Everpure’s second top-five hyperscaler deal is structured: software and non-NAND parts, with the hyperscaler buying the NAND and revenue starting in FY28.</p>`,
+          `<p>超大规模云厂商的存储类似一种自有无晶圆厂模式：超大规模云厂商负责设计（软件），ODM 相当于晶圆代工厂，NAND 厂商出售晶圆。阵列厂商只有在授权超大规模云厂商难以低成本自建的东西时才能获取利润，Everpure 与第二家前五大超大规模云厂商的交易正是这样设计的：提供软件和非 NAND 部件，NAND 由超大规模云厂商自购，收入从 FY28 开始确认。</p>`)) +
+      `<h3>${T('Sizing AI storage: a labelled triangulation', 'AI 存储规模测算：一次标注清楚的三角测算')}</h3>` +
+      TB(`<p>No analyst firm publicly publishes a measured, vendor-addressable AI-storage market. The big “AI storage” figures come from market-research firms that count any storage with AI features, so a strategy team has to triangulate ${UI.claim('estimate')}:</p>`,
+        `<p>没有任何分析机构公开发布经实测、厂商可争取的 AI 存储市场规模。那些大数字的“AI 存储”报告来自把任何带 AI 功能的存储都计算在内的市场研究公司，因此战略团队必须自行三角测算 ${UI.claim('estimate')}：</p>`) +
+      UI.table([{ en: 'Method', zh: '方法' }, { en: 'Arithmetic (atlas assumptions in italics)', zh: '算法（本图谱的假设以斜体标注）' }, { en: '2026 AI-storage spend', zh: '2026 年 AI 存储支出' }], [
+        [{ en: 'Run-rate', zh: '年化运行率' }, { en: 'IDC AI Infrastructure Tracker: storage US$2.2B in 1Q26 (2.4% of US$89.7B) × 4', zh: 'IDC AI 基础设施追踪数据：1Q26 存储 US$2.2B（占 US$89.7B 的 2.4%）× 4' }, '≈ US$9B'],
+        [{ en: 'Top-down, measured share', zh: '自上而下，实测占比' }, { en: 'IDC 2026 AI-infrastructure forecast US$497B × 2.4% <em>(an extrapolation: IDC gives no storage share for the forecast)</em>', zh: 'IDC 2026 年 AI 基础设施预测 US$497B × 2.4% <em>（外推：IDC 未给出预测中的存储占比）</em>' }, '≈ US$12B'],
+        [{ en: 'Top-down, upper bound', zh: '自上而下，上限' }, { en: 'US$497B × <em>5%, a plausible upper bound for data-heavy training clusters</em>', zh: 'US$497B × <em>5%，对数据密集型训练集群而言是合理上限</em>' }, '≈ US$25B'],
+        [{ en: 'Vendor-addressable', zh: '厂商可争取部分' }, { en: '<em>Assume half is hyperscaler self-build that no vendor can address</em>', zh: '<em>假设其中一半是任何厂商都无法触及的超大规模云厂商自建</em>' }, '≈ US$5–12B'],
+        [{ en: 'Bottom-up floor', zh: '自下而上的下限' }, { en: 'VAST >US$0.5B committed ARR (company-stated) + DDN ~US$1B 2026 revenue (reported by press) + WEKA US$0.10–0.15B ARR (estimate). Different, unaudited metrics: an order of magnitude, not a sum', zh: 'VAST 已承诺 ARR >US$0.5B（公司自述）+ DDN 2026 年收入约 US$1B（媒体报道）+ WEKA ARR US$0.10–0.15B（估算）。指标各不相同且未经审计：只代表数量级，不是加总' }, '≈ US$1.6–1.7B'],
+      ]) +
+      TB(`<p>In a vendor-addressable pool of US$5–12B, ten points of share is worth US$0.5–1.2B a year, which helps explain specialist valuations that price in share not yet won. The number to watch is IDC’s 2.4%: if inference and KV-cache tiers push it toward 4–5%, the AI-storage pool doubles at the same compute spend.</p>`,
+        `<p>在 US$5–12B 的厂商可争取资金池中，10 个百分点的份额每年价值 US$0.5–1.2B，这有助于解释为何专业厂商的估值已经计入了尚未赢得的份额。值得关注的数字是 IDC 的 2.4%：如果推理和 KV 缓存层把它推向 4–5%，在算力支出不变的情况下，AI 存储资金池就会翻倍。</p>`) +
+      UI.callout('caution',
+        `<p><strong>Don’t say this:</strong></p><ul><li>“The storage market grew 34%.” External array <em>revenue</em> grew 33.6%, mostly on price, with capacity flat to down.</li><li>“Everpure has 8% of the storage market.” It has 8.1% of IDC external storage in one quarter; of total storage spend including hyperscalers and cloud, far less.</li><li>“AI storage is a US$100B+ market.” Such figures are low-confidence and broadly defined (for example, “AI-powered storage” at US$30.6B → US$118.4B, 2024–2030); IDC measures storage at 2.4% of AI infrastructure.</li><li>“Gartner ranks Everpure #1.” It is highest on both axes of the 2026 Magic Quadrant: an assessment, not share.</li></ul>`,
+        `<p><strong>不要这样说：</strong></p><ul><li>“存储市场增长了 34%。”增长 33.6% 的是外置阵列<em>收入</em>，主要来自价格，容量持平甚至下降。</li><li>“Everpure 拥有 8% 的存储市场。”它在一个季度里占 IDC 外置存储的 8.1%；若计入超大规模云厂商和云在内的全部存储支出，份额要小得多。</li><li>“AI 存储是一个 US$100B+ 的市场。”这类数字可信度低、定义宽泛（例如“AI 驱动的存储”2024–2030 年从 US$30.6B 增至 US$118.4B）；IDC 测得的存储仅占 AI 基础设施的 2.4%。</li><li>“Gartner 把 Everpure 排第一。”它在 2026 年魔力象限的两个维度上都最高：这是评估，而非份额。</li></ul>`) +
+      `<h3>${T('The other challengers', '其他挑战者')}</h3>` +
+      TB(`<p>Beyond VAST, WEKA, DDN and the incumbents, pressure on Everpure’s margin comes from layers it does not control: the namespace above the array, software on commodity servers, the VMware-exit platform, and the hyperscalers’ own storage.</p>`,
+        `<p>除 VAST、WEKA、DDN 和传统厂商之外，Everpure 的利润压力还来自它无法掌控的层级：阵列之上的命名空间、通用服务器上的软件、VMware 迁出带来的平台之争，以及超大规模云厂商自己的存储。</p>`) +
+      UI.table([{ en: 'Player', zh: '厂商' }, { en: 'What it is / layer it attacks', zh: '是什么 / 攻击哪一层' }, { en: 'Proof point', zh: '佐证' }, { en: 'Threat to Everpure (atlas judgment)', zh: '对 Everpure 的威胁（本图谱判断）' }], [
+        [{ en: 'Hyperscaler-native (AWS, Azure, Google)', zh: '超大规模云原生（AWS、Azure、Google）' }, { en: 'Proprietary object, block and file services, plus partner-built file services (e.g., Managed Lustre on EXAScaler)', zh: '专有的对象、块和文件服务，外加合作伙伴构建的文件服务（如基于 EXAScaler 的 Managed Lustre）' }, { en: 'S3 holds >500 trillion objects; Azure Managed Lustre posted 642.2 GiB/s checkpoint write in MLPerf v3.0, the first hyperscale cloud entry', zh: 'S3 存储超过 500 万亿个对象；Azure Managed Lustre 在 MLPerf v3.0 中取得 642.2 GiB/s 检查点写入，是首个参赛的超大规模云服务' }, { en: '<strong>High.</strong> Substitutes for the whole stack for cloud-born data; Everpure can partner (Azure Native) or win repatriation', zh: '<strong>高。</strong>对云上产生的数据替代整个技术栈；Everpure 只能合作（Azure Native）或赢得数据回迁' }],
+        [{ en: 'Hammerspace', zh: 'Hammerspace' }, { en: 'pNFS Flex Files global namespace above everyone’s storage; “Tier 0” pools GPU-server NVMe', zh: '位于所有存储之上的 pNFS Flex Files 全局命名空间；“Tier 0”汇集 GPU 服务器内的 NVMe' }, { en: 'Meta’s GenAI clusters; US$100M Series B at >US$500M valuation (reported by press)', zh: 'Meta 的 GenAI 集群；US$100M B 轮融资，估值 >US$500M（媒体报道）' }, { en: '<strong>Medium-high.</strong> Commoditises the arrays beneath it, yet can also run over FlashBlade', zh: '<strong>中高。</strong>会让其下方的阵列商品化，但也可以运行在 FlashBlade 之上' }],
+        [{ en: 'Nutanix', zh: 'Nutanix' }, { en: 'HCI platform (AHV) plus external arrays; Nutanix Unified Storage', zh: 'HCI 平台（AHV）加外部阵列；Nutanix Unified Storage' }, { en: 'ARR US$2.55B (+16%, FY26); AHV supports FlashArray over NVMe/TCP since May 2025', zh: 'ARR US$2.55B（FY26，+16%）；自 2025 年 5 月起 AHV 支持通过 NVMe/TCP 连接 FlashArray' }, { en: '<strong>Medium.</strong> Wins VMware-exit platform budgets, but is also a FlashArray channel', zh: '<strong>中。</strong>赢得 VMware 迁出的平台预算，但同时也是 FlashArray 的渠道' }],
+        [{ en: 'MinIO (AIStor)', zh: 'MinIO（AIStor）' }, { en: 'S3 object store; community repository archived April 2026, users pushed to paid AIStor', zh: 'S3 对象存储；社区版代码库于 2026 年 4 月归档，用户被推向付费的 AIStor' }, { en: 'US$103M at US$1B (2022, company-stated); AIStor is an NVIDIA STX partner', zh: '以 US$1B 估值融资 US$103M（2022 年，公司自述）；AIStor 是 NVIDIA STX 合作伙伴' }, { en: '<strong>Medium-low.</strong> The licensing fallout opens doors for FlashBlade S3', zh: '<strong>中低。</strong>许可变更的余波为 FlashBlade S3 创造了机会' }],
+        [{ en: 'Cloudian', zh: 'Cloudian' }, { en: 'S3-native object storage for regulated on-premises buyers', zh: '面向受监管本地部署买方的 S3 原生对象存储' }, { en: '~US$256M raised (company-stated); NVIDIA-Certified (Foundation) in March 2026', zh: '累计融资约 US$256M（公司自述）；2026 年 3 月获 NVIDIA-Certified（Foundation 级）认证' }, { en: '<strong>Low-medium.</strong> A strong on-premises S3 niche', zh: '<strong>低中。</strong>在本地部署 S3 细分市场实力较强' }],
+        [{ en: 'Qumulo', zh: 'Qumulo' }, { en: 'Scale-out NAS, now software; Azure Native Qumulo sold and billed inside Azure', zh: '横向扩展 NAS，现以软件形式销售；Azure Native Qumulo 在 Azure 内销售和计费' }, { en: 'Last disclosed priced round US$1.2B, 2020 (company-stated)', zh: '最近一次披露的定价融资：2020 年，US$1.2B（公司自述）' }, { en: '<strong>Low-medium.</strong> Competes with FlashBlade file in the mid-range', zh: '<strong>低中。</strong>在中端市场与 FlashBlade 文件存储竞争' }],
+      ]) +
+      UI.callout('why',
+        `<p>Everpure’s fastest-growing lines sit partly or wholly <em>outside</em> the tracker that ranks it fourth: hyperscaler DirectFlash design wins (Meta, plus a second, unnamed top-five hyperscaler signed on 10 August 2026) and AI-factory storage for neoclouds. Whether IDC counts the hyperscaler licence deals at all is unclear. Tracker share therefore understates Everpure’s exposure to where storage dollars are growing. Among the other challengers, threat follows layer, not size: whoever owns the namespace or the cloud account matters more than another box vendor. Hammerspace over FlashBlade is the open partner-or-threat decision.</p>`,
+        `<p>Everpure 增长最快的业务线部分或全部位于把它排在第四位的那份追踪数据<em>之外</em>：超大规模云厂商的 DirectFlash 设计导入（Meta，以及 2026 年 8 月 10 日签约的第二家未具名前五大超大规模云厂商）和面向新兴 GPU 云的 AI 工厂存储。IDC 是否统计这些超大规模授权交易尚不清楚。因此，追踪数据中的份额低估了 Everpure 在存储支出增长领域的敞口。在其他挑战者中，威胁大小取决于所处层级而非规模：掌握命名空间或云账户的一方，比又一家卖盒子的厂商更重要。Hammerspace 运行在 FlashBlade 之上，究竟是合作伙伴还是威胁，仍是一个悬而未决的选择。</p>`);
+  }
+
+  // ================================================================ subsection 5: NAND cycle (data/ch48_nand_price.csv, TrendForce forecast midpoints)
+  const NAND_Q = ['1Q23', '2Q23', '3Q23', '4Q23', '1Q24', '2Q24', '3Q24', '4Q24', '1Q25', '2Q25', '3Q25', '4Q25', '1Q26', '2Q26', '3Q26', '4Q26'];
+  // latest published range per quarter (low, high), null = no figure published
+  const NAND_BLEND = [[-15, -10], [-10, -5], [-8, -3], [8, 13], [15, 20], [13, 18], [5, 10], [-8, -3], [-15, -10], null, [5, 10], [20, 25], [55, 60], [70, 75], [10, 15], [15, 20]];
+  const NAND_ESSD = [[-18, -13], null, null, [5, 10], null, [20, 25], [15, 15], [0, 5], null, [0, 0], [5, 10], [25, 25], [53, 58], null, null, [23, 28]];
+  const mid = r => (r ? (r[0] + r[1]) / 2 : NaN);
+
+  function nandHTML() {
+    const blend = NAND_BLEND.map(mid), essd = NAND_ESSD.map(mid);
+    let level = 100; const index = blend.map(v => { if (isFinite(v)) level *= 1 + v / 100; return level; });
+    const pct = v => (v > 0 ? '+' : '') + Fmt.num(v, 0) + '%';
+    const qoq = Charts.line({
+      title: { en: 'TrendForce NAND contract-price forecasts, quarter on quarter (midpoint of each published range)', zh: 'TrendForce NAND 合约价预测，环比（取每个已发布区间的中点）' },
+      x: NAND_Q, min: -25, max: 75, fmt: pct, height: 260,
+      series: [
+        { name: { en: 'Blended NAND', zh: '综合 NAND' }, values: blend, color: 'var(--accent)' },
+        { name: { en: 'Enterprise SSD (dashed; joins published quarters only)', zh: '企业级 SSD（虚线；仅连接已发布的季度）' }, values: essd, color: 'var(--accent-2)', dashed: true },
+      ],
+    });
+    const idx = Charts.line({
+      title: { en: 'Compounded blended-NAND index, end-4Q22 = 100 (2Q25 held flat): atlas arithmetic on forecast midpoints', zh: '综合 NAND 复合指数，2022 年第四季度末 = 100（2Q25 持平处理）：本图谱基于预测中点的计算' },
+      x: NAND_Q, min: 0, max: 500, fmt: v => Fmt.num(v, 0), height: 220,
+      series: [{ name: { en: 'Index', zh: '指数' }, values: index, color: C.exa }],
+    });
+    return TB(
+      `<p><strong>The cycle.</strong> NAND is an oligopoly: five companies take about 88% of revenue, and top-five revenue hit $68.87B in 2Q26, up 77% in a single quarter. 2026 is a supply-side super-cycle. AI pulled enterprise SSD bits to about 48% of NAND shipments; suppliers scarred by the 2022–23 bust added wafers slowly, with meaningful new capacity not expected before late 2027–28; the nearline HDD shortage (lead times beyond 52 weeks) spilled demand into QLC; and supply moved into multi-year ${G('h2h_lta', 'LTAs')} with prepayments, floors and ceilings.</p><p><strong>The prices.</strong> TrendForce’s quarterly forecasts went from declines through 3Q23 to <strong>+57.5% in 1Q26</strong> (midpoint, revised up from +35.5%) and <strong>+72.5% in 2Q26</strong>, then a “slowing” +12.5% and +17.5% in 3Q26 and 4Q26, with enterprise SSD still accelerating (+23–28% for 4Q26). Compounded, contract prices end 2026 at roughly <strong>4.7×</strong> their mid-2025 level, the same order as the Everpure CEO’s April 2026 letter: input costs for many components up 300–900% since mid-2025. These are forecasts, not realised prices, and they were revised upward repeatedly.</p>`,
+      `<p><strong>周期。</strong>NAND 是寡头市场：五家公司拿走约 88% 的收入，2Q26 前五大厂商收入达 $68.87B，单季增长 77%。2026 年是一轮供给侧超级周期。AI 把企业级 SSD 的位元占比拉高到 NAND 出货的约 48%；经历过 2022–23 年行业崩盘的供应商扩产谨慎，有意义的新产能预计要到 2027 年末至 2028 年才会到来；近线 HDD 短缺（交货周期超过 52 周）把需求溢出到 QLC；供应也转向附带预付款、价格下限与上限的多年期${G('h2h_lta', '长期协议')}。</p><p><strong>价格。</strong>TrendForce 的季度预测从 3Q23 之前的下跌，转为 <strong>1Q26 的 +57.5%</strong>（中点，由 +35.5% 上调）和 <strong>2Q26 的 +72.5%</strong>，随后 3Q26 和 4Q26 “放缓”至 +12.5% 和 +17.5%，而企业级 SSD 仍在加速（4Q26 为 +23–28%）。复合计算，2026 年末的合约价约为 2025 年年中水平的 <strong>4.7 倍</strong>，与 Everpure CEO 2026 年 4 月的信件处于同一量级：许多元器件的投入成本自 2025 年年中以来上涨了 300–900%。这些是预测而非实际成交价，并且被多次上调。</p>`) +
+      `<div class="figure">${qoq}${idx}</div>` +
+      UI.src({ en: 'Data: atlas ch48_nand_price.csv (TrendForce releases and syndicated coverage). The revised 4Q25 and 1Q26 figures and the 2Q26 figure come from secondary reports of TrendForce and are not confirmed against the original releases; the 3Q24 enterprise SSD point is an approximate realised ASP and the 4Q25 enterprise SSD point is a lower bound (“more than 25%”).', zh: '数据：图谱 ch48_nand_price.csv（TrendForce 发布及转载报道）。4Q25 和 1Q26 的上调值以及 2Q26 数据来自对 TrendForce 的二手报道，尚未与原始发布核对；3Q24 企业级 SSD 数据点为近似的实际平均售价，4Q25 企业级 SSD 数据点为下限（“超过 25%”）。' }) +
+      UI.callout('bridge',
+        `<p>This is the DRAM playbook seen from downstream: a handful of IDMs, each node a capex cliff, so wafer starts are the swing factor. The difference in 2026 is that much of the supply was sold forward under multi-year contracts, which smooths prices for contracted buyers and makes spot supply choppier for everyone else.</p>`,
+        `<p>这是从下游视角看到的 DRAM 剧本：少数几家 IDM，每代工艺节点都是一道资本支出悬崖，因此晶圆投片量是摇摆因素。2026 年的不同之处在于，大量供应已通过多年期合同提前售出，这让签约买方的价格更平稳，而其他人面对的现货供应则更加起伏。</p>`) +
+      `<h3>${T('What the surge does to array vendors vs software-only vendors', '涨价对阵列厂商和纯软件厂商的不同影响')}</h3>` +
+      TB(`<p>Array vendors feel the cycle as a ${G('h2h_lag', 'lag')}. Costs reprice quarterly; price lists and contracts reprice more slowly. So product gross margin dips then recovers, revenue inflates, and cash goes into inventory and prepayments. Everpure raised prices on 9 February 2026; its non-GAAP product gross margin went from 67.3% in Q4 FY26 to 65.5% in Q1 FY27 and 66.2% in Q2, while Q2 product revenue grew 54% on fewer systems shipped. NetApp, which buys finished SSDs, shows the lag more starkly.</p>`,
+        `<p>阵列厂商感受到的周期是${G('h2h_lag', '滞后')}的。成本按季度重新定价，价目表和合同的重新定价则更慢。于是产品毛利率先降后升，收入被推高，现金被投入存货和预付款。Everpure 于 2026 年 2 月 9 日提价；其非 GAAP 产品毛利率从 Q4 FY26 的 67.3% 降至 Q1 FY27 的 65.5%，Q2 回升至 66.2%，而 Q2 产品收入在出货系统数量减少的情况下增长了 54%。采购成品 SSD 的 NetApp 则更明显地体现了这种滞后。</p>`) +
+      UI.table([{ en: 'Vendor model', zh: '厂商模式' }, { en: 'What it buys', zh: '采购什么' }, { en: 'Who carries NAND price risk', zh: '谁承担 NAND 价格风险' }, { en: '2026 evidence', zh: '2026 年证据' }], [
+        [{ en: 'Everpure arrays', zh: 'Everpure 阵列' }, { en: 'Raw NAND (Micron, Kioxia) → its own DirectFlash modules', zh: '原始 NAND（Micron、Kioxia）→ 自有 DirectFlash 模块' }, 'Everpure', { en: '~70% average price rise; product GM 65.5–66.2% (non-GAAP); Q2 FY27 FCF −$238M', zh: '平均提价约 70%；产品毛利率 65.5–66.2%（非 GAAP）；Q2 FY27 自由现金流 −$238M' }],
+        [{ en: 'Everpure Evergreen//One', zh: 'Everpure Evergreen//One' }, { en: 'The same NAND, owned by Everpure', zh: '同样的 NAND，由 Everpure 持有' }, { en: 'Everpure, at a fixed $/TB', zh: 'Everpure，按固定 $/TB' }, { en: 'Subscription GM 74.9% in Q2 FY27 (75.6% in Q1)', zh: 'Q2 FY27 订阅毛利率 74.9%（Q1 为 75.6%）' }],
+        [{ en: 'Everpure hyperscale licence', zh: 'Everpure 超大规模授权' }, { en: 'Nothing: the customer buys the NAND', zh: '不采购：NAND 由客户购买' }, { en: 'The hyperscaler', zh: '超大规模云厂商' }, { en: 'No NAND procured', zh: '不采购 NAND' }],
+        [{ en: 'NetApp, Dell, HPE arrays', zh: 'NetApp、Dell、HPE 阵列' }, { en: 'Finished SSDs from NAND makers', zh: '从 NAND 厂商采购成品 SSD' }, { en: 'The vendor, after the SSD maker takes its margin', zh: '厂商自身，且 SSD 厂商先赚取了自身利润' }, { en: 'NetApp product GM 54.6% (July quarter); Dell repriced ISG and shortened quote validity', zh: 'NetApp 产品毛利率 54.6%（截至 7 月的季度）；Dell 对 ISG 重新定价并缩短报价有效期' }],
+        [{ en: 'Software-only (VAST, WEKA)', zh: '纯软件（VAST、WEKA）' }, { en: 'No media; hardware partners or the customer buy it', zh: '不采购介质；由硬件合作伙伴或客户采购' }, { en: 'The customer or hardware partner', zh: '客户或硬件合作伙伴' }, { en: 'Off the vendor’s P&amp;L; deal sizes and timing exposed instead', zh: '不在厂商损益表上；风险转而体现在交易规模和时点上' }],
+      ]) +
+      UI.callout('example',
+        `<p><strong>Why margin % falls even as profit dollars rise</strong> ${UI.claim('illustrative')}. An array sells for $100 with a $35 bill of materials, $20 of it NAND: 65% gross margin. NAND doubles, so the BOM becomes $55. <strong>Hold price:</strong> GM falls to 45%. <strong>Pass through the dollars only</strong> (price $120): gross profit stays $65, but GM falls to 54%. <strong>Hold GM at 65%:</strong> price must rise to $55 ÷ 0.35 ≈ $157, and gross-profit dollars rise 57%. That last case is the “revenue inflation” printing across 2026.</p>`,
+        `<p><strong>为什么毛利额上升而毛利率却下降</strong> ${UI.claim('illustrative')}。一台阵列售价 $100，物料成本（BOM）$35，其中 NAND 占 $20：毛利率 65%。NAND 价格翻倍，BOM 变为 $55。<strong>维持售价：</strong>毛利率降至 45%。<strong>只传导成本金额</strong>（售价 $120）：毛利保持 $65，但毛利率降至 54%。<strong>维持 65% 毛利率：</strong>售价须升至 $55 ÷ 0.35 ≈ $157，毛利额增长 57%。最后这种情形，就是 2026 年财报中普遍出现的“收入通胀”。</p>`) +
+      UI.callout('why',
+        `<p>Everpure is unusual in holding all three exposures at once: direct NAND buyer, fixed-price subscription owner and royalty-only licensor. Its strategic buying is, in derivatives terms, a <strong>long forward on NAND</strong>: Q2 FY27 operating cash flow was −$136M and free cash flow −$238M on strategic NAND and component purchases. It pays if 4Q26’s forecast +15–20% arrives and becomes write-down risk if the cycle breaks as it did in 4Q24. Management said supply coverage was sufficient “for the foreseeable future”. Evergreen//One is the opposite, a <strong>short position</strong>: capacity added mid-contract is bought at today’s NAND price but billed at yesterday’s rate. In a shortage, the vendor with secured NAND ships, so share gains partly reflect supply access; and guaranteed delivery of media a vendor designs can beat a cheaper software licence on hardware the buyer cannot source. In EXA deals that edge applies only once data nodes use DFMs.</p>`,
+        `<p>Everpure 的特殊之处在于同时承担三种敞口：直接 NAND 买家、固定价格订阅持有者和仅收授权费的许可方。用衍生品的语言来说，其战略性采购是一份 <strong>NAND 远期多头</strong>：受战略性 NAND 和元器件采购影响，Q2 FY27 经营现金流为 −$136M，自由现金流为 −$238M。如果 4Q26 预测的 +15–20% 兑现，这笔头寸就能获利；如果周期像 4Q24 那样断裂，就会变成减值风险。管理层表示，供应覆盖“在可预见的未来”是充足的。Evergreen//One 则相反，是一份 <strong>空头头寸</strong>：合同期内新增的容量按今天的 NAND 价格采购，却按过去的费率计费。短缺时期，手握 NAND 的厂商才能出货，因此份额提升部分反映的是供应保障；而能保证交付自研介质的厂商，可能胜过一个价格更低、但买方买不到配套硬件的软件许可。在 EXA 交易中，只有当数据节点采用 DFM 之后，这一优势才成立。</p>`) +
+      UI.callout('takeaway',
+        `<p>Steelman the alternatives: buying finished SSDs lets NetApp or Dell switch among four or five suppliers without qualifying dies, and software-only vendors keep NAND off their P&amp;L entirely, though customers still pay it. VAST’s wide erasure codes need about 11 PB less raw flash per 50 PB usable, a design that pays most when flash is dear. Read every 2026 growth number, Everpure’s included, as price versus units, and expect growth to compress mechanically when contract prices plateau.</p>`,
+        `<p>为其他模式做最强论证：采购成品 SSD 让 NetApp 或 Dell 能在四五家供应商之间切换，而无需逐一认证晶粒；纯软件厂商则完全把 NAND 挡在自己的损益表之外，尽管客户仍要为此买单。VAST 的宽条带纠删码在每 50 PB 可用容量上少用约 11 PB 原始闪存，这种设计在闪存昂贵时回报最大。应把 2026 年的每一个增长数字（包括 Everpure 的）拆成价格与出货量来解读，并预期合约价格趋稳后增速会机械性地回落。</p>`);
+  }
+
+  function rememberHTML() {
+    return `<h2>${T('If you remember five things', '如果只记住五件事')}</h2>` + UI.keypoints([
+      ['<strong>One binding constraint decides most deals.</strong> Cloud or inside GPU servers → WEKA; Lustre estate, sovereign or NVIDIA-reference buyer → DDN; multi-tenant, multiprotocol service → VAST; standard client, peer-reviewed throughput and enterprise operations → EXA, gated by EXA-level NVIDIA badges and a scale reference.',
+        '<strong>大多数交易由一个约束性条件决定。</strong>必须上云或进入 GPU 服务器 → WEKA；既有 Lustre、主权采购或照搬 NVIDIA 参考设计 → DDN；多租户、多协议服务 → VAST；标准客户端、经同行评审的吞吐量和企业级运维 → EXA，但前面还横着 EXA 级 NVIDIA 徽章和规模化参考案例这道门槛。'],
+      ['<strong>EXA’s evidence is strong but narrow.</strong> Top MLPerf Storage v3.0 checkpoint write (877.5 GiB/s) and KV-cache read (1,623.4 GiB/s), in a round VAST, WEKA and DDN skipped. Its gaps (references, EXA-level badges, cloud reach, data-node maturity) are about maturity and proof, not architecture.',
+        '<strong>EXA 的证据有力但覆盖面窄。</strong>在 VAST、WEKA 和 DDN 都缺席的 MLPerf Storage v3.0 中，取得检查点写入（877.5 GiB/s）和 KV 缓存读取（1,623.4 GiB/s）第一。它的差距（参考案例、EXA 级徽章、云端覆盖、数据节点成熟度）在于成熟度和证明，而不在架构。'],
+      ['<strong>Incumbents fight with the commercial bundle.</strong> Installed base, channel, server attach and financing. Threat to Everpure runs roughly Dell &gt; NetApp &gt; HPE; NetApp AFX vs EXA is the cleanest head-to-head, and HPE’s high-end AI file runs on VAST.',
+        '<strong>传统厂商靠商业捆绑作战。</strong>装机基础、渠道、服务器附带销售和融资。对 Everpure 的威胁大致为 Dell &gt; NetApp &gt; HPE；NetApp AFX 对 EXA 是最清晰的正面对决，而 HPE 的高端 AI 文件存储运行的是 VAST。'],
+      ['<strong>Market numbers need a definition.</strong> Everpure is #4 with 8.1% of IDC external storage (2Q26), a tracker that grew 33.6% mostly on price and misses hyperscaler and much AI spend. No credible public AI-storage TAM exists; the triangulation gives about US$9–25B for 2026.',
+        '<strong>市场数字必须先讲清定义。</strong>Everpure 以 8.1% 的份额位居 IDC 外置存储第四（2Q26），而这份追踪数据增长 33.6% 主要来自价格，且遗漏了超大规模云厂商和大量 AI 支出。不存在可信的公开 AI 存储 TAM；三角测算给出 2026 年约 US$9–25B。'],
+      ['<strong>NAND rewrites vendor economics.</strong> Forecast contract prices compound to about 4.7× from 2Q25 to 4Q26. Array vendors see margin % dip and revenue inflate; Everpure is long NAND through strategic buying (Q2 FY27 FCF −$238M) and short through Evergreen//One; software-only vendors push the risk to customers.',
+        '<strong>NAND 改写了厂商的经济账。</strong>按预测，合约价从 2Q25 到 4Q26 复合上涨约 4.7 倍。阵列厂商的毛利率先降、收入被推高；Everpure 通过战略性采购做多 NAND（Q2 FY27 自由现金流 −$238M），又通过 Evergreen//One 做空；纯软件厂商则把风险转嫁给客户。'],
+    ]);
+  }
+
+  Atlas.addSection({
+    id: SID, order: 51, group: 'compete', num: '9',
+    kicker: { en: 'Part 9 · Head-to-head & the wider field', zh: '第 9 部分 · 正面对比与整体格局' },
+    title: { en: 'Head-to-head: FlashBlade//EXA vs VAST, WEKA and DDN, and the wider field', zh: '正面对比：FlashBlade//EXA 对阵 VAST、WEKA 与 DDN，以及整体格局' },
+    navTitle: { en: 'Head-to-head & incumbents', zh: '正面对比与传统厂商' },
+    lede: { en: 'Who wins which AI-storage deal and why; how Dell, NetApp and HPE fight back; what the share and TAM numbers really measure; and how the 2026 NAND surge reshapes vendor economics.', zh: '谁能赢下哪类 AI 存储交易及其原因；Dell、NetApp 和 HPE 如何反击；份额与 TAM 数字究竟衡量什么；以及 2026 年的 NAND 涨价如何重塑厂商的经济账。' },
+    minutes: 14, chapters: [40, 45, 46, 47, 48, 49],
+    subs: [
+      { id: 'explorer', title: { en: 'Four-way explorer', zh: '四方对比浏览器' } },
+      { id: 'deals', title: { en: 'Who wins which deal', zh: '谁赢哪类交易' } },
+      { id: 'incumbents', title: { en: 'Incumbents', zh: '传统厂商' } },
+      { id: 'market', title: { en: 'Market structure', zh: '市场结构' } },
+      { id: 'nand', title: { en: 'The NAND cycle', zh: 'NAND 周期' } },
+    ],
+    render(root) {
+      root.innerHTML =
+        UI.sub(SID, 'explorer', { en: 'The four-way head-to-head explorer', zh: '四方正面对比浏览器' }, explorerHTML()) +
+        UI.sub(SID, 'deals', { en: 'Who wins which deal, and why', zh: '谁赢哪类交易，以及原因' }, dealsHTML()) +
+        UI.sub(SID, 'incumbents', { en: 'Incumbents: Dell, NetApp, HPE and the rest', zh: '传统厂商：Dell、NetApp、HPE 及其他' }, incumbentsHTML()) +
+        UI.sub(SID, 'market', { en: 'Market structure: shares, TAM and the other challengers', zh: '市场结构：份额、TAM 与其他挑战者' }, marketHTML()) +
+        UI.sub(SID, 'nand', { en: 'The NAND cycle and what it does to vendor economics', zh: 'NAND 周期及其对厂商经济账的影响' }, nandHTML()) +
+        rememberHTML();
+      UI.matrix(root.querySelector(`#${SID}-mx`), MATRIX);
+      mountRadar(root.querySelector(`#${SID}-radar`));
+      UI.scenarios(root.querySelector(`#${SID}-scn`), {
+        prompt: { en: 'Pick a deal archetype to see the likely winner, the decisive factor, where FlashBlade//EXA stands, and the strongest case for the rival.', zh: '选择一类交易，查看可能的赢家、决定性因素、FlashBlade//EXA 的处境，以及对手的最强论证。' },
+        items: DEALS.map((d, i) => ({ key: 'd' + i, label: d.label, card: d.card })),
+      });
+      UI.tabs(root.querySelector(`#${SID}-tabs`), TABS);
+    },
+  });
+})();
