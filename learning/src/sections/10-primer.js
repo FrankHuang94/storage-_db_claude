@@ -548,7 +548,7 @@ $/effective TB = ${Fmt.usd(total)} ÷ ${n0(eff)} = ${Fmt.usd(perE)}</div>
     title: { en: 'Storage primer — what storage does, what it is made of, how it is measured', zh: '存储入门——存储做什么、由什么构成、如何衡量' },
     navTitle: { en: 'Storage primer', zh: '存储入门' },
     lede: { en: 'Five ideas every later section builds on: the three ways to address data, the media hierarchy, what really happens inside an SSD, the metrics vendors argue about, and what a usable, protected terabyte actually costs.', zh: '后续各节都建立在五个概念之上：寻址数据的三种方式、介质层级、SSD 内部究竟发生了什么、厂商争论不休的各项指标，以及一个可用且受保护的 TB 实际要花多少钱。' },
-    minutes: 10, chapters: [1, 2, 3, 4, 5, 6],
+    minutes: 12, chapters: [1, 2, 3, 4, 5, 6],
     subs: [
       { id: 'bfo', title: { en: 'Block, file, object', zh: '块、文件、对象' } },
       { id: 'media', title: { en: 'Media hierarchy', zh: '介质层级' } },

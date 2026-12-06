@@ -453,8 +453,8 @@ ${ivZh}
         `<p>Read ${G('eptech_rgen', 'R-numbers')} as new steppings on a stable instruction set. Purity is the ISA; a new controller generation (newer Intel Xeon, more PCIe lanes) is a new stepping. Because Evergreen swaps controllers in place without moving data, a 2019 //X customer can be running R5 controllers today.</p>`,
         `<p>可以把 ${G('eptech_rgen', 'R 编号')}理解为稳定指令集上的新步进（stepping）。Purity 是指令集架构（ISA）；新一代控制器（更新的 Intel Xeon、更多 PCIe 通道）就是新的步进。由于 Evergreen 可以原地更换控制器而无需迁移数据，2019 年购买 //X 的客户如今可能已在运行 R5 控制器。</p>`) +
       UI.callout('why',
-        `<p>The portfolio is the revenue engine: product revenue grew 54% year on year in Q2 FY27, to US$687M. Each FlashArray tier meets a different incumbent and each FlashBlade tier a different challenger, so “Everpure versus X” always needs a model name. Everpure is strongest where one OS stretches across tiers and most exposed where buyers want an ecosystem badge or a reference first. Options a strategy team might evaluate, based on public information: whether //ST and //E justify their SKU complexity or should fold into //X and //C over time.</p>`,
-        `<p>产品组合是收入引擎：Q2 FY27 产品收入同比增长 54%，达 US$687M。FlashArray 的每个层级面对不同的传统厂商，FlashBlade 的每个层级面对不同的挑战者，所以谈“Everpure 对比某某”时一定要说清是哪个型号。Everpure 最强之处在于一个操作系统贯穿多个层级；最薄弱之处在于买方首先要生态认证或参考案例的场合。基于公开信息，战略团队可评估的选项包括：//ST 和 //E 是否值得其带来的 SKU 复杂度，还是应随时间并入 //X 和 //C。</p>`);
+        `<p>The portfolio is the revenue engine: product revenue grew 54% year on year in Q2 FY27, to US$687M. Each FlashArray tier meets a different incumbent and each FlashBlade tier a different challenger, so “Everpure versus X” always needs a model name. Options a strategy team might evaluate, based on public information: whether //ST and //E justify their SKU complexity or should fold into //X and //C over time.</p>`,
+        `<p>产品组合是收入引擎：Q2 FY27 产品收入同比增长 54%，达 US$687M。FlashArray 的每个层级面对不同的传统厂商，FlashBlade 的每个层级面对不同的挑战者，所以谈“Everpure 对比某某”时一定要说清型号。基于公开信息，战略团队可评估的选项包括：//ST 和 //E 是否值得其带来的 SKU 复杂度，还是应随时间并入 //X 和 //C。</p>`);
   }
 
   // =====================================================================================
