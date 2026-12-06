@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Everpure Storage Learning Guide</title>
+<meta name="description" content="Interactive, bilingual (EN/中文) executive learning guide to storage architectures, Everpure technology and its competitors — built from the Everpure Tech Atlas.">
+<style>/*__STYLES__*/</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#8a96a8"/></marker>
+    <marker id="ahs" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#8a96a8"/></marker>
+    <marker id="ah-hl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0b6fb8"/></marker>
+    <marker id="ahs-hl" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#0b6fb8"/></marker>
+  </defs>
+</svg>
+<header class="topbar">
+  <button id="menu" class="iconbtn menubtn" type="button" aria-label="Menu">☰</button>
+  <div class="brand"><span class="en">Everpure Storage Learning Guide</span><span class="zh">Everpure 存储学习指南</span><span class="sub"><span class="en">· executive edition</span><span class="zh">· 高管版</span></span></div>
+  <div class="spacer"></div>
+  <div class="seg" id="lang" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="zh">中文</button></div>
+  <button id="theme" class="iconbtn" type="button" title="Theme: auto / light / dark">◐</button>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <nav id="nav" class="nav"></nav>
+    <div class="meta">
+      <div id="progress-label"></div>
+      <div class="progressbar" id="progress"><i></i></div>
+      <div style="margin-top:8px"><span class="en">Built from the Everpure Tech Atlas (public information, as of 2026-11-01). Vendor figures are labelled; the English atlas is authoritative.</span><span class="zh">内容取自《Everpure 技术图谱》（公开信息，截至 2026-11-01）。厂商数据均已标注；以英文版图谱为准。</span></div>
+    </div>
+  </aside>
+  <main><div id="pages"></div></main>
+</div>
+<div class="tip" id="tip" role="tooltip"></div>
+<script>window.ATLAS_CHAPTERS = /*__CHAPTERS__*/{};</script>
+<script>/*__CORE__*/</script>
+<script>/*__SECTIONS__*/</script>
+<script>Atlas.start();</script>
+</body>
+</html>

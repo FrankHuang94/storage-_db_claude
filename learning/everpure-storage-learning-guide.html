@@ -1,0 +1,980 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Everpure Storage Learning Guide</title>
+<meta name="description" content="Interactive, bilingual (EN/中文) executive learning guide to storage architectures, Everpure technology and its competitors — built from the Everpure Tech Atlas.">
+<style>/* Everpure Storage Learning Guide — styles (self-contained, no external fonts) */
+:root {
+  --bg: #f6f7f9; --panel: #ffffff; --panel-2: #f1f4f8; --ink: #1b2330; --ink-2: #4a5566; --ink-3: #6b7686;
+  --line: #d9dfe7; --line-2: #c3ccd8; --accent: #0b6fb8; --accent-ink: #ffffff; --accent-soft: #e3f0fa;
+  --accent-2: #e07b00; --accent-2-soft: #fdf0de; --good: #13824f; --good-soft: #e2f4ea; --bad: #c4352b; --bad-soft: #fbe6e4;
+  --warn: #9a6a00; --warn-soft: #fff5d6; --violet: #7a4fb0; --violet-soft: #f0e9fa;
+  --node: #ffffff; --node-ink: #1b2330; --shadow: 0 1px 2px rgba(20,30,50,.06), 0 4px 16px rgba(20,30,50,.06);
+  --c-everpure: #0072B2; --c-vast: #E69F00; --c-weka: #009E73; --c-ddn: #CC79A7; --c-dell: #56B4E9; --c-netapp: #D55E00; --c-hpe: #8c8c8c;
+  --radius: 10px; --sidebar: 280px;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", "WenQuanYi Zen Hei", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f141b; --panel: #161d27; --panel-2: #1c2531; --ink: #e6ebf2; --ink-2: #b4bfcd; --ink-3: #8b97a8;
+    --line: #2b3646; --line-2: #3a4759; --accent: #4fa8e8; --accent-ink: #08131e; --accent-soft: #13314a;
+    --accent-2: #f0a040; --accent-2-soft: #3a2a12; --good: #45c088; --good-soft: #10301f; --bad: #f07065; --bad-soft: #3a1714;
+    --warn: #e6b84a; --warn-soft: #33290d; --violet: #b18ce6; --violet-soft: #2a1f3b; --node: #1c2531; --node-ink: #e6ebf2;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.25); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f141b; --panel: #161d27; --panel-2: #1c2531; --ink: #e6ebf2; --ink-2: #b4bfcd; --ink-3: #8b97a8;
+  --line: #2b3646; --line-2: #3a4759; --accent: #4fa8e8; --accent-ink: #08131e; --accent-soft: #13314a;
+  --accent-2: #f0a040; --accent-2-soft: #3a2a12; --good: #45c088; --good-soft: #10301f; --bad: #f07065; --bad-soft: #3a1714;
+  --warn: #e6b84a; --warn-soft: #33290d; --violet: #b18ce6; --violet-soft: #2a1f3b; --node: #1c2531; --node-ink: #e6ebf2;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.25); color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.65; }
+html[data-lang="en"] .zh, html[data-lang="zh"] .en { display: none !important; }
+a { color: var(--accent); }
+h1, h2, h3, h4 { line-height: 1.3; margin: 0; }
+p { margin: 0 0 .8em 0; }
+ul, ol { margin: 0 0 .9em 0; padding-left: 1.3em; }
+li { margin: .2em 0; }
+code, .mono { font-family: var(--mono); font-size: .88em; }
+small, .small { font-size: .85em; color: var(--ink-3); }
+strong { font-weight: 650; }
+button { font: inherit; color: inherit; cursor: pointer; }
+
+/* ---------- layout ---------- */
+.topbar { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 12px; padding: 10px 16px;
+  background: color-mix(in srgb, var(--panel) 92%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+.topbar .brand { font-weight: 700; letter-spacing: .2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.topbar .brand .sub { font-weight: 500; color: var(--ink-3); margin-left: 6px; }
+.topbar .spacer { flex: 1; }
+.seg { display: inline-flex; border: 1px solid var(--line-2); border-radius: 999px; overflow: hidden; background: var(--panel); }
+.seg button { border: 0; background: transparent; padding: 5px 12px; font-size: 14px; }
+.seg button.on { background: var(--accent); color: var(--accent-ink); }
+.iconbtn { border: 1px solid var(--line-2); background: var(--panel); border-radius: 8px; padding: 5px 10px; font-size: 14px; }
+.menubtn { display: none; }
+.layout { display: grid; grid-template-columns: var(--sidebar) minmax(0, 1fr); min-height: calc(100vh - 52px); }
+.sidebar { position: sticky; top: 52px; align-self: start; height: calc(100vh - 52px); overflow-y: auto; padding: 16px 12px 40px;
+  border-right: 1px solid var(--line); background: var(--panel); }
+.nav-group { margin: 14px 0 4px; font-size: 12px; font-weight: 700; color: var(--ink-3); text-transform: uppercase; letter-spacing: .6px; padding: 0 8px; }
+.nav a { display: flex; align-items: baseline; gap: 8px; padding: 7px 8px; border-radius: 8px; color: var(--ink); text-decoration: none; font-size: 14.5px; }
+.nav a:hover { background: var(--panel-2); }
+.nav a.on { background: var(--accent-soft); color: var(--accent); font-weight: 650; }
+.nav a .num { min-width: 1.6em; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.nav a .tick { margin-left: auto; color: var(--good); font-size: 13px; visibility: hidden; }
+.nav a.done .tick { visibility: visible; }
+.nav .subs { margin: 2px 0 6px 30px; border-left: 2px solid var(--line); }
+.nav .subs a { font-size: 13.5px; padding: 4px 10px; color: var(--ink-2); border-radius: 0 6px 6px 0; }
+.nav .subs a.on { background: transparent; color: var(--accent); font-weight: 600; }
+.sidebar .meta { margin-top: 18px; padding: 10px; font-size: 12.5px; color: var(--ink-3); border-top: 1px solid var(--line); }
+.progressbar { height: 6px; border-radius: 3px; background: var(--panel-2); overflow: hidden; margin: 6px 0 2px; }
+.progressbar > i { display: block; height: 100%; width: 0; background: var(--good); transition: width .3s; }
+main { padding: 28px 28px 80px; min-width: 0; }
+.page { max-width: 920px; margin: 0 auto; }
+.page-head { margin-bottom: 22px; }
+.page-head .kicker { color: var(--accent); font-weight: 700; font-size: 13.5px; letter-spacing: .5px; text-transform: uppercase; }
+.page-head h1 { font-size: 30px; margin: 4px 0 8px; }
+.page-head .lede { font-size: 17.5px; color: var(--ink-2); }
+.page-head .meta { margin-top: 8px; font-size: 13.5px; color: var(--ink-3); }
+section.sub { margin: 34px 0 0; scroll-margin-top: 70px; }
+section.sub > h2 { font-size: 22px; margin-bottom: 10px; padding-bottom: 6px; border-bottom: 2px solid var(--line); }
+h3 { font-size: 17.5px; margin: 20px 0 8px; }
+h4 { font-size: 15.5px; margin: 14px 0 6px; }
+.pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--line); }
+.pager button { border: 1px solid var(--line-2); background: var(--panel); border-radius: 10px; padding: 10px 14px; text-align: left; max-width: 48%; }
+.pager button .dir { display: block; font-size: 12.5px; color: var(--ink-3); }
+.pager .done-btn { align-self: center; border: 1px solid var(--good); color: var(--good); background: var(--good-soft); border-radius: 999px; padding: 8px 16px; }
+.pager .done-btn.on { background: var(--good); color: #fff; }
+
+/* ---------- content blocks ---------- */
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow); margin: 14px 0; }
+.grid { display: grid; gap: 14px; }
+.grid.c2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid.c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid.c4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.grid > .card { margin: 0; }
+.callout { border-radius: var(--radius); padding: 12px 14px 12px 14px; margin: 14px 0; border: 1px solid var(--line); border-left-width: 5px; background: var(--panel); }
+.callout .ct { font-weight: 700; font-size: 13.5px; letter-spacing: .3px; text-transform: uppercase; margin-bottom: 4px; display: flex; gap: 6px; align-items: center; }
+.callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+.callout.takeaway { border-left-color: var(--accent); background: var(--accent-soft); }
+.callout.takeaway .ct { color: var(--accent); }
+.callout.example { border-left-color: var(--good); background: var(--good-soft); }
+.callout.example .ct { color: var(--good); }
+.callout.bridge { border-left-color: var(--violet); background: var(--violet-soft); }
+.callout.bridge .ct { color: var(--violet); }
+.callout.caution { border-left-color: var(--warn); background: var(--warn-soft); }
+.callout.caution .ct { color: var(--warn); }
+.callout.why { border-left-color: var(--accent-2); background: var(--accent-2-soft); }
+.callout.why .ct { color: var(--accent-2); }
+.keypoints { list-style: none; padding: 0; counter-reset: kp; }
+.keypoints li { position: relative; padding: 10px 12px 10px 48px; margin: 8px 0; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+.keypoints li::before { counter-increment: kp; content: counter(kp); position: absolute; left: 12px; top: 10px; width: 24px; height: 24px; border-radius: 50%;
+  background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+.pill { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 12.5px; border: 1px solid var(--line-2); background: var(--panel-2); color: var(--ink-2); margin: 0 4px 4px 0; white-space: nowrap; }
+.pill.good { background: var(--good-soft); color: var(--good); border-color: transparent; }
+.pill.bad { background: var(--bad-soft); color: var(--bad); border-color: transparent; }
+.pill.warn { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
+.pill.accent { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+.src { font-size: 12.5px; color: var(--ink-3); }
+.src a { color: var(--ink-3); }
+.figure { margin: 16px 0; }
+.figure svg { display: block; width: 100%; height: auto; }
+.caption { font-size: 13.5px; color: var(--ink-3); margin-top: 6px; }
+.label-claim { font-size: 11.5px; padding: 0 6px; border-radius: 4px; background: var(--warn-soft); color: var(--warn); margin-left: 4px; white-space: nowrap; }
+.prosCons { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.prosCons > div { border-radius: 10px; padding: 10px 12px; border: 1px solid var(--line); background: var(--panel); }
+.prosCons .pros h4 { color: var(--good); margin-top: 0; }
+.prosCons .cons h4 { color: var(--bad); margin-top: 0; }
+
+/* tables */
+.tablewrap { overflow-x: auto; margin: 12px 0; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+th { background: var(--panel-2); font-weight: 650; font-size: 13.5px; position: sticky; top: 0; }
+tr:last-child td { border-bottom: 0; }
+
+/* tabs */
+.tabs { margin: 12px 0; }
+.tablist { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.tablist button { border: 1px solid var(--line-2); background: var(--panel); border-radius: 999px; padding: 6px 14px; font-size: 14px; }
+.tablist button.on { background: var(--ink); color: var(--panel); border-color: var(--ink); }
+.tabpanel { display: none; }
+.tabpanel.on { display: block; }
+
+/* accordion */
+details.acc { border: 1px solid var(--line); border-radius: 10px; background: var(--panel); margin: 8px 0; }
+details.acc > summary { cursor: pointer; padding: 10px 14px; font-weight: 650; list-style: none; display: flex; gap: 8px; align-items: center; }
+details.acc > summary::-webkit-details-marker { display: none; }
+details.acc > summary::before { content: "▸"; color: var(--ink-3); transition: transform .2s; }
+details.acc[open] > summary::before { transform: rotate(90deg); }
+details.acc > .body { padding: 0 14px 12px; }
+
+/* ---------- glossary tooltip ---------- */
+.term { border-bottom: 1px dotted var(--accent); cursor: help; }
+.tip { position: fixed; z-index: 50; max-width: 320px; padding: 9px 11px; border-radius: 8px; background: var(--ink); color: var(--panel); font-size: 13.5px; line-height: 1.5;
+  box-shadow: var(--shadow); pointer-events: none; opacity: 0; transition: opacity .12s; }
+.tip.on { opacity: 1; }
+.tip b { display: block; margin-bottom: 2px; }
+
+/* ---------- walkthrough ---------- */
+.wt { border: 1px solid var(--line); border-radius: 12px; background: var(--panel); box-shadow: var(--shadow); margin: 16px 0; overflow: hidden; }
+.wt-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--line); background: var(--panel-2); }
+.wt-head .wt-title { font-weight: 700; margin-right: auto; }
+.wt-modes { display: flex; flex-wrap: wrap; gap: 6px; }
+.wt-modes button { border: 1px solid var(--line-2); background: var(--panel); border-radius: 999px; padding: 4px 12px; font-size: 13.5px; }
+.wt-modes button.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.wt-modes button.fail { border-color: var(--bad); color: var(--bad); }
+.wt-modes button.fail.on { background: var(--bad); color: #fff; }
+.wt-body { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); }
+.wt-stage { padding: 10px; border-right: 1px solid var(--line); }
+.wt-stage svg { width: 100%; height: auto; display: block; }
+.wt-panel { padding: 14px 16px; display: flex; flex-direction: column; }
+.wt-step { font-size: 12.5px; color: var(--ink-3); font-weight: 650; letter-spacing: .4px; text-transform: uppercase; }
+.wt-panel h4 { margin: 4px 0 6px; font-size: 16.5px; }
+.wt-text { font-size: 14.5px; color: var(--ink-2); flex: 1; }
+.wt-ctrl { display: flex; gap: 8px; align-items: center; margin-top: 12px; }
+.wt-ctrl button { border: 1px solid var(--line-2); background: var(--panel); border-radius: 8px; padding: 6px 12px; font-size: 14px; }
+.wt-ctrl button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.wt-ctrl button:disabled { opacity: .4; cursor: default; }
+.wt-dots { display: flex; gap: 5px; margin-left: auto; }
+.wt-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--line-2); cursor: pointer; }
+.wt-dots i.on { background: var(--accent); }
+
+/* diagram primitives (used by Svg helpers) */
+svg .node rect, svg .node .shape { fill: var(--node); stroke: var(--line-2); stroke-width: 1.5; transition: fill .25s, stroke .25s; }
+svg .node text { fill: var(--node-ink); font-family: var(--font); font-size: 13px; }
+svg .node .nsub { fill: var(--ink-3); font-size: 11px; }
+svg .node.kind-compute rect { fill: color-mix(in srgb, var(--accent) 10%, var(--node)); }
+svg .node.kind-media rect { fill: color-mix(in srgb, var(--good) 12%, var(--node)); }
+svg .node.kind-memory rect { fill: color-mix(in srgb, var(--accent-2) 14%, var(--node)); }
+svg .node.kind-net rect { fill: var(--panel-2); }
+svg .node.kind-client rect { fill: color-mix(in srgb, var(--violet) 12%, var(--node)); }
+svg .group rect { fill: none; stroke: var(--line-2); stroke-dasharray: 5 4; stroke-width: 1.2; }
+svg .group text { fill: var(--ink-3); font-family: var(--font); font-size: 12px; font-weight: 600; }
+svg .edge { stroke: var(--line-2); stroke-width: 1.8; fill: none; transition: stroke .25s; }
+svg .edge.arrow { marker-end: url(#ah); }
+svg .edge.both { marker-start: url(#ahs); marker-end: url(#ah); }
+svg .elabel { fill: var(--ink-3); font-family: var(--font); font-size: 11.5px; }
+svg .note { fill: var(--ink-2); font-family: var(--font); font-size: 12.5px; }
+svg .title { fill: var(--ink); font-family: var(--font); font-size: 14px; font-weight: 700; }
+svg .hl rect, svg .hl .shape { stroke: var(--accent); stroke-width: 3; fill: color-mix(in srgb, var(--accent) 22%, var(--node)); }
+svg .edge.hl { stroke: var(--accent); stroke-width: 3; stroke-dasharray: 7 5; animation: dash .9s linear infinite; }
+svg .edge.hl.arrow { marker-end: url(#ah-hl); }
+svg .edge.hl.both { marker-start: url(#ahs-hl); marker-end: url(#ah-hl); }
+svg .failed rect, svg .failed .shape { stroke: var(--bad); stroke-width: 3; fill: var(--bad-soft); }
+svg .failed text { fill: var(--bad); }
+svg .edge.failed { stroke: var(--bad); stroke-dasharray: 3 4; animation: none; opacity: .7; }
+svg .failmark { display: none; }
+svg .failed .failmark { display: inline; stroke: var(--bad); stroke-width: 3; }
+svg .dim { opacity: .35; }
+svg .token { fill: var(--accent-2); stroke: #fff; stroke-width: 2; transition: transform .6s cubic-bezier(.4,.1,.2,1), opacity .3s; }
+@keyframes dash { to { stroke-dashoffset: -24; } }
+
+/* ---------- calculator ---------- */
+.calc { border: 1px solid var(--line); border-radius: 12px; background: var(--panel); box-shadow: var(--shadow); margin: 16px 0; overflow: hidden; }
+.calc-head { padding: 10px 14px; background: var(--panel-2); border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.calc-head .t { font-weight: 700; margin-right: auto; }
+.calc-head .presets { display: flex; flex-wrap: wrap; gap: 6px; }
+.calc-head .presets button { border: 1px solid var(--line-2); background: var(--panel); border-radius: 999px; padding: 3px 11px; font-size: 13px; }
+.calc-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+.calc-inputs { padding: 12px 16px; border-right: 1px solid var(--line); }
+.calc-in { margin: 10px 0 14px; }
+.calc-in .lab { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; font-weight: 600; }
+.calc-in .val { font-variant-numeric: tabular-nums; color: var(--accent); white-space: nowrap; }
+.calc-in .help { font-size: 12.5px; color: var(--ink-3); margin-top: 2px; }
+.calc-in input[type=range] { width: 100%; accent-color: var(--accent); margin: 6px 0 0; }
+.calc-in select { width: 100%; margin-top: 6px; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line-2); background: var(--panel); color: var(--ink); font: inherit; font-size: 14px; }
+.calc-out { padding: 12px 16px; }
+.outs { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 12px; }
+.out { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; background: var(--panel-2); }
+.out .ol { font-size: 12.5px; color: var(--ink-3); }
+.out .ov { font-size: 21px; font-weight: 750; font-variant-numeric: tabular-nums; line-height: 1.25; }
+.out .os { font-size: 12px; color: var(--ink-3); }
+.out.good .ov { color: var(--good); } .out.bad .ov { color: var(--bad); } .out.accent .ov { color: var(--accent); }
+.calc-explain { font-size: 14px; color: var(--ink-2); }
+.calc-explain .formula { font-family: var(--mono); font-size: 12.5px; background: var(--panel-2); border-radius: 6px; padding: 6px 8px; margin: 6px 0; overflow-x: auto; white-space: pre-wrap; }
+
+/* ---------- charts ---------- */
+.chart text { font-family: var(--font); font-size: 12px; fill: var(--ink-2); }
+.chart .axis { stroke: var(--line-2); }
+.chart .grid { stroke: var(--line); stroke-dasharray: 3 3; }
+.chart .vlabel { font-size: 11.5px; fill: var(--ink); font-weight: 600; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--ink-2); margin-top: 4px; }
+.legend i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+
+/* ---------- matrix explorer ---------- */
+.mx-controls { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; align-items: center; }
+.mx-controls .lbl { font-size: 13px; color: var(--ink-3); margin-right: 4px; }
+.mx-controls button { border: 1px solid var(--line-2); background: var(--panel); border-radius: 999px; padding: 3px 11px; font-size: 13px; }
+.mx-controls button.on { background: var(--ink); color: var(--panel); border-color: var(--ink); }
+.mx td.cell { cursor: pointer; }
+.mx td.cell .r { font-size: 15px; letter-spacing: 1px; }
+.mx td.cell .ct { display: block; font-size: 12.5px; color: var(--ink-2); line-height: 1.4; }
+.mx td.cell.r3 { background: color-mix(in srgb, var(--good) 16%, transparent); }
+.mx td.cell.r2 { background: color-mix(in srgb, var(--good) 7%, transparent); }
+.mx td.cell.r1 { background: color-mix(in srgb, var(--warn) 9%, transparent); }
+.mx td.cell.r0 { background: color-mix(in srgb, var(--bad) 8%, transparent); }
+.mx th.col { cursor: pointer; }
+.mx th.col.focus, .mx td.focus { outline: 2px solid var(--accent); outline-offset: -2px; }
+.mx .rowh { font-weight: 600; min-width: 150px; }
+.mx-detail { margin-top: 8px; padding: 10px 12px; border-radius: 10px; border: 1px dashed var(--line-2); font-size: 14px; color: var(--ink-2); min-height: 2.4em; }
+.swatch { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: 0; }
+
+/* ---------- scenario picker ---------- */
+.scn-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.scn-chips button { border: 1px solid var(--line-2); background: var(--panel); border-radius: 10px; padding: 8px 12px; font-size: 14px; text-align: left; }
+.scn-chips button.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 650; }
+.scn-card { border: 1px solid var(--line); border-radius: 12px; background: var(--panel); padding: 14px 16px; box-shadow: var(--shadow); }
+.scn-card .row { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 8px; }
+.scn-card .big { font-size: 19px; font-weight: 750; }
+.scn-card .lbl { font-size: 12.5px; color: var(--ink-3); text-transform: uppercase; letter-spacing: .4px; }
+
+/* ---------- timeline ---------- */
+.tl { position: relative; margin: 14px 0; padding-left: 22px; }
+.tl::before { content: ""; position: absolute; left: 7px; top: 4px; bottom: 4px; width: 2px; background: var(--line-2); }
+.tl-item { position: relative; margin: 0 0 14px; }
+.tl-item::before { content: ""; position: absolute; left: -20px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--panel); border: 3px solid var(--accent); }
+.tl-item .d { font-weight: 700; font-size: 13.5px; color: var(--accent); }
+.tl-item .tt { font-weight: 650; }
+.tl-item .tx { font-size: 14px; color: var(--ink-2); }
+
+/* ---------- home hero ---------- */
+.hero { border-radius: 14px; padding: 22px 22px; background: linear-gradient(135deg, var(--accent-soft), var(--panel)); border: 1px solid var(--line); margin-bottom: 18px; }
+.hero h1 { font-size: 30px; margin-bottom: 6px; }
+.hero p { font-size: 16.5px; color: var(--ink-2); }
+.pathgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 14px 0; }
+.pathgrid a { display: block; text-decoration: none; color: var(--ink); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; background: var(--panel); box-shadow: var(--shadow); }
+.pathgrid a:hover { border-color: var(--accent); }
+.pathgrid a .n { font-size: 12.5px; color: var(--accent); font-weight: 700; }
+.pathgrid a .t { font-weight: 700; margin: 2px 0; }
+.pathgrid a .d { font-size: 13.5px; color: var(--ink-2); }
+
+/* ---------- responsive ---------- */
+@media (max-width: 1000px) {
+  .wt-body, .calc-body { grid-template-columns: 1fr; }
+  .wt-stage, .calc-inputs { border-right: 0; border-bottom: 1px solid var(--line); }
+}
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; }
+  .menubtn { display: inline-block; }
+  .sidebar { position: fixed; z-index: 40; top: 52px; left: 0; width: min(86vw, 320px); transform: translateX(-102%); transition: transform .2s; box-shadow: var(--shadow); }
+  body.nav-open .sidebar { transform: none; }
+  main { padding: 20px 16px 70px; }
+  .grid.c2, .grid.c3, .grid.c4, .prosCons { grid-template-columns: 1fr; }
+  .page-head h1, .hero h1 { font-size: 24px; }
+  .topbar .brand .sub { display: none; }
+}
+@media print {
+  .topbar, .sidebar, .pager { display: none; }
+  .layout { display: block; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#8a96a8"/></marker>
+    <marker id="ahs" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#8a96a8"/></marker>
+    <marker id="ah-hl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0b6fb8"/></marker>
+    <marker id="ahs-hl" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#0b6fb8"/></marker>
+  </defs>
+</svg>
+<header class="topbar">
+  <button id="menu" class="iconbtn menubtn" type="button" aria-label="Menu">☰</button>
+  <div class="brand"><span class="en">Everpure Storage Learning Guide</span><span class="zh">Everpure 存储学习指南</span><span class="sub"><span class="en">· executive edition</span><span class="zh">· 高管版</span></span></div>
+  <div class="spacer"></div>
+  <div class="seg" id="lang" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="zh">中文</button></div>
+  <button id="theme" class="iconbtn" type="button" title="Theme: auto / light / dark">◐</button>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <nav id="nav" class="nav"></nav>
+    <div class="meta">
+      <div id="progress-label"></div>
+      <div class="progressbar" id="progress"><i></i></div>
+      <div style="margin-top:8px"><span class="en">Built from the Everpure Tech Atlas (public information, as of 2026-11-01). Vendor figures are labelled; the English atlas is authoritative.</span><span class="zh">内容取自《Everpure 技术图谱》（公开信息，截至 2026-11-01）。厂商数据均已标注；以英文版图谱为准。</span></div>
+    </div>
+  </aside>
+  <main><div id="pages"></div></main>
+</div>
+<div class="tip" id="tip" role="tooltip"></div>
+<script>window.ATLAS_CHAPTERS = {"0.1": {"path": "docs/00-start-here/00a-how-to-use-this-atlas.md", "title": "How to use this atlas"}, "0.2": {"path": "docs/00-start-here/00b-one-page-map.md", "title": "The one-page map"}, "1": {"path": "docs/01-storage-fundamentals/01-what-storage-does.md", "title": "What storage does"}, "2": {"path": "docs/01-storage-fundamentals/02-media-physics.md", "title": "Media physics for a semis person"}, "3": {"path": "docs/01-storage-fundamentals/03-inside-an-ssd.md", "title": "Inside an SSD"}, "4": {"path": "docs/01-storage-fundamentals/04-performance-and-economics-metrics.md", "title": "Performance and economics metrics"}, "5": {"path": "docs/01-storage-fundamentals/05-data-reduction.md", "title": "Data reduction"}, "6": {"path": "docs/01-storage-fundamentals/06-data-protection-and-resilience.md", "title": "Data protection and resilience"}, "7": {"path": "docs/02-protocols-and-networking/07-block-protocols.md", "title": "Block protocols"}, "8": {"path": "docs/02-protocols-and-networking/08-file-protocols.md", "title": "File protocols"}, "9": {"path": "docs/02-protocols-and-networking/09-object-storage-and-s3.md", "title": "Object storage and S3"}, "10": {"path": "docs/02-protocols-and-networking/10-datacenter-networking.md", "title": "Datacenter networking for storage"}, "11": {"path": "docs/02-protocols-and-networking/11-gpu-data-path.md", "title": "The GPU data path"}, "12": {"path": "docs/02-protocols-and-networking/12-interfaces-and-emerging-tech.md", "title": "Interfaces and emerging tech"}, "13": {"path": "docs/03-system-architecture/13-storage-stack.md", "title": "The storage stack, layer by layer"}, "14": {"path": "docs/03-system-architecture/14-scale-up-dual-controller.md", "title": "Scale-up dual-controller arrays"}, "15": {"path": "docs/03-system-architecture/15-scale-out-shared-nothing.md", "title": "Scale-out shared-nothing clusters"}, "16": {"path": "docs/03-system-architecture/16-disaggregated-shared-everything.md", "title": "Disaggregated shared-everything architectures"}, "17": {"path": "docs/03-system-architecture/17-parallel-file-systems.md", "title": "Parallel and distributed file systems"}, "18": {"path": "docs/03-system-architecture/18-object-storage-architecture.md", "title": "Object storage architecture"}, "19": {"path": "docs/03-system-architecture/19-software-defined-and-hci.md", "title": "Software-defined storage and HCI"}, "20": {"path": "docs/03-system-architecture/20-distributed-systems-fundamentals.md", "title": "Distributed-systems fundamentals for storage"}, "21": {"path": "docs/03-system-architecture/21-metadata.md", "title": "Metadata: the hidden bottleneck"}, "22": {"path": "docs/03-system-architecture/22-control-planes.md", "title": "Control planes and fleet management"}, "23": {"path": "docs/03-system-architecture/23-consumption-models.md", "title": "Consumption models"}, "24": {"path": "docs/03-system-architecture/24-architecture-decision-matrix.md", "title": "Architecture decision matrix"}, "25": {"path": "docs/04-everpure/25-company-history-and-strategy.md", "title": "Company history and strategy, 2009–2026"}, "26": {"path": "docs/04-everpure/26-purity-and-directflash.md", "title": "Core technology: Purity and DirectFlash"}, "27": {"path": "docs/04-everpure/27-flasharray-and-flashblade.md", "title": "Product portfolio: FlashArray and FlashBlade"}, "28": {"path": "docs/04-everpure/28-platform-and-software.md", "title": "Platform and software"}, "29": {"path": "docs/04-everpure/29-hyperscaler-ecosystem-financials.md", "title": "Hyperscaler business, ecosystem and financials"}, "30": {"path": "docs/05-ai-storage/30-ai-data-pipeline.md", "title": "The AI data pipeline end to end"}, "31": {"path": "docs/05-ai-storage/31-training-storage.md", "title": "Training storage"}, "32": {"path": "docs/05-ai-storage/32-inference-and-kv-cache.md", "title": "Inference and KV cache"}, "33": {"path": "docs/05-ai-storage/33-rag-vector-lakehouse.md", "title": "RAG, vector databases and AI-native data formats"}, "34": {"path": "docs/05-ai-storage/34-nvidia-ecosystem.md", "title": "NVIDIA's ecosystem and certifications"}, "35": {"path": "docs/05-ai-storage/35-ai-factories-and-neoclouds.md", "title": "AI factories and neoclouds"}, "36": {"path": "docs/05-ai-storage/36-hyperscaler-ai-storage.md", "title": "How hyperscalers build AI storage"}, "37": {"path": "docs/05-ai-storage/37-reading-benchmarks.md", "title": "Reading benchmarks critically"}, "38": {"path": "docs/05-ai-storage/38-power-and-density.md", "title": "Power, density and the AI datacenter"}, "39": {"path": "docs/05-ai-storage/39-agentic-ai-and-data-intelligence.md", "title": "Agentic AI and data intelligence"}, "40": {"path": "docs/06-industry-and-competition/40-market-structure.md", "title": "Market structure and sizing"}, "41": {"path": "docs/06-industry-and-competition/41-why-ai-native-vendors-won.md", "title": "Why AI-native storage vendors gained traction"}, "42": {"path": "docs/06-industry-and-competition/42-vast-data.md", "title": "VAST Data deep dive"}, "43": {"path": "docs/06-industry-and-competition/43-weka.md", "title": "WEKA deep dive"}, "44": {"path": "docs/06-industry-and-competition/44-ddn.md", "title": "DDN deep dive"}, "45": {"path": "docs/06-industry-and-competition/45-head-to-head.md", "title": "Head-to-head: FlashBlade//EXA vs. VAST vs. WEKA vs. DDN"}, "46": {"path": "docs/06-industry-and-competition/46-incumbents.md", "title": "Incumbents"}, "47": {"path": "docs/06-industry-and-competition/47-other-challengers.md", "title": "Other challengers and software-defined players"}, "48": {"path": "docs/06-industry-and-competition/48-media-suppliers-and-nand-cycle.md", "title": "Media suppliers and the NAND cycle"}, "49": {"path": "docs/06-industry-and-competition/49-competitive-matrices.md", "title": "Competitive landscape matrices"}, "50": {"path": "docs/06-industry-and-competition/50-diligence-framework.md", "title": "Technical diligence framework"}, "51": {"path": "docs/07-history-and-future/51-history-of-storage.md", "title": "History of storage, 1956–2026"}, "52": {"path": "docs/07-history-and-future/52-history-of-flash.md", "title": "History of flash and NAND economics"}, "53": {"path": "docs/07-history-and-future/53-future-trends.md", "title": "Future trends, 2026–2032"}, "54": {"path": "docs/07-history-and-future/54-strategic-option-map.md", "title": "Strategic option map"}, "55": {"path": "docs/08-conversation-toolkit/55-talking-with-pms.md", "title": "Talking with product managers"}, "56": {"path": "docs/08-conversation-toolkit/56-talking-with-engineering-and-cto.md", "title": "Talking with engineering leaders and the CTO office"}, "57": {"path": "docs/08-conversation-toolkit/57-question-bank.md", "title": "Question bank: 150 questions"}, "58": {"path": "docs/08-conversation-toolkit/58-explain-in-30-seconds.md", "title": "Explain it in 30 seconds"}, "59": {"path": "docs/08-conversation-toolkit/59-self-test-flashcards.md", "title": "Self-test: 279 flashcards"}, "60": {"path": "docs/08-conversation-toolkit/60-cheat-sheets.md", "title": "Cheat sheets"}};</script>
+<script>/* Everpure Storage Learning Guide — core engine (no dependencies).
+   Section files call Atlas.addSection({...}); see learning/AUTHORING.md for the API. */
+(function () {
+  'use strict';
+
+  // ------------------------------------------------------------------ i18n
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem('epg:' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem('epg:' + k, JSON.stringify(v)); } catch (e) { /* storage unavailable */ } },
+  };
+  const Atlas = window.Atlas = {
+    sections: [], terms: {}, lang: 'en', listeners: {}, chapters: window.ATLAS_CHAPTERS || {},
+    repo: 'https://github.com/FrankHuang94/storage-_db_claude/blob/claude/affectionate-gates-srw7gi/',
+    on(ev, fn) { (this.listeners[ev] = this.listeners[ev] || []).push(fn); },
+    emit(ev, arg) { (this.listeners[ev] || []).forEach(fn => { try { fn(arg); } catch (e) { console.error(e); } }); },
+    addSection(s) { this.sections.push(s); },
+    addTerms(obj) { Object.assign(this.terms, obj); },
+  };
+  /** Inline bilingual text. */
+  const T = window.T = (en, zh) => `<span class="en" lang="en">${en}</span><span class="zh" lang="zh-CN">${zh == null ? en : zh}</span>`;
+  /** Block bilingual HTML (each side may contain <p>, <ul>, ...). */
+  const TB = window.TB = (en, zh) => `<div class="en" lang="en">${en}</div><div class="zh" lang="zh-CN">${zh == null ? en : zh}</div>`;
+  /** Current-language string (for JS-generated text that cannot hold both). */
+  const L = window.L = (en, zh) => (Atlas.lang === 'zh' ? (zh == null ? en : zh) : en);
+  /** {en, zh} object or plain string -> inline bilingual HTML. */
+  const TX = window.TX = (o) => (o == null ? '' : typeof o === 'string' ? o : T(o.en, o.zh));
+  const LX = window.LX = (o) => (o == null ? '' : typeof o === 'string' ? o : L(o.en, o.zh));
+  /** Glossary term with hover/tap tooltip. key must exist in Atlas.terms. */
+  window.G = (key, label) => `<span class="term" tabindex="0" data-term="${key}">${label || key}</span>`;
+
+  const Fmt = window.Fmt = {
+    num(v, d = 0) { if (!isFinite(v)) return '—'; return Number(v).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }); },
+    sig(v, s = 3) { if (!isFinite(v)) return '—'; if (v === 0) return '0'; const d = Math.max(0, s - 1 - Math.floor(Math.log10(Math.abs(v)))); return Fmt.num(v, Math.min(d, 6)); },
+    usd(v, d = 0) { if (!isFinite(v)) return '—'; const a = Math.abs(v);
+      if (a >= 1e9) return '$' + Fmt.sig(v / 1e9, 3) + 'B'; if (a >= 1e6) return '$' + Fmt.sig(v / 1e6, 3) + 'M';
+      if (a >= 1e4) return '$' + Fmt.num(v / 1e3, 0) + 'K'; return '$' + Fmt.num(v, d); },
+    bytes(gb) { if (!isFinite(gb)) return '—'; if (gb >= 1e6) return Fmt.sig(gb / 1e6, 3) + ' PB'; if (gb >= 1e3) return Fmt.sig(gb / 1e3, 3) + ' TB';
+      if (gb >= 1) return Fmt.sig(gb, 3) + ' GB'; return Fmt.sig(gb * 1e3, 3) + ' MB'; },
+    pct(v, d = 0) { return isFinite(v) ? Fmt.num(v * 100, d) + '%' : '—'; },
+    dur(sec) { if (!isFinite(sec)) return '—'; if (sec < 1) return Fmt.sig(sec * 1000, 2) + ' ms'; if (sec < 120) return Fmt.sig(sec, 3) + ' s';
+      if (sec < 7200) return Fmt.sig(sec / 60, 3) + ' min'; return Fmt.sig(sec / 3600, 3) + ' h'; },
+  };
+
+  // ------------------------------------------------------------------ SVG helpers
+  const Svg = window.Svg = {
+    /** Wrap inner SVG markup. */
+    wrap(w, h, inner, cls = '') { return `<svg viewBox="0 0 ${w} ${h}" class="${cls}" role="img" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`; },
+    /** Bilingual text; label may be string or {en,zh}; '\n' splits lines. */
+    text(x, y, label, cls = 'note', anchor = 'start', lh = 15) {
+      const one = (s, lang) => {
+        const lines = String(s).split('\n');
+        const dy0 = -((lines.length - 1) * lh) / 2;
+        return `<text class="${cls} ${lang}" x="${x}" y="${y}" text-anchor="${anchor}" dominant-baseline="middle">` +
+          lines.map((ln, i) => `<tspan x="${x}" dy="${i === 0 ? dy0 : lh}">${ln}</tspan>`).join('') + `</text>`;
+      };
+      if (label == null) return '';
+      if (typeof label === 'string') return one(label, '').replace('class="' + cls + ' "', 'class="' + cls + '"');
+      return one(label.en, 'en') + one(label.zh == null ? label.en : label.zh, 'zh');
+    },
+    /** Node box with id (for highlighting), centered label and optional sub-label. kind: compute|media|memory|net|client */
+    box(id, x, y, w, h, label, opts = {}) {
+      const kind = opts.kind ? ' kind-' + opts.kind : '';
+      const cy = opts.sub ? y + h / 2 - 7 : y + h / 2;
+      return `<g id="${id}" class="node${kind}" data-cx="${x + w / 2}" data-cy="${y + h / 2}">` +
+        `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${opts.rx == null ? 8 : opts.rx}"/>` +
+        Svg.text(x + w / 2, cy, label, 'nlabel', 'middle', 14) +
+        (opts.sub ? Svg.text(x + w / 2, y + h / 2 + 11, opts.sub, 'nsub', 'middle', 12) : '') +
+        `<path class="failmark" d="M${x + w - 18} ${y + 6} l12 12 M${x + w - 6} ${y + 6} l-12 12"/>` +
+        `</g>`;
+    },
+    /** Dashed group outline with a caption at top-left. */
+    group(x, y, w, h, label, id) {
+      return `<g class="group"${id ? ` id="${id}"` : ''}><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10"/>` +
+        Svg.text(x + 10, y + 12, label, 'glabel', 'start') + `</g>`;
+    },
+    /** Edge through points [[x,y],...]. opts: {arrow:true|'both'|false, label, lx, ly} */
+    edge(id, pts, opts = {}) {
+      const d = 'M' + pts.map(p => p.join(' ')).join(' L');
+      const cls = 'edge' + (opts.arrow === 'both' ? ' both' : opts.arrow === false ? '' : ' arrow');
+      let lab = '';
+      if (opts.label) {
+        const mid = pts[Math.floor((pts.length - 1) / 2)], nxt = pts[Math.floor((pts.length - 1) / 2) + 1] || mid;
+        const lx = opts.lx != null ? opts.lx : (mid[0] + nxt[0]) / 2, ly = opts.ly != null ? opts.ly : (mid[1] + nxt[1]) / 2 - 8;
+        lab = Svg.text(lx, ly, opts.label, 'elabel', 'middle');
+      }
+      return `<path id="${id}" class="${cls}" d="${d}"/>${lab}`;
+    },
+  };
+
+  // ------------------------------------------------------------------ UI blocks (string builders)
+  const CALLOUT_TITLES = {
+    takeaway: { en: 'Key takeaway', zh: '要点', icon: '★' },
+    example: { en: 'Worked example', zh: '算例', icon: '∑' },
+    bridge: { en: 'Semiconductor bridge', zh: '半导体类比', icon: '⌁' },
+    caution: { en: 'Watch out', zh: '注意', icon: '!' },
+    why: { en: 'Why it matters for Everpure', zh: '对 Everpure 的意义', icon: '◆' },
+  };
+  const UI = window.UI = {
+    callout(kind, en, zh, title) {
+      const t = title || CALLOUT_TITLES[kind] || CALLOUT_TITLES.takeaway;
+      return `<div class="callout ${kind}"><div class="ct"><span>${t.icon || '•'}</span>${T(t.en, t.zh)}</div>${TB(en, zh)}</div>`;
+    },
+    keypoints(items) { return `<ol class="keypoints">${items.map(([en, zh]) => `<li>${T(en, zh)}</li>`).join('')}</ol>`; },
+    /** Subsection wrapper with anchor id `${sectionId}-${subId}`. */
+    sub(sectionId, subId, title, html) {
+      return `<section class="sub" id="${sectionId}-${subId}" data-sub="${subId}"><h2>${TX(title)}</h2>${html}</section>`;
+    },
+    table(headers, rows, opts = {}) {
+      return `<div class="tablewrap"><table class="${opts.cls || ''}"><thead><tr>${headers.map(h => `<th>${TX(h)}</th>`).join('')}</tr></thead>` +
+        `<tbody>${rows.map(r => `<tr>${r.map(c => `<td>${TX(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    },
+    acc(title, html, open = false) {
+      return `<details class="acc"${open ? ' open' : ''}><summary>${TX(title)}</summary><div class="body">${html}</div></details>`;
+    },
+    timeline(items) {
+      return `<div class="tl">${items.map(i => `<div class="tl-item"><div class="d">${TX(i.date)}</div><div class="tt">${TX(i.title)}</div>` +
+        (i.text ? `<div class="tx">${TX(i.text)}</div>` : '') + `</div>`).join('')}</div>`;
+    },
+    figure(svg, caption) { return `<div class="figure">${svg}${caption ? `<div class="caption">${TX(caption)}</div>` : ''}</div>`; },
+    claim(kind) { // labels for private-company / vendor figures
+      const m = { company: { en: 'company-stated', zh: '公司自述' }, press: { en: 'reported by press', zh: '媒体报道' },
+        estimate: { en: 'estimate', zh: '估算' }, vendor: { en: 'vendor claim', zh: '厂商宣称' }, judgment: { en: 'atlas judgment', zh: '本图谱判断' },
+        illustrative: { en: 'illustrative', zh: '示意' } };
+      return `<span class="label-claim">${TX(m[kind] || kind)}</span>`;
+    },
+    src(text) { return `<div class="src">${TX(text)}</div>`; },
+
+    // ------------------------------------------------ mounted components
+    tabs(host, items) {
+      host.classList.add('tabs');
+      host.innerHTML = `<div class="tablist">${items.map((it, i) => `<button type="button" data-i="${i}" class="${i === 0 ? 'on' : ''}">${TX(it.label)}</button>`).join('')}</div>` +
+        items.map((it, i) => `<div class="tabpanel ${i === 0 ? 'on' : ''}" data-i="${i}">${it.html}</div>`).join('');
+      host.querySelector('.tablist').addEventListener('click', e => {
+        const b = e.target.closest('button'); if (!b) return;
+        host.querySelectorAll('.tablist button').forEach(x => x.classList.toggle('on', x === b));
+        host.querySelectorAll(':scope > .tabpanel').forEach(p => p.classList.toggle('on', p.dataset.i === b.dataset.i));
+        const it = items[+b.dataset.i]; if (it.onShow) it.onShow(host.querySelector(`:scope > .tabpanel[data-i="${b.dataset.i}"]`));
+      });
+      items.forEach((it, i) => { if (it.mount) it.mount(host.querySelector(`:scope > .tabpanel[data-i="${i}"]`)); });
+      return host;
+    },
+
+    /** Step-through architecture diagram. cfg: {title, svg, modes:[{key,label,fail?:bool, failIds?:[], steps:[{title,text,hl,fail,dim,token}]}], note} */
+    walkthrough(host, cfg) {
+      host.classList.add('wt');
+      host.innerHTML = `<div class="wt-head"><div class="wt-title">${TX(cfg.title)}</div><div class="wt-modes">` +
+        cfg.modes.map((m, i) => `<button type="button" data-m="${i}" class="${m.fail ? 'fail ' : ''}${i === 0 ? 'on' : ''}">${TX(m.label)}</button>`).join('') +
+        `</div></div><div class="wt-body"><div class="wt-stage">${cfg.svg}</div><div class="wt-panel">` +
+        `<div class="wt-step"></div><h4></h4><div class="wt-text"></div>` +
+        `<div class="wt-ctrl"><button type="button" class="prev">◀</button><button type="button" class="next primary">${T('Next', '下一步')} ▶</button>` +
+        `<button type="button" class="play" title="Play">⏵</button><div class="wt-dots"></div></div></div></div>` +
+        (cfg.note ? `<div style="padding:8px 14px;border-top:1px solid var(--line)" class="small">${TX(cfg.note)}</div>` : '');
+      const svg = host.querySelector('svg');
+      const ns = 'http://www.w3.org/2000/svg';
+      const token = document.createElementNS(ns, 'circle');
+      token.setAttribute('r', '8'); token.setAttribute('class', 'token'); token.style.opacity = '0';
+      svg.appendChild(token);
+      let mi = 0, si = 0, timer = null;
+      const stepLbl = host.querySelector('.wt-step'), h4 = host.querySelector('.wt-panel h4'), txt = host.querySelector('.wt-text');
+      const dots = host.querySelector('.wt-dots'), prev = host.querySelector('.prev'), next = host.querySelector('.next'), play = host.querySelector('.play');
+      function centerOf(id) {
+        const el = svg.getElementById ? svg.getElementById(id) : svg.querySelector('#' + id);
+        if (!el) return null;
+        if (el.dataset && el.dataset.cx) return [+el.dataset.cx, +el.dataset.cy];
+        try { const b = el.getBBox(); return [b.x + b.width / 2, b.y + b.height / 2]; } catch (e) { return null; }
+      }
+      function apply() {
+        const m = cfg.modes[mi], st = m.steps[si];
+        svg.querySelectorAll('.hl,.failed,.dim').forEach(el => el.classList.remove('hl', 'failed', 'dim'));
+        const add = (ids, c) => (ids || []).forEach(id => { const el = svg.querySelector('#' + CSS.escape(id)); if (el) el.classList.add(c); });
+        add(m.failIds, 'failed'); add(st.fail, 'failed'); add(st.hl, 'hl'); add(st.dim, 'dim');
+        const c = st.token ? centerOf(st.token) : null;
+        if (c) { token.style.opacity = '1'; token.setAttribute('transform', `translate(${c[0]} ${c[1]})`); token.style.transform = `translate(${c[0]}px, ${c[1]}px)`; token.removeAttribute('transform'); }
+        else token.style.opacity = '0';
+        stepLbl.innerHTML = T(`Step ${si + 1} of ${m.steps.length}`, `第 ${si + 1} 步 / 共 ${m.steps.length} 步`);
+        h4.innerHTML = TX(st.title); txt.innerHTML = st.text ? (typeof st.text === 'string' ? st.text : TB(st.text.en, st.text.zh)) : '';
+        dots.innerHTML = m.steps.map((_, i) => `<i data-i="${i}" class="${i === si ? 'on' : ''}"></i>`).join('');
+        prev.disabled = si === 0; next.disabled = si === m.steps.length - 1;
+      }
+      function stop() { if (timer) { clearInterval(timer); timer = null; play.textContent = '⏵'; } }
+      host.querySelector('.wt-modes').addEventListener('click', e => {
+        const b = e.target.closest('button'); if (!b) return; stop();
+        mi = +b.dataset.m; si = 0;
+        host.querySelectorAll('.wt-modes button').forEach(x => x.classList.toggle('on', x === b)); apply();
+      });
+      prev.addEventListener('click', () => { stop(); if (si > 0) { si--; apply(); } });
+      next.addEventListener('click', () => { stop(); if (si < cfg.modes[mi].steps.length - 1) { si++; apply(); } });
+      dots.addEventListener('click', e => { const d = e.target.closest('i'); if (!d) return; stop(); si = +d.dataset.i; apply(); });
+      play.addEventListener('click', () => {
+        if (timer) return stop();
+        if (si >= cfg.modes[mi].steps.length - 1) { si = 0; apply(); }
+        play.textContent = '⏸';
+        timer = setInterval(() => { if (si < cfg.modes[mi].steps.length - 1) { si++; apply(); } else stop(); }, 2800);
+      });
+      apply();
+      return host;
+    },
+
+    /** Interactive calculator. cfg: {title, inputs:[{id,label,min,max,step,value,unit,fmt,help,options}], presets:[{label,values}], compute(v)->{outputs:[{label,value,sub,tone}], explain, chart}} */
+    calculator(host, cfg) {
+      host.classList.add('calc');
+      const vals = {}; cfg.inputs.forEach(i => { vals[i.id] = i.value; });
+      const inputHTML = i => {
+        const ctrl = i.options
+          ? `<select data-id="${i.id}">${i.options.map(o => `<option value="${o.value}"${o.value == i.value ? ' selected' : ''}>${LX(o.label)}</option>`).join('')}</select>`
+          : `<input type="range" data-id="${i.id}" min="${i.min}" max="${i.max}" step="${i.step || 1}" value="${i.value}">`;
+        return `<div class="calc-in"><div class="lab"><span>${TX(i.label)}</span><span class="val" data-v="${i.id}"></span></div>${ctrl}` +
+          (i.help ? `<div class="help">${TX(i.help)}</div>` : '') + `</div>`;
+      };
+      host.innerHTML = `<div class="calc-head"><div class="t">${TX(cfg.title)}</div>` +
+        (cfg.presets ? `<div class="presets">${cfg.presets.map((p, k) => `<button type="button" data-p="${k}">${TX(p.label)}</button>`).join('')}</div>` : '') +
+        `</div><div class="calc-body"><div class="calc-inputs">${cfg.inputs.map(inputHTML).join('')}</div><div class="calc-out"></div></div>`;
+      const out = host.querySelector('.calc-out');
+      const showVal = i => {
+        const el = host.querySelector(`[data-v="${i.id}"]`); const v = vals[i.id];
+        if (i.options) { el.textContent = ''; return; }
+        const u = i.unit ? (typeof i.unit === 'string' ? i.unit : LX(i.unit)) : '';
+        el.textContent = (i.fmt ? i.fmt(v) : Fmt.sig(v, 4)) + (u ? ' ' + u : '');
+      };
+      function render() {
+        cfg.inputs.forEach(showVal);
+        let r; try { r = cfg.compute(Object.assign({}, vals)); } catch (e) { console.error(e); r = { outputs: [], explain: 'Error: ' + e.message }; }
+        out.innerHTML = `<div class="outs">${(r.outputs || []).map(o => `<div class="out ${o.tone || ''}"><div class="ol">${TX(o.label)}</div>` +
+          `<div class="ov">${o.value}</div>${o.sub ? `<div class="os">${TX(o.sub)}</div>` : ''}</div>`).join('')}</div>` +
+          (r.chart || '') + `<div class="calc-explain">${r.explain || ''}</div>`;
+      }
+      host.addEventListener('input', e => {
+        const id = e.target.dataset && e.target.dataset.id; if (!id) return;
+        const inp = cfg.inputs.find(i => i.id === id);
+        vals[id] = inp.options ? (isNaN(+e.target.value) ? e.target.value : +e.target.value) : +e.target.value; render();
+      });
+      host.addEventListener('change', e => { if (e.target.tagName === 'SELECT') e.target.dispatchEvent(new Event('input', { bubbles: true })); });
+      if (cfg.presets) host.querySelector('.presets').addEventListener('click', e => {
+        const b = e.target.closest('button'); if (!b) return;
+        Object.assign(vals, cfg.presets[+b.dataset.p].values);
+        cfg.inputs.forEach(i => { const c = host.querySelector(`[data-id="${i.id}"]`); if (c) c.value = vals[i.id]; });
+        render();
+      });
+      Atlas.on('lang', () => {
+        cfg.inputs.forEach(i => { if (i.options) { const s = host.querySelector(`select[data-id="${i.id}"]`); [...s.options].forEach((o, k) => { o.textContent = LX(i.options[k].label); }); } });
+        render();
+      });
+      render();
+      return host;
+    },
+
+    /** Ratings matrix / comparison explorer. cfg: {cols:[{key,label,color}], rows:[{key,label,group,cells:{col:{r,t,d}}}], groups:[{key,label}], legend:true, rowHeader:{en,zh}} */
+    matrix(host, cfg) {
+      const SYM = { 3: '●', 2: '◐', 1: '○', 0: '✕' };
+      let group = 'all', focus = null;
+      const head = cfg.rowHeader || { en: '', zh: '' };
+      function draw() {
+        const rows = cfg.rows.filter(r => group === 'all' || r.group === group);
+        host.innerHTML =
+          (cfg.groups ? `<div class="mx-controls"><span class="lbl">${T('Show', '显示')}:</span><button type="button" data-g="all" class="${group === 'all' ? 'on' : ''}">${T('All', '全部')}</button>` +
+            cfg.groups.map(g => `<button type="button" data-g="${g.key}" class="${group === g.key ? 'on' : ''}">${TX(g.label)}</button>`).join('') + `</div>` : '') +
+          `<div class="mx-controls"><span class="lbl">${T('Focus', '聚焦')}:</span>` +
+          cfg.cols.map(c => `<button type="button" data-f="${c.key}" class="${focus === c.key ? 'on' : ''}"><span class="swatch" style="background:${c.color || 'var(--accent)'}"></span>${TX(c.label)}</button>`).join('') + `</div>` +
+          `<div class="tablewrap mx"><table><thead><tr><th>${TX(head)}</th>${cfg.cols.map(c => `<th class="col${focus === c.key ? ' focus' : ''}" data-f="${c.key}"><span class="swatch" style="background:${c.color || 'var(--accent)'}"></span>${TX(c.label)}</th>`).join('')}</tr></thead><tbody>` +
+          rows.map(r => `<tr><td class="rowh">${TX(r.label)}${r.note ? `<div class="small">${TX(r.note)}</div>` : ''}</td>` + cfg.cols.map(c => {
+            const cell = (r.cells || {})[c.key] || {}; const rr = cell.r == null ? '' : ' r' + cell.r;
+            return `<td class="cell${rr}${focus === c.key ? ' focus' : ''}" data-r="${r.key}" data-c="${c.key}">` +
+              (cell.r != null ? `<span class="r">${SYM[cell.r]}</span> ` : '') + (cell.t ? `<span class="ct">${TX(cell.t)}</span>` : '') + `</td>`;
+          }).join('') + `</tr>`).join('') + `</tbody></table></div>` +
+          (cfg.legend !== false ? `<div class="small">${T('● strong · ◐ good · ○ partial/weak · ✕ poor or absent — click any cell for detail.', '● 强 · ◐ 较好 · ○ 部分/较弱 · ✕ 差或缺失——点击任一单元格查看详情。')}</div>` : '') +
+          `<div class="mx-detail">${T('Click a cell to see the reasoning.', '点击单元格查看理由。')}</div>`;
+      }
+      host.addEventListener('click', e => {
+        const g = e.target.closest('[data-g]'), f = e.target.closest('[data-f]'), cell = e.target.closest('td.cell');
+        if (g) { group = g.dataset.g; draw(); return; }
+        if (f) { focus = focus === f.dataset.f ? null : f.dataset.f; draw(); return; }
+        if (cell) {
+          const r = cfg.rows.find(x => x.key === cell.dataset.r), c = cfg.cols.find(x => x.key === cell.dataset.c); const v = (r.cells || {})[c.key] || {};
+          host.querySelector('.mx-detail').innerHTML = `<strong>${TX(c.label)} × ${TX(r.label)}</strong> — ${TX(v.d || v.t || { en: 'No detail.', zh: '无详情。' })}`;
+        }
+      });
+      draw();
+      return host;
+    },
+
+    /** Chips that swap a detail card. cfg: {items:[{key,label,card(html)}], prompt} */
+    scenarios(host, cfg) {
+      host.innerHTML = (cfg.prompt ? `<div class="small">${TX(cfg.prompt)}</div>` : '') +
+        `<div class="scn-chips">${cfg.items.map((it, i) => `<button type="button" data-i="${i}" class="${i === 0 ? 'on' : ''}">${TX(it.label)}</button>`).join('')}</div><div class="scn-card"></div>`;
+      const card = host.querySelector('.scn-card');
+      const show = i => { card.innerHTML = cfg.items[i].card; };
+      host.querySelector('.scn-chips').addEventListener('click', e => {
+        const b = e.target.closest('button'); if (!b) return;
+        host.querySelectorAll('.scn-chips button').forEach(x => x.classList.toggle('on', x === b)); show(+b.dataset.i);
+      });
+      show(0);
+      return host;
+    },
+  };
+
+  // ------------------------------------------------------------------ charts (return HTML strings)
+  const PAL = ['var(--c-everpure)', 'var(--c-vast)', 'var(--c-weka)', 'var(--c-ddn)', 'var(--c-netapp)', 'var(--c-dell)', 'var(--c-hpe)', 'var(--violet)'];
+  const Charts = window.Charts = {
+    legend(series) {
+      return `<div class="legend">${series.map((s, i) => `<span><i style="background:${s.color || PAL[i % PAL.length]}"></i>${TX(s.name)}</span>`).join('')}</div>`;
+    },
+    _niceMax(v) { if (v <= 0) return 1; const p = Math.pow(10, Math.floor(Math.log10(v))); const n = v / p; return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * p; },
+    /** Grouped bar chart. cfg: {categories:[label], series:[{name,values,color}], unit, fmt, height, horizontal, max, title} */
+    bar(cfg) {
+      const fmt = cfg.fmt || (v => Fmt.sig(v, 3));
+      const series = cfg.series, cats = cfg.categories, n = cats.length, k = series.length;
+      const maxV = cfg.max || Charts._niceMax(Math.max(...series.flatMap(s => s.values.filter(isFinite))) * 1.05);
+      if (cfg.horizontal) {
+        const W = 640, labW = cfg.labelWidth || 170, rowH = Math.max(22, 14 * k + 10), H = 20 + n * rowH + 24, plotW = W - labW - 60;
+        let s = '';
+        for (let t = 0; t <= 4; t++) { const x = labW + plotW * t / 4; s += `<line class="grid" x1="${x}" y1="12" x2="${x}" y2="${H - 22}"/>` + Svg.text(x, H - 10, fmt(maxV * t / 4), '', 'middle'); }
+        cats.forEach((c, i) => {
+          const y0 = 16 + i * rowH; s += Svg.text(labW - 8, y0 + rowH / 2 - 2, c, '', 'end');
+          series.forEach((se, j) => {
+            const v = se.values[i]; if (!isFinite(v)) return; const bw = plotW * v / maxV, bh = Math.min(16, (rowH - 8) / k);
+            const y = y0 + 2 + j * bh; s += `<rect x="${labW}" y="${y}" width="${Math.max(0, bw)}" height="${bh - 2}" rx="2" fill="${se.color || PAL[j % PAL.length]}"/>` +
+              `<text class="vlabel" x="${labW + bw + 4}" y="${y + bh / 2}" dominant-baseline="middle">${fmt(v)}</text>`;
+          });
+        });
+        return `<div class="chart">${cfg.title ? `<div class="small" style="font-weight:650">${TX(cfg.title)}</div>` : ''}${Svg.wrap(W, H, s)}${k > 1 ? Charts.legend(series) : ''}</div>`;
+      }
+      const W = 640, H = cfg.height || 260, padL = 52, padB = 46, padT = 16, plotW = W - padL - 12, plotH = H - padT - padB;
+      const gw = plotW / n, bw = Math.min(46, (gw - 14) / k);
+      let s = '';
+      for (let t = 0; t <= 4; t++) { const y = padT + plotH - plotH * t / 4; s += `<line class="grid" x1="${padL}" y1="${y}" x2="${W - 8}" y2="${y}"/>` + Svg.text(padL - 6, y, fmt(maxV * t / 4), '', 'end'); }
+      cats.forEach((c, i) => {
+        const gx = padL + i * gw + (gw - bw * k) / 2;
+        series.forEach((se, j) => {
+          const v = se.values[i]; if (!isFinite(v)) return; const h = plotH * v / maxV, x = gx + j * bw, y = padT + plotH - h;
+          s += `<rect x="${x}" y="${y}" width="${bw - 3}" height="${Math.max(0, h)}" rx="2" fill="${se.color || PAL[j % PAL.length]}"/>` +
+            `<text class="vlabel" x="${x + (bw - 3) / 2}" y="${y - 6}" text-anchor="middle">${fmt(v)}</text>`;
+        });
+        s += Svg.text(padL + i * gw + gw / 2, padT + plotH + 18, c, '', 'middle', 13);
+      });
+      s += `<line class="axis" x1="${padL}" y1="${padT + plotH}" x2="${W - 8}" y2="${padT + plotH}"/>`;
+      if (cfg.unit) s += Svg.text(8, 8, cfg.unit, '', 'start');
+      return `<div class="chart">${cfg.title ? `<div class="small" style="font-weight:650">${TX(cfg.title)}</div>` : ''}${Svg.wrap(W, H, s)}${k > 1 ? Charts.legend(series) : ''}</div>`;
+    },
+    /** Radar chart. cfg: {axes:[label], series:[{name,values,color}], max} */
+    radar(cfg) {
+      const W = 520, H = 400, cx = W / 2, cy = 200, R = 140, n = cfg.axes.length, max = cfg.max || 5;
+      const pt = (i, v) => { const a = -Math.PI / 2 + 2 * Math.PI * i / n; return [cx + R * v / max * Math.cos(a), cy + R * v / max * Math.sin(a)]; };
+      let s = '';
+      for (let l = 1; l <= max; l++) s += `<polygon class="grid" fill="none" points="${cfg.axes.map((_, i) => pt(i, l).join(',')).join(' ')}"/>`;
+      cfg.axes.forEach((a, i) => {
+        const [x, y] = pt(i, max); s += `<line class="axis" x1="${cx}" y1="${cy}" x2="${x}" y2="${y}"/>`;
+        const [lx, ly] = pt(i, max + 0.75); const anchor = Math.abs(lx - cx) < 10 ? 'middle' : lx > cx ? 'start' : 'end';
+        s += Svg.text(lx, ly, a, '', anchor, 13);
+      });
+      cfg.series.forEach((se, j) => {
+        const col = se.color || PAL[j % PAL.length];
+        s += `<polygon points="${se.values.map((v, i) => pt(i, v).join(',')).join(' ')}" fill="${col}" fill-opacity="0.13" stroke="${col}" stroke-width="2.2"/>`;
+        se.values.forEach((v, i) => { const [x, y] = pt(i, v); s += `<circle cx="${x}" cy="${y}" r="3.2" fill="${col}"/>`; });
+      });
+      return `<div class="chart">${Svg.wrap(W, H, s)}${Charts.legend(cfg.series)}</div>`;
+    },
+    /** Line chart. cfg: {x:[label], series:[{name,values,color,dashed}], fmt, unit, height, min, max} */
+    line(cfg) {
+      const fmt = cfg.fmt || (v => Fmt.sig(v, 3));
+      const W = 640, H = cfg.height || 260, padL = 52, padB = 40, padT = 16, plotW = W - padL - 20, plotH = H - padT - padB;
+      const all = cfg.series.flatMap(s => s.values.filter(isFinite)); const lo = cfg.min != null ? cfg.min : 0; const hi = cfg.max || Charts._niceMax(Math.max(...all) * 1.05);
+      const X = i => padL + plotW * (cfg.x.length === 1 ? 0.5 : i / (cfg.x.length - 1)), Y = v => padT + plotH - plotH * (v - lo) / (hi - lo);
+      let s = '';
+      for (let t = 0; t <= 4; t++) { const v = lo + (hi - lo) * t / 4, y = Y(v); s += `<line class="grid" x1="${padL}" y1="${y}" x2="${W - 10}" y2="${y}"/>` + Svg.text(padL - 6, y, fmt(v), '', 'end'); }
+      const every = Math.ceil(cfg.x.length / 10);
+      cfg.x.forEach((x, i) => { if (i % every === 0 || i === cfg.x.length - 1) s += Svg.text(X(i), padT + plotH + 16, x, '', 'middle'); });
+      cfg.series.forEach((se, j) => {
+        const col = se.color || PAL[j % PAL.length]; const pts = se.values.map((v, i) => isFinite(v) ? [X(i), Y(v)] : null).filter(Boolean);
+        s += `<polyline fill="none" stroke="${col}" stroke-width="2.4"${se.dashed ? ' stroke-dasharray="6 5"' : ''} points="${pts.map(p => p.join(',')).join(' ')}"/>`;
+        pts.forEach(p => { s += `<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="${col}"/>`; });
+      });
+      if (cfg.unit) s += Svg.text(8, 8, cfg.unit, '', 'start');
+      return `<div class="chart">${cfg.title ? `<div class="small" style="font-weight:650">${TX(cfg.title)}</div>` : ''}${Svg.wrap(W, H, s)}${cfg.series.length > 1 ? Charts.legend(cfg.series) : ''}</div>`;
+    },
+  };
+
+  // ------------------------------------------------------------------ app shell: nav, routing, progress, tooltips
+  const $ = (s, r = document) => r.querySelector(s);
+  const done = new Set(store.get('done', []));
+  const rendered = {};
+
+  function chapterLinks(nums) {
+    if (!nums || !nums.length) return '';
+    const link = (n, zh) => {
+      const c = Atlas.chapters[String(n)]; if (!c) return '';
+      const path = zh ? 'Chinese%20translation/' + c.path : c.path;
+      return `<a href="${Atlas.repo}${path}" target="_blank" rel="noopener">${zh ? '第 ' + n + ' 章' : 'Ch ' + n}</a>`;
+    };
+    return `<div class="card small"><strong>${T('Go deeper in the atlas', '在图谱中深入阅读')}:</strong> ` +
+      `<span class="en">${nums.map(n => link(n, false)).join(' · ')}</span><span class="zh">${nums.map(n => link(n, true)).join(' · ')}</span></div>`;
+  }
+
+  function buildNav() {
+    const nav = $('#nav'); let html = ''; let lastGroup = null;
+    Atlas.sections.forEach((s, idx) => {
+      if (s.group && s.group !== lastGroup) { html += `<div class="nav-group">${TX(Atlas.groups[s.group] || s.group)}</div>`; lastGroup = s.group; }
+      html += `<a href="#${s.id}" data-s="${s.id}" class="${done.has(s.id) ? 'done' : ''}"><span class="num">${s.num || idx}</span><span>${TX(s.navTitle || s.title)}</span><span class="tick">✓</span></a>`;
+      if (s.subs && s.subs.length) html += `<div class="subs" data-for="${s.id}" hidden>${s.subs.map(u => `<a href="#${s.id}/${u.id}" data-sub="${u.id}">${TX(u.title)}</a>`).join('')}</div>`;
+    });
+    nav.innerHTML = html;
+    updateProgress();
+  }
+  function updateProgress() {
+    const total = Atlas.sections.length, n = Atlas.sections.filter(s => done.has(s.id)).length;
+    const bar = $('#progress > i'); if (bar) bar.style.width = (100 * n / total) + '%';
+    const lbl = $('#progress-label'); if (lbl) lbl.innerHTML = T(`${n} of ${total} sections done`, `已完成 ${n} / ${total} 节`);
+  }
+  function renderSection(s) {
+    if (rendered[s.id]) return rendered[s.id];
+    const page = document.createElement('div'); page.className = 'page'; page.dataset.s = s.id;
+    const idx = Atlas.sections.indexOf(s), prev = Atlas.sections[idx - 1], next = Atlas.sections[idx + 1];
+    page.innerHTML = `<div class="page-head"><div class="kicker">${TX(s.kicker || '')}${s.minutes ? ` · ${T('about ' + s.minutes + ' min', '约 ' + s.minutes + ' 分钟')}` : ''}</div>` +
+      `<h1>${TX(s.title)}</h1>${s.lede ? `<div class="lede">${TX(s.lede)}</div>` : ''}</div><div class="content"></div>${chapterLinks(s.chapters)}` +
+      `<div class="pager">${prev ? `<button type="button" data-go="${prev.id}"><span class="dir">← ${T('Previous', '上一节')}</span>${TX(prev.navTitle || prev.title)}</button>` : '<span></span>'}` +
+      `<button type="button" class="done-btn${done.has(s.id) ? ' on' : ''}" data-done="${s.id}">${done.has(s.id) ? T('✓ Done', '✓ 已完成') : T('Mark as done', '标记为已完成')}</button>` +
+      `${next ? `<button type="button" data-go="${next.id}" style="text-align:right"><span class="dir">${T('Next', '下一节')} →</span>${TX(next.navTitle || next.title)}</button>` : '<span></span>'}</div>`;
+    $('#pages').appendChild(page);
+    rendered[s.id] = page;
+    page.hidden = false; // must be visible while components measure themselves
+    try { s.render(page.querySelector('.content')); } catch (e) { console.error('Section ' + s.id + ' failed:', e); page.querySelector('.content').innerHTML = `<div class="callout caution">Error rendering section: ${e.message}</div>`; }
+    return page;
+  }
+  function route() {
+    const h = decodeURIComponent(location.hash.replace(/^#/, ''));
+    const [sid, sub] = h.split('/');
+    const s = Atlas.sections.find(x => x.id === sid) || Atlas.sections[0];
+    Object.values(rendered).forEach(p => { p.hidden = true; });
+    const page = renderSection(s); page.hidden = false;
+    document.querySelectorAll('#nav > a').forEach(a => a.classList.toggle('on', a.dataset.s === s.id));
+    document.querySelectorAll('#nav .subs').forEach(d => { d.hidden = d.dataset.for !== s.id; });
+    document.body.classList.remove('nav-open');
+    document.title = `${LX(s.navTitle || s.title)} · ${L('Everpure Storage Learning Guide', 'Everpure 存储学习指南')}`;
+    if (sub) { const el = document.getElementById(`${s.id}-${sub}`); if (el) { el.scrollIntoView({ behavior: 'instant', block: 'start' }); return; } }
+    window.scrollTo(0, 0);
+    spy(s, page);
+  }
+  let observer = null;
+  function spy(s, page) {
+    if (observer) observer.disconnect();
+    if (!('IntersectionObserver' in window)) return;
+    observer = new IntersectionObserver(entries => {
+      entries.forEach(en => { if (en.isIntersecting) {
+        const id = en.target.dataset.sub; document.querySelectorAll(`#nav .subs[data-for="${s.id}"] a`).forEach(a => a.classList.toggle('on', a.dataset.sub === id));
+      } });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    page.querySelectorAll('section.sub').forEach(el => observer.observe(el));
+  }
+  function setLang(lang, silent) {
+    Atlas.lang = lang; document.documentElement.dataset.lang = lang; document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    document.querySelectorAll('#lang button').forEach(b => b.classList.toggle('on', b.dataset.lang === lang));
+    store.set('lang', lang);
+    if (!silent) Atlas.emit('lang', lang);
+    const s = Atlas.sections.find(x => rendered[x.id] && !rendered[x.id].hidden);
+    if (s) document.title = `${LX(s.navTitle || s.title)} · ${L('Everpure Storage Learning Guide', 'Everpure 存储学习指南')}`;
+  }
+  function setTheme(t) {
+    if (t === 'auto') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = t;
+    store.set('theme', t);
+    const b = $('#theme'); if (b) b.textContent = t === 'dark' ? '☾' : t === 'light' ? '☀' : '◐';
+  }
+  function tooltips() {
+    const tip = $('#tip');
+    const show = el => {
+      const t = Atlas.terms[el.dataset.term]; if (!t) return;
+      tip.innerHTML = `<b>${TX(t.name || { en: el.textContent, zh: el.textContent })}</b>${TX(t.def || t)}`;
+      const r = el.getBoundingClientRect(); tip.classList.add('on');
+      const tw = tip.offsetWidth, th = tip.offsetHeight;
+      let x = Math.min(window.innerWidth - tw - 8, Math.max(8, r.left + r.width / 2 - tw / 2)); let y = r.top - th - 8; if (y < 60) y = r.bottom + 8;
+      tip.style.left = x + 'px'; tip.style.top = y + 'px';
+    };
+    const hide = () => tip.classList.remove('on');
+    document.addEventListener('mouseover', e => { const el = e.target.closest('.term'); if (el) show(el); });
+    document.addEventListener('mouseout', e => { if (e.target.closest('.term')) hide(); });
+    document.addEventListener('focusin', e => { const el = e.target.closest('.term'); if (el) show(el); });
+    document.addEventListener('focusout', hide);
+    document.addEventListener('click', e => { const el = e.target.closest('.term'); if (el) { show(el); } else hide(); });
+    window.addEventListener('scroll', hide, { passive: true });
+  }
+
+  Atlas.groups = {
+    start: { en: 'Start', zh: '开始' }, learn: { en: 'Foundations', zh: '基础' }, everpure: { en: 'Everpure', zh: 'Everpure' },
+    ai: { en: 'AI storage', zh: 'AI 存储' }, compete: { en: 'Competition', zh: '竞争' }, wrap: { en: 'Wrap-up', zh: '总结' },
+  };
+
+  Atlas.start = function () {
+    Atlas.sections.sort((a, b) => (a.order || 0) - (b.order || 0));
+    setTheme(store.get('theme', 'auto'));
+    const saved = store.get('lang', null);
+    const guess = saved || ((navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en');
+    setLang(guess, true);
+    buildNav(); tooltips();
+    $('#lang').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setLang(b.dataset.lang); });
+    $('#theme').addEventListener('click', () => { const cur = store.get('theme', 'auto'); setTheme(cur === 'auto' ? 'light' : cur === 'light' ? 'dark' : 'auto'); });
+    $('#menu').addEventListener('click', () => document.body.classList.toggle('nav-open'));
+    document.addEventListener('click', e => {
+      const go = e.target.closest('[data-go]'); if (go) { location.hash = '#' + go.dataset.go; return; }
+      const d = e.target.closest('[data-done]');
+      if (d) { const id = d.dataset.done; if (done.has(id)) done.delete(id); else done.add(id); store.set('done', [...done]);
+        d.classList.toggle('on', done.has(id)); d.innerHTML = done.has(id) ? T('✓ Done', '✓ 已完成') : T('Mark as done', '标记为已完成');
+        document.querySelectorAll(`#nav > a[data-s="${id}"]`).forEach(a => a.classList.toggle('done', done.has(id))); updateProgress(); }
+    });
+    window.addEventListener('hashchange', route);
+    route();
+  };
+})();
+</script>
+<script>/* ---- 20-architectures-1.js ---- */
+/* Section: Architectures I — the storage stack, dual-controller arrays, shared-nothing clusters, DASE.
+   Sources: atlas Ch 13, 14, 15, 16. The `dual` subsection is the quality-bar exemplar for all sections. */
+(function () {
+  const SID = 'arch1';
+
+  Atlas.addTerms({
+    nvram: { name: { en: 'NVRAM', zh: 'NVRAM（非易失性内存）' }, def: { en: 'Small, fast memory that survives power loss (DRAM/SRAM backed by capacitors or batteries). Arrays log incoming writes here so they can acknowledge in microseconds instead of waiting for flash.', zh: '一小块断电后仍能保存数据的高速内存（由电容或电池保护的 DRAM/SRAM）。阵列先把写入记在这里，从而能以微秒级确认写入，而不必等闪存写完。' } },
+    alua: { name: { en: 'ALUA', zh: 'ALUA（非对称逻辑单元访问）' }, def: { en: 'A SCSI standard by which an array tells each host which paths to a volume are “optimized” (go straight to the owning controller) and which are “non-optimized” (one extra hop).', zh: 'SCSI 标准：阵列告诉主机，到某个卷的哪些路径是“优化”路径（直达所属控制器），哪些是“非优化”路径（要多绕一跳）。' } },
+    ndu: { name: { en: 'Non-disruptive upgrade (NDU)', zh: '不停机升级（NDU）' }, def: { en: 'Replacing controller hardware or software while applications keep running — done as two planned failovers, one controller at a time.', zh: '在应用持续运行的情况下更换控制器硬件或软件——做法是两次计划内故障切换，每次只换一个控制器。' } },
+  });
+
+  // ---------------------------------------------------------------- dual-controller diagram
+  const dualSvg = Svg.wrap(640, 380,
+    Svg.box('n-host', 230, 14, 180, 44, { en: 'Host (database server)', zh: '主机（数据库服务器）' }, { kind: 'client' }) +
+    Svg.edge('e-ha', [[285, 58], [150, 120]], { label: { en: 'path A', zh: '路径 A' } }) +
+    Svg.edge('e-hb', [[355, 58], [490, 120]], { label: { en: 'path B', zh: '路径 B' } }) +
+    Svg.box('n-ca', 40, 120, 220, 70, { en: 'Controller A', zh: '控制器 A' }, { kind: 'compute', sub: { en: 'CPU + DRAM cache · owns volume', zh: 'CPU + DRAM 缓存 · 拥有该卷' } }) +
+    Svg.box('n-cb', 380, 120, 220, 70, { en: 'Controller B', zh: '控制器 B' }, { kind: 'compute', sub: { en: 'CPU + DRAM cache · standby/partner', zh: 'CPU + DRAM 缓存 · 伙伴控制器' } }) +
+    Svg.edge('e-ic', [[260, 155], [380, 155]], { arrow: 'both', label: { en: 'HA interconnect', zh: '高可用互连' } }) +
+    Svg.box('n-nv', 210, 222, 220, 48, { en: 'NVRAM write log', zh: 'NVRAM 写日志' }, { kind: 'memory', sub: { en: 'survives power loss', zh: '断电不丢失' } }) +
+    Svg.edge('e-anv', [[150, 190], [150, 246], [210, 246]]) +
+    Svg.edge('e-bnv', [[490, 190], [490, 246], [430, 246]]) +
+    Svg.group(30, 292, 580, 76, { en: 'Shared shelf of dual-ported flash drives (RAID-protected)', zh: '共享的双端口闪存盘柜（RAID 保护）' }) +
+    Svg.box('n-d1', 60, 318, 100, 38, 'SSD 1', { kind: 'media' }) +
+    Svg.box('n-d2', 190, 318, 100, 38, 'SSD 2', { kind: 'media' }) +
+    Svg.box('n-d3', 320, 318, 100, 38, 'SSD 3', { kind: 'media' }) +
+    Svg.box('n-d4', 450, 318, 100, 38, { en: 'SSD n (parity)', zh: 'SSD n（校验）' }, { kind: 'media' }) +
+    Svg.edge('e-aflash', [[110, 190], [110, 318]]) +
+    Svg.edge('e-bflash', [[530, 190], [530, 318]])
+  );
+
+  const dualModes = [
+    { key: 'write', label: { en: 'Write', zh: '写入' }, steps: [
+      { title: { en: 'Host sends a write', zh: '主机发出写请求' }, token: 'n-host', hl: ['n-host'],
+        text: { en: 'A database commits a transaction: “write these 8 KB to volume 7.” The request goes down the optimized path to the controller that owns volume 7.', zh: '数据库提交一笔事务：“把这 8 KB 写到 7 号卷。”请求沿“优化路径”发往拥有 7 号卷的控制器。' } },
+      { title: { en: 'Controller A receives it', zh: '控制器 A 接收' }, token: 'n-ca', hl: ['e-ha', 'n-ca'],
+        text: { en: 'Controller A checks the request and keeps a copy in its DRAM cache. DRAM is fast but volatile — a power cut would lose it, so it cannot acknowledge yet.', zh: '控制器 A 检查请求，并在 DRAM 缓存中保留一份。DRAM 很快但易失——一旦断电数据就没了，所以此时还不能确认。' } },
+      { title: { en: 'Log it in NVRAM (two persistent copies)', zh: '写入 NVRAM（两份持久副本）' }, token: 'n-nv', hl: ['e-anv', 'n-nv'],
+        text: { en: 'The write is appended to the NVRAM log. On FlashArray that NVRAM sits in the chassis and both controllers can reach it; on NetApp ONTAP each controller has its own NVRAM and mirrors to the partner. Either way the rule is the same: the data now exists in two places that survive a failure.', zh: '这笔写入被追加到 NVRAM 日志。在 FlashArray 上，NVRAM 位于机箱内，两个控制器都能访问；在 NetApp ONTAP 上，每个控制器有自己的 NVRAM，并镜像给伙伴。无论哪种方式，规则相同：数据此刻已存在于两个能扛住故障的地方。' } },
+      { title: { en: 'Acknowledge — in about 100 µs', zh: '确认——约 100 微秒' }, token: 'n-host', hl: ['e-ha', 'n-host', 'n-nv'],
+        text: { en: '<p>The host gets “done” long before anything touches flash. Illustrative budget: wire ≈ 20 µs + NVRAM append ≈ 10 µs + mirror hop ≈ 15 µs + software ≈ 50 µs ≈ <strong>100 µs</strong>.</p><p>A single TLC page program takes hundreds of µs, so waiting for NAND would multiply write latency.</p>', zh: '<p>主机在任何数据落到闪存之前就收到“完成”。示意预算：链路 ≈ 20 µs + NVRAM 追加 ≈ 10 µs + 镜像一跳 ≈ 15 µs + 软件 ≈ 50 µs ≈ <strong>100 µs</strong>。</p><p>一次 TLC 页编程就要数百微秒，若等 NAND 写完，写延迟会成倍增加。</p>' } },
+      { title: { en: 'Later: flush to flash in big batches', zh: '稍后：大批量刷入闪存' }, token: 'n-d2', hl: ['e-aflash', 'n-d1', 'n-d2', 'n-d3', 'n-d4'],
+        text: { en: 'In the background the controller deduplicates and compresses, then writes full RAID stripes across the drives. Batching is what keeps flash wear and latency low.', zh: '控制器在后台做重复数据删除和压缩，然后把完整的 RAID 条带写到各块盘上。批量写入正是降低闪存磨损和延迟的关键。' } },
+    ] },
+    { key: 'read', label: { en: 'Read', zh: '读取' }, steps: [
+      { title: { en: 'Host asks for data', zh: '主机请求数据' }, token: 'n-host', hl: ['n-host', 'e-ha'],
+        text: { en: 'The read goes to the owning controller over the optimized path (ALUA tells the host which path that is).', zh: '读请求沿优化路径发往所属控制器（由 ALUA 告诉主机哪条是优化路径）。' } },
+      { title: { en: 'Cache hit? Done.', zh: '缓存命中？直接返回。' }, token: 'n-ca', hl: ['n-ca'],
+        text: { en: 'Recently written or hot data may still be in DRAM (or the NVRAM log) and returns in microseconds.', zh: '刚写入或热点数据可能仍在 DRAM（或 NVRAM 日志）中，微秒级即可返回。' } },
+      { title: { en: 'Otherwise read from flash', zh: '否则从闪存读取' }, token: 'n-d3', hl: ['e-aflash', 'n-d3'],
+        text: { en: 'The controller looks up where the block lives (metadata), reads it from the SSDs, decompresses, and returns it. Typical all-flash read latency is a few hundred microseconds.', zh: '控制器查元数据找到数据块位置，从 SSD 读出、解压后返回。全闪存阵列的典型读延迟为几百微秒。' } },
+      { title: { en: 'Wrong door costs one hop', zh: '走错门要多一跳' }, token: 'n-cb', hl: ['e-hb', 'n-cb', 'e-ic'],
+        text: { en: 'If the host uses the non-optimized path, Controller B forwards the request over the HA interconnect. It still works; it just adds latency. That is what “asymmetric active/active” means.', zh: '如果主机走了非优化路径，控制器 B 会通过高可用互连把请求转给 A。仍然可用，只是多了延迟。这就是“非对称双活”的含义。' } },
+    ] },
+    { key: 'fail', label: { en: 'Controller A fails', zh: '控制器 A 故障' }, fail: true, failIds: ['n-ca', 'e-ha', 'e-anv', 'e-aflash'], steps: [
+      { title: { en: 'Controller A dies', zh: '控制器 A 宕机' }, hl: [],
+        text: { en: 'A power supply, CPU or software crash takes Controller A down. Its DRAM cache is lost — but every acknowledged write is safe in NVRAM.', zh: '电源、CPU 或软件崩溃导致控制器 A 宕机。它的 DRAM 缓存丢失了——但所有已确认的写入都安全地保存在 NVRAM 中。' } },
+      { title: { en: 'B takes over and replays the log', zh: 'B 接管并重放日志' }, token: 'n-nv', hl: ['n-cb', 'e-bnv', 'n-nv'],
+        text: { en: 'Controller B takes ownership of A’s volumes and replays the NVRAM log so nothing acknowledged is lost. Vendors describe the pause as short (ONTAP: “generally measured in seconds”).', zh: '控制器 B 接管 A 的卷，并重放 NVRAM 日志，确保已确认的写入一个不丢。厂商称暂停很短（ONTAP 的说法是“通常以秒计”）。' } },
+      { title: { en: 'Hosts switch paths', zh: '主机切换路径' }, token: 'n-host', hl: ['e-hb', 'n-host', 'n-cb'],
+        text: { en: 'ALUA marks B’s paths optimized; host multipathing software switches over. Applications see a brief I/O pause, not an outage.', zh: 'ALUA 把 B 的路径标为优化路径，主机多路径软件随之切换。应用只会看到短暂的 I/O 暂停，而不是宕机。' } },
+      { title: { en: 'The catch: half the horsepower', zh: '代价：只剩一半算力' }, hl: ['n-cb'],
+        text: { en: '<p>If both controllers were running hot (“true active/active”), one survivor now carries 100% of the load and performance drops. The real question to ask any vendor: <strong>how much performance remains with one controller gone?</strong></p>', zh: '<p>如果两个控制器原本都满负荷运行（“真双活”），现在仅存的一个要扛 100% 负载，性能会下降。该问任何厂商的真正问题是：<strong>少了一个控制器后还剩多少性能？</strong></p>' } },
+    ] },
+    { key: 'ndu', label: { en: 'Upgrade without downtime', zh: '不停机升级' }, steps: [
+      { title: { en: 'Fail over on purpose', zh: '主动故障切换' }, hl: ['n-cb', 'e-hb'], dim: ['n-ca'],
+        text: { en: 'A non-disruptive upgrade is just two planned failovers. Move all work to B, then pull Controller A out.', zh: '不停机升级其实就是两次计划内的故障切换。先把所有工作移到 B，再拔出控制器 A。' } },
+      { title: { en: 'Swap in a newer controller', zh: '换上新一代控制器' }, token: 'n-ca', hl: ['n-ca'],
+        text: { en: 'Insert a next-generation controller in slot A. Because FlashArray keeps no unique state inside the controller (data, metadata and the write log live in the shared chassis and drives), the new one just joins.', zh: '在 A 槽位插入新一代控制器。由于 FlashArray 的控制器内不保存独有状态（数据、元数据和写日志都在共享的机箱和盘里），新控制器直接加入即可。' } },
+      { title: { en: 'Repeat for B — same data, new hardware', zh: '对 B 重复一次——数据不动，硬件换新' }, hl: ['n-ca', 'n-cb', 'e-ha'],
+        text: { en: '<p>Fail back to A, replace B. Applications never stopped and no data was migrated.</p><p>Everpure turned this mechanism into a business model: <strong>Evergreen</strong> subscriptions include controller refreshes — see the Everpure section.</p>', zh: '<p>切回 A，再更换 B。应用全程不停，数据也无需迁移。</p><p>Everpure 把这一机制变成了商业模式：<strong>Evergreen</strong> 订阅包含控制器换代——详见 Everpure 一节。</p>' } },
+    ] },
+  ];
+
+  function dualHTML() {
+    return TB(
+      `<p>The oldest and still most common enterprise design: <strong>two controllers (servers) in front of one shared shelf of drives</strong>. If one controller dies, the other takes over. It powers databases, virtual machines and most “tier-1” business applications. Everpure's FlashArray, Dell PowerStore/PowerMax, NetApp AFF, IBM FlashSystem and HPE Alletra all work this way.</p>`,
+      `<p>最古老、至今最常见的企业级设计：<strong>两个控制器（服务器）共用一个盘柜</strong>。一个控制器宕机，另一个接管。它支撑着数据库、虚拟机和大多数“一级”业务应用。Everpure 的 FlashArray、Dell PowerStore/PowerMax、NetApp AFF、IBM FlashSystem 和 HPE Alletra 都采用这种方式。</p>`) +
+      `<div id="${SID}-wt-dual"></div>` +
+      UI.callout('bridge',
+        `<p>${G('nvram', 'NVRAM')} is array-scale power-loss protection — the same idea as the capacitor-backed DRAM inside an enterprise SSD. ${G('alua', 'ALUA')} is NUMA advertised to the host: a non-optimized path is like a remote-socket memory access.</p>`,
+        `<p>${G('nvram', 'NVRAM')} 是阵列级的掉电保护——与企业级 SSD 内部由电容保护的 DRAM 原理相同。${G('alua', 'ALUA')} 相当于把 NUMA 拓扑告诉主机：非优化路径就像跨插槽访问内存。</p>`) +
+      `<div class="prosCons"><div class="pros"><h4>${T('Strengths', '优势')}</h4>` +
+      TB('<ul><li>Lowest, most predictable latency for small random I/O (databases)</li><li>Simple to buy, run and support; huge installed base</li><li>Rich data services: snapshots, replication, ransomware recovery</li></ul>',
+        '<ul><li>小块随机 I/O（数据库）延迟最低、最可预测</li><li>购买、运维和支持都简单；装机量巨大</li><li>数据服务丰富：快照、复制、勒索软件恢复</li></ul>') +
+      `</div><div class="cons"><h4>${T('Limits', '局限')}</h4>` +
+      TB('<ul><li>The wall is one pair’s CPU and memory — performance stops scaling</li><li>Beyond that, vendors <em>federate</em> pairs, which is not one bigger system</li><li>Not built for thousands of GPU clients reading in parallel</li></ul>',
+        '<ul><li>瓶颈在于一对控制器的 CPU 和内存——性能无法继续扩展</li><li>再往上，厂商只能把多对控制器<em>联邦</em>起来，这并不等于一个更大的系统</li><li>不是为成千上万个 GPU 客户端并行读取而设计的</li></ul>') +
+      `</div></div>` +
+      UI.callout('why',
+        `<p>FlashArray is the core of Everpure's revenue. Its “stateless controller” design is what makes ${G('ndu', 'non-disruptive upgrades')} routine — and that mechanism is the technical foundation of the Evergreen subscription model, a key differentiator versus Dell and NetApp.</p>`,
+        `<p>FlashArray 是 Everpure 收入的核心。它的“无状态控制器”设计让${G('ndu', '不停机升级')}成为常规操作——这一机制正是 Evergreen 订阅模式的技术基础，也是相对 Dell 和 NetApp 的关键差异点。</p>`);
+  }
+
+  Atlas.addSection({
+    id: SID, order: 20, group: 'learn', num: '2',
+    kicker: { en: 'Part 2 · Architectures I', zh: '第 2 部分 · 架构（上）' },
+    title: { en: 'How storage systems are built — arrays, clusters and disaggregation', zh: '存储系统如何构建——阵列、集群与解耦架构' },
+    navTitle: { en: 'Architectures I', zh: '架构（上）' },
+    lede: { en: 'Four ideas explain most of the market: the storage stack, the dual-controller array, the shared-nothing cluster and disaggregated shared-everything (DASE).', zh: '四个概念能解释市场的大部分：存储栈、双控制器阵列、无共享集群，以及解耦式全共享架构（DASE）。' },
+    minutes: 20, chapters: [13, 14, 15, 16],
+    subs: [
+      { id: 'stack', title: { en: 'The stack', zh: '存储栈' } },
+      { id: 'dual', title: { en: 'Dual-controller arrays', zh: '双控制器阵列' } },
+      { id: 'sn', title: { en: 'Shared-nothing clusters', zh: '无共享集群' } },
+      { id: 'dase', title: { en: 'Disaggregated shared-everything', zh: '解耦式全共享' } },
+    ],
+    render(root) {
+      root.innerHTML =
+        UI.sub(SID, 'stack', { en: 'The storage stack, layer by layer', zh: '逐层理解存储栈' }, '<p>TODO</p>') +
+        UI.sub(SID, 'dual', { en: 'Dual-controller (scale-up) arrays', zh: '双控制器（纵向扩展）阵列' }, dualHTML()) +
+        UI.sub(SID, 'sn', { en: 'Scale-out shared-nothing clusters', zh: '横向扩展的无共享集群' }, '<p>TODO</p>') +
+        UI.sub(SID, 'dase', { en: 'Disaggregated shared-everything (DASE)', zh: '解耦式全共享（DASE）' }, '<p>TODO</p>');
+      UI.walkthrough(root.querySelector(`#${SID}-wt-dual`), {
+        title: { en: 'Walk through a dual-controller array', zh: '逐步看懂双控制器阵列' },
+        svg: dualSvg, modes: dualModes,
+        note: { en: 'Latency figures are an illustrative budget from the atlas (Ch 14), not a vendor benchmark.', zh: '延迟数字为图谱（第 14 章）中的示意预算，并非厂商基准测试结果。' },
+      });
+    },
+  });
+})();
+</script>
+<script>Atlas.start();</script>
+</body>
+</html>
