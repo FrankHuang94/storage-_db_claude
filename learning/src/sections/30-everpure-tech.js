@@ -24,7 +24,7 @@
   // =====================================================================================
   const timeline = UI.timeline([
     { date: { en: 'Oct 2009', zh: '2009 年 10 月' }, title: { en: 'Founded as OS76, Inc.', zh: '以 OS76, Inc. 之名成立' },
-      text: { en: 'Renamed Pure Storage in January 2010; founders John Colgrove and John Hayes, incubated by Sutter Hill Ventures. The bet: consumer-grade flash plus aggressive data reduction could match disk’s cost per usable terabyte.', zh: '2010 年 1 月更名为 Pure Storage；创始人 John Colgrove 和 John Hayes 由 Sutter Hill Ventures 孵化。押注：消费级闪存加上激进的数据缩减，可以在每可用 TB 成本上追平磁盘。' } },
+      text: { en: 'Renamed Pure Storage in January 2010; founders John Colgrove and John Hayes, incubated by Sutter Hill Ventures.', zh: '2010 年 1 月更名为 Pure Storage；创始人 John Colgrove 和 John Hayes 由 Sutter Hill Ventures 孵化。' } },
     { date: { en: 'May 2012', zh: '2012 年 5 月' }, title: { en: 'First FlashArray (300 series) generally available', zh: '首款 FlashArray（300 系列）正式发布（GA）' },
       text: { en: 'Running the Purity operating environment, sold with “All Software Included” licensing.', zh: '运行 Purity 操作环境，采用“所有软件均包含在内”（All Software Included）的授权方式。' } },
     { date: { en: 'Jun 2015', zh: '2015 年 6 月' }, title: { en: 'Evergreen Storage launches', zh: 'Evergreen Storage 推出' },
@@ -59,7 +59,7 @@
     ];
     const row2 = [
       ['e', { en: 'Hyperscaler licence', zh: '超大规模厂商授权' }, { en: '2024–26 · paid off', zh: '2024–26 · 已见效' }, 'media'],
-      ['f', { en: 'Data Cloud (EDC)', zh: 'Data Cloud（EDC）' }, { en: '2025 · not yet proven', zh: '2025 · 尚未验证' }, 'net'],
+      ['f', { en: 'Enterprise Data Cloud', zh: 'Enterprise Data Cloud' }, { en: '2025 · not yet proven', zh: '2025 · 尚未验证' }, 'net'],
       ['g', { en: 'Data intelligence', zh: '数据智能' }, { en: '2026 · not yet proven', zh: '2026 · 尚未验证' }, 'net'],
     ];
     const xs = [16, 176, 336, 496], w = 146;
@@ -87,18 +87,15 @@
       `<p>Everpure 就是更名后的 Pure Storage——是更名，不是新公司：法律实体、CUSIP 和产品都原样延续。公司 2009 年创立时立足于一个洞见（消费级闪存加上激进的数据缩减，可以在每可用 TB 成本上追平磁盘），此后 17 年一直在同一个核心之上叠加新层：运行在自有闪存模块上的 Purity 操作系统。</p>`) +
       timeline +
       TB(
-        `<p><strong>The strategy arc in one paragraph.</strong> Each era added a layer to the same core: an array (2012), a business model (${G('eptech_evergreen', 'Evergreen')}, 2014–15), file and object (FlashBlade, 2016–20), cloud-native software (Portworx, 2020), IP licensing to hyperscalers (2024–26) and data intelligence (1touch, 2026). The durable moat so far is the business model: subscription services were $1,691M, 46% of FY2026 revenue. Deals have been small and capability-driven — about $594M of disclosed consideration across four acquisitions in eight years, less than FY2026 free cash flow of $616M. The newest leg sells IP rather than arrays (a hyperscaler ${G('eptech_dwin', 'design win')} licenses the technology and buys its own NAND), but hyperscale is still a small slice of FY2027 revenue guidance of $5.03–5.07B (about +38%). The rebrand is a claim, not yet a result: it bids for a data-platform valuation while revenue is still mostly arrays and attached subscriptions.</p>`,
-        `<p><strong>一段话看懂战略主线。</strong>每个阶段都在同一个核心之上叠加一层：阵列（2012）、商业模式（${G('eptech_evergreen', 'Evergreen')}，2014–15）、文件与对象（FlashBlade，2016–20）、云原生软件（Portworx，2020）、面向超大规模厂商的 IP 授权（2024–26），以及数据智能（1touch，2026）。迄今最持久的护城河是商业模式：订阅服务收入 $1,691M，占 FY2026 收入的 46%。收购规模小、以获取能力为导向——八年间四笔收购的已披露对价合计约 $594M，低于 FY2026 $616M 的自由现金流。最新的增长引擎出售的是 IP 而非阵列（超大规模厂商的${G('eptech_dwin', '设计导入')}是授权技术、自行采购 NAND），但超大规模业务在 FY2027 收入指引 $5.03–5.07B（约 +38%）中仍只占一小部分。更名是一种主张，尚未成为结果：公司在争取数据平台式的估值，而收入仍主要来自阵列及其附带订阅。</p>`) +
+        `<p><strong>The strategy arc in one paragraph.</strong> Each era added a layer to the same core: an array (2012), a business model (${G('eptech_evergreen', 'Evergreen')}, 2014–15), file and object (FlashBlade), cloud-native software (Portworx), IP licensing to hyperscalers (2024–26) and data intelligence (1touch, 2026). The durable moat so far is the business model: subscription services were $1,691M, 46% of FY2026 revenue. Deals have been small — about $594M of disclosed consideration across four acquisitions, less than FY2026 free cash flow of $616M. The newest leg sells IP rather than arrays (a hyperscaler ${G('eptech_dwin', 'design win')} licenses the technology and buys its own NAND, closer to Arm than to a box vendor), but hyperscale is still a small slice of FY2027 guidance of $5.03–5.07B (about +38%). The rebrand is a claim, not yet a result: a bid for a data-platform valuation while revenue is still mostly arrays and attached subscriptions.</p>`,
+        `<p><strong>一段话看懂战略主线。</strong>每个阶段都在同一个核心之上叠加一层：阵列（2012）、商业模式（${G('eptech_evergreen', 'Evergreen')}，2014–15）、文件与对象（FlashBlade）、云原生软件（Portworx）、面向超大规模厂商的 IP 授权（2024–26），以及数据智能（1touch，2026）。迄今最持久的护城河是商业模式：订阅服务收入 $1,691M，占 FY2026 收入的 46%。收购规模都很小——四笔收购的已披露对价合计约 $594M，低于 FY2026 $616M 的自由现金流。最新的增长引擎出售的是 IP 而非阵列（超大规模厂商的${G('eptech_dwin', '设计导入')}是授权技术、自行采购 NAND，更接近 Arm 而非硬件厂商），但超大规模业务在 FY2027 指引 $5.03–5.07B（约 +38%）中仍只占一小部分。更名是一种主张，尚未成为结果：它在争取数据平台式的估值，而收入仍主要来自阵列及其附带订阅。</p>`) +
       UI.figure(arcSvg, { en: 'Strategy arc, redrawn from atlas Fig 25.2: every era reuses the same core. Status colours are the atlas’s judgement — green paid off, orange paid off later or more narrowly than first framed, grey not yet proven.', zh: '战略主线（据图谱图 25.2 重绘）：每个阶段都复用同一个核心。状态颜色为本图谱的判断——绿色已明确见效，橙色见效较晚或范围比最初设想更窄，灰色尚未验证。' }) +
       UI.callout('example',
         `<p>FY2016 revenue was $440.3M; FY2026 was $3,662.8M. (3,662.8 ÷ 440.3)<sup>1/10</sup> ≈ 1.236, so <strong>about 23.6% a year</strong> — but unevenly: FY2021 (+2%) and FY2024 (+3%) were near-flat transition years. FY2027 guidance would add about $1.39B at the midpoint, more than FY2021–FY2024 added in three years ($1.15B).</p>`,
         `<p>FY2016 收入为 $440.3M，FY2026 为 $3,662.8M。(3,662.8 ÷ 440.3)<sup>1/10</sup> ≈ 1.236，即<strong>年均约 23.6%</strong>——但增长并不均匀：FY2021（+2%）和 FY2024（+3%）是几乎持平的转型年。按指引中值，FY2027 将新增约 $1.39B 收入，超过 FY2021–FY2024 三年的增量（$1.15B）。</p>`) +
-      UI.callout('bridge',
-        `<p>Pure began like a fabless start-up winning with design on a cheap, mature node: consumer MLC flash, made enterprise-grade by software. The hyperscaler deals are an Arm-style IP licence: Everpure trades hardware revenue for margin and reach, and the customer buys the “wafers” (NAND).</p>`,
-        `<p>Pure 起步时就像一家靠设计能力在廉价成熟制程上胜出的 fabless 初创公司：用软件把消费级 MLC 闪存做成企业级。超大规模厂商交易则是 Arm 式的 IP 授权：Everpure 以硬件收入换取利润率与覆盖面，由客户自己购买“晶圆”（NAND）。</p>`) +
       UI.callout('why',
-        `<p>Corporate development inherits a pattern: small tuck-ins that bought capabilities, not revenue — and the one clear miss (StorReduce, $20.5M, whose ObjectEngine product disappeared from product pages by mid-2020) was also the cheapest. Past pivots were underwritten by array cash flows, and the newest still are: Q2 FY27 free cash flow was −$238M after strategic NAND and component purchases.</p>`,
-        `<p>企业发展团队继承的是一种模式：小规模的补强收购，买的是能力而非收入——唯一一次明显失手（StorReduce，$20.5M，其 ObjectEngine 产品到 2020 年年中已从产品页面消失）恰恰也是最便宜的一笔。过去的每次转型都由阵列现金流托底，最新的转型同样如此：受战略性 NAND 与元器件采购影响，Q2 FY27 自由现金流为 −$238M。</p>`);
+        `<p>Corporate development inherits a pattern: small tuck-ins that bought capabilities, not revenue; the one clear miss (StorReduce, $20.5M) was also the cheapest. Past pivots were funded by array cash flows, and the newest still are — Q2 FY27 free cash flow was −$238M after strategic NAND and component purchases.</p>`,
+        `<p>企业发展团队继承的是一种模式：小规模补强收购，买的是能力而非收入；唯一一次明显失手（StorReduce，$20.5M）恰恰也是最便宜的一笔。过去的转型都由阵列现金流托底，最新的同样如此——受战略性 NAND 与元器件采购影响，Q2 FY27 自由现金流为 −$238M。</p>`);
   }
 
   // =====================================================================================
@@ -176,12 +173,12 @@
     s += Svg.box(id('d-pur'), 348, 30, 290, 52, { en: 'Purity: one global FTL', zh: 'Purity：一个全局 FTL' }, { kind: 'compute', sub: { en: 'one log · one GC · one spare pool', zh: '一个日志 · 一个 GC · 一个备用池' } });
     [22, 124, 226].forEach((gx, i) => {
       const lab = i === 2 ? 'SSD n' : 'SSD ' + (i + 1);
-      const bx = gx + 5, bw = 76;
+      const bx = gx + 4, bw = 78;
       s += Svg.edge(id('d-ea' + i), [[gx + 43, 82], [gx + 43, 100]]);
       s += Svg.group(gx, 100, 86, 242, lab);
       s += Svg.box(id('d-c' + i), bx, 124, bw, 30, { en: 'Controller', zh: '控制器' }, { kind: 'compute' });
       s += Svg.box(id('d-m' + i), bx, 162, bw, 30, { en: 'DRAM map', zh: 'DRAM 映射' }, { kind: 'memory' });
-      s += Svg.box(id('d-f' + i), bx, 200, bw, 30, 'FTL + GC #2', { kind: 'compute' });
+      s += Svg.box(id('d-f' + i), bx, 200, bw, 30, 'FTL+GC #2', { kind: 'compute' });
       s += Svg.box(id('d-n' + i), bx, 238, bw, 52, 'NAND', { kind: 'media' });
       s += Svg.box(id('d-o' + i), bx, 298, bw, 32, { en: 'Hidden OP', zh: '隐藏 OP' }, { kind: 'net' });
     });
@@ -227,10 +224,10 @@
     s += Svg.text(X(2019.7), Y(18.3) - 13, '18.3', 'vlabel', 'middle');
     s += Svg.text(X(2020.9), Y(49) - 13, '49', 'vlabel', 'middle');
     s += Svg.text(X(2023.45) - 6, Y(75) - 14, { en: '75 (//E)', zh: '75（//E）' }, 'vlabel', 'end');
-    s += Svg.text(X(2024.9) + 8, Y(150) - 12, '150', 'vlabel', 'start');
+    s += Svg.text(X(2024.9) - 8, Y(150) - 12, '150', 'vlabel', 'end');
     s += Svg.text(X(2024.0), Y(150) - 14, { en: 'target', zh: '目标' }, '', 'middle');
     s += Svg.text(X(2025.8) - 14, Y(300) - 4, { en: '300 (date unconfirmed)', zh: '300（日期未确认）' }, 'vlabel', 'end');
-    s += Svg.text(X(2026.0) + 12, Y(300) + 2, { en: '2026 target', zh: '2026 目标' }, '', 'start');
+    s += Svg.text(X(2026.0) + 2, Y(300) - 20, { en: 'target', zh: '目标' }, '', 'middle');
     s += Svg.text(X(2023.5) + 4, Y(61.44) + 15, '61.44', '', 'start');
     s += Svg.text(X(2024.9) + 4, Y(122.88) + 15, '122.88', '', 'start');
     s += Svg.text(X(2026.35) + 8, Y(245.76) + 12, '245.76', '', 'start');
@@ -239,7 +236,7 @@
     const k = (sym, col, en, zh) => `<span><b style="color:${col};font-weight:700">${sym}</b> ${T(en, zh)}</span>`;
     const legend = `<div class="legend">` +
       k('●', EP, 'DFM shipped', 'DFM 已出货') +
-      k('◌', EP, 'DFM target set in Mar 2023', '2023 年 3 月设定的 DFM 目标') +
+      k('○', EP, 'DFM target set in Mar 2023', '2023 年 3 月设定的 DFM 目标') +
       k('◉', EP, '300 TB: in use by Aug 2026 per trade press; 2025 release date unconfirmed', '300 TB：据行业媒体，2026 年 8 月已在使用；2025 年发布的日期未确认') +
       k('■', SS, 'Largest standard SSD shipping', '已出货的最大标准 SSD') +
       k('□', SS, 'Standard-SSD roadmap', '标准 SSD 路线图') + `</div>`;
@@ -333,9 +330,6 @@
           { label: { en: 'Power per TB', zh: '每 TB 功耗' }, value: `${tbs} vs ${tbd} W`, tone: gap > 2 ? 'good' : 'accent',
             sub: T(`${g}× gap on vendor figures`, `按厂商数据差距 ${g} 倍`) },
         ],
-        chart: Charts.bar({ horizontal: true, max: 0.5, labelWidth: 190, fmt: x => Fmt.num(x, 2), title: { en: 'Media power, W per TB', zh: '介质功耗，W/TB' },
-          categories: [{ en: '61.44 TB SSD (your %)', zh: '61.44 TB SSD（按你的比例）' }, { en: '75 TB DFM (<10 W)', zh: '75 TB DFM（<10 W）' }],
-          series: [{ name: { en: 'Commodity SSD', zh: '通用 SSD' }, values: [tbSSD, NaN], color: 'var(--c-hpe)' }, { name: { en: 'DirectFlash Module', zh: 'DirectFlash 模块' }, values: [NaN, tbDFM], color: 'var(--c-everpure)' }] }),
         explain: TB(
           `<p><strong>The arithmetic, live</strong> ${UI.claim('illustrative')}</p>
 <div class="formula">Drive DRAM   = ${Fmt.num(rawTB, 0)} TB × ${gbPerTB} GB/TB = ${Fmt.bytes(dramGB)}  (≈ ${usd})
@@ -555,7 +549,7 @@ ${ivZh}
       { name: { en: 'Measured', zh: '实测' }, values: [327.65, 484.1, 655.6, 877.52], color: 'var(--c-everpure)' },
       { name: { en: 'Perfectly linear from the 10-node point (atlas arithmetic)', zh: '以 10 节点为基准的完全线性扩展（图谱推算）' }, values: [10, 15, 20, 30].map(n => 32.765 * n), color: 'var(--c-hpe)' },
     ],
-    max: 1000, height: 250, fmt: v => (Number.isInteger(v) ? Fmt.num(v, 0) : Fmt.num(v, 1)),
+    max: 1000, height: 250, fmt: v => String(+v.toFixed(2)),
   });
 
   function exaHTML() {

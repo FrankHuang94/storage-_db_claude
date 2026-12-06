@@ -552,5 +552,317 @@
         `<p>对 Everpure 而言，WEKA 是与 FlashBlade//EXA 对照最鲜明的<strong>“软件随处运行”型对手</strong>：专有客户端对标准 pNFS、任意硬件对 DirectFlash、KV 缓存先发优势对 PureKVA（宣布 2026 年 10 月可用）。在云上丢单是结构性的，因为 EXA 没有云 SKU；在融合模式上丢单则是资本开支观感问题，可以用计入 CPU 开销和故障域耦合的 TCO 来反驳。</p>`);
   }
 
-/*__PART4__*/
+  // ================================================================ 4. DDN
+  const ddnSvg = Svg.wrap(660, 300,
+    Svg.group(10, 6, 316, 236, { en: 'EXAScaler (Lustre) — training & HPC', zh: 'EXAScaler（Lustre）——训练与 HPC' }) +
+    Svg.box('dd-cl', 24, 34, 150, 46, { en: 'GPU node', zh: 'GPU 节点' }, { kind: 'client', sub: { en: 'Lustre kernel client', zh: 'Lustre 内核客户端' } }) +
+    Svg.edge('dd-ecm', [[174, 57], [196, 57]], { arrow: 'both' }) +
+    Svg.box('dd-mds', 196, 34, 118, 46, 'MDS', { kind: 'memory', sub: { en: 'layout at open', zh: '打开时给布局' } }) +
+    Svg.edge('dd-eo1', [[90, 80], [70, 180]]) +
+    Svg.edge('dd-eo2', [[100, 80], [166, 180]]) +
+    Svg.edge('dd-eo3', [[110, 80], [262, 180]]) +
+    Svg.text(250, 112, { en: 'data in parallel\nover RDMA', zh: '经 RDMA\n并行收发数据' }, 'elabel', 'middle') +
+    [24, 120, 216].map((x, i) => Svg.box('dd-oss' + i, x, 180, 92, 46, 'AI400X3', { kind: 'media', sub: 'OSS' })).join('') +
+    Svg.group(340, 6, 310, 236, { en: 'Infinia — inference, KV cache, tenancy', zh: 'Infinia——推理、KV 缓存、多租户' }) +
+    [['S3', 'S3'], ['SDK', 'SDK'], [{ en: 'KV cache', zh: 'KV 缓存' }, ''], ['POSIX*', '']].map((r, i) => {
+      const x = 352 + i * 72;
+      return Svg.box('dd-sv' + i, x, 34, 66, 40, r[0], { kind: 'client' }) + Svg.edge('dd-esv' + i, [[x + 33, 74], [x + 33, 104]]);
+    }).join('') +
+    Svg.box('dd-kv', 352, 104, 284, 46, { en: 'Distributed key-value store', zh: '分布式键值存储' }, { kind: 'compute', sub: { en: 'Bε-tree · tenant keyspace', zh: 'Bε 树 · 租户键空间' } }) +
+    Svg.edge('dd-ekn', [[494, 150], [494, 180]], { arrow: 'both' }) +
+    Svg.box('dd-nv', 352, 180, 284, 46, { en: 'Commodity NVMe servers or OCI', zh: '通用 NVMe 服务器或 OCI' }, { kind: 'media', sub: { en: 'network erasure coding', zh: '网络纠删码' } }) +
+    Svg.edge('dd-ec1', [[168, 242], [168, 256]], { arrow: false }) +
+    Svg.edge('dd-ec2', [[495, 242], [495, 256]], { arrow: false }) +
+    Svg.box('dd-core', 10, 256, 640, 36, { en: 'DDN CORE — one control plane over both engines (Nov 2025)', zh: 'DDN CORE——覆盖两套引擎的统一控制平面（2025 年 11 月）' }, { kind: 'net' })
+  );
+
+  function ddnTabs() {
+    const t1 = UI.figure(ddnSvg, { en: 'DDN’s two engines (redrawn from atlas Ch 44): a mature Lustre engine tuned for bandwidth and a young key-value engine tuned for tenancy and inference, joined only at the control plane. *POSIX is in limited availability since Infinia 2.4 (Jul 2026).', zh: 'DDN 的两套引擎（据图谱第 44 章重绘）：一套为带宽调优的成熟 Lustre 引擎，一套为多租户和推理调优的年轻键值引擎，两者只在控制平面层相连。*自 Infinia 2.4（2026 年 7 月）起 POSIX 为有限可用。' }) +
+      TB(`<p><strong>EXAScaler</strong> is DDN’s ${G('rivals_lustre', 'Lustre')} distribution plus management tooling, sold mostly as 2U all-NVMe “A³I” appliances. A metadata server (MDS) hands out a file’s layout once; the client then moves data directly and in parallel to many object storage servers (OSSs) over RDMA. Bulk bytes never pass the MDS, which is why bandwidth scales with the number of appliances. The costs are those of any parallel file system: a kernel client matched to every GPU server’s kernel, hot directories that bottleneck one metadata target, RAID under each target and little data reduction.</p><p><strong>Infinia</strong>, announced in 2023 and written from scratch, is a distributed key-value store built on a Bε-tree — a write-optimised B-tree that buffers updates in internal nodes and pushes them down in batches. S3, SDK, KV-cache and (since 2.4, limited) POSIX access sit on it as peer services. <strong>Tenancy lives in the keyspace</strong> (realm → cluster → tenant → subtenant → dataset), and each tenant gets a fixed share of performance and capacity; Infinia 2.4 provisions a tenant in about ten seconds via REST. DDN claims up to 10x data reduction${cl('vendor')} and says xAI runs a single 350 PB Infinia cluster${cl('company')}. GPUDirect Storage and POSIX ACLs were still roadmap items after 2.4.</p>`,
+        `<p><strong>EXAScaler</strong> 是 DDN 的 ${G('rivals_lustre', 'Lustre')} 发行版加管理工具，主要以 2U 全 NVMe 的“A³I”一体机形式销售。元数据服务器（MDS）只在一开始交出文件布局；之后客户端直接、并行地经 RDMA 与多台对象存储服务器（OSS）收发数据。批量数据从不经过 MDS，这就是带宽随一体机数量扩展的原因。代价与所有并行文件系统相同：内核客户端要与每台 GPU 服务器的内核匹配、热点目录会卡住单个元数据目标、每个目标下面是 RAID，而且几乎没有数据缩减。</p><p><strong>Infinia</strong> 于 2023 年发布，从零写起，是构建在 Bε 树上的分布式键值存储——Bε 树是一种写优化的 B 树，在内部节点中缓冲更新，再批量下推。S3、SDK、KV 缓存以及（自 2.4 起有限可用的）POSIX 访问作为对等服务运行在其上。<strong>多租户就在键空间里</strong>（realm → cluster → tenant → subtenant → dataset），每个租户获得固定份额的性能和容量；Infinia 2.4 可通过 REST 在约十秒内开通一个租户。DDN 宣称数据缩减最高可达 10 倍${cl('vendor')}，并称 xAI 运行着单个 350 PB 的 Infinia 集群${cl('company')}。截至 2.4，GPUDirect Storage 和 POSIX ACL 仍在路线图上。</p>`) +
+      UI.callout('bridge',
+        `<p>A Bε-tree does to metadata what a DRAM controller’s write queue does to scattered writes: it coalesces small random updates into large sequential bursts. And DDN as a whole is a <strong>foundry running a mature high-performance node and a new specialty node</strong>: the old node (EXAScaler) pays the bills and holds the reference customers; the new one (Infinia) is where demand is supposed to land, but it lacks yield history — and every engineer on it is one not working on the cash cow.</p>`,
+        `<p>Bε 树对元数据做的事，就像 DRAM 控制器的写队列对零散写入做的事：把小的随机更新合并成大的顺序突发。而整个 DDN 就像<strong>一家同时运营成熟高性能节点和新特色工艺节点的晶圆厂</strong>：老节点（EXAScaler）负责赚钱并握有参考客户；新节点（Infinia）是需求应当落地的地方，但缺乏良率历史——而且新节点上的每个工程师，都是没在“现金牛”上干活的人。</p>`);
+
+    const t2 = UI.table([{ en: 'Product', zh: '产品' }, { en: 'What it is', zh: '是什么' }, { en: 'Launched', zh: '推出时间' }, { en: 'Headline figures (vendor-stated)', zh: '主要指标（厂商标称）' }], [
+      ['AI400X', T('First A³I all-flash EXAScaler appliance', '首款 A³I 全闪存 EXAScaler 一体机'), T('c. 2019–2020', '约 2019–2020'), T('~7 PB behind NVIDIA Selene', '为 NVIDIA Selene 提供约 7 PB')],
+      ['AI400X2 / X2 Turbo', T('Second generation; Turbo refresh', '第二代；Turbo 升级版'), T('2022 / Mar 2024', '2022 / 2024 年 3 月'), T('96 GB/s read, 65 GB/s write; Turbo up to 120 GB/s; 48 units in NVIDIA Eos', '读 96 GB/s、写 65 GB/s；Turbo 最高 120 GB/s；NVIDIA Eos 用了 48 台')],
+      ['AI400X3', T('Third-generation 2U appliance', '第三代 2U 一体机'), T('Jun 2025', '2025 年 6 月'), T('+55% read, +70% write vs prior gen; a reseller lists 140 GB/s read, 110 GB/s write', '读 +55%、写 +70%（对比上一代）；某经销商标称读 140 GB/s、写 110 GB/s')],
+      ['AI400X3M', T('Refresh with KV-cache support', '支持 KV 缓存的升级版'), T('Jun 2026', '2026 年 6 月'), T('190 GB/s read, 110 GB/s write, 8M IOPS in 2U', '2U 内读 190 GB/s、写 110 GB/s、8M IOPS')],
+      ['Google Cloud Managed Lustre', T('First-party Google service built on EXAScaler', '基于 EXAScaler 的 Google 自营服务'), T('GA Jul 2025', '2025 年 7 月正式上市'), T('Up to 1 TB/s per namespace', '每个命名空间最高 1 TB/s')],
+    ]) +
+      UI.callout('example',
+        `<p><strong>How DDN sells — by arithmetic.</strong> NVIDIA’s Eos used 48 AI400X2s for 576 DGX H100 systems, in under three racks and about 100 kW, delivering about 4 TB/s${cl('company')} (one trade outlet gives 4.3 TB/s read). At the 96 GB/s datasheet rate, 48 × 96 GB/s = 4.6 TB/s, so delivery was ≈ <strong>87–93%</strong> of the summed datasheets — near-linear scaling, ≈ 40 GB/s per kW.</p><p>Now a checkpoint: a 405B-parameter model with Adam state is ≈ 6.5 TB. Eight AI400X3s (16U) at the reseller’s 110 GB/s write give ≈ 880 GB/s, so a synchronous checkpoint takes 6.5 ÷ 0.88 ≈ <strong>7.4 seconds</strong>. That is the pitch: a few rack units keep a large cluster’s checkpoint stall in single-digit seconds.</p>`,
+        `<p><strong>DDN 怎么卖——靠算术。</strong>NVIDIA Eos 用 48 台 AI400X2 支撑 576 台 DGX H100，占用不到三个机柜、约 100 kW，交付约 4 TB/s${cl('company')}（一家行业媒体给出读 4.3 TB/s）。按数据手册每台 96 GB/s 计，48 × 96 GB/s = 4.6 TB/s，实际交付约为手册之和的 <strong>87–93%</strong>——接近线性扩展，约每 kW 40 GB/s。</p><p>再看检查点：带 Adam 状态的 4050 亿参数模型约 6.5 TB。八台 AI400X3（16U）按经销商标称每台写 110 GB/s，合计约 880 GB/s，一次同步检查点需 6.5 ÷ 0.88 ≈ <strong>7.4 秒</strong>。这就是卖点：几个机架单元就能把大集群的检查点停顿压到个位数秒。</p>`) +
+      TB(ul([
+        `<strong>Inside NVIDIA’s own clusters.</strong> Selene, NVIDIA’s DGX A100 SuperPOD (seventh in the world in 2020), used about 7 PB of DDN AI400X; Eos used the 48 AI400X2s above. DDN also claims to be the first storage validated with DGX SuperPOD${cl('company')}. When a GPU buyer copies NVIDIA’s design, DDN is in the bill of materials by default.`,
+        `<strong>xAI Colossus is contested.</strong> In November 2024 DDN announced that EXAScaler and Infinia support xAI’s 100,000-GPU Colossus. VAST also claims Colossus, and in October 2025 Blocks &amp; Files reported VAST in the Colossus expansion while noting DDN’s continuing role. No public source settles the split: say “xAI references both”.`,
+        `<strong>KV-cache claims.</strong> DDN’s July 2025 test: Qwen3-32B with a 112K-token context — recompute 57 s versus loading cached KV from Infinia in 2.1 s, a 27x gain on two A100s${cl('vendor')}. Recompute is the weakest baseline; the more useful number is Nebul’s (a European sovereign cloud): nearly 10x faster TTFT than its own CPU-memory cache (joint release, Oct 2026). In August 2026 DDN and NVIDIA announced work on GPU-initiated data access for Infinia, with no figures or dates.`,
+        `<strong>Benchmarks.</strong> DDN entered MLPerf Storage v0.5 (one of five first-round submitters), v1.0 and v2.0 — where a single AI400X3 sustained more than 110 GiB/s of reads — then skipped v3.0 (Sep 2026). It shows up where its density story is strongest.`,
+      ]), ul([
+        `<strong>就在 NVIDIA 自己的集群里。</strong>Selene 是 NVIDIA 的 DGX A100 SuperPOD（2020 年全球排名第七），使用了约 7 PB 的 DDN AI400X；Eos 使用了上述 48 台 AI400X2。DDN 还称自己是首个通过 DGX SuperPOD 验证的存储${cl('company')}。GPU 买家照搬 NVIDIA 的设计时，DDN 默认就在物料清单里。`,
+        `<strong>xAI Colossus 存在争议。</strong>2024 年 11 月 DDN 宣布 EXAScaler 和 Infinia 支持 xAI 的 10 万卡 Colossus。VAST 也声称拿下了 Colossus；2025 年 10 月 Blocks &amp; Files 报道 VAST 进入 Colossus 扩容，同时指出 DDN 仍在其中发挥作用。没有公开来源能说清份额：应该说“xAI 同时引用了两家”。`,
+        `<strong>KV 缓存宣称。</strong>DDN 2025 年 7 月的测试：Qwen3-32B、112K token 上下文——重算需 57 秒，而从 Infinia 加载缓存的 KV 只需 2.1 秒，在两块 A100 上提升 27 倍${cl('vendor')}。重算是最弱的基线；更有参考价值的是 Nebul（一家欧洲主权云）的数据：相比其自有 CPU 内存缓存，TTFT 快近 10 倍（联合发布，2026 年 10 月）。2026 年 8 月，DDN 与 NVIDIA 宣布为 Infinia 开发 GPU 发起的数据访问，未给出数据或日期。`,
+        `<strong>基准测试。</strong>DDN 参加了 MLPerf Storage v0.5（首轮五家提交者之一）、v1.0 和 v2.0——v2.0 中单台 AI400X3 持续读取超过 110 GiB/s——随后缺席 v3.0（2026 年 9 月）。它只出现在其密度故事最有利的地方。`,
+      ]));
+
+    const t3 = Charts.bar({
+      title: { en: 'DDN annual revenue as reported (US$M) — unaudited and partly contradictory', zh: 'DDN 各方报道的年收入（US$M）——未经审计，部分相互矛盾' },
+      categories: [
+        { en: '2010 · company-stated', zh: '2010 · 公司自述' },
+        { en: '2020 · company-stated', zh: '2020 · 公司自述' },
+        { en: '2023 · Blocks & Files (press)', zh: '2023 · Blocks & Files（媒体）' },
+        { en: '2024 · Blocks & Files estimate', zh: '2024 · Blocks & Files 估算' },
+        { en: '2024 · Forbes (reported)', zh: '2024 · Forbes（媒体报道）' },
+        { en: '2025 · Forbes (reported)', zh: '2025 · Forbes（媒体报道）' },
+        { en: '2026 · target, reported by Forbes', zh: '2026 · 目标，Forbes 报道' },
+      ],
+      series: [{ name: 'DDN', values: [188, 400, 500, 750, 400, 500, 1000], color: COL.ddn }],
+      horizontal: true, labelWidth: 236, max: 1000, fmt: v => '$' + Fmt.num(v) + 'M',
+    }) +
+      UI.src({ en: 'Data: data/ch44_milestones.csv (as of 2026-11-01). Note the two 2024 bars: US$750M (trade-press estimate) and US$400M (Forbes, reported). The 2023–2025 press figures were seen in search summaries only.', zh: '数据：data/ch44_milestones.csv（截至 2026-11-01）。注意 2024 年的两根柱：US$750M（行业媒体估算）与 US$400M（Forbes 报道）。2023–2025 年的媒体数字仅见于搜索摘要。' }) +
+      TB(ul([
+        `<strong>Revenue figures conflict.</strong> DDN said it reached US$400M in 2020${cl('company')}. Blocks &amp; Files put 2023 at US$500M and estimated 2024 at US$750M${cl('press')}. Forbes’ August 2026 profile, as syndicated, gives ~US$400M (2024) and ~US$500M (2025), on track to double to ~US$1B in 2026${cl('press')} — while the English original calls DDN historically a roughly US$300M-a-year business. Treat ~US$0.5B (2025) and a ~US$1B 2026 target as a working range, not facts.`,
+        `<strong>Momentum.</strong> DDN’s new President told an October 2026 press tour that bookings were growing about 3x year on year${cl('company')}; DDN says its platforms support more than 500,000 NVIDIA GPUs${cl('company')}.`,
+        `<strong>Capital.</strong> Blackstone Tactical Opportunities invested US$300M at a US$5B valuation in January 2025 and took a board seat; coverage described it as a financial investment, with the founders keeping control — each owns about 40%${cl('press')}. DDN had taken ~US$12M of venture money around 2002 and bought those investors out.`,
+        `<strong>Multiple.</strong> US$5B ÷ US$0.4–0.5B revenue ≈ <strong>10–12x</strong>: investors valued DDN like a profitable hardware company, not an AI software platform. A self-funded, profitable record is company-stated; no margins are public.`,
+        `<strong>What next.</strong> In June 2026 the CEO told Bloomberg DDN wanted to raise again by year-end and bring in strategic investors; no size, valuation or close was reported by 2026-11-01. 2026 hires look like institutionalisation: a Chief Financial Operating Officer in February (Bloomberg tied it to a possible IPO) and Kevin Delane — ex-Salesforce, Pure Storage and Cohesity — as President and CRO in April to drive enterprise adoption.`,
+      ]), ul([
+        `<strong>收入数字相互矛盾。</strong>DDN 称 2020 年收入达 US$400M${cl('company')}。Blocks &amp; Files 称 2023 年为 US$500M，并估计 2024 年为 US$750M${cl('press')}。Forbes 2026 年 8 月的报道（转载版本）给出约 US$400M（2024）和约 US$500M（2025），2026 年有望翻倍至约 US$1B${cl('press')}——而英文原文称 DDN 历史上大致是年收入约 US$300M 的公司。应把约 US$0.5B（2025）和约 US$1B 的 2026 年目标视为工作区间，而非事实。`,
+        `<strong>增长势头。</strong>DDN 新任总裁在 2026 年 10 月的媒体巡访中称订单同比增长约 3 倍${cl('company')}；DDN 称其平台支持超过 500,000 块 NVIDIA GPU${cl('company')}。`,
+        `<strong>资本。</strong>Blackstone Tactical Opportunities 于 2025 年 1 月以 US$5B 估值投资 US$300M 并获得一个董事会席位；报道称这是财务投资，创始人保留控制权——两人各持股约 40%${cl('press')}。DDN 在 2002 年前后曾接受约 US$12M 风险投资，后来回购了这些投资者的股份。`,
+        `<strong>倍数。</strong>US$5B ÷ US$0.4–0.5B 收入 ≈ <strong>10–12 倍</strong>：投资者把 DDN 当作盈利的硬件公司估值，而不是 AI 软件平台。“自我造血、持续盈利”为公司自述；利润率未公开。`,
+        `<strong>下一步。</strong>2026 年 6 月 CEO 对 Bloomberg 表示，DDN 希望在年底前再次融资并引入战略投资者；截至 2026-11-01 未见规模、估值或交割的报道。2026 年的人事任命像是在走向制度化：2 月任命首席财务运营官（Bloomberg 将其与可能的 IPO 联系起来），4 月由 Kevin Delane（前 Salesforce、Pure Storage 和 Cohesity 高管）出任总裁兼首席营收官，推动企业市场。`,
+      ]));
+
+    const t4 = prosCons({ en: 'Why it wins', zh: '为何能赢' }, [ul([
+      '<strong>Already in the reference design:</strong> NVIDIA ran its own clusters on DDN, so the “safe” SuperPOD choice in 2020–2024 was DDN — reference status works like a foundry’s process design kit.',
+      '<strong>Bandwidth per rack</strong> when every second of checkpoint stall is paid at GPU rental rates; known GB/s per 2U lets architects size by arithmetic.',
+      '<strong>Open source with a throat to choke:</strong> sovereign and public buyers like GPL Lustre, and DDN employs most of its core developers (Whamcloud, bought from Intel in 2018).',
+      '<strong>A boring balance sheet:</strong> a profitable, founder-owned supplier with 25 years of lab references passes government procurement.',
+      '<strong>Speed into inference:</strong> Infinia, Dynamo/NIXL support (Jun 2026) and GPU-initiated access work kept it from being a training-only vendor.',
+    ]), ul([
+      '<strong>早已在参考设计中：</strong>NVIDIA 自己的集群就运行在 DDN 上，因此 2020–2024 年 SuperPOD 的“稳妥”选择就是 DDN——参考地位就像晶圆厂的工艺设计套件（PDK）。',
+      '<strong>单机柜带宽：</strong>检查点每停顿一秒都按 GPU 租金计费；已知每 2U 多少 GB/s，架构师可以靠算术来配置。',
+      '<strong>开源，且有人兜底：</strong>主权和公共部门买家喜欢 GPL 许可的 Lustre，而 DDN 雇用了其大部分核心开发者（2018 年从 Intel 收购的 Whamcloud）。',
+      '<strong>“无聊”的资产负债表：</strong>盈利、创始人持股、拥有 25 年实验室参考案例的供应商，能通过政府采购审查。',
+      '<strong>快速切入推理：</strong>Infinia、Dynamo/NIXL 支持（2026 年 6 月）和 GPU 发起访问的研发，让它不至于只是训练厂商。',
+    ])], { en: 'Risks', zh: '风险' }, [ul([
+      '<strong>Lustre complexity and the client:</strong> the kernel client must be rebuilt and qualified for every kernel and GPU-server image — exactly the pain standard-client designs (EXA’s pNFS, VAST’s NFS) attack.',
+      '<strong>Two platforms, one R&amp;D budget:</strong> they share a control plane, not a data path; Infinia POSIX GA, ACLs and GPUDirect were still roadmap in mid-2026.',
+      '<strong>Enterprise feature gaps:</strong> always-on reduction, snapshots, replication, non-disruptive upgrades, simple multi-tenancy.',
+      '<strong>Appliance margins and supply:</strong> DDN carries NAND and server-cost swings that software-only rivals pass to OEMs.',
+      '<strong>Founder succession:</strong> the two founders control roughly 80%; no succession plan is public.',
+      '<strong>Concentration and disclosure:</strong> a few huge AI and sovereign contracts, unaudited figures, and no MLPerf v3.0 entry.',
+    ]), ul([
+      '<strong>Lustre 的复杂性与客户端：</strong>内核客户端必须针对每个内核和 GPU 服务器镜像重新编译和认证——这正是标准客户端设计（EXA 的 pNFS、VAST 的 NFS）攻击的痛点。',
+      '<strong>两个平台，一份研发预算：</strong>两者共享控制平面而非数据路径；截至 2026 年年中，Infinia 的 POSIX 正式版、ACL 和 GPUDirect 仍在路线图上。',
+      '<strong>企业功能短板：</strong>常开的数据缩减、快照、复制、不停机升级、简单的多租户。',
+      '<strong>一体机利润率与供应：</strong>DDN 要承担 NAND 和服务器成本波动，而纯软件对手可以把它转给 OEM。',
+      '<strong>创始人接班：</strong>两位创始人控制约 80% 的股权；没有公开的接班计划。',
+      '<strong>集中度与披露：</strong>依赖少数超大 AI 和主权合同，数字未经审计，且未参加 MLPerf v3.0。',
+    ])]) + TB(
+      `<p><strong>Steelman DDN:</strong> for a 10,000-GPU training cluster whose owners already run Lustre, DDN is the low-risk answer — known GB/s per 2U, references inside NVIDIA, coherent POSIX writes from thousands of ranks, and an owner-operated supplier whose engineers wrote the code. <strong>Where Everpure is stronger:</strong> no client to install, data reduction and enterprise data services, an ownership model built around non-disruptive upgrades, and public, audited financials.</p>`,
+      `<p><strong>DDN 的最强论证：</strong>对一个所有者早已在用 Lustre 的万卡训练集群而言，DDN 是低风险答案——每 2U 的 GB/s 已知、在 NVIDIA 内部有参考案例、支持数千个进程的一致性 POSIX 写入，而且供应商由所有者经营、代码就是它的工程师写的。<strong>Everpure 更强之处：</strong>无需安装客户端、具备数据缩减和企业级数据服务、以不停机升级为核心的拥有模式，以及公开、经审计的财务报表。</p>`);
+
+    return [
+      { label: { en: 'Two engines', zh: '两套引擎' }, html: t1 },
+      { label: { en: 'Appliances & NVIDIA', zh: '一体机与 NVIDIA' }, html: t2 },
+      { label: { en: 'Money (conflicting figures)', zh: '财务（数字相互矛盾）' }, html: t3 },
+      { label: { en: 'Wins · risks', zh: '优势 · 风险' }, html: t4 },
+    ];
+  }
+
+  function ddnHTML() {
+    return TB(
+      `<p>DDN is the <strong>28-year-old incumbent of AI storage</strong>. Founded in 1998 by Alex Bouzari (CEO) and Paul Bloch, who still run it, it took over Lustre commercially in 2018 and sold the storage inside NVIDIA’s own Selene and Eos supercomputers. Its moat is <strong>intimacy, not code</strong>: Lustre is open source, but DDN employs the engineers who maintain it, sits in NVIDIA’s reference designs and has a profitable, government-friendly supplier record (company-stated).</p>`,
+      `<p>DDN 是 AI 存储领域<strong>已有 28 年历史的在位者</strong>。公司由 Alex Bouzari（CEO）和 Paul Bloch 于 1998 年创立，两人至今仍掌舵；它在 2018 年接手了 Lustre 的商业化，并为 NVIDIA 自用的 Selene 和 Eos 超级计算机提供存储。它的护城河是<strong>亲密关系，而不是代码</strong>：Lustre 是开源的，但维护它的工程师受雇于 DDN，DDN 身处 NVIDIA 的参考设计之中，并拥有盈利且受政府青睐的供应商履历（公司自述）。</p>`) +
+      stats(COL.ddn, [
+        { v: 'US$5B', l: { en: 'Valuation', zh: '估值' }, s: { en: 'Blackstone US$300M stake, Jan 2025', zh: 'Blackstone 投资 US$300M，2025 年 1 月' }, c: 'company' },
+        { v: '~US$0.5B', l: { en: '2025 revenue', zh: '2025 年收入' }, s: { en: 'figures conflict — see Money tab', zh: '数字相互矛盾——见“财务”标签页' }, c: 'press' },
+        { v: '~US$1B', l: { en: '2026 revenue target', zh: '2026 年收入目标' }, s: { en: 'reported by Forbes', zh: 'Forbes 报道' }, c: 'press' },
+        { v: '>500,000', l: { en: 'NVIDIA GPUs supported', zh: '支持的 NVIDIA GPU' }, s: { en: 'DDN, Jan 2025', zh: 'DDN，2025 年 1 月' }, c: 'company' },
+      ]) +
+      `<div id="${SID}-tabs-ddn"></div>` +
+      UI.callout('why',
+        `<p>DDN matters to Everpure three ways. It is the <strong>incumbent EXA must displace</strong> in Lustre-heritage accounts — EXA uses the same metadata-plus-data-nodes split but standard pNFS instead of a kernel module, plus Purity data reduction and Evergreen ownership. It is <strong>moving toward Everpure’s ground</strong>: Infinia’s tenancy targets neoclouds, its KV tier competes with PureKVA, and an ex-Pure Storage executive runs its revenue organisation. And its <strong>capital event is a signal</strong>: a strategic investor such as NVIDIA, a hyperscaler or a sovereign fund would harden DDN’s channel.</p>`,
+        `<p>DDN 对 Everpure 的意义有三层。它是 EXA 在 Lustre 传统客户中<strong>必须替换的在位者</strong>——EXA 采用同样的“元数据 + 数据节点”分离，但用标准 pNFS 取代内核模块，并加上 Purity 数据缩减和 Evergreen 拥有模式。它正<strong>向 Everpure 的主场靠拢</strong>：Infinia 的多租户瞄准新兴 GPU 云，其 KV 层与 PureKVA 竞争，而且其营收团队由一位前 Pure Storage 高管领导。它的<strong>融资事件也是一个信号</strong>：若引入 NVIDIA、超大规模云厂商或主权基金这类战略投资者，DDN 的渠道将更加牢固。</p>`);
+  }
+
+  // ================================================================ 5. COMPARE — valuations, multiples, bull/bear
+  const tagC = { en: 'company-stated', zh: '公司自述' }, tagP = { en: 'reported by press', zh: '媒体报道' };
+  const valChart = hbars({
+    title: { en: 'Every private valuation mark, 2020–2026 (US$B post-money)', zh: '2020–2026 年所有私募估值标记（投后，US$B）' },
+    labelW: 196, plotW: 220, max: 30, fmt: v => 'US$' + (v < 1 ? v.toFixed(2) : v % 1 ? v.toFixed(1) : String(v)) + 'B',
+    rows: [
+      { label: { en: 'VAST · Series C · Apr 2020', zh: 'VAST · C 轮 · 2020.4' }, value: 1.2, color: COL.vast, tag: tagC },
+      { label: { en: 'VAST · Series D · May 2021', zh: 'VAST · D 轮 · 2021.5' }, value: 3.7, color: COL.vast, tag: tagC },
+      { label: { en: 'VAST · Series E · Dec 2023', zh: 'VAST · E 轮 · 2023.12' }, value: 9.1, color: COL.vast, tag: tagC },
+      { label: { en: 'VAST · planned round · Feb 2026', zh: 'VAST · 计划中一轮 · 2026.2' }, value: 26, color: COL.vast, dashed: true, tag: { en: 'reported, mid of 25–27', zh: '媒体报道，25–27 中值' } },
+      { label: { en: 'VAST · Series F · Apr 2026', zh: 'VAST · F 轮 · 2026.4' }, value: 30, color: COL.vast, tag: tagC },
+      { label: { en: 'WEKA · Series D · Nov 2022', zh: 'WEKA · D 轮 · 2022.11' }, value: 0.75, color: COL.weka, dashed: true, tag: tagP },
+      { label: { en: 'WEKA · Series E · May 2024', zh: 'WEKA · E 轮 · 2024.5' }, value: 1.6, color: COL.weka, tag: tagC },
+      { label: { en: 'DDN · Blackstone · Jan 2025', zh: 'DDN · Blackstone · 2025.1' }, value: 5, color: COL.ddn, tag: tagC },
+    ],
+    legend: legendSolidHatched,
+  });
+  const multChart = hbars({
+    title: { en: 'Valuation ÷ revenue signal — worked multiples (inputs self- or press-reported)', zh: '估值 ÷ 收入信号——倍数算例（输入均为自述或媒体报道）' },
+    labelW: 196, plotW: 200, max: 60, fmt: v => Fmt.num(v, v % 1 ? 1 : 0) + '×',
+    rows: [
+      { label: { en: 'VAST · Series F · Apr 2026', zh: 'VAST · F 轮 · 2026.4' }, value: 60, color: COL.vast, tag: { en: 'US$30B ÷ CARR >US$0.5B', zh: 'US$30B ÷ CARR >US$0.5B' } },
+      { label: { en: 'VAST · Series E · Dec 2023', zh: 'VAST · E 轮 · 2023.12' }, value: 45.5, color: COL.vast, tag: { en: 'US$9.1B ÷ ARR >US$0.2B', zh: 'US$9.1B ÷ ARR >US$0.2B' } },
+      { label: { en: 'WEKA · Series E · May 2024', zh: 'WEKA · E 轮 · 2024.5' }, value: 16, color: COL.weka, tag: { en: 'US$1.6B ÷ ARR >US$0.1B', zh: 'US$1.6B ÷ ARR >US$0.1B' } },
+      { label: { en: 'DDN · Blackstone · Jan 2025', zh: 'DDN · Blackstone · 2025.1' }, value: 12.5, color: COL.ddn, tag: { en: 'US$5B ÷ ~US$0.4B 2024 rev. (press)', zh: 'US$5B ÷ 2024 年收入约 US$0.4B（媒体）' } },
+    ],
+  });
+
+  function caseCard(color, name, bull, bear, watch, ep) {
+    return `<div style="border-left:5px solid ${color};padding-left:12px">` +
+      `<div class="row"><span class="big">${name}</span></div>` +
+      prosCons({ en: 'Bull case', zh: '看多情景' }, bull, { en: 'Bear case', zh: '看空情景' }, bear) +
+      TB(`<p class="small" style="margin-top:10px"><strong>Signals to watch:</strong> ${watch[0]}</p>`, `<p class="small" style="margin-top:10px"><strong>值得关注的信号：</strong>${watch[1]}</p>`) +
+      UI.callout('why', ep[0], ep[1]) + `</div>`;
+  }
+  const scnItems = [
+    { key: 'vast', label: { en: 'VAST Data', zh: 'VAST Data' }, card: caseCard(COL.vast, 'VAST Data',
+      [ul([
+        'Breadth compounds: every engine runs on one Element Store, so each new layer raises switching costs.',
+        'A software model that it says is already cash-generative${C}, with CoreWeave as anchor and Google Cloud and Azure routes added.'.replace('${C}', cl('company')),
+        'NVIDIA is an investor and launch partner; an IPO would add acquisition currency.',
+        'If CARR roughly doubles (consistent with its Rule of X), today’s 60× becomes ~30× forward.',
+      ]), ul([
+        '广度会复利：所有引擎都运行在同一个 Element Store 上，每增加一层都会抬高切换成本。',
+        '其称已能产生现金的软件模式' + cl('company') + '，以 CoreWeave 为锚定客户，并新增 Google Cloud 和 Azure 渠道。',
+        'NVIDIA 是投资方和发布合作伙伴；IPO 将带来可用于并购的股票货币。',
+        '若 CARR 大致翻倍（与其 Rule of X 一致），今天的 60 倍将变为约 30 倍的前瞻倍数。',
+      ])],
+      [ul([
+        '60× CARR with about half of the Series F going to sellers — priced for winner-take-most.',
+        'CoreWeave ≈ 29% of cumulative bookings; a neocloud capex pause hits hard.',
+        'Hardware at cost in a NAND shortage: customers carry the spike; Amplify reuses flash rather than securing it.',
+        'STX spreads the DPU-in-GPU-server pattern to every partner; up-stack moves meet Databricks and Snowflake; no MLPerf results.',
+      ]), ul([
+        '60 倍 CARR，且 F 轮约一半流向卖方——定价基于“赢家通吃大部分”。',
+        'CoreWeave 约占累计订单额 29%；新兴 GPU 云资本开支一旦停顿，冲击很大。',
+        'NAND 短缺下按成本价供应硬件：价格飙升由客户承担；Amplify 着眼于复用闪存而非确保供应。',
+        'STX 把“GPU 服务器内 DPU”模式推广到所有合作伙伴；向上层扩张会遇到 Databricks 和 Snowflake；没有 MLPerf 成绩。',
+      ])],
+      ['an S-1 or IPO (first audited view of AI-native economics); CNode-X and BlueField-4 CNode shipments in 2H 2026; TuningEngine and PolicyEngine GA; CARR growth beyond neoclouds.',
+        'S-1 或 IPO（首次以审计数据审视 AI 原生厂商的经济性）；2H 2026 CNode-X 与 BlueField-4 CNode 的出货；TuningEngine 和 PolicyEngine 正式上市；CARR 增长能否扩展到新兴 GPU 云之外。'],
+      [`<p><strong>What it means for Everpure (options a strategy team might evaluate, on public information):</strong> compete head-on at large AI scale with FlashBlade//EXA (shorter data path, standard pNFS, MLPerf v3.0 results), turn NAND supply into a wedge while the shortage lasts, and coexist as a second source inside neoclouds — CoreWeave already lists Everpure among its dedicated-storage partners.</p>`,
+        `<p><strong>对 Everpure 的意义（战略团队可基于公开信息评估的选项）：</strong>以 FlashBlade//EXA 在大规模 AI 场景正面竞争（数据路径更短、标准 pNFS、MLPerf v3.0 成绩）；在短缺持续期间把 NAND 供应变成突破口；并在新兴 GPU 云内部作为第二供应商共存——CoreWeave 已把 Everpure 列为专用存储合作伙伴之一。</p>`]) },
+    { key: 'weka', label: { en: 'WEKA', zh: 'WEKA' }, card: caseCard(COL.weka, 'WEKA',
+      [ul([
+        'The only one of the three that follows a customer anywhere: GPU servers, four clouds, customer hardware and next DPUs.',
+        'First commercial KV-cache tier (AMG, Nov 2025) with an OCI reference; NeuralMesh 6 closes the multi-tenancy and data-reduction gaps.',
+        'If revenue really tripled in 2025 (reported by press, context unconfirmed), the US$1.6B mark is a single-digit multiple.',
+      ]), ul([
+        '三家中唯一能跟着客户去任何地方的：GPU 服务器、四大云、客户自有硬件，下一步还有 DPU。',
+        '首个商用 KV 缓存层（AMG，2025 年 11 月）并有 OCI 参考案例；NeuralMesh 6 补上了多租户和数据缩减的短板。',
+        '如果 2025 年收入真的翻了三倍（媒体报道，背景未确认），US$1.6B 的估值只相当于个位数倍数。',
+      ])],
+      [ul([
+        'No priced round since May 2024 while VAST repriced to ~19× WEKA’s mark; capital asymmetry shows up in R&D and neocloud terms.',
+        'HPE resale ended (Mar 2026); leadership churn in 2024–25; demand concentrated in one GPU-capex cycle.',
+        'STX makes the KV tier a standard NVIDIA slot; no peer-reviewed results since 2024.',
+      ]), ul([
+        '自 2024 年 5 月以来没有定价融资，而 VAST 的估值已涨到 WEKA 的约 19 倍；资本不对称会体现在研发投入和对新兴 GPU 云的商务条款上。',
+        'HPE 转售终止（2026 年 3 月）；2024–25 年管理层动荡；需求集中于单一的 GPU 资本开支周期。',
+        'STX 把 KV 层变成 NVIDIA 的标准插槽；2024 年以来没有经同行评审的成绩。',
+      ])],
+      ['NeuralMesh 6 GA and WEKApod 3 shipments; any financing that reprices the US$1.6B mark; a return to MLPerf Storage (especially KV cache); STX/CMX deployments that name WEKA; large neocloud wins or losses to VAST.',
+        'NeuralMesh 6 正式上市与 WEKApod 3 出货；任何重新定价 US$1.6B 估值的融资；重返 MLPerf Storage（尤其是 KV 缓存项目）；点名 WEKA 的 STX/CMX 部署；大型新兴 GPU 云的赢单或输给 VAST。'],
+      [`<p><strong>What it means for Everpure (public-information options):</strong> compete with EXA where standard clients, appliance-grade support and MLPerf v3.0 evidence matter; accept that cloud losses are structural until EXA has a cloud offering; explore lighter interoperability (for example, Everpure object storage as a WEKA tier); and meet AMG with PureKVA once its announced availability is confirmed.</p>`,
+        `<p><strong>对 Everpure 的意义（基于公开信息的选项）：</strong>在看重标准客户端、一体机级支持和 MLPerf v3.0 证据的场景用 EXA 竞争；承认在 EXA 推出云产品之前，云上丢单是结构性的；探索更轻量的互操作（例如把 Everpure 对象存储作为 WEKA 的分层）；待 PureKVA 宣布的可用性得到确认后，用它正面迎战 AMG。</p>`]) },
+    { key: 'ddn', label: { en: 'DDN', zh: 'DDN' }, card: caseCard(COL.ddn, 'DDN',
+      [ul([
+        'Already on the floor in Lustre and SuperPOD accounts, with references inside NVIDIA’s own clusters.',
+        'Profitable and founder-owned (company-stated); bookings growing ~3x year on year' + cl('company') + '.',
+        'Infinia, Dynamo/NIXL support and Google Cloud Managed Lustre widen it from training into inference and cloud.',
+      ]), ul([
+        '早已扎根于 Lustre 和 SuperPOD 客户，并在 NVIDIA 自己的集群中有参考案例。',
+        '盈利且由创始人持股（公司自述）；订单同比增长约 3 倍' + cl('company') + '。',
+        'Infinia、Dynamo/NIXL 支持和 Google Cloud Managed Lustre 把它从训练扩展到推理和云。',
+      ])],
+      [ul([
+        'Kernel-client tax and two platforms on one R&D budget; enterprise features still young.',
+        'Appliance margins exposed to NAND and server costs; founder succession unresolved.',
+        'Unaudited, conflicting revenue figures; growth tied to a few AI and sovereign contracts; skipped MLPerf v3.0.',
+      ]), ul([
+        '内核客户端的负担，以及两个平台共用一份研发预算；企业级功能仍不成熟。',
+        '一体机利润率受 NAND 和服务器成本影响；创始人接班问题悬而未决。',
+        '收入数字未经审计且相互矛盾；增长依赖少数 AI 和主权合同；缺席 MLPerf v3.0。',
+      ])],
+      ['the strategic round targeted for end-2026 (who invests, at what valuation); Infinia POSIX GA and GPUDirect support; productised GPU-initiated access; a return to MLPerf Storage.',
+        '计划于 2026 年底完成的战略融资（谁投、什么估值）；Infinia POSIX 正式上市与 GPUDirect 支持；GPU 发起访问的产品化；重返 MLPerf Storage。'],
+      [`<p><strong>What it means for Everpure (public-information options):</strong> compete where Lustre hurts — client management, metadata hot spots, capacity cost — publishing per-rack, per-kW and per-TB figures beside DDN’s density claims; coexist where it does not, with FlashBlade or EXA as the protected capacity and AI-data tier behind EXAScaler scratch; and treat DDN’s funding round as market intelligence.</p>`,
+        `<p><strong>对 Everpure 的意义（基于公开信息的选项）：</strong>在 Lustre 让客户痛的地方竞争——客户端管理、元数据热点、容量成本——并在 DDN 的密度宣称旁边公布每机柜、每 kW 和每 TB 的指标；在不痛的地方共存，把 FlashBlade 或 EXA 定位为 EXAScaler 临时存储背后的受保护容量层和 AI 数据层；并把 DDN 的融资轮当作市场情报来跟踪。</p>`]) },
+  ];
+
+  function compareHTML() {
+    return TB(
+      `<p>Put every private valuation mark on one axis and the market’s verdict is plain: <strong>one company priced as a platform winner, and two priced like profitable systems or software vendors.</strong> Solid bars are company-stated; hatched bars are reported by press. Every revenue figure behind the multiples is self- or press-reported and unaudited.</p>`,
+      `<p>把所有私募估值标记放到同一坐标轴上，市场的判断一目了然：<strong>一家被定价为平台赢家，另外两家则像盈利的系统或软件厂商那样定价。</strong>实心柱为公司自述；虚线柱为媒体报道。倍数背后的每一个收入数字都来自公司自述或媒体报道，均未经审计。</p>`) +
+      valChart + multChart +
+      UI.src({ en: 'Data: data/ch41_valuations.csv, data/ch42_funding.csv, data/ch43_funding.csv (as of 2026-11-01). Multiples are atlas worked examples, not disclosures.', zh: '数据：data/ch41_valuations.csv、data/ch42_funding.csv、data/ch43_funding.csv（截至 2026-11-01）。倍数为图谱算例，并非披露数据。' }) +
+      UI.callout('example',
+        `<p><strong>Reading the multiples.</strong> VAST’s 60× is about four times WEKA’s 16× and five times DDN’s 12.5× (≈ 10–12× on US$0.4–0.5B of revenue). “AI-native vendors” is really a VAST valuation story with two more modestly priced peers. Mind the denominators: CARR counts signed contracts not yet live, ARR counts live ones, and DDN’s base is revenue. None of the three is comparable with Everpure’s GAAP revenue or its US$2.13B subscription ARR (Q2 FY27).</p>`,
+        `<p><strong>如何解读这些倍数。</strong>VAST 的 60 倍约为 WEKA 16 倍的四倍、DDN 12.5 倍的五倍（按 US$0.4–0.5B 收入约 10–12 倍）。所谓“AI 原生厂商”其实是 VAST 的估值故事，外加两家定价温和得多的同行。注意分母：CARR 计入尚未生效的已签合同，ARR 只计已生效合同，而 DDN 的基数是收入。三者都不能与 Everpure 的 GAAP 收入或其 US$2.13B 订阅 ARR（Q2 FY27）直接比较。</p>`) +
+      `<h3>${T('Bull case vs bear case — pick a vendor', '看多与看空——选择一家厂商')}</h3>` +
+      `<div id="${SID}-scn"></div>` +
+      UI.callout('takeaway',
+        `<p>The challengers’ remaining edge is <strong>installed base, NVIDIA intimacy and neocloud references</strong> — not architecture. Everpure’s strengths are different: a public company’s audited financials, NAND supply, Evergreen consumption models and the enterprise installed base where IDC shows it growing fastest. Its gaps against this group are 100,000-GPU references, a completed NVIDIA certification for EXA and a cloud offering.</p>`,
+        `<p>挑战者剩下的优势是<strong>装机基础、与 NVIDIA 的亲密关系和新兴 GPU 云的参考案例</strong>——而不是架构。Everpure 的优势则不同：上市公司经审计的财务、NAND 供应、Evergreen 消费模式，以及 IDC 数据显示其增长最快的企业装机基础。它相对这组对手的短板是：10 万卡级参考案例、EXA 尚未完成的 NVIDIA 认证，以及云上产品。</p>`) +
+      `<h3>${T('If you remember five things', '如果只记住五件事')}</h3>` +
+      UI.keypoints([
+        ['<strong>Traction is real but concentrated.</strong> VAST, WEKA and DDN won the largest neocloud and AI-lab clusters; by revenue, enterprise AI storage still mostly goes to incumbents — the three are ≈ 3% of the external-storage run-rate.',
+          '<strong>牵引力真实但集中。</strong>VAST、WEKA 和 DDN 赢下的是最大的新兴 GPU 云和 AI 实验室集群；按收入计，企业 AI 存储大部分仍流向传统厂商——三家合计约占外部存储年化规模的 3%。'],
+        ['<strong>Three drivers did most of the work</strong> — architecture fit, NVIDIA alignment, neoclouds as buyers — and each now has dated counter-evidence: EXA, AFX, Lightning and X10000 closed the architecture gap, and NVIDIA certifies everyone.',
+          '<strong>三个驱动因素贡献了大部分作用</strong>——架构契合、与 NVIDIA 绑定、新兴 GPU 云买家——如今每一项都有注明日期的反面证据：EXA、AFX、Lightning 和 X10000 弥合了架构差距，NVIDIA 也认证了所有人。'],
+        ['<strong>VAST = DASE + one Element Store + an “AI OS” bundle</strong> of mixed maturity: US$30B on >US$500M CARR (both company-stated) ≈ 60×, with CoreWeave ≈ 29% of bookings and hardware passed through at cost in a NAND shortage.',
+          '<strong>VAST = DASE + 统一的 Element Store + 成熟度不一的“AI OS”组合</strong>：US$30B 对应超过 US$500M 的 CARR（均为公司自述）≈ 60 倍；CoreWeave 约占订单 29%，且在 NAND 短缺中按成本价转嫁硬件。'],
+        ['<strong>WEKA = portable kernel-bypass software</strong> with the first commercial KV-cache tier (AMG, Nov 2025) — but a flat US$1.6B mark since May 2024, HPE resale ended in March 2026, and no MLPerf results since 2024.',
+          '<strong>WEKA = 可移植的内核旁路软件</strong>，拥有首个商用 KV 缓存层（AMG，2025 年 11 月）——但 US$1.6B 估值自 2024 年 5 月起未变，HPE 转售于 2026 年 3 月终止，2024 年后没有 MLPerf 成绩。'],
+        ['<strong>DDN = Lustre appliances inside NVIDIA’s own clusters plus a young Infinia KV platform</strong>, valued at US$5B by Blackstone with conflicting revenue figures. For Everpure: compete with standard-client EXA where clients and operations hurt, coexist as a second source — and never say “NVIDIA picked VAST” or “they skip MLPerf because they’d lose”.',
+          '<strong>DDN = NVIDIA 自有集群中的 Lustre 一体机 + 年轻的 Infinia 键值平台</strong>，Blackstone 给出 US$5B 估值，收入数字相互矛盾。对 Everpure 而言：在客户端和运维令人痛苦的地方用标准客户端的 EXA 竞争，以第二供应商身份共存——并且永远不要说“NVIDIA 选择了 VAST”或“它们躲着 MLPerf 是因为会输”。'],
+      ]);
+  }
+
+  // ================================================================ register
+  Atlas.addSection({
+    id: SID, order: 50, group: 'compete', num: '8',
+    kicker: { en: 'Part 8 · Competitors: the AI-native challengers', zh: '第 8 部分 · 竞争对手：AI 原生挑战者' },
+    title: { en: 'The AI-native challengers: VAST Data, WEKA and DDN', zh: 'AI 原生挑战者：VAST Data、WEKA 与 DDN' },
+    navTitle: { en: 'VAST, WEKA, DDN', zh: 'VAST、WEKA、DDN' },
+    lede: { en: 'Why three private companies won the biggest GPU clusters, how each one works and makes money, what their (mostly self-reported) numbers really say — and what each means for Everpure.', zh: '三家私营公司为何赢下了最大的 GPU 集群，它们各自如何运作、如何赚钱，它们（大多为自述的）数字究竟说明了什么——以及各自对 Everpure 意味着什么。' },
+    minutes: 14, chapters: [41, 42, 43, 44],
+    subs: [
+      { id: 'why', title: { en: 'Why they gained traction', zh: '为何获得牵引力' } },
+      { id: 'vast', title: { en: 'VAST Data', zh: 'VAST Data' } },
+      { id: 'weka', title: { en: 'WEKA', zh: 'WEKA' } },
+      { id: 'ddn', title: { en: 'DDN', zh: 'DDN' } },
+      { id: 'compare', title: { en: 'Valuations and bull/bear cases', zh: '估值与多空情景' } },
+    ],
+    render(root) {
+      root.innerHTML =
+        UI.sub(SID, 'why', { en: 'Why the AI-native vendors gained traction', zh: 'AI 原生厂商为何获得市场牵引力' }, whyHTML()) +
+        UI.sub(SID, 'vast', { en: 'VAST Data — DASE, then an “AI operating system”', zh: 'VAST Data——先做 DASE，再做“AI 操作系统”' }, vastHTML()) +
+        UI.sub(SID, 'weka', { en: 'WEKA — portable, kernel-bypass software', zh: 'WEKA——可随处运行的内核旁路软件' }, wekaHTML()) +
+        UI.sub(SID, 'ddn', { en: 'DDN — the Lustre incumbent with a second engine', zh: 'DDN——手握第二引擎的 Lustre 在位者' }, ddnHTML()) +
+        UI.sub(SID, 'compare', { en: 'Valuations, multiples and the bull/bear cases', zh: '估值、倍数与多空情景' }, compareHTML());
+      UI.walkthrough(root.querySelector(`#${SID}-wt-fly`), {
+        title: { en: 'The seven drivers form a flywheel', zh: '七个驱动因素构成一个飞轮' },
+        svg: flySvg, modes: flyModes,
+        note: { en: 'Driver framework and ratings from atlas Ch 41 (atlas judgment); vendor figures as labelled in the text.', zh: '驱动因素框架与评级来自图谱第 41 章（本图谱判断）；厂商数据按正文标注。' },
+      });
+      UI.tabs(root.querySelector(`#${SID}-tabs-vast`), vastTabs());
+      UI.tabs(root.querySelector(`#${SID}-tabs-weka`), wekaTabs());
+      UI.tabs(root.querySelector(`#${SID}-tabs-ddn`), ddnTabs());
+      UI.scenarios(root.querySelector(`#${SID}-scn`), {
+        prompt: { en: 'Each card steelmans both sides from public information, then names the options a strategy team might evaluate — compete, coexist or partner.', zh: '每张卡片都基于公开信息为多空双方做最强论证，并列出战略团队可评估的选项——竞争、共存或合作。' },
+        items: scnItems,
+      });
+    },
+  });
 })();
