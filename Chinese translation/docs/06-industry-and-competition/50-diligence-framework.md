@@ -2,7 +2,7 @@
 
 > 📄 英文原文：[docs/06-industry-and-competition/50-diligence-framework.md](../../../docs/06-industry-and-competition/50-diligence-framework.md) · 本文为简体中文参考译本，如有出入以英文原文为准。
 
-> **深度：** L2 · **阅读时间：** 约 10 分钟 · **最后核实：** 2026-11-01
+> **深度：** L2 · **阅读时间：** 约 10 分钟 · **最后核实：** 2026-12-23
 > **前置阅读：** [架构决策矩阵](../03-system-architecture/24-architecture-decision-matrix.md) · [解读基准测试](../05-ai-storage/37-reading-benchmarks.md) · [分布式系统基础](../03-system-architecture/20-distributed-systems-fundamentals.md) · [WEKA 深度剖析](43-weka.md)
 
 ## 要点速览（TL;DR）
@@ -41,7 +41,7 @@ flowchart LR
 
 *图 50.1 — 技术尽职调查是一个设有三道否决关口的漏斗；成本低廉的公开信息拆解应当在任何人签署 NDA 之前就淘汰掉大多数标的。*
 
-每推进一个阶段，获取信息的代价都更高。**公开信息拆解**阅读文档、专利、基准测试提交、GitHub 代码仓库、招聘信息和认证名单；厂商文档对局限性的坦白程度远高于营销材料。NDA 下的**管理层技术会议**应由你自己的架构师主导，而不是企业发展团队。**PoC** 是大多数交易若要失败就应当失败的地方：用收购方的工作负载形态、最好用收购方的硬件、由收购方的工程师亲自上手。**客户参考访谈**应包括一家已流失的客户和规模最大的部署，而不只是标的提供的那三家。**代码审查**放在最后，并在洁净团队（clean team）协议下进行，因为它会暴露商业秘密；如果交易失败，还会"污染"收购方的工程师。
+每推进一个阶段，获取信息的代价都更高。**公开信息拆解**阅读文档、专利、基准测试提交、GitHub 代码仓库、招聘信息和认证名单（例如 NVIDIA 的名单[^40]）；厂商文档对局限性的坦白程度远高于营销材料。NDA 下的**管理层技术会议**应由你自己的架构师主导，而不是企业发展团队。**PoC** 是大多数交易若要失败就应当失败的地方：用收购方的工作负载形态、最好用收购方的硬件、由收购方的工程师亲自上手。**客户参考访谈**应包括一家已流失的客户和规模最大的部署，而不只是标的提供的那三家。**代码审查**放在最后，并在洁净团队（clean team）协议下进行，因为它会暴露商业秘密；如果交易失败，还会"污染"收购方的工程师。
 
 ### 关键维度
 
@@ -59,16 +59,16 @@ flowchart LR
 
 **支持负担。** 要支持众多服务器、网卡、内核和云，就意味着庞大的兼容性认证矩阵，而这项成本隐藏在运营费用中，而非毛利率里。遥测本身就是资产。HPE 在 2017 年收购 Nimble，很大程度上是为了 InfoSight[^10]；Pure1 META 自 2017 年起就基于回传数据运行[^11]。
 
-**硬件与供应链。** 一体机（appliance）厂商直接承担 NAND 风险敞口；Everpure 在 2026 年 2 月因 NAND 成本飙升而提价[^12]（[第 48 章](48-media-suppliers-and-nand-cycle.md)）。纯软件厂商将这种风险转嫁给客户，但要依赖合作伙伴的善意。
+**硬件与供应链。** 一体机（appliance）厂商直接承担 NAND 风险敞口；Everpure 在 2026 年 2 月因 NAND 成本飙升而提价[^12]（[第 48 章](48-media-suppliers-and-nand-cycle.md)）。采购承诺是一把双刃剑：Everpure 承诺在 2028 日历年采购 US$5.8–6.7B 的组件[^43]，短缺时可以保障供应；但如果价格像 TrendForce 预测的那样从 2Q27 起下跌[^44]，就会变成采购量风险。纯软件厂商将这种风险转嫁给客户，但要依赖合作伙伴的善意。
 
 **客户集中度。** AI 原生存储收入集中在少数新兴 GPU 云（neocloud）和模型开发商手中，其支出跟随 GPU 交付节奏（[第 35 章](../05-ai-storage/35-ai-factories-and-neoclouds.md)）。
 
-**单位经济性。** 毛利率取决于卖的是什么。示意：当硬件占收入 40% 时，85% 毛利率的软件与 20% 毛利率的转手硬件混合后为 0.6 × 85% + 0.4 × 20% = **59%**。毛利率可能随产品打包组合而变化，与定价能力无关。作为参照，Everpure Q2 FY27 的非 GAAP 毛利率为产品 66.2%、订阅 74.9%[^13]（[第 29 章](../04-everpure/29-hyperscaler-ecosystem-financials.md)）。
+**单位经济性。** 毛利率取决于卖的是什么。示意：当硬件占收入 40% 时，85% 毛利率的软件与 20% 毛利率的转手硬件混合后为 0.6 × 85% + 0.4 × 20% = **59%**。毛利率可能随产品打包组合而变化，与定价能力无关。作为参照，Everpure Q3 FY27 的非 GAAP 毛利率为产品 67.3%、订阅 72.6%[^38]（[第 29 章](../04-everpure/29-hyperscaler-ecosystem-financials.md)）。对每一个标题数字，都要问清它统计的是什么。VAST 称客户在九个月内作出了超过 US$10B 的承诺 *（公司自述）*，但其中包含合作伙伴的硬件，也不一定是已下的订单[^39]。它既不是 ARR，也不是收入，因此应当索要三者之间的衔接关系。
 
 | 维度 | 关键问题 | 需索取的证据 | 危险信号 |
 |---|---|---|---|
 | 架构及其"墙" | 这类架构会撞上哪道墙，在什么规模下？ | 架构文档；最大集群拓扑；故障域图 | 团队说不出自己的墙；最大客户已接近这道墙 |
-| 性能宣称 | 这些数字经过归一化并用我们的工作负载检验后还站得住吗？ | 原始基准测试配置；经同行评审或审计的提交结果；在我们硬件上的 PoC | 只有厂商自测；退出经审计的测试轮次；标题数字已假定数据缩减 |
+| 性能宣称 | 这些数字经过归一化并用我们的工作负载检验后还站得住吗？ | 原始基准测试配置；经同行评审的提交结果；在我们硬件上的 PoC | 只有厂商自测；退出经同行评审的测试轮次；标题数字已假定数据缩减 |
 | 可扩展性 | 容量、吞吐量和元数据各自如何扩展？ | 前五大集群的节点数、文件数和元数据操作数 | 只报容量；超过几十个节点后呈亚线性曲线 |
 | 元数据设计 | 命名空间如何分区，跨分片操作如何保证原子性？ | 设计文档；小文件和重命名基准测试 | 单一元数据服务器；小文件性能崩溃；没有崩溃一致性测试 |
 | 持久性与完整性 | 是否丢失或损坏过客户数据，你们如何得知？ | 数据丢失事件日志；现场 AFR；重建时间分布；校验和设计 | 没有端到端校验和；没有事件日志；用"几个九"代替现场数据 |
@@ -76,9 +76,9 @@ flowchart LR
 | 路线图可信度 | 已发布的功能是否按承诺交付？ | 三年带日期的发布公告与 GA 日期对照 | 功能反复重新发布；GA 延期超过一年 |
 | 代码与团队 | 核心代码由谁编写，他们会留下吗？许可是否干净？ | 按作者统计的提交历史；任期与股权归属；SBOM 与许可扫描 | 核心作者已离开；专有路径中含 copyleft 代码；存在未决许可纠纷 |
 | 支持与遥测 | 每套已装机系统的支持成本是多少？ | 每系统工单数；严重级别构成；由回传发现的问题占比 | 庞大的兼容性认证矩阵；多数问题由客户先发现 |
-| 硬件与供应链 | 如果某个合作伙伴或组件消失，什么会出问题？ | 物料清单；单一来源清单；合作伙伴协议 | 单一来源部件；合作伙伴拥有竞争产品 |
+| 硬件与供应链 | 如果某个合作伙伴或组件消失，什么会出问题？ | 物料清单；单一来源清单；合作伙伴协议；采购承诺 | 单一来源部件；合作伙伴拥有竞争产品 |
 | 客户集中度 | 前五大客户贡献了多少收入？ | 按客户划分的收入；合同条款；承诺容量与实际消耗容量 | 单一客户占比超过 30%；排他性或最惠条款 |
-| 单位经济性 | 不同打包组合下毛利率如何？ | 按软件、一体机和云划分的毛利率；现金消耗；客户群扩张 | 毛利率随组合下滑；靠按成本出售硬件换取增长 |
+| 单位经济性 | 不同打包组合下毛利率如何？ | 按软件、一体机和云划分的毛利率；从承诺额到 ARR 再到收入的衔接；现金消耗；客户群扩张 | 毛利率随组合下滑；靠按成本出售硬件换取增长 |
 | 集成契合度 | 四道接缝中哪些必须打通，要多快？ | 标的的 API、驱动器假设、许可计量方式、渠道合同 | 与 Purity 完全重叠；OEM 渠道冲突；控制权变更条款 |
 
 *表 50.1 — 可复用的检查清单：每一行把问题与回答该问题的证据，以及应当叫停交易的信号配对。*
@@ -136,17 +136,17 @@ flowchart LR
 | 维度（权重） | 得分 | 公开来源已知信息 | 无尽调权限时的未知项 | 置信度 |
 |---|---|---|---|---|
 | 架构（10） | 4 | 内核旁路数据路径；每个计算节点上运行专有客户端[^15]；EC 条带在集群组建时固定[^16] | 最大生产规模下的表现 | 中 |
-| 性能（8） | 3 | 2025 年登顶 SPECstorage 2020[^17]；未参加 MLPerf Storage v3.0[^18]；AMG 20x TTFT 宣称为厂商自测[^19] | 在收购方工作负载上的 PoC | 中 |
+| 性能（8） | 3 | 2025 年登顶 SPECstorage 2020[^17]；未参加 MLPerf Storage v3.0[^18]；Samsung 基于 WEKA 的系统在 IO500 SC26 得分 827[^42]；AMG 20x TTFT 宣称为厂商自测[^19] | 在收购方工作负载上的 PoC | 中 |
 | 可扩展性（7） | 3 | 16+4 EC 意味着约 80+ 台服务器[^16] | 按节点、文件、元数据操作计的最大集群 | 低 |
 | 元数据（6） | 4 | 元数据被哈希到每个节点上的桶（bucket）中[^20] | 大规模下的跨分片操作成本 | 中 |
 | 持久性（10） | 3 | 每个条带 2 或 4 个校验条带单元[^16] | 现场 AFR、重建数据、事件日志 | 低 |
 | 安全（6） | 3 | NeuralMesh 6 新增按租户的密钥和隔离[^21] | 不可变性、渗透测试、CVE 历史 | 低 |
 | 路线图（6） | 3 | AMG：2025 年 3 月发布[^22]，2025 年 11 月上市[^19]；NeuralMesh 6 计划于 2H 2026 GA[^21]，截至 2026-11-01 未找到 GA 公告 | NeuralMesh 6 是否按时 GA | 中 |
 | 团队与代码（10） | 2 | 总裁、CFO、CRO 于 2024 年 12 月离职[^23]；继任 CFO 四个月后离职[^24]；MinIO 许可纠纷[^9] | 关键作者留任情况、SBOM | 中 |
-| 支持（6） | 2 | 众多硬件合作伙伴[^25]和四家云；HPE 于 2026 年 3 月停止转售[^26] | 每系统工单数、遥测覆盖率 | 中 |
+| 支持（6） | 2 | 众多硬件合作伙伴[^25]和四家云；HPE 于 2026 年 3 月停止转售[^26]；OEM 伙伴 Hitachi Vantara 于 2026 年 12 月扩大了与 Hammerspace 的合作[^41] | 每系统工单数、遥测覆盖率 | 中 |
 | 硬件（6） | 3 | 纯软件，但 WEKApod 3 带来直接的 SSD 风险敞口[^27] | WEKApod 收入占比、供应条款 | 中 |
 | 客户（7） | 2 | 参考客户偏向新兴 GPU 云、AI 实验室和 OCI[^28] | 按客户划分的收入 | 低 |
-| 经济性（8） | 3 | 2024 年 ARR >US$100M *（公司自述）*[^29]；标价约 US$339/TB/yr[^30] [VERIFY: 仅单一经销商的报价] | 毛利率、现金消耗、组合 | 低 |
+| 经济性（8） | 3 | 2024 年 ARR >US$100M *（公司自述）*[^29]；标价约 US$339/TB/yr[^30] [VERIFY: 仅单一经销商的报价]；截至 2026-12-23 未发现更新的 ARR 或融资 | 毛利率、现金消耗、组合 | 低 |
 | 集成契合度（10） | 2 | 与 Purity//FB 和 EXA 重叠；专有客户端 vs pNFS；OEM 合作伙伴与 Everpure 竞争 | 移植到 DirectFlash 的工作量 | 中 |
 
 *表 50.3 — 公开数据在架构和路线图方面尚可，但在持久性、客户和经济性上一片空白，而这些恰恰是买方最需要的维度。*
@@ -161,9 +161,9 @@ xychart-beta
 
 *图 50.3 — WEKA 在工程方面得分高，在团队稳定性、支持负担和与 Everpure 的契合度方面得分低；"?" 标记低置信度得分（四个占位分 3 以及客户维度的 2 分）。*
 
-**解读结果。** 加权得分为 283 ÷ 100 = **2.83**。五个低置信度维度（可扩展性、持久性、安全、客户、经济性）合计占 38 分权重。将它们全部打 1 分得 2.14，全部打 5 分得 3.66。公开数据无法区分一个平庸的标的和一个优秀的标的，但它确实能设定议程：现场持久性数据、客户集中度和毛利率组合排在最前。
+**解读结果。** 加权得分为 283 ÷ 100 = **2.83**。截至 2026-12-23，未发现会改变任何一项得分的公开事实。五个低置信度维度（可扩展性、持久性、安全、客户、经济性）合计占 38 分权重。将它们全部打 1 分得 2.14，全部打 5 分得 3.66。公开数据无法区分一个平庸的标的和一个优秀的标的，但它确实能设定议程：现场持久性数据、客户集中度和毛利率组合排在最前。
 
-**战略团队基于公开信息可以评估的选项。** 该得分更支持轻量级选项，而非全面收购。这些选项包括互操作（将 Everpure 对象存储作为 WEKA 的一个存储层）、以 PureKVA[^31] 与 AMG 正面竞争，或监测融资事件和 MLPerf 参与情况等信号（[第 43 章](43-weka.md)）。集成得分为 2，反映的是数据路径重叠——代价最高的那道接缝。同一模板若应用于 VAST（[第 42 章](42-vast-data.md)）或 DDN（[第 44 章](44-ddn.md)），会引出不同的问题：VAST 关乎估值和数据缩减 IP，DDN 关乎 Lustre 的 GPL 义务和一体机毛利率。
+**战略团队基于公开信息可以评估的选项。** 该得分更支持轻量级选项，而非全面收购。这些选项包括互操作（将 Everpure 对象存储作为 WEKA 的一个存储层）、以 PureKVA（其"最高 20 倍"版本[^31]已于 Q3 FY27 交付[^45]）与 AMG 正面竞争，或监测融资事件和 MLPerf 参与情况等信号（[第 43 章](43-weka.md)）。集成得分为 2，反映的是数据路径重叠——代价最高的那道接缝。同一模板若应用于 VAST（[第 42 章](42-vast-data.md)）或 DDN（[第 44 章](44-ddn.md)），会引出不同的问题：VAST 关乎估值、数据缩减 IP，以及 US$10B 承诺额中有多少会转化为收入；DDN 关乎 Lustre 的 GPL 义务，以及从一体机转向在第三方服务器上运行的 EXAScaler 7[^46]。
 
 ## Everpure 的做法与竞争对手对比
 
@@ -182,7 +182,7 @@ Dell 和 HPE 同时运营多条数据路径。Everpure 的护城河是在一种�
 
 ## 历史与发展轨迹
 
-存储尽职调查的重心随每一波浪潮而转移。EMC 在 XtremIO 尚无产品收入时就将其收购[^36]，那时的押注几乎全在架构和团队上。HPE 的 Nimble 交易让装机基数遥测本身成为一项资产[^10]。Portworx 把重心转向云原生软件和工程师留任[^3]。AI 标的又增加了三层：GPU 路径上的宣称（如 KV 缓存卸载），而这类宣称很少经过审计；NVIDIA 认证状态，而合作伙伴无法掌控（[第 34 章](../05-ai-storage/34-nvidia-ecosystem.md)）；以及新兴 GPU 云集中度。估值已跑在证据前面。经审计的 KV 缓存基准测试直到 2026 年 9 月的 MLPerf Storage v3.0 才开始[^18]，因此预计到 2027 年，PoC 和客户参考访谈阶段的权重会更高。
+存储尽职调查的重心随每一波浪潮而转移。EMC 在 XtremIO 尚无产品收入时就将其收购[^36]，那时的押注几乎全在架构和团队上。HPE 的 Nimble 交易让装机基数遥测本身成为一项资产[^10]。Portworx 把重心转向云原生软件和工程师留任[^3]。AI 标的又增加了三层：GPU 路径上的宣称（如 KV 缓存卸载），而这类宣称很少经过同行评审；NVIDIA 认证级别，而合作伙伴无法掌控（[第 34 章](../05-ai-storage/34-nvidia-ecosystem.md)）；以及新兴 GPU 云集中度。例如，WEKA 在 NVIDIA 认证名单的每一级都有列名，而 Everpure 自己的 EXA 仅位列 Foundation 级[^40]。估值已跑在证据前面。经同行评审的 KV 缓存基准测试直到 2026 年 9 月的 MLPerf Storage v3.0 才开始[^18]，因此预计到 2027 年，PoC 和客户参考访谈阶段的权重会更高。
 
 ## 关键数字
 
@@ -192,8 +192,8 @@ Dell 和 HPE 同时运营多条数据路径。Everpure 的护城河是在一种�
 | 静默数据损坏现场研究 | 1.53M 块盘，历时 41 个月 | 数据损坏要靠厂商遥测来度量 | USENIX FAST '08[^6] |
 | Portworx 对价 | US$352.9M + US$32.2M 留任付款 | Everpure 最大的软件交易先例 | Pure Storage 10-K FY2021[^3] |
 | 1touch 价格 | US$125.0M 现金 | 控制平面层收购，2026 | Everpure 10-Q Q1 FY27[^4] |
-| Everpure 非 GAAP 毛利率，Q2 FY27 | 产品 66.2%；订阅 74.9% | 衡量标的毛利结构的基准 | Investing.com, 2026-08[^13] |
-| WEKA E 轮 | 投后估值 US$1.6B，≈ 2024 年 ARR 的 16x | 找到的最近一次定价轮 | WEKA, 2024-05-15[^1][^29] |
+| Everpure 非 GAAP 毛利率，Q3 FY27 | 产品 67.3%；订阅 72.6% | 衡量标的毛利结构的基准 | Everpure, 2026-11-18[^38] |
+| WEKA E 轮 | 投后估值 US$1.6B，≈ 2024 年 ARR 的 16x | 截至 2026-12-23 找到的最近一次定价轮 | WEKA, 2024-05-15[^1][^29] |
 | 混合毛利率示例 | 硬件占比 40% 时为 59% | 组合变化可在定价不变的情况下改变毛利率 | 算例 |
 | WEKA 公开数据得分 | 2.83（满分 5）；区间 2.1–3.7 | 38% 的权重落在低置信度得分上 | 算例（见上文） |
 
@@ -252,7 +252,6 @@ Dell 和 HPE 同时运营多条数据路径。Everpure 的护城河是在一种�
 [^10]: HPE, "HPE Completes Acquisition of Nimble Storage," 2017-04-17. https://www.hpe.com/us/en/newsroom/press-release/2017/04/hpe-completes-acquisition-of-nimble-storage.html (retrieved 2026-11-01).
 [^11]: Pure Storage, "Pure Storage Delivers Industry-First Performance and Capacity Prediction Capabilities Powered by Machine Learning" (Pure1 META press release), 2017-06. https://www.everpuredata.com/company/news-and-events/press/ps_release_accelerate2017_meta.html (retrieved 2026-11-01).
 [^12]: Alpha Spread, "P Q4-2026 Earnings Call," 2026-02-25. https://www.alphaspread.com/security/nyse/p/investor-relations/earnings-call/q4-2026 (retrieved 2026-11-01).
-[^13]: Investing.com, "Everpure Q2 FY27 slides: 38% revenue growth, guidance raised sharply," 2026-08. https://www.investing.com/news/company-news/everpure-q2-fy27-slides-38-revenue-growth-guidance-raised-sharply-93CH-4878054 (retrieved 2026-11-01).
 [^14]: Blocks & Files, "Pure debuts Enterprise Data Cloud with Fusion updates and new FlashArray systems," 2025-06-18. https://www.blocksandfiles.com/ai-ml/2025/06/18/pure-debuts-enterprise-data-cloud-with-fusion-updates-and-new-flasharray-systems/100996 (retrieved 2026-11-01).
 [^15]: WEKA documentation, "Networking in WEKA" (v5.0), n.d. https://docs.weka.io/5.0/weka-system-overview/networking-in-wekaio (retrieved 2026-11-01).
 [^16]: WEKA documentation, "Cluster capacity and redundancy management," n.d. https://docs.weka.io/weka-system-overview/cluster-capacity-and-redundancy-management (retrieved 2026-11-01); WEKA documentation, "Optimize redundancy in WEKA deployments" (v4.3), n.d. https://docs.weka.io/4.3/weka-system-overview/about/optimize-redundancy-in-weka-deployments (retrieved 2026-11-01).
@@ -277,3 +276,12 @@ Dell 和 HPE 同时运营多条数据路径。Everpure 的护城河是在一种�
 [^35]: HPE, "HPE InfoSight," n.d. https://www.hpe.com/infosight (retrieved 2026-11-01).
 [^36]: Globes, "EMC buys XtremIO for $430m," 2012-05. https://en.globes.co.il/en/article-1000747655 (retrieved 2026-11-01). EMC did not disclose terms; price as reported by press.
 [^37]: eWeek, "EMC Acquires Scale-Out NAS Maker Isilon for $2.25 Billion," 2010-11-15. https://www.eweek.com/storage/emc-acquires-scale-out-nas-maker-isilon-for-2.25-billion/ (retrieved 2026-11-01).
+[^38]: Everpure, "Everpure Announces Third Quarter Fiscal 2027 Financial Results," 2026-11-18. https://www.everpuredata.com/content/dam/pdf/en/quarter-report/q3-2027.pdf (retrieved 2026-12-23).
+[^39]: Blocks & Files, "VAST Data gets vast increase in orders for its all-flash storage," 2026-11-05. https://www.blocksandfiles.com/flash/2026/11/05/vast-data-gets-vast-increase-in-orders-for-its-all-flash-storage/5307771 (retrieved 2026-12-23).
+[^40]: NVIDIA, "NVIDIA-Certified Storage: Certified Systems List," undated page. https://docs.nvidia.com/certification-technology/certified-storage/systems-list (retrieved 2026-12-23).
+[^41]: Blocks & Files, "Hitachi Vantara gets closer to Hammerspace to sell more capable AI infrastructure," 2026-12-15. https://www.blocksandfiles.com/data-management/2026/12/15/hitachi-vantara-gets-closer-to-hammerspace-to-sell-more-capable-ai-infrastructure/5316746 (retrieved 2026-12-23).
+[^42]: IO500, "SC26 Production List," 2026-11. https://io500.org/ (retrieved 2026-12-23).
+[^43]: Everpure, Form 10-Q for the quarter ended 2026-11-01, filed 2026-12-09, Note 8. https://www.sec.gov/Archives/edgar/data/0001474432/000147443226000114/pstg-20261101.htm (retrieved 2026-12-23).
+[^44]: TrendForce, "NAND Flash Prices Set to Decline in 2027 as Chinese CSP Order Cuts Outweigh North American Demand Growth," 2026-11-19. https://www.trendforce.com/presscenter/news/20261119-13314.html (retrieved 2026-12-23).
+[^45]: Everpure, "Q3 FY27 Earnings: Prepared Remarks," 2026-11-18. https://s21.q4cdn.com/687136699/files/content_files/Everpure-Q3FY27-Prepared-Remarks.pdf (retrieved 2026-12-23).
+[^46]: Blocks & Files, "DDN frees EXAScaler from its own hardware lock-in," 2026-11-17. https://www.blocksandfiles.com/file/2026/11/17/ddn-frees-exascaler-from-its-own-hardware-lock-in/5310395 (retrieved 2026-12-23).

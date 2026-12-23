@@ -1,6 +1,6 @@
 # 50. Technical diligence framework for storage/AI-data targets
 
-> **Depth:** L2 · **Reading time:** ~10 min · **Last verified:** 2026-11-01
+> **Depth:** L2 · **Reading time:** ~10 min · **Last verified:** 2026-12-23
 > **Prerequisites:** [Architecture decision matrix](../03-system-architecture/24-architecture-decision-matrix.md) · [Reading benchmarks](../05-ai-storage/37-reading-benchmarks.md) · [Distributed systems fundamentals](../03-system-architecture/20-distributed-systems-fundamentals.md) · [WEKA deep dive](43-weka.md)
 
 ## TL;DR
@@ -39,7 +39,7 @@ flowchart LR
 
 *Figure 50.1 — Technical diligence is a funnel with three kill gates; the cheap public teardown should kill most targets before anyone signs an NDA.*
 
-Access gets more expensive at each stage. The **public-info teardown** reads documentation, patents, benchmark submissions, GitHub repositories, job postings and certification lists; vendor documentation is far more candid about limits than marketing. **Management technical sessions** under NDA should be run by your own architects, not the corp-dev team. **The PoC** is where most deals should die if they are going to: the acquirer's workload shape, ideally its hardware, and its engineers at the keyboard. **Reference calls** should include a churned customer and the largest deployment, not just the three the target offers. **Code review** comes last, under a clean-team protocol, because it exposes trade secrets and, if the deal fails, contaminates the acquirer's engineers.
+Access gets more expensive at each stage. The **public-info teardown** reads documentation, patents, benchmark submissions, GitHub repositories, job postings and certification lists such as NVIDIA's[^40]; vendor documentation is far more candid about limits than marketing. **Management technical sessions** under NDA should be run by your own architects, not the corp-dev team. **The PoC** is where most deals should die if they are going to: the acquirer's workload shape, ideally its hardware, and its engineers at the keyboard. **Reference calls** should include a churned customer and the largest deployment, not just the three the target offers. **Code review** comes last, under a clean-team protocol, because it exposes trade secrets and, if the deal fails, contaminates the acquirer's engineers.
 
 ### The dimensions that matter
 
@@ -57,16 +57,16 @@ Access gets more expensive at each stage. The **public-info teardown** reads doc
 
 **Support burden.** Supporting many servers, NICs, kernels and clouds means a large qualification matrix, a cost hidden in operating expenses rather than gross margin. Telemetry is itself an asset. HPE bought Nimble in 2017 largely for InfoSight[^10], and Pure1 META has run on phone-home data since 2017[^11].
 
-**Hardware and supply chain.** An appliance vendor carries NAND exposure directly; Everpure raised prices in February 2026 as NAND costs surged[^12] ([Chapter 48](48-media-suppliers-and-nand-cycle.md)). A software-only vendor pushes that exposure to customers but depends on partners' goodwill.
+**Hardware and supply chain.** An appliance vendor carries NAND exposure directly; Everpure raised prices in February 2026 as NAND costs surged[^12] ([Chapter 48](48-media-suppliers-and-nand-cycle.md)). Purchase commitments cut both ways: Everpure's US$5.8–6.7B of components for calendar 2028[^43] secures supply in a shortage but becomes volume risk if prices fall, as TrendForce forecasts from 2Q27[^44]. A software-only vendor pushes that exposure to customers but depends on partners' goodwill.
 
 **Customer concentration.** AI-native storage revenue clusters in a few neoclouds and model builders whose spend follows GPU deliveries ([Chapter 35](../05-ai-storage/35-ai-factories-and-neoclouds.md)).
 
-**Unit economics.** Gross margin depends on what is sold. Illustratively, software at 85% gross margin and pass-through hardware at 20% blend to 0.6 × 85% + 0.4 × 20% = **59%** when hardware is 40% of revenue. Margin can move with packaging mix, independent of pricing power. For reference, Everpure's non-GAAP Q2 FY27 gross margin was 66.2% on product and 74.9% on subscription[^13] ([Chapter 29](../04-everpure/29-hyperscaler-ecosystem-financials.md)).
+**Unit economics.** Gross margin depends on what is sold. Illustratively, software at 85% gross margin and pass-through hardware at 20% blend to 0.6 × 85% + 0.4 × 20% = **59%** when hardware is 40% of revenue. Margin can move with packaging mix, independent of pricing power. For reference, Everpure's non-GAAP Q3 FY27 gross margin was 67.3% on product and 72.6% on subscription[^38] ([Chapter 29](../04-everpure/29-hyperscaler-ecosystem-financials.md)). Ask what every headline number counts. VAST says customers committed more than US$10B in nine months *(company-stated)*, but that includes partners' hardware and is not necessarily orders placed[^39]. It is neither ARR nor revenue: ask for the bridge.
 
 | Dimension | Key questions | Evidence to request | Red flags |
 |---|---|---|---|
 | Architecture and walls | Which wall does this class hit, and at what scale? | Architecture docs; largest-cluster topology; failure-domain map | Team cannot name its wall; largest customer already near it |
-| Performance claims | Do the numbers survive normalisation and our workload? | Raw benchmark configs; peer-reviewed or audited submissions; PoC on our hardware | Vendor-run only; withdrawal from audited rounds; reduction assumed in headline |
+| Performance claims | Do the numbers survive normalisation and our workload? | Raw benchmark configs; peer-reviewed submissions; PoC on our hardware | Vendor-run only; withdrawal from peer-reviewed rounds; reduction assumed in headline |
 | Scalability | How do capacity, throughput and metadata scale separately? | Node, file and metadata-op counts for the top five clusters | Only capacity quoted; sub-linear curve beyond tens of nodes |
 | Metadata design | How is the namespace partitioned, and how are cross-shard operations kept atomic? | Design docs; small-file and rename benchmarks | Single metadata server; small-file collapse; no crash-consistency testing |
 | Durability and integrity | Has it lost or corrupted customer data, and how do you know? | Data-loss incident log; field AFR; rebuild-time distribution; checksum design | No end-to-end checksums; no incident log; "nines" offered instead of field data |
@@ -74,9 +74,9 @@ Access gets more expensive at each stage. The **public-info teardown** reads doc
 | Roadmap credibility | Did announced features ship when promised? | Three years of dated announcements vs GA dates | Re-announced features; GA slips over a year |
 | Code and team | Who wrote the core, and will they stay? Are licences clean? | Commit history by author; tenure and vesting; SBOM and licence scan | Core authors gone; copyleft in proprietary paths; open licence disputes |
 | Support and telemetry | What does each installed system cost to support? | Tickets per system; severity mix; share detected by phone-home | Large qualification matrix; customers find most issues first |
-| Hardware and supply chain | What breaks if a partner or component goes away? | Bill of materials; sole-source list; partner agreements | Single-sourced parts; partner with a competing product |
+| Hardware and supply chain | What breaks if a partner or component goes away? | Bill of materials; sole-source list; partner agreements; purchase commitments | Single-sourced parts; partner with a competing product |
 | Customer concentration | How much revenue sits in the top five? | Revenue by customer; contract terms; committed vs consumed capacity | One customer above 30%; exclusivity or most-favoured terms |
-| Unit economics | What does margin look like by packaging mix? | Gross margin by software, appliance and cloud; burn; cohort expansion | Margin falling with mix; growth bought with hardware at cost |
+| Unit economics | What does margin look like by packaging mix? | Gross margin by software, appliance and cloud; bridge from commitments to ARR to revenue; burn; cohort expansion | Margin falling with mix; growth bought with hardware at cost |
 | Integration fit | Which of the four seams must close, and how fast? | Target's APIs, drive assumptions, licence meters, channel contracts | Full Purity overlap; OEM channel conflict; change-of-control clauses |
 
 *Table 50.1 — The reusable checklist: each row pairs the question with the evidence that answers it and the signal that should stop the deal.*
@@ -134,17 +134,17 @@ WEKA is the chosen case because its public record ([Chapter 43](43-weka.md)) is 
 | Dimension (weight) | Score | Known from public sources | Unknown without diligence access | Confidence |
 |---|---|---|---|---|
 | Architecture (10) | 4 | Kernel-bypass data path; proprietary client on every compute node[^15]; EC stripe fixed at cluster formation[^16] | Behaviour at the largest production scale | Medium |
-| Performance (8) | 3 | Topped SPECstorage 2020 in 2025[^17]; absent from MLPerf Storage v3.0[^18]; AMG 20x TTFT claim is vendor-run[^19] | PoC on the acquirer's workloads | Medium |
+| Performance (8) | 3 | Topped SPECstorage 2020 in 2025[^17]; absent from MLPerf Storage v3.0[^18]; a Samsung system on WEKA scored 827 on IO500 SC26[^42]; AMG 20x TTFT claim is vendor-run[^19] | PoC on the acquirer's workloads | Medium |
 | Scalability (7) | 3 | 16+4 EC implies ~80+ servers[^16] | Largest cluster by nodes, files, metadata ops | Low |
 | Metadata (6) | 4 | Metadata hashed into buckets on every node[^20] | Cross-shard operation cost at scale | Medium |
 | Durability (10) | 3 | 2 or 4 parity strips per stripe[^16] | Field AFR, rebuild data, incident log | Low |
 | Security (6) | 3 | NeuralMesh 6 adds per-tenant keys and isolation[^21] | Immutability, pen tests, CVE history | Low |
 | Roadmap (6) | 3 | AMG: unveiled March 2025[^22], available November 2025[^19]; NeuralMesh 6 GA planned 2H 2026[^21], no GA announcement found by 2026-11-01 | Whether NeuralMesh 6 hit GA on time | Medium |
 | Team and code (10) | 2 | President, CFO, CRO left December 2024[^23]; next CFO left after four months[^24]; MinIO licence dispute[^9] | Key-author retention, SBOM | Medium |
-| Support (6) | 2 | Many hardware partners[^25] and four clouds; HPE stopped reselling March 2026[^26] | Tickets per system, telemetry coverage | Medium |
+| Support (6) | 2 | Many hardware partners[^25] and four clouds; HPE stopped reselling March 2026[^26]; OEM Hitachi Vantara expanded its Hammerspace partnership in December 2026[^41] | Tickets per system, telemetry coverage | Medium |
 | Hardware (6) | 3 | Software-only, but WEKApod 3 adds direct SSD exposure[^27] | WEKApod revenue share, supply terms | Medium |
 | Customers (7) | 2 | References skew to neoclouds, AI labs and OCI[^28] | Revenue by customer | Low |
-| Economics (8) | 3 | >US$100M ARR in 2024 *(company-stated)*[^29]; list ~US$339/TB/yr[^30] [VERIFY: single reseller listing] | Gross margin, burn, mix | Low |
+| Economics (8) | 3 | >US$100M ARR in 2024 *(company-stated)*[^29]; list ~US$339/TB/yr[^30] [VERIFY: single reseller listing]; no newer ARR or round found by 2026-12-23 | Gross margin, burn, mix | Low |
 | Integration fit (10) | 2 | Overlaps Purity//FB and EXA; proprietary client vs pNFS; OEM partners compete with Everpure | Port effort to DirectFlash | Medium |
 
 *Table 50.3 — Public data is decent on architecture and roadmap but silent on durability, customers and economics, the dimensions a buyer most needs.*
@@ -159,9 +159,9 @@ xychart-beta
 
 *Figure 50.3 — WEKA scores well on engineering and poorly on team stability, support load and Everpure fit; "?" marks low-confidence scores (four placeholder 3s and the customer score of 2).*
 
-**Reading the result.** The weighted score is 283 ÷ 100 = **2.83**. The five low-confidence dimensions (scalability, durability, security, customers, economics) carry 38 points of weight. Scoring them all 1 gives 2.14, and scoring them all 5 gives 3.66. Public data cannot tell a mediocre target from a good one, but it does set the agenda: field durability data, customer concentration and margin mix come first.
+**Reading the result.** The weighted score is 283 ÷ 100 = **2.83**. No public fact found by 2026-12-23 moves a score. The five low-confidence dimensions (scalability, durability, security, customers, economics) carry 38 points of weight. Scoring them all 1 gives 2.14, and scoring them all 5 gives 3.66. Public data cannot tell a mediocre target from a good one, but it does set the agenda: field durability data, customer concentration and margin mix come first.
 
-**Options a strategy team might evaluate, based on public information.** The score favours lighter-touch options over a full acquisition. These include interoperability (Everpure object storage as a WEKA tier), competing head-on with PureKVA[^31] against AMG, or monitoring signals such as financing events and MLPerf participation ([Chapter 43](43-weka.md)). The integration score of 2 reflects data-path overlap, the costliest seam. The same template applied to VAST ([Chapter 42](42-vast-data.md)) or DDN ([Chapter 44](44-ddn.md)) would raise other questions: valuation and data-reduction IP for VAST, Lustre GPL obligations and appliance margin for DDN.
+**Options a strategy team might evaluate, based on public information.** The score favours lighter-touch options over a full acquisition. These include interoperability (Everpure object storage as a WEKA tier), competing head-on with PureKVA (its up-to-20x release[^31] was delivered in Q3 FY27[^45]) against AMG, or monitoring signals such as financing events and MLPerf participation ([Chapter 43](43-weka.md)). The integration score of 2 reflects data-path overlap, the costliest seam. The same template applied to VAST ([Chapter 42](42-vast-data.md)) or DDN ([Chapter 44](44-ddn.md)) would raise other questions: valuation, data-reduction IP and how much of the US$10B converts to revenue for VAST; Lustre GPL obligations and the shift from appliances to EXAScaler 7 on third-party servers[^46] for DDN.
 
 ## How Everpure approaches it vs. competitors
 
@@ -180,7 +180,7 @@ Dell and HPE run several data paths side by side. Everpure's moat is one OS (Pur
 
 ## History and trajectory
 
-The focus of storage diligence has shifted with each wave. When EMC bought XtremIO before it had product revenue[^36], the bet was almost entirely architecture and team. HPE's Nimble deal made installed-base telemetry an asset in its own right[^10]. Portworx moved the focus to cloud-native software and engineer retention[^3]. AI targets add three layers: GPU-path claims such as KV-cache offload, which are rarely audited; NVIDIA certification status, which partners do not control ([Chapter 34](../05-ai-storage/34-nvidia-ecosystem.md)); and neocloud concentration. Valuations have outrun evidence. Audited KV-cache benchmarks began only with MLPerf Storage v3.0 in September 2026[^18], so expect the PoC and reference-call stages to carry more weight through 2027.
+The focus of storage diligence has shifted with each wave. When EMC bought XtremIO before it had product revenue[^36], the bet was almost entirely architecture and team. HPE's Nimble deal made installed-base telemetry an asset in its own right[^10]. Portworx moved the focus to cloud-native software and engineer retention[^3]. AI targets add three layers: GPU-path claims such as KV-cache offload, which are rarely peer-reviewed; NVIDIA certification level, which partners do not control ([Chapter 34](../05-ai-storage/34-nvidia-ecosystem.md)); and neocloud concentration. WEKA is on NVIDIA's certified list at every level; Everpure's own EXA is at Foundation only[^40]. Valuations have outrun evidence. Peer-reviewed KV-cache benchmarks began only with MLPerf Storage v3.0 in September 2026[^18], so expect the PoC and reference-call stages to carry more weight through 2027.
 
 ## Numbers that matter
 
@@ -190,8 +190,8 @@ The focus of storage diligence has shifted with each wave. When EMC bought Xtrem
 | Silent-corruption field study | 1.53M drives over 41 months | Vendor telemetry is how corruption gets measured | USENIX FAST '08[^6] |
 | Portworx consideration | US$352.9M + US$32.2M retention | Everpure's largest software deal precedent | Pure Storage 10-K FY2021[^3] |
 | 1touch price | US$125.0M cash | Control-plane-layer acquisition, 2026 | Everpure 10-Q Q1 FY27[^4] |
-| Everpure non-GAAP gross margin, Q2 FY27 | Product 66.2%; subscription 74.9% | Benchmark for a target's margin structure | Investing.com, 2026-08[^13] |
-| WEKA Series E | US$1.6B post-money, ≈ 16x 2024 ARR | Last priced round found | WEKA, 2024-05-15[^1][^29] |
+| Everpure non-GAAP gross margin, Q3 FY27 | Product 67.3%; subscription 72.6% | Benchmark for a target's margin structure | Everpure, 2026-11-18[^38] |
+| WEKA Series E | US$1.6B post-money, ≈ 16x 2024 ARR | Last priced round found, as of 2026-12-23 | WEKA, 2024-05-15[^1][^29] |
 | Blended margin example | 59% at 40% hardware mix | Mix can move margin without any change in pricing | Worked example |
 | WEKA public-data score | 2.83 of 5; range 2.1–3.7 | 38% of weight rests on low-confidence scores | Worked example (below) |
 
@@ -250,7 +250,6 @@ The focus of storage diligence has shifted with each wave. When EMC bought Xtrem
 [^10]: HPE, "HPE Completes Acquisition of Nimble Storage," 2017-04-17. https://www.hpe.com/us/en/newsroom/press-release/2017/04/hpe-completes-acquisition-of-nimble-storage.html (retrieved 2026-11-01).
 [^11]: Pure Storage, "Pure Storage Delivers Industry-First Performance and Capacity Prediction Capabilities Powered by Machine Learning" (Pure1 META press release), 2017-06. https://www.everpuredata.com/company/news-and-events/press/ps_release_accelerate2017_meta.html (retrieved 2026-11-01).
 [^12]: Alpha Spread, "P Q4-2026 Earnings Call," 2026-02-25. https://www.alphaspread.com/security/nyse/p/investor-relations/earnings-call/q4-2026 (retrieved 2026-11-01).
-[^13]: Investing.com, "Everpure Q2 FY27 slides: 38% revenue growth, guidance raised sharply," 2026-08. https://www.investing.com/news/company-news/everpure-q2-fy27-slides-38-revenue-growth-guidance-raised-sharply-93CH-4878054 (retrieved 2026-11-01).
 [^14]: Blocks & Files, "Pure debuts Enterprise Data Cloud with Fusion updates and new FlashArray systems," 2025-06-18. https://www.blocksandfiles.com/ai-ml/2025/06/18/pure-debuts-enterprise-data-cloud-with-fusion-updates-and-new-flasharray-systems/100996 (retrieved 2026-11-01).
 [^15]: WEKA documentation, "Networking in WEKA" (v5.0), n.d. https://docs.weka.io/5.0/weka-system-overview/networking-in-wekaio (retrieved 2026-11-01).
 [^16]: WEKA documentation, "Cluster capacity and redundancy management," n.d. https://docs.weka.io/weka-system-overview/cluster-capacity-and-redundancy-management (retrieved 2026-11-01); WEKA documentation, "Optimize redundancy in WEKA deployments" (v4.3), n.d. https://docs.weka.io/4.3/weka-system-overview/about/optimize-redundancy-in-weka-deployments (retrieved 2026-11-01).
@@ -275,3 +274,12 @@ The focus of storage diligence has shifted with each wave. When EMC bought Xtrem
 [^35]: HPE, "HPE InfoSight," n.d. https://www.hpe.com/infosight (retrieved 2026-11-01).
 [^36]: Globes, "EMC buys XtremIO for $430m," 2012-05. https://en.globes.co.il/en/article-1000747655 (retrieved 2026-11-01). EMC did not disclose terms; price as reported by press.
 [^37]: eWeek, "EMC Acquires Scale-Out NAS Maker Isilon for $2.25 Billion," 2010-11-15. https://www.eweek.com/storage/emc-acquires-scale-out-nas-maker-isilon-for-2.25-billion/ (retrieved 2026-11-01).
+[^38]: Everpure, "Everpure Announces Third Quarter Fiscal 2027 Financial Results," 2026-11-18. https://www.everpuredata.com/content/dam/pdf/en/quarter-report/q3-2027.pdf (retrieved 2026-12-23).
+[^39]: Blocks & Files, "VAST Data gets vast increase in orders for its all-flash storage," 2026-11-05. https://www.blocksandfiles.com/flash/2026/11/05/vast-data-gets-vast-increase-in-orders-for-its-all-flash-storage/5307771 (retrieved 2026-12-23).
+[^40]: NVIDIA, "NVIDIA-Certified Storage: Certified Systems List," undated page. https://docs.nvidia.com/certification-technology/certified-storage/systems-list (retrieved 2026-12-23).
+[^41]: Blocks & Files, "Hitachi Vantara gets closer to Hammerspace to sell more capable AI infrastructure," 2026-12-15. https://www.blocksandfiles.com/data-management/2026/12/15/hitachi-vantara-gets-closer-to-hammerspace-to-sell-more-capable-ai-infrastructure/5316746 (retrieved 2026-12-23).
+[^42]: IO500, "SC26 Production List," 2026-11. https://io500.org/ (retrieved 2026-12-23).
+[^43]: Everpure, Form 10-Q for the quarter ended 2026-11-01, filed 2026-12-09, Note 8. https://www.sec.gov/Archives/edgar/data/0001474432/000147443226000114/pstg-20261101.htm (retrieved 2026-12-23).
+[^44]: TrendForce, "NAND Flash Prices Set to Decline in 2027 as Chinese CSP Order Cuts Outweigh North American Demand Growth," 2026-11-19. https://www.trendforce.com/presscenter/news/20261119-13314.html (retrieved 2026-12-23).
+[^45]: Everpure, "Q3 FY27 Earnings: Prepared Remarks," 2026-11-18. https://s21.q4cdn.com/687136699/files/content_files/Everpure-Q3FY27-Prepared-Remarks.pdf (retrieved 2026-12-23).
+[^46]: Blocks & Files, "DDN frees EXAScaler from its own hardware lock-in," 2026-11-17. https://www.blocksandfiles.com/file/2026/11/17/ddn-frees-exascaler-from-its-own-hardware-lock-in/5310395 (retrieved 2026-12-23).
