@@ -4,6 +4,8 @@
 - Chinese translation/docs/glossary.md -> Chinese translation/glossary.md
 - Chinese translation/README.md        -> Chinese translation/docs/index.md
 - docs/assets/**                       -> Chinese translation/docs/assets/** (changed files only)
+- meta/sources.md, meta/qa-report.md   -> Chinese translation/meta/ (entries stay in English;
+  the Chinese headings already in the target file are kept). Run after build_meta.py and qa_report.py.
 
 The English counterparts are handled by scripts/sync_root.py. Relative links are recomputed
 from the real file locations, so a target that does not exist is reported rather than hidden.
@@ -38,8 +40,26 @@ def relocate(text: str, src: Path, dst: Path, missing: list[str]) -> str:
     return LINK.sub(fix, text)
 
 
+def sync_meta() -> None:
+    """Refresh the bibliography and QA table under their existing Chinese headings."""
+    en, dst = (ROOT / "meta/sources.md").read_text(), ZH / "meta/sources.md"
+    head = dst.read_text().split("\n- ", 1)[0]
+    count = re.search(r"(\d[\d,]*) unique sources", en).group(1)
+    head = re.sub(r"引用的 [\d,]+ 条", f"引用的 {count} 条", head)
+    dst.write_text(head + "\n- " + en.split("\n- ", 1)[1])
+
+    en, dst = (ROOT / "meta/qa-report.md").read_text(), ZH / "meta/qa-report.md"
+    old = dst.read_text()
+    head = old[: old.index("|---|") + old[old.index("|---|"):].index("\n") + 1]
+    rows = [r for r in en.split("\n") if re.match(r"\| \d", r)]
+    rows = [r.replace("| PASS |", "| 通过 |").replace("| FAIL |", "| 未通过 |") for r in rows]
+    total = re.search(r"([\d,]+) words · (\d+) visuals · (\d+) VERIFY markers · (\d+) failing", en)
+    dst.write_text(head + "\n".join(rows) + "\n\n**合计（已撰写章节）：** {} 词 · {} 个图表 · {} 个 VERIFY 标记 · {} 个未通过章节\n".format(*total.groups()))
+
+
 def main() -> int:
     missing: list[str] = []
+    sync_meta()
     for src, dst, note in (
         (ZH / "docs/glossary.md", ZH / "glossary.md", "<!-- 由 docs/glossary.md 生成（链接已改写） -->\n"),
         (ZH / "README.md", ZH / "docs/index.md", "<!-- 由 Chinese translation/README.md 生成（链接已改写） -->\n"),
@@ -53,7 +73,7 @@ def main() -> int:
                 out.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(f, out)
                 copied += 1
-    print(f"synced Chinese glossary.md, docs/index.md; {copied} asset(s) updated")
+    print(f"synced Chinese glossary.md, docs/index.md, meta/sources.md, meta/qa-report.md; {copied} asset(s) updated")
     for m in missing:
         print("missing target:", m)
     return 1 if missing else 0

@@ -2,28 +2,41 @@
 
 > **Resume protocol (after any context compaction):** re-read `CLAUDE.md` and this file, then continue with the next unfinished item under "Next step". Run `python3 scripts/build_meta.py` to refresh the tracker.
 
-## ✅ Completion summary (2026-11-01)
+## 🔄 Latest refresh (2026-12-23)
+
+The atlas, first completed on 2026-11-01, was brought up to 2026-12-23 in all four editions: English chapters, Chinese translation, interactive learning guide and Chinese PDF. Every change traces to one sourced fact sheet, [`meta/research/update-2026-12-23.md`](meta/research/update-2026-12-23.md).
+
+**What changed most**
+- **Everpure:** Q3 FY27 results and raised guidance (Ch 25, 29); a commitment to buy US$5.8–6.7B of components in calendar 2028 (Ch 29, 48).
+- **NAND:** TrendForce now forecasts price declines in 2027; Micron, Kioxia, IDC and HPE disagree. The atlas presents it as contested (Ch 48, D27).
+- **Market share:** IDC 3Q26. Everpure is #4 at 8.8%, but IBM, HPE and NetApp grew faster (Ch 40).
+- **Certification:** FlashBlade//EXA is on NVIDIA's list at Foundation level only (Ch 34).
+- **Competitors:** VAST customer commitments, DDN EXAScaler 7 as software, NetApp Novus, HPE X10000 file certification (Ch 42–47).
+
+**Corrections to earlier text** (D28): the "prepaid NAND" reading of Everpure's balance sheet, the GPU counts of NVIDIA's certification levels, and an "audited" label on peer-reviewed benchmarks.
+
+## ✅ Completion summary (first completed 2026-11-01; counts as of 2026-12-23)
 
 **Status: Definition of Done met.** All 62 chapters (Part 0 + Ch 1–60) are drafted, independently reviewed and passing QA.
 
 | Definition-of-Done item | Target | Result |
 |---|---|---|
-| Substantive prose | ≥ 100,000 words | **156,675** prose words (144,275 excluding the Ch 59 flashcard deck) — counted by `scripts/wordcount.py` (excludes code, Mermaid, tables, footnotes, Sources) |
-| Part 3 | ≥ 15,000 | **20,742** |
-| Part 4 | ~10,000 ±10% | **10,999** (trimmed from 11,413 during review) |
-| Part 6 | ≥ 25,000; VAST/WEKA/DDN ≥ 3,000 each | **33,140**; VAST 4,720 · WEKA 4,173 · DDN 4,064 |
-| Visuals | ≥ 150; every chapter ≥ 3; Mermaid renders | **501** (189 Mermaid, 75 images = 31 hand-authored SVG diagrams + 40 generated charts + reused embeds, 237 comparison tables); minimum per chapter 5; full `lint_mermaid.sh` pass |
+| Substantive prose | ≥ 100,000 words | **161,442** prose words (148,882 excluding the Ch 59 flashcard deck) — counted by `scripts/wordcount.py` (excludes code, Mermaid, tables, footnotes, Sources) |
+| Part 3 | ≥ 15,000 | **20,823** |
+| Part 4 | ~10,000 ±10% | **10,940** |
+| Part 6 | ≥ 25,000; VAST/WEKA/DDN ≥ 3,000 each | **35,076**; VAST 4,957 · WEKA 4,296 · DDN 4,281 |
+| Visuals | ≥ 150; every chapter ≥ 3; Mermaid renders | **502** (189 Mermaid, 75 images = 31 hand-authored SVG diagrams + 40 generated charts + reused embeds, 238 comparison tables); minimum per chapter 5; full `lint_mermaid.sh` pass |
 | Template incl. Conversation Playbook | every chapter | `qa_report.py`: 62/62 PASS |
-| Sourcing | every number sourced/dated; private figures labelled; VERIFY listed | 1,271 unique sources in `meta/sources.md`; 175 inline `[VERIFY]` markers listed in `meta/open-questions.md` |
+| Sourcing | every number sourced/dated; private figures labelled; VERIFY listed | 1,322 unique sources in `meta/sources.md`; 156 inline `[VERIFY]` markers listed in `meta/open-questions.md` |
 | Glossary / question bank / flashcards | ≥ 300 / ≥ 150 / ≥ 200 | **870** terms / **150** questions / **279** flashcards (+66 one-liners in Ch 58) |
 | Independent review | all Parts | 12 reviewer passes (`meta/reviews/part0…part8.md`), ~390 fixes applied |
 | github.com + MkDocs | both | GitHub renders Markdown/Mermaid natively; `mkdocs build` completes with zero warnings; `deploy.yml` publishes to `gh-pages` |
 | Learning paths | README 2-hour / 2-day / 2-week | README + Ch 0.1 |
 
-### Remaining `[VERIFY]` items (175) — where they cluster
-- **Fetch-blocked primary sources (decision D13).** sec.gov, everpuredata.com/purestorage.com, vendor sites, MLCommons, Blocks & Files, The Next Platform and others refused page fetches in this environment, so many figures rest on search-engine summaries of those primary URLs and carry `[VERIFY: search-summary only]`. Allowing those hosts and re-checking is the single highest-value follow-up.
-- **Everpure product status:** 300 TB DFM ship/GA status; DFM-based EXA data nodes GA; EXA NVIDIA-Certified Storage / NCP listing; PureKVA GA (announced for Oct 2026); FlashBlade S3-over-RDMA GA.
-- **Private-company financials:** VAST ARR fiscal basis and Series F lead; DDN 2025 revenue base (press figures conflict); WEKA ARR (company-stated vs estimated).
+### Remaining `[VERIFY]` items (156) — where they cluster
+- **Older search-summary facts (decision D13).** The first build could not open many primary sites, so some figures still rest on search summaries and carry `[VERIFY: search-summary only]`. The December refresh read most of its sources directly, and open markers fell from 175 to 156. The remaining ones are mostly older facts that the refresh did not revisit.
+- **Everpure product status:** which arrays support the 300 TB module; DFM-based EXA data nodes (none seen shipping); which FlashBlade//S models support S3 over RDMA. Resolved in December: EXA's certification level, PureKVA general availability, S3 over RDMA on EXA.
+- **Private-company financials:** how much of VAST's US$10B-plus of commitments becomes orders and revenue; DDN 2025 revenue base (press figures conflict); WEKA ARR (company-stated vs estimated).
 - **Contested facts presented as contested:** xAI Colossus storage (VAST vs DDN claims).
 - Full list with chapter numbers: `meta/open-questions.md` §1–2; reviewer disagreements: §4.
 
@@ -38,11 +51,11 @@
 
 ### Follow-ups for the owner
 1. **GitHub Pages:** the workflow pushes the built site to the `gh-pages` branch. If the site isn't live, set *Settings → Pages → Source: Deploy from a branch → `gh-pages` / root* once.
-2. **Network access:** allow sec.gov, everpuredata.com, vastdata.com, weka.io, ddn.com, mlcommons.org, blocksandfiles.com, nextplatform.com, idc.com, trendforce.com in the environment's network settings, then re-run a verification pass over `meta/open-questions.md`.
-3. **Keep current:** quarterly — update Ch 29 (financials), Ch 40 (IDC shares), Ch 42–44 (private-company news), Ch 48 (NAND prices); re-run `python3 scripts/make_charts.py && python3 scripts/build_meta.py`.
+2. **Next verification pass:** most primary sites are now readable, though individual sec.gov documents still refuse some automated requests. Work down `meta/open-questions.md` §1.
+3. **Keep current:** each quarter, write one sourced fact sheet like `meta/research/update-2026-12-23.md`, then update Ch 25–29 (Everpure), Ch 34 (certifications), Ch 40 (IDC shares), Ch 42–46 (competitors) and Ch 48 (NAND prices) in both languages; run `make_charts.py`, `build_glossary.py`, `sync_root.py`, `sync_zh_root.py`, `build_meta.py`, then rebuild the learning guide and PDF. Next events to watch: Q4 FY27 results from Everpure and the IDC 4Q26 tracker, both likely in the first quarter of 2027.
 
 ## Status
-- **Phase:** 3 — complete
+- **Phase:** 3 — complete; December 2026 refresh complete
 - **Next step:** none required; see follow-ups above.
 
 ## Phase checklist
@@ -72,21 +85,21 @@
 <!-- TRACKER -->
 | Part | Ch | Title | Status | Words / budget | Visuals | VERIFY |
 |---|---|---|---|---|---|---|
-| 0 | 0.1 | How to use this atlas | ✅ drafted | 1,771 / 1,500 | 8 | 0 |
-| 0 | 0.2 | The one-page map | ✅ drafted | 1,993 / 1,500 | 13 | 0 |
-| 1 | 1 | What storage does | ✅ drafted | 2,507 / 2,200 | 7 | 0 |
-| 1 | 2 | Media physics for a semis person | ✅ drafted | 3,230 / 2,500 | 10 | 3 |
+| 0 | 0.1 | How to use this atlas | ✅ drafted | 1,786 / 1,500 | 8 | 0 |
+| 0 | 0.2 | The one-page map | ✅ drafted | 2,142 / 1,500 | 13 | 0 |
+| 1 | 1 | What storage does | ✅ drafted | 2,520 / 2,200 | 7 | 0 |
+| 1 | 2 | Media physics for a semis person | ✅ drafted | 3,328 / 2,500 | 10 | 2 |
 | 1 | 3 | Inside an SSD | ✅ drafted | 2,868 / 2,400 | 7 | 2 |
-| 1 | 4 | Performance and economics metrics | ✅ drafted | 2,873 / 2,400 | 9 | 4 |
+| 1 | 4 | Performance and economics metrics | ✅ drafted | 2,932 / 2,400 | 9 | 3 |
 | 1 | 5 | Data reduction | ✅ drafted | 2,494 / 2,100 | 9 | 4 |
 | 1 | 6 | Data protection and resilience | ✅ drafted | 3,046 / 2,400 | 12 | 2 |
 | 2 | 7 | Block protocols | ✅ drafted | 2,493 / 2,100 | 9 | 2 |
-| 2 | 8 | File protocols | ✅ drafted | 2,207 / 1,900 | 7 | 3 |
+| 2 | 8 | File protocols | ✅ drafted | 2,216 / 1,900 | 7 | 3 |
 | 2 | 9 | Object storage and S3 | ✅ drafted | 2,166 / 1,900 | 9 | 2 |
-| 2 | 10 | Datacenter networking for storage | ✅ drafted | 2,476 / 2,100 | 10 | 3 |
-| 2 | 11 | The GPU data path | ✅ drafted | 2,332 / 2,000 | 7 | 6 |
-| 2 | 12 | Interfaces and emerging tech | ✅ drafted | 2,380 / 2,000 | 8 | 8 |
-| 3 | 13 | The storage stack, layer by layer | ✅ drafted | 1,695 / 1,500 | 6 | 1 |
+| 2 | 10 | Datacenter networking for storage | ✅ drafted | 2,627 / 2,100 | 10 | 3 |
+| 2 | 11 | The GPU data path | ✅ drafted | 2,438 / 2,000 | 7 | 7 |
+| 2 | 12 | Interfaces and emerging tech | ✅ drafted | 2,472 / 2,000 | 8 | 8 |
+| 3 | 13 | The storage stack, layer by layer | ✅ drafted | 1,692 / 1,500 | 6 | 0 |
 | 3 | 14 | Scale-up dual-controller arrays | ✅ drafted | 2,012 / 1,700 | 11 | 2 |
 | 3 | 15 | Scale-out shared-nothing clusters | ✅ drafted | 2,024 / 1,700 | 11 | 2 |
 | 3 | 16 | Disaggregated shared-everything architectures | ✅ drafted | 2,338 / 2,000 | 9 | 1 |
@@ -96,43 +109,43 @@
 | 3 | 20 | Distributed-systems fundamentals for storage | ✅ drafted | 1,778 / 1,500 | 8 | 0 |
 | 3 | 21 | Metadata: the hidden bottleneck | ✅ drafted | 1,490 / 1,300 | 7 | 1 |
 | 3 | 22 | Control planes and fleet management | ✅ drafted | 1,163 / 1,000 | 5 | 1 |
-| 3 | 23 | Consumption models | ✅ drafted | 1,268 / 1,100 | 5 | 1 |
+| 3 | 23 | Consumption models | ✅ drafted | 1,352 / 1,100 | 5 | 1 |
 | 3 | 24 | Architecture decision matrix | ✅ drafted | 1,738 / 1,200 | 6 | 1 |
-| 4 | 25 | Company history and strategy, 2009–2026 | ✅ drafted | 1,971 / 1,800 | 6 | 4 |
-| 4 | 26 | Core technology: Purity and DirectFlash | ✅ drafted | 2,449 / 2,200 | 7 | 3 |
-| 4 | 27 | Product portfolio: FlashArray and FlashBlade | ✅ drafted | 2,416 / 2,200 | 8 | 5 |
-| 4 | 28 | Platform and software | ✅ drafted | 2,168 / 2,000 | 8 | 5 |
-| 4 | 29 | Hyperscaler business, ecosystem and financials | ✅ drafted | 1,995 / 1,800 | 7 | 5 |
-| 5 | 30 | The AI data pipeline end to end | ✅ drafted | 2,286 / 2,000 | 8 | 2 |
-| 5 | 31 | Training storage | ✅ drafted | 2,556 / 2,200 | 10 | 1 |
-| 5 | 32 | Inference and KV cache | ✅ drafted | 2,640 / 2,300 | 8 | 0 |
+| 4 | 25 | Company history and strategy, 2009–2026 | ✅ drafted | 1,967 / 1,800 | 6 | 4 |
+| 4 | 26 | Core technology: Purity and DirectFlash | ✅ drafted | 2,469 / 2,200 | 7 | 1 |
+| 4 | 27 | Product portfolio: FlashArray and FlashBlade | ✅ drafted | 2,432 / 2,200 | 8 | 4 |
+| 4 | 28 | Platform and software | ✅ drafted | 2,105 / 2,000 | 8 | 4 |
+| 4 | 29 | Hyperscaler business, ecosystem and financials | ✅ drafted | 1,967 / 1,800 | 7 | 3 |
+| 5 | 30 | The AI data pipeline end to end | ✅ drafted | 2,287 / 2,000 | 8 | 2 |
+| 5 | 31 | Training storage | ✅ drafted | 2,601 / 2,200 | 10 | 1 |
+| 5 | 32 | Inference and KV cache | ✅ drafted | 2,794 / 2,300 | 8 | 0 |
 | 5 | 33 | RAG, vector databases and AI-native data formats | ✅ drafted | 2,307 / 2,000 | 9 | 2 |
-| 5 | 34 | NVIDIA's ecosystem and certifications | ✅ drafted | 2,389 / 2,000 | 6 | 8 |
-| 5 | 35 | AI factories and neoclouds | ✅ drafted | 2,305 / 1,900 | 6 | 3 |
-| 5 | 36 | How hyperscalers build AI storage | ✅ drafted | 2,381 / 2,000 | 7 | 1 |
-| 5 | 37 | Reading benchmarks critically | ✅ drafted | 2,425 / 2,000 | 8 | 3 |
-| 5 | 38 | Power, density and the AI datacenter | ✅ drafted | 2,274 / 1,800 | 7 | 6 |
-| 5 | 39 | Agentic AI and data intelligence | ✅ drafted | 2,085 / 1,800 | 6 | 2 |
-| 6 | 40 | Market structure and sizing | ✅ drafted | 2,377 / 2,000 | 9 | 6 |
-| 6 | 41 | Why AI-native storage vendors gained traction | ✅ drafted | 2,975 / 2,500 | 8 | 2 |
-| 6 | 42 | VAST Data deep dive | ✅ drafted | 4,720 / 4,000 | 12 | 10 |
-| 6 | 43 | WEKA deep dive | ✅ drafted | 4,173 / 3,500 | 9 | 6 |
-| 6 | 44 | DDN deep dive | ✅ drafted | 4,064 / 3,500 | 8 | 5 |
-| 6 | 45 | Head-to-head: FlashBlade//EXA vs. VAST vs. WEKA vs. DDN | ✅ drafted | 2,751 / 2,500 | 8 | 3 |
-| 6 | 46 | Incumbents | ✅ drafted | 3,396 / 3,000 | 8 | 2 |
-| 6 | 47 | Other challengers and software-defined players | ✅ drafted | 2,308 / 2,000 | 5 | 5 |
-| 6 | 48 | Media suppliers and the NAND cycle | ✅ drafted | 2,300 / 2,000 | 7 | 9 |
-| 6 | 49 | Competitive landscape matrices | ✅ drafted | 1,739 / 1,500 | 7 | 2 |
-| 6 | 50 | Technical diligence framework | ✅ drafted | 2,337 / 2,000 | 8 | 1 |
-| 7 | 51 | History of storage, 1956–2026 | ✅ drafted | 2,851 / 2,500 | 6 | 2 |
-| 7 | 52 | History of flash and NAND economics | ✅ drafted | 2,730 / 2,300 | 8 | 9 |
-| 7 | 53 | Future trends, 2026–2032 | ✅ drafted | 3,335 / 3,000 | 6 | 3 |
-| 7 | 54 | Strategic option map | ✅ drafted | 2,599 / 2,200 | 7 | 0 |
-| 8 | 55 | Talking with product managers | ✅ drafted | 1,912 / 1,600 | 6 | 1 |
-| 8 | 56 | Talking with engineering leaders and the CTO office | ✅ drafted | 1,870 / 1,600 | 6 | 1 |
-| 8 | 57 | Question bank: 150 questions | ✅ drafted | 2,579 / 1,800 | 6 | 0 |
-| 8 | 58 | Explain it in 30 seconds | ✅ drafted | 1,870 / 1,500 | 6 | 0 |
-| 8 | 59 | Self-test: 279 flashcards | ✅ drafted | 12,400 / 1,500 | 19 | 0 |
-| 8 | 60 | Cheat sheets | ✅ drafted | 1,164 / 1,000 | 9 | 2 |
-| | | **Total** | **62/62** | **156,675** | **501** | **175** |
+| 5 | 34 | NVIDIA's ecosystem and certifications | ✅ drafted | 2,604 / 2,000 | 6 | 4 |
+| 5 | 35 | AI factories and neoclouds | ✅ drafted | 2,481 / 1,900 | 6 | 3 |
+| 5 | 36 | How hyperscalers build AI storage | ✅ drafted | 2,483 / 2,000 | 7 | 1 |
+| 5 | 37 | Reading benchmarks critically | ✅ drafted | 2,483 / 2,000 | 8 | 2 |
+| 5 | 38 | Power, density and the AI datacenter | ✅ drafted | 2,398 / 1,800 | 7 | 6 |
+| 5 | 39 | Agentic AI and data intelligence | ✅ drafted | 2,114 / 1,800 | 6 | 2 |
+| 6 | 40 | Market structure and sizing | ✅ drafted | 2,496 / 2,000 | 9 | 6 |
+| 6 | 41 | Why AI-native storage vendors gained traction | ✅ drafted | 3,124 / 2,500 | 8 | 2 |
+| 6 | 42 | VAST Data deep dive | ✅ drafted | 4,957 / 4,000 | 12 | 8 |
+| 6 | 43 | WEKA deep dive | ✅ drafted | 4,296 / 3,500 | 9 | 6 |
+| 6 | 44 | DDN deep dive | ✅ drafted | 4,281 / 3,500 | 8 | 5 |
+| 6 | 45 | Head-to-head: FlashBlade//EXA vs. VAST vs. WEKA vs. DDN | ✅ drafted | 2,895 / 2,500 | 8 | 3 |
+| 6 | 46 | Incumbents | ✅ drafted | 3,566 / 3,000 | 8 | 2 |
+| 6 | 47 | Other challengers and software-defined players | ✅ drafted | 2,433 / 2,000 | 5 | 5 |
+| 6 | 48 | Media suppliers and the NAND cycle | ✅ drafted | 2,716 / 2,000 | 8 | 7 |
+| 6 | 49 | Competitive landscape matrices | ✅ drafted | 1,855 / 1,500 | 7 | 2 |
+| 6 | 50 | Technical diligence framework | ✅ drafted | 2,457 / 2,000 | 8 | 1 |
+| 7 | 51 | History of storage, 1956–2026 | ✅ drafted | 2,902 / 2,500 | 6 | 2 |
+| 7 | 52 | History of flash and NAND economics | ✅ drafted | 2,936 / 2,300 | 8 | 9 |
+| 7 | 53 | Future trends, 2026–2032 | ✅ drafted | 3,558 / 3,000 | 6 | 3 |
+| 7 | 54 | Strategic option map | ✅ drafted | 2,778 / 2,200 | 7 | 0 |
+| 8 | 55 | Talking with product managers | ✅ drafted | 2,019 / 1,600 | 6 | 0 |
+| 8 | 56 | Talking with engineering leaders and the CTO office | ✅ drafted | 1,999 / 1,600 | 6 | 1 |
+| 8 | 57 | Question bank: 150 questions | ✅ drafted | 2,658 / 1,800 | 6 | 0 |
+| 8 | 58 | Explain it in 30 seconds | ✅ drafted | 1,946 / 1,500 | 6 | 0 |
+| 8 | 59 | Self-test: 279 flashcards | ✅ drafted | 12,560 / 1,500 | 19 | 0 |
+| 8 | 60 | Cheat sheets | ✅ drafted | 1,167 / 1,000 | 9 | 1 |
+| | | **Total** | **62/62** | **161,442** | **502** | **156** |
 <!-- /TRACKER -->

@@ -4,16 +4,14 @@
 
 由 `scripts/build_meta.py` 生成。包含两份清单：（1）仍需核实的事实（即本图谱中所有内嵌的 `[VERIFY: …]` 标记）；（2）值得向 Everpure 相关人员请教的问题。
 
-## 1. 内嵌 VERIFY 标记（175）
+## 1. 内嵌 VERIFY 标记（156）
 
 | 章 | 需要核实的内容 |
 |---|---|
 | 2 | 对照 2025–26 年 NAND 厂商披露信息确认 P/E 范围 |
-| 2 | 300 TB DFM 的 GA 与发货日期 |
 | 2 | 用 TrendForce 或 Coughlin 数据佐证 2026 年的溢价 |
 | 3 | 两款 SKU 每块盘使用的原始 NAND 是否相同 |
 | 3 | OCP 规范中关于 PLP 的措辞 |
-| 4 | 300 TB DFM 的官方供货情况 |
 | 4 | 仅见于搜索摘要 |
 | 4 | 仅见于搜索摘要 |
 | 4 | 仅见于搜索摘要 |
@@ -29,13 +27,14 @@
 | 8 | 仅见于搜索摘要；需在 Purity//FB 发行说明中确认 |
 | 8 | 仅见于搜索摘要 |
 | 9 | 仅见于搜索摘要 |
-| 9 | GA 日期及 cuObject 兼容性；截至 2026-11 未找到 GA 公告 |
+| 9 | 支持的 //S 型号及 cuObject 兼容性 |
 | 10 | 仅见于搜索摘要 |
 | 10 | 仅见于搜索摘要 |
 | 10 | 是否有任何 FlashBlade 型号提供 InfiniBand 连接 |
 | 11 | Lambda 自己的定价页面也曾显示 US$2.99 |
 | 11 | VAST NIXL 后端的状态 |
 | 11 | 仅见于搜索摘要；未在 NVIDIA GDS 发行说明的合作伙伴表中看到 |
+| 11 | 支持的 //S 型号及 cuObject 兼容性 |
 | 11 | 仅见于搜索摘要 |
 | 11 | EXA 支持情况 |
 | 11 | 仅见于搜索摘要 |
@@ -47,7 +46,6 @@
 | 12 | 2015–2019 年 Optane 各里程碑日期 |
 | 12 | 3.1 版的发布日 |
 | 12 | 仅见于搜索摘要 |
-| 13 | 300 TB DFM 的官方 GA 日期 |
 | 14 | PowerStore 按卷的节点亲和性与 ALUA 路径状态 |
 | 14 | 仅见于搜索摘要——NVRAM 盘配对、PowerStore 500 DRAM 镜像、四设备集群上限以及数据原地升级的细节 |
 | 15 | 当前的保护方案 |
@@ -69,43 +67,32 @@
 | 25 | 仅见于搜索摘要 |
 | 25 | 仅见于搜索摘要 |
 | 26 | 哪些 NAND 功能运行在 DFM 控制器上，哪些在 Purity 中 |
-| 26 | 仅见于搜索摘要 |
-| 26 | 预付款数字来自第三方对 10-Q 的解读 |
 | 27 | 单刀片（per-blade）数字为合作伙伴说法 |
 | 27 | 仅见于搜索摘要 |
-| 27 | DFM 数据节点的 GA 状态 |
 | 27 | 是否有任何 v2.0 结果被正式提交 |
 | 27 | 源自单一厂商的指数 |
 | 28 | Overdrive 条款仅来自二手摘要 |
 | 28 | GA 状态 |
-| 28 | 两个不同的基数 |
 | 28 | Azure VM 的 GA 日期 |
 | 28 | 仅见于搜索摘要 |
 | 29 | 仅见于搜索摘要 |
-| 29 | 分析师估计，仅见于搜索摘要 |
 | 29 | 合同总价值（TCV）来自电话会议摘要 |
 | 29 | //One 的成本构成 |
-| 29 | 仅有中文摘要 |
 | 30 | 仅见于搜索摘要；该页面无法从本环境抓取 |
 | 30 | 仅见于搜索摘要；已有 Wikipedia 佐证，需对照 AWS 自己的 S3 20 周年文章确认 |
 | 31 | 每个 SU 125 GB/s 的读取数字出现在该参考架构 Table 6 的搜索片段中（good/better/best = 15/40/125 GB/s）；单节点与写入数字仍仅见于搜索摘要 |
 | 33 | Data Stream 搭载的是哪种向量引擎 |
 | 33 | 有关 Pinecone 寻求出售的报道的日期与现状 |
-| 34 | Foundation 128 与阶梯顶端的 10,000 GPU 档已有 NVIDIA 文档摘要佐证；约 1,000 GPU 的 Enterprise 数字则没有 |
 | 34 | 阈值引自 v2.2；当前版本为 v2.4 |
 | 34 | NVIDIA 参与 VAST E 轮融资 |
 | 34 |  |
 | 34 |  |
-| 34 |  |
-| 34 |  |
-| 34 | 日期 |
 | 35 | 仅见于搜索摘要 |
 | 35 | Together AI 的存储供应商 |
 | 35 | 仅见于搜索摘要 |
 | 36 | S3 约 1 PB/s 的峰值带宽，仅有二手来源 |
 | 37 | v3.0 规则中向量数据库的数据集规模与索引类型 |
 | 37 | 仅见于搜索摘要 |
-| 37 | 在 MLCommons 结果表中确认 EXA 未参加任何训练类工作负载 |
 | 38 | 每台设备的可用容量 |
 | 38 | 播客的确切日期，据报道为 2025 年 10 月下旬/11 月上旬 |
 | 38 | "单机架 >10 PB"与功耗幻灯片的措辞 |
@@ -125,13 +112,11 @@
 | 42 | 仅见于搜索摘要 |
 | 42 | GA 日期；有一个来源称是 2025 年 3 月 |
 | 42 | A 轮与 B 轮各轮的投资方 |
-| 42 | VAST 财年结束月份 |
 | 42 | 员工人数 |
 | 42 | Azure GA |
 | 42 | Lenovo OEM 状态 |
 | 42 | Denworth 目前的职位与职责范围 |
 | 42 | 交易日期与条款 |
-| 42 | DFM 数据节点 GA |
 | 43 | 单机架 10.2 TB/s 与 210M IOPS 仅来自二手报道 |
 | 43 | 验证时使用的是 BlueField-3 还是 BlueField-4；各来源说法不一 |
 | 43 | 仅有单一经销商列表 |
@@ -154,12 +139,10 @@
 | 47 | 仅有合作伙伴来源 |
 | 47 | 单一聚合网站 |
 | 48 | 单一厂商指数 |
-| 48 | 仅见于搜索摘要 |
 | 48 | 层数 |
 | 48 | 二手来源 |
 | 48 | 需对照 TrendForce 发布的信息确认 |
 | 48 | 二手摘要 |
-| 48 | 需在 10-Q 中确认 |
 | 48 | 合作伙伴博客 |
 | 48 | 单一厂商指数 |
 | 49 | Dell、NetApp 和 IBM 的 KV 缓存相关条目仅读自搜索摘要 |
@@ -179,17 +162,14 @@
 | 53 | 仅见于搜索摘要 |
 | 53 | 来源沿用自第 26 章；需确认 Meta 的表述 |
 | 53 | 仅见于搜索摘要 |
-| 55 | Everpure 当前客户数量 |
 | 56 | 目前的职位与职责范围 |
 | 60 | GA 日期 |
-| 60 | GA 日期 |
 
-## 2. 已登记的核实事项（264）
+## 2. 已登记的核实事项（241）
 
 | 章 | 事项 | 为何重要 |
 |---|---|---|
 | 2 | 表 2.1 中 SLC/MLC/TLC/QLC 的典型 P/E 耐久度与页读取（tR）范围——属于背景知识，未对照 2025–26 年厂商数据手册核实 | 耐久度算术（DWPD）与 QLC 定位都依赖这些范围。 |
-| 2 | Everpure 300 TB DirectFlash Module 的 GA/发货日期（Blocks & Files 2026-08-11 称其"now reaches 300 TB"；未找到官方发货公告） | 用于模块与 SSD 的容量对比以及第 26 章的路线图。 |
 | 2 | 2026 年企业级 SSD 相对近线 HDD 的 $/TB 溢价（Q1 为 22.6×，Q3 为 18.6×，另有 8 月的 14.9× 读数）主要源自单一厂商（VDURA）的指数；需用 TrendForce/Coughlin 数据佐证 | 是图 2.5 中"闪存取代磁盘"经济性论证的核心。 |
 | 2 | Rakers/Wells Fargo 的 SSD:HDD 溢价数据点（2017 年 Q4 为 18×，2019 年 Q2 为 9×）仅见于 Blocks & Files 2019-08-28 文章的搜索摘要 | 图 2.5 B 面板中的两个数据点。 |
 | 2 | HBM3E 的 $/GB（约 $8–18）与 64 GB DDR5 RDIMM 1Q26 价格（约 $927，Counterpoint）仅见于搜索摘要；Citi 的 $873 佐证了 DDR5 的价位 | 存储层级金字塔中的 $/GB 数值。 |
@@ -199,7 +179,6 @@
 | 4 | Uptime Institute 2025 年调查的平均 PUE 为 1.54（仅有二手来源；另有按受访者计算的 1.58 数字流传） | TCO 能耗项的输入。 |
 | 4 | EIA 美国商业平均电价 13.85 美分/kWh（截至 2026 年 7 月的 12 个月，来自第三方对 EIA Table 5.3 的摘要） | TCO 能耗项的输入；本环境无法抓取 eia.gov。 |
 | 4 | CBRE 2025 年下半年北美一级市场 250–500 kW 的平均要价为每 kW 每月 $196.25；需确认报告的确切 URL | TCO 空间/电力容量项的输入。 |
-| 4 | 300 TB DirectFlash Module 的官方正式供货（GA）（仅 Blocks & Files 2026-08-11 有此说法） | 第 4、26、38 章中 Everpure 的密度/每 RU TB 数说法。 |
 | 4 | Pure Storage 博客文章 ?p=110226 的标题与日期，该文说明了 Evergreen//One watts/TiB 数字背后的 2:1 缩减假设 | 脚注完整性；2:1 的基准是能耗 SLA 讨论的核心。 |
 | 4 | 用作 TCO QLC 输入的 122.88 TB Solidigm D5-P5336 市场价（$37,128，TechRadar，未注明 2026 年内的具体日期）；需核查其与 2026 年 Q1 HDD 价格（$668）是否同期 | 介质价格时间错配会使 TCO 比值在约 2.7x 到约 3.2x 之间变动；第 38 章使用相同输入。 |
 | 5 | Everpure 是否为 FlashBlade 提供任何数据缩减保证 | 补全保证对比表（表 5.3）。 |
@@ -214,10 +193,10 @@
 | 7 | Purity//FA 6.4.2（首个支持 NVMe/TCP 的 FlashArray 版本）的确切 GA 月份：审阅者认为最可能是 2022 年，但有一个搜索摘要写的是"February 7, 2022"，可能是 2023 的笔误 | Everpure 与竞争对手的协议时间线。 |
 | 8 | VAST KB 中的单挂载点数字（NFS/TCP 约 2–2.5 GB/s，nconnect 约 11 GB/s，100 GbE 上单 RDMA 连接约 8–8.5 GB/s）仅见于搜索摘要；本环境无法抓取 kb.vastdata.com | 支撑单机头算例及"关键数字"中的两行。 |
 | 8 | FlashBlade//S 自 Purity//FB 4.3.4（2023 年 10 月）起支持 NFS over RDMA + GDS，唯一来源为 iThome 的搜索摘要；需在 Purity//FB 发行说明中确认 | 在 GDS 路径上与 VAST 对比时厂商表格的时效性。 |
-| 8 | FlashBlade//EXA GDS：Portworx 文档（仅见于搜索摘要）描述了基于 RDMA NFS 的 EXA 文件系统 GDS；需确认 NVIDIA 认证状态，以及 pNFS 客户端经验证的 Linux 发行版/内核 | 是 EXA 对抗 VAST 多路径 + GDS 的竞争叙事核心。 |
-| 8 | Dell PowerScale pNFS 的正式供货日期（Blocks & Files 称"2026"）以及 NetApp–PEAK:AIO 交易的交割状态 | 时间线与厂商表格的时效性。 |
+| 8 | FlashBlade//EXA GDS：Portworx 文档（仅搜索摘要）描述了通过 RDMA NFS 为 EXA 文件系统提供 GDS；NVIDIA 将 EXA 列为 Foundation 级别（2026-12-23），但 pNFS 客户端经验证的 Linux 发行版/内核尚未确认 | 是 EXA 与 VAST multipath + GDS 竞争叙事的核心。 |
+| 8 | Dell PowerScale pNFS 正式发布日期（Blocks & Files 称为"2026"） | 时间线与厂商表格的时效性。 |
 | 9 | AWS Pi Day 2024 的 S3 数字（超过 350 万亿个对象，每秒超过 1 亿次请求）仅见于搜索摘要；需查找 2025/2026 年更新的官方数字 | 强一致性的规模背景；可能已过时或略有误引。 |
-| 9 | FlashBlade 上 S3 over RDMA 的 GA 日期、支持型号及 cuObject 兼容性（2025 年 3 月 GTC 上宣布"今年晚些时候"推出，五机箱初步测试约 250 GB/s）；截至 2026-11-01 未找到 GA 公告 | 决定 Everpure 能否在与 Cloudian、Dell、HPE 和 MinIO 的对比中被列为已出货 S3 RDMA。 |
+| 9 | 哪些 FlashBlade//S 型号支持 S3 over RDMA，以及 cuObject 兼容性（据 Everpure 2026-11-17 博客，该功能已在 Purity//FB 4.8.4 中加入 //EXA，但有早期发布限制） | 决定在与 Cloudian、Dell、HPE 和 MinIO 对比时，能在多大程度上把 Everpure 列为已交付 S3 over RDMA。 |
 | 9 | S3 Standard 的请求与存储价格取自 2026 年第三方定价指南，而非 AWS 定价页面（抓取被阻） | 驱动小对象算例与图 9.3。 |
 | 9 | S3 条件写入的推出日期（If-None-Match，据报道为 2024 年 8 月；If-Match，据报道为 2024 年 11 月） | 本章未写明，但若后续章节要为这些功能标注日期则需要。 |
 | 1 | VAST 块存储（NVMe/TCP）支持情况及其 GA 日期 | 表 1.3 将 VAST 块存储列为"有提供但非重点"；本次会话未获取到来源。 |
@@ -233,10 +212,11 @@
 | 10 | Dell'Oro 4Q25 新闻稿称 2025 全年 Ethernet 占 AI 后端交换机销售额的 2/3 以上（仅见于搜索摘要；无法抓取 delloro.com）；确切百分比与发布日期未确认 | 要点速览（TL;DR）与"关键数字"表中的标题级市场份额数字。 |
 | 11 | Lambda 按需 8x H100 SXM 价格：多个 2026 年价格追踪站称 US$3.99/GPU-hr，但 Lambda 自己的定价页面曾显示 US$2.99 | 第 11 章 GPU 闲置成本算例与图表中使用的中档价格。 |
 | 11 | FlashBlade//S 自 Purity//FB 4.3.4（2023 年 10 月）起支持基于 NFS/RDMA 的 GDS，仅来自 iThome 搜索摘要；未在 NVIDIA GDS 发行说明的合作伙伴表中找到 | 决定 Everpure 能否与 DDN、WEKA、VAST、IBM、Dell、NetApp 一起被列为 GDS 认证厂商。 |
-| 11 | FlashBlade//EXA：Portworx 文档（搜索摘要）描述了基于 RDMA NFS 的 GDS；EXA 的 NVIDIA 认证及 PureKVA 支持情况未确认 | EXA 是 Everpure 面向最大规模 GPU 集群的方案。 |
+| 11 | FlashBlade//EXA：Portworx 文档（搜索摘要）描述了通过 RDMA NFS 实现的 GDS；PureKVA 是否支持 EXA 未确认（NVIDIA 将 EXA 列为 Foundation 级别，2026-12-23） | EXA 是 Everpure 面向最大规模 GPU 集群的方案。 |
 | 11 | VAST 是否提供 NIXL 后端插件（WEKA 的插件已开源） | 影响表 11.1 中 KV 缓存集成一栏。 |
 | 11 | Blocks & Files 2022-06-08 报道称 FlashBlade//S 将于"明年"支持 GDS（仅见于搜索摘要） | Everpure GDS 推出时间的历史。 |
 | 11 | NVIDIA 博客"GPUDirect Storage: A Direct Path Between Storage and GPU Memory"（2019）与 NetApp 博客"ONTAP reaches 171GiBps"（约 2023）的发布日期 | 脚注格式要求确切日期；NVIDIA 与 NetApp 站点无法抓取。 |
+| 11 | 哪些 FlashBlade//S 型号支持 S3 over RDMA，以及 Everpure 的实现是否兼容 cuObject（已随 Purity//FB 4.8.4 在 //EXA 上交付，但有早期发布限制；另见第 9 章） | 表 11.1 中的"对象 over RDMA"单元格及一个战略选项。 |
 | 12 | U.2 最大持续功耗等级（约 25 W） | 用于 EDSFF 对比表；驱动"每个盘位功耗"的论证。 |
 | 12 | 截至 2026 年底目前出货的最大容量 E1.S 与 E3.S SSD | 表 12.2 中这两项留空；按外形规格比较密度需要这些数据。 |
 | 12 | E1.S/E1.L 每 1U 的典型盘位数（约 32） | 表 12.2 中的密度说法来自背景知识，而非已抓取的来源。 |
@@ -245,7 +225,6 @@
 | 12 | CXL 3.1 的发布日（据信为 2023-11-14）；1.0、2.0、3.0 的日期现已有来源 | CXL 历史段落。 |
 | 12 | Marvell 下一代 CXL 交换芯片于 2026 年 Q3 送样，CXL 2.0 交换芯片已量产（仅见于搜索摘要） | 支撑"内存池化正在起步"的现状判断。 |
 | 12 | PCIe 4.0 v1.0 的确切发布日（2017 年 10 月 25 日还是 10 月 27 日） | 图表与 CSV 使用 2017-10-25。 |
-| 13 | 300 TB DirectFlash Module 的官方正式供货日期（Blocks & Files 于 2026 年 8 月报道；未找到 Everpure 的 GA 公告） | 用于第 13 章的集成论证及 DFM 容量历史。 |
 | 13 | FlashArray//XL170 的 150 µs 延迟数字：是读还是写、测试条件如何（Futurum/Evaluator Group 简报，未注明日期） | 为图 13.2 中"网络化阵列约 100–250 µs"的数量级范围提供锚点。 |
 | 13 | NetApp 首台 filer 的发货日期（1993 年还是 1994 年）；时间线改用 1992 年的创立日期 | 避免在 SAN/NAS 时代时间线中使用有争议的日期。 |
 | 14 | PowerStoreOS 4.x 上 PowerStore 的按卷节点亲和性与 ALUA 路径状态行为 | 决定表 14.1 中 PowerStore 属于非对称还是对称 active/active。 |
@@ -282,7 +261,7 @@
 | 22 | Fusion 的 Terraform provider 当前的维护状态与版本（所见最新为 v1.0.16，2023 年 8 月，面向 Fusion v1 编写） | 若已过时，对 Fusion v2 预设的"存储即代码"支持可能比字面暗示的更薄弱。 |
 | 23 | Evergreen//One Overdrive（可超出订阅水平突发使用，据报道最高 25%）的条款与 GA 日期，仅见于 Accelerate 2026 的二手摘要 | 影响容量风险经济性的新产品能力。 |
 | 23 | Everpure 如何对部署在客户现场的 Evergreen//One 硬件进行会计处理（资本化计入不动产与设备并计提折旧，还是费用化） | 决定财务报表中 STaaS 的利润率与现金流特征。 |
-| 23 | Q2 FY27 STaaS 合同总价值（TCV）（$277M，+121%）及">$1B run rate"来自电话会议摘要（Quartr、Statementdog、Nasdaq），而非官方准备发言稿；Q2 FY27 产品/订阅毛利率（66.2%/74.9%，似为非 GAAP）同样仅来自摘要 | 第 19 章与第 23 章中的标题级数字。 |
+| 23 | Q2 FY27 STaaS TCV（$277M，+121%）来自电话会议摘要（Quartr、Statementdog、Nasdaq），而非官方准备好的发言稿；Q2 FY27 产品/订阅毛利率（66.2%/74.9%，应为非 GAAP）同样仅来自摘要 | 第 19 章和第 23 章的核心数字。 |
 | 24 | FlashBlade//EXA 数据节点当前的保护方案及单节点重建时间 | 决定矩阵中 EXA 的故障域评级以及对工程师问题的回答。 |
 | 24 | 热力图评级属于本图谱的判断；有争议的单元格（DASE 用于 OLTP、对象存储用于训练、并行文件系统用于 KV 缓存、纵向扩展用于 RAG）应请 Everpure 现场工程师做合理性核查 | 评级会在对话中被引用；某个单元格出错会损害可信度。 |
 | 25 | FlashArray 原生文件服务成熟于哪个版本（有报道称是 Purity//FA 6.4，约在 6.0 之后两年） | 决定 Compuverde 整合实际耗时多久；用于"耗时更长"的评分卡。 |
@@ -291,58 +270,46 @@
 | 25 | data/ch25_revenue.csv 中 FY2016–FY2020、FY2023 与 FY2026 的收入数字取自 10-K 的搜索摘要（在图 25.3 中以 † 标注）；FY2017/FY2018 为 ASC 606 之前的原始报告数 | 收入图表与 CAGR（23.6%）依赖这些数字。 |
 | 25 | StorReduce/ObjectEngine 是否有正式的停产（end-of-life）通知及日期（只找到 2020 年关于其下架的媒体报道） | 并购记录表的准确性。 |
 | 26 | 哪些 NAND 管理功能（ECC、读重试、编程算法）运行在 DFM 的精简控制器上，哪些在 Purity 软件中 | 决定"无 SSD 控制器"带来的节省有多少是真实的，以及 DirectFlash 在不同 NAND 供应商之间的可移植性 |
-| 26 | 据 FY2026 10-K，300 TB DFM 于 2025 年发布（仅见于年报的搜索摘要），以及其在企业级阵列中当前的批量出货状态 | 相对 245.76 TB 标准 SSD 的标题级密度说法 |
-| 26 | Q2 FY27 预付费用增加约 $577M，被解读为提前采购 NAND（第三方对 10-Q 的解读） | 衡量 2026 年短缺期间 Everpure 的库存规模与 NAND 价格敞口 |
+| 26 | 哪些企业级阵列支持 300 TB DFM（FY2026 10-K 称其于 2025 年发布；未找到 GA 公告或支持阵列清单） | 与 245.76 TB 标准 SSD 对比的核心密度主张 |
 | 26 | 2019 年 FlashArray//C 推出时的容量为 18.3 TB TLC DFM（仅见于搜索摘要） | DFM 容量图表上的早期数据点 |
 | 27 | FlashBlade//S R2 搭配 300 TB DFM 与 400GbE"每刀片最高 1,200 TB"——仅见于合作伙伴/经销商列表 | 容量层定位与 DFM 路线图说法依赖于此。 |
 | 27 | Everpure 称 FlashBlade//S R2 已通过 DGX GB200/GB300 SuperPOD 认证——仅见于 Everpure 博客的搜索摘要 | 决定 //S 与 //EXA 之间 SuperPOD 认证差距有多大。 |
-| 27 | 基于 DirectFlash 的 FlashBlade//EXA 数据节点的 GA 状态（计划于 2025 年下半年；2026 年 9 月的 MLPerf v3.0 仍使用 Linux/NVMe 节点） | 是 EXA 相对 VAST/WEKA 介质成本竞争力的核心。 |
 | 27 | Pure Storage 的 FlashBlade//EXA "MLPerf Storage v2.0 test results"白皮书是否对应任何官方 MLCommons v2.0 提交 | 有报道称 v3.0 是 Everpure 首次提交；影响基准测试历史相关说法。 |
 | 27 | QLC 与 HDD 的 $/GB 比值（据 TrendForce 约 15x，经 DatacenterDisk/Vdura 衍生报道） | HDD 对象存储相对 FlashArray//E 与 FlashBlade//E 的最强论点（steelman）。 |
-| 27 | MLPerf v3.0 EXA 检查点读取数字：588.28 GiB/s（Everpure 新闻稿）对 833.0 GiB/s（StorageReview 摘要） | 基准测试表的准确性；需核对 MLCommons 结果表。 |
 | 27 | 一个"18M IOPS / 200 GB/s"的数字被不同来源分别归于 FlashArray//XL190 与第二代 FlashArray//ST——在问题解决前已从本章删除 | 避免错配旗舰产品的性能规格。 |
-| 27 | FlashBlade//EXA NCP 认证的完成情况（Blocks & Files，2026 年 3 月："later this year"），以及 EXA 是否获得任何 DGX SuperPOD 认证 | 新兴 GPU 云（neocloud）与 SuperPOD 交易的关键门槛事项。 |
 | 28 | Evergreen//One Overdrive（可超出订阅量最高 25% 突发，2026 年 Q3）的条款仅来自 Accelerate 2026 的二手摘要 | 改变容量缓冲的经济性及 Evergreen//One 定价。 |
 | 28 | Fusion Compliance、Agentic Triage 以及 Workload Rebalance and Mobility 的 GA 状态（计划于 2026 年 Q4；Blocks & Files，经搜索摘要） | 决定控制平面锁定叙事的成熟度。 |
-| 28 | 客户总数：2026 年引用的数字有 14,500+ 与 15,000 两种 | Fusion 采用率（约 8%）及附加率算例的分母。 |
 | 28 | Everpure Cloud Azure Native 支持 Azure VM 的 GA 日期（2026 年 6 月，二手来源） | 界定 AVS 之外的云覆盖范围。 |
 | 28 | TechTarget 与 Futurum 分析师对 Data Intelligence 的评论（Strechay 的引语、未加入 OSI）仅经搜索摘要读取；页面无法抓取 | 引语准确性。 |
 | 29 | Q4 FY26 准备发言稿中关于标准化超大规模模式的措辞（Everpure 采购部分组件；超大规模云厂商采购 NAND） | 仅见于搜索摘要；它界定了超大规模收入的利润率特征。 |
-| 29 | 分析师对超大规模业务毛利率的估计（75–85%；纯特许权使用费 >90%） | 驱动示意性的混合利润率算例；并非公司披露。 |
-| 29 | Q2 FY27 存储即服务（STaaS）TCV $277M（+121%）以及"$1B annualised Evergreen//One TCV"的说法 | 仅来自电话会议摘要。 |
+| 29 | Q2 FY27 存储即服务 TCV $277M（+121%） | 仅来自电话会议摘要；Q3 数字（$188M，+57%）来自准备好的发言稿。 |
 | 29 | Evergreen//One 的成本构成（Everpure 自有硬件的折旧计入订阅服务成本） | 决定 //One 占比提升是否会摊薄订阅毛利率。 |
-| 29 | Everpure 是否只会以汇总口径报告超大规模收入（Q2 FY27 电话会议的中文纪要摘要） | 影响分析师如何追踪超大规模业务线。 |
 | 29 | 两张图表中 FY23–Q2 FY27 的全部收入结构、ARR 与 RPO 数字均来自 10-K/10-Q/新闻稿的搜索摘要；FY25 订阅收入由总收入减产品收入推算 | 发布前需对照 EDGAR 抽查。 |
 | 30 | Common Crawl 仓库总规模（">10 PB since 2008"）来自 Common Crawl 概览页面；仅见于搜索摘要 | 为第 30 章数据量漏斗的顶端及要点速览（TL;DR）中的说法提供锚点。 |
 | 30 | AWS S3 规模数字（>500 万亿个对象、>200M 次请求/秒、数百 EB）来自 AWS 2026 年 3 月的 S3 20 周年文章；经 Le Monde Informatique 引用 | 支撑第 30 章与第 36 章中"数据湖即对象存储"的论点。 |
 | 30 | Horowitz ISSCC 2014 能耗数字（45 nm 下 64-bit DRAM 约 1.3–2.6 nJ，对比 FP 运算 0.4–3.7 pJ）需对照原论文的表格核实，而非二手转载 | 关于数据搬运能耗的半导体类比。 |
 | 31 | NVIDIA DGX SuperPOD（H100）存储分层：每个 SU 读取 15/40/125 GB/s（good/better/best）见于 RA Table 6 的搜索片段；"best"档单节点 40/20 GB/s 及每 SU 写入 62 GB/s 仍未确认（docs.nvidia.com 无法访问） | 在 AI 工厂规模估算段落中用作行业规模交叉核验。 |
 | 31 | Llama 3 论文细节（466/47/419 次中断，约 78% 为硬件原因；Tectonic 240 PB / 7,500 台服务器 / 2 TB/s 持续 / 7 TB/s 峰值；每 GPU 状态 1 MB–4 GB；TP8/PP16/DP128 下 41% MFU）因 arxiv.org 无法访问，经二手来源与幻灯片确认（Princeton COS316 2026 幻灯片佐证 240 PB / 7,500 台 SSD 服务器；审阅者对 §3.3 的记忆与全部数字相符）；需对照 arXiv 2407.21783 §3.3 与 Table 4 复核 | 这些数字是本章故障率、存储与数据加载算例的锚点。 |
-| 31 | MLPerf Storage v3.0 Everpure 检查点细节：30 个数据节点上 877.52/588.28 GiB/s 及 17.74 s / 28.99 s 现已有 Techzine 和 StorageReview 佐证；1,024 个模拟加速器仍需对照 MLCommons 结果表确认 | 推算 16–17 TB 检查点大小及读写恢复点的依据。 |
+| 31 | MLPerf Storage v3.0 Everpure 检查点案例：1,024 个模拟加速器仍待确认（30 个数据节点上的 877.5/588.3 GiB/s 已于 2026-12-23 在 MLCommons 原始文件中确认） | 推算 16–17 TB 检查点大小以及"读取 vs 写入"恢复要点的依据。 |
 | 31 | IBM 报告的 MLPerf 检查点大小（8B = 105 GB；1T = 15 TB，其中优化器 13.2 TB）仅见于搜索摘要 | 佐证每参数 13–15 字节的落盘规模估算。 |
 | 32 | Dynamo KVBM 默认的"访问两次后才卸载到磁盘"频率过滤——需确认当前默认值与版本 | 影响 G3/G4 层实际承受多少写流量（及 SSD 耐久度）。 |
 | 32 | Rubin 每 GPU 的 HBM4 容量（288 GB）与带宽（约 22 TB/s）需对照 NVIDIA 数据手册；各来源对 CES 与 GTC 2026 的引用不一 | 用作图 32.3 与正文中 G1 的上限。 |
-| 32 | WEKA、VAST 与 DDN 未提交 MLPerf Storage v3.0（StorageReview）；仍需核查 HPE，以及 Everpure 按单主机计算的 KV 排名与 UBIX/FarmGPU（较小配置约 444 GiB/s）的对比 | Everpure 的"参加的每项 KV 测试均第一"是公司说法；竞争对比需要完整结果表。 |
-| 32 | PureKVA"TTFT 最高快 20x"背后的测试条件（模型、上下文、命中率、基线），以及已宣布的 2026 年 10 月供货是否兑现（截至 2026-11-01 未找到 GA 确认） | 在任何对外或董事会层面的对比中使用该说法之前需要确认。 |
+| 32 | Everpure 在 MLPerf Storage v3.0 KV 测试中按每主机计算、相对于 UBIX/FarmGPU（较小配置约 444 GiB/s）的排名 | Everpure 的"参加的每项 KV 测试均为第一"是公司自己的表述；原始文件（2026-12-23 已读）确认 VAST、WEKA、DDN 均未参加，但每主机对比尚未完成。 |
+| 32 | PureKVA "TTFT 最高快 20 倍"这一标题数字背后的测试条件（Everpure 自己公布的测试显示：在并发数为 1 时，相对 vLLM 快 5.4–11.5 倍，相对 LMCache 快 1.7–2 倍） | 在任何对外或董事会层面的比较中使用该主张之前都需要核实。 |
 | 32 | VAST 的 VUA vLLM 连接器是否已并入 LMCache 的 GDS 后端（仅由一个代码仓库镜像报道） | 决定 VAST 是仍提供自己的 KV 客户端，还是依赖开源层。 |
 | 33 | Everpure Data Stream 搭载哪种向量引擎（一篇赞助的 Blocks & Files 文章称内置向量数据库并集成 NVIDIA NeMo Retriever） | 决定 Everpure 与向量数据库厂商是竞争还是合作；只找到赞助内容来源。 |
 | 33 | 有关 Pinecone 寻求出售的报道的日期与现状（Calcalist 援引 The Information） | 用作独立向量数据库承受功能挤压的证据；仅见于搜索摘要。 |
 | 33 | Dell Data Search Engine / cuVS 混合搜索是否如计划于 2026 年上半年发布 | 表 33.2 将其列为计划中；2026 年中之后的状态未确认。 |
 | 33 | NetApp AIDE 的广泛供货（宣布于 2026 年初夏） | 影响将 AIDE 描述为已广泛出货还是仅限灯塔客户。 |
-| 34 | NVIDIA-Certified Storage Enterprise（约 1,000 GPU）的模拟规模；Foundation（128）与 NCP（最高 10,000）已有 docs.nvidia.com 与 NVIDIA 博客的搜索摘要佐证 | 界定图 34.1 与"关键数字"表中使用的认证阶梯。 |
 | 34 | 当前 v2.4 版 Requirements for AI Clouds 与 v2.2 存档版中的 NCP 存储阈值（99.5% 正常运行时间、每 PB 99.999% 持久性、8 周交付周期） | "核心概念"中引用的 NCP 运营门槛。 |
 | 34 | NVIDIA 是否参与了 VAST 2023 年 12 月的 E 轮融资（二手来源称是；VAST 新闻稿未点名 NVIDIA） | NVIDIA 投资叙事的准确性。 |
 | 34 | VAST DGX BasePOD 状态（只找到一份较早的 NVIDIA 托管 DGX POD RA） | 厂商认证表中的单元格。 |
-| 34 | Dell PowerScale BasePOD 与 NCP/HPS 状态 | 厂商认证表中的单元格。 |
-| 34 | HPE 存储的 DGX SuperPOD 认证（未找到）以及各厂商的 NVCS 级别（官方列表仅经搜索摘要可见，未显示级别） | 厂商认证表的准确性。 |
-| 34 | Nutanix NVCS Enterprise 的发布日期（据搜索摘录为 2026 年 6 月） | 表中日期。 |
-| 34 | FlashBlade//EXA 自 2026 年 3 月以来是否获得任何 NVIDIA 认证（2026-11-01 的搜索未找到；最新来源仍称其为通往 NCP 级别的"stepping stone"） | 要点速览（TL;DR）与对比部分所称 Everpure 的核心差距。 |
+| 34 | Dell PowerScale BasePOD 状态 | 厂商认证表单元格。 |
 | 34 | DGX SuperPOD B200/B300 存储表中的数字（经 NVIDIA PDF/HTML 的搜索摘要读取） | 关于认证底线的算例。 |
 | 35 | Cisco NCP 高性能存储 RA 的规模（1,152 GPU 读取 180 GB/s）。搜索确认 NVL72 设计为 Cisco EBox 上的 VAST（UCS C225-M8N）、采用 1,152 GPU 拓扑，但未确认 180 GB/s 数字；无法抓取 cisco.com | 为每 GPU 存储规模估算的低端提供锚点。 |
 | 35 | Nebius 共享文件系统已验证至 100 PB（AI Cloud 3.6 版本，仅见于搜索摘要） | 支撑"自建威胁"论点。 |
 | 35 | Together AI 的存储供应商（未披露；据报道部分运行在 CoreWeave/Lambda 的算力上） | 新兴 GPU 云（neocloud）厂商图谱中的空白。 |
 | 35 | Oracle FY2026 资本开支 US$55.7B（二手来源的搜索摘要；图中以 † 标注）。CoreWeave 2025 年资本开支 US$14.9B 为 Q4 电话会上的公司自述（权责发生制口径；10-K 现金资本开支为 US$10.3B） | 图 35.3 数值；需核对 Oracle 10-K。 |
-| 35 | CoreWeave 2026 年 Q3 业绩（预计约 2026 年 11 月中旬发布）可能更新资本开支、电力与积压订单数字 | 本章使用 2026 年 Q2（8 月）数字。 |
 | 35 | Nscale 的存储供应商（仅一份 Next Platform 列表称是 VAST）；Microsoft–Nscale 约 200,000 GB300 合同本身已由 Nscale 2025-10-15 新闻稿确认（未披露金额） | 图 35.2 中 Nscale 的连线为虚线。 |
 | 36 | S3 约 1 PB/s 的峰值带宽（Wikipedia，归于 re:Invent 2024 的一场分享）。>500 万亿个对象 / 数百 EB 的数字已由 re:Invent 2025 的报道确认 | 衡量 AWS 对象层的规模。 |
 | 36 | Meta 2024 年 GenAI 文章、2025 年 QLC 文章以及 2026 年"AI storage blueprint"仅经搜索摘录读取（本环境无法访问 engineering.fb.com） | Meta 存储的核心说法（闪存 Tectonic、Hammerspace NFS、区域 BLOB、L1/L2/L3 缓存）应对照完整文章抽查。 |
@@ -350,7 +317,6 @@
 | 36 | Google Next '26 存储发布文章以及 Azure AMLFS 20 Tech Community 文章的确切标题 | 脚注格式要求确切标题。 |
 | 37 | MLPerf Storage v3.0 向量数据库数据集规模与索引：10M 个向量（closed 组，据 MLCommons 页面）对比 Milvus 上 1,536 维的 1M 个向量（Blocks & Files） | 决定新向量工作负载的压力有多大。 |
 | 37 | MLPerf Storage v3.0 是否报告功耗/机架空间效率指标。规则要求本地系统列出机架单元数和通电硬件清单，但实测功耗为可选项 | 对经审计结果做每 kW 归一化的依据。 |
-| 37 | FlashBlade//EXA 是否参加了任何 v3.0 训练类工作负载：关于 U-Net 表格的报道（YanRong 543.9 GiB/s、HPE K3000 345.8 GiB/s）中没有 EXA 条目；需在 MLCommons 结果表中确认 | 检验"参加的每项测试均第一"的说法。 |
 | 37 | 1T 级检查点结果的模型归属（v3.0 中为"llama3-1t"，Everpure 与 Microsoft 资料中为"1.25T"），以及 Alluxio 405B 的 147.03 GiB/s 数字（单一厂商来源） | 图 37.2 中的图表标签。 |
 | 38 | Satya Nadella 在 Bg2 播客中称 Microsoft 有 GPU 积压在库存中无法上电这一言论的确切日期（据报道为 2025 年 10 月下旬/11 月上旬） | 电力相关表态表（表 38.1）中带日期的条目。 |
 | 38 | FMS 2025 演讲 QLCP-201-1（据 FMS 列表，演讲者为 Meta 软件工程师 Sumit Gupta）：">10 PB per rack"与"power higher than we like"的措辞 | 已部署的超大规模 QLC 机架密度的唯一公开数据点；本环境无法抓取来源 PDF。 |
@@ -366,48 +332,44 @@
 | 40 | Next Platform 从 IDC 2029 年 US$758B AI 基础设施预测中推算出约 US$10.5B 存储（1.4%）；需确认具体文章 | 唯一与 IDC 挂钩、由媒体推算的前瞻性 AI 存储数字。 |
 | 40 | 当前 IDC 或 Gartner 的文件与对象存储市场规模（找到的最新公开数字是 IDC 2013→2017） | 衡量 FlashBlade 潜在市场规模（TAM）所需。 |
 | 40 | 2025 年 Gartner Backup and Data Protection Platforms 领导者完整名单（来自厂商新闻稿与一份二手摘要） | 细分市场图谱中的领导者说法。 |
-| 40 | IDC 数据重述：2024 年公布值为 US$33.5B，而 2025 年的 US$33.0B（+3.9%）隐含约 US$31.8B；1Q26 增速 22.7% 被修订为 28.7%；据报道 2Q26 新闻稿称 2Q26 为仅次于 4Q25 的第二高季度，但 4Q25 的公布值为 US$9.7B | 图表序列混用了原始与重述后的数据。 |
-| 40 | Huawei、NetApp、Everpure、HPE 的 2Q25 厂商份额由 2Q26 收入/增速推算，而非读自 IDC 表格；2Q18 来源 URL（StorageNewsletter p=193184）未逐页核查 | 厂商份额图表中的对比点。 |
+| 40 | IDC 重述：2024 年曾公布为 US$33.5B，而按 2025 年 US$33.0B（+3.9%）倒推约为 US$31.8B；据报道 2Q26 新闻稿称 2Q26 是仅次于 4Q25 的第二高季度，但 4Q25 公布值为 US$9.7B | 图表序列混用了原始与重述后的新闻稿数据。 |
+| 40 | 2Q18 来源 URL（StorageNewsletter p=193184）未逐页核对 | 市场规模图表的第一个数据点。 |
 | 40 | Everpure 自己在 2026-09-23 金融分析师大会上给出的 TAM/SAM 数字 | 公司自述的规模估算应作为 TAM 表的锚点。 |
 | 41 | NetApp AFX 1K 的确切 GA 日期（2025 年 10 月 Insight 大会上宣布；据 ONTAP 9.18.1/9.19.1 报道，已于 2026 年出货） | 为表 41.3 中在位厂商的追赶标注日期。 |
 | 41 | DDN 2024 年（约 US$400M）与 2025 年（约 US$500M）收入，仅见于 Forbes 2026-08-06 文章的搜索摘要 | 驱动合并估值/收入比的算术以及 DDN 12.5x 的标题级倍数。 |
-| 41 | IDC 外部企业级存储追踪数据是否计入在合作伙伴服务器上销售的 VAST/WEKA 软件 | 决定"约占市场 3%"的对比在多大程度上低估了挑战者。 |
+| 41 | IDC 的外部企业存储跟踪报告是否计入在合作伙伴服务器上销售的 VAST/WEKA 软件 | 决定"约占市场 2.4%"的比较在多大程度上低估了挑战者。 |
 | 41 | Dell AI Factory 客户数量（据 Dell 2026 年 5 月博客 >5,000；后来一个二手来源报道为 6,500） | 企业 AI 向在位厂商采购的证据。 |
 | 42 | InsightEngine 的 GA 日期（2024 年 10 月宣布；有一个来源称是 2025 年 3 月） | 产品成熟度表的准确性。 |
 | 42 | Event Broker"每秒 5 亿条消息"的说法（仅见于搜索摘要） | 协议一节中引用的厂商性能说法。 |
-| 42 | VAST FY2026 的财年结束月份（新闻稿称"exiting fiscal year 2026"时 CARR >US$500M；报道称为 2026 年 1 月） | 60x CARR 估值倍数的基础。 |
 | 42 | VAST A 轮与 B 轮各轮的投资方与金额（2019 年 2 月结束隐身模式时合计约 US$80M） | 融资表与图表的完整性。 |
 | 42 | VAST 员工人数（约 1,200 人，约 1/3 在以色列，2026 年 3 月报道） | 人均 CARR 与规模对比。 |
 | 42 | VAST AI OS 的 Azure Native ISV Service 正式供货（2025 年 11 月宣布；截至 2026-11-01 未找到 GA 确认） | VAST 是有两条还是一条已上线的超大规模云渠道。 |
 | 42 | VAST 的 Lenovo OEM 状态（2025 年 7 月有销售培训，未找到正式推出） | OEM 渠道的广度以及与 Everpure 合作伙伴的重叠。 |
 | 42 | Jeff Denworth 目前的职位与职责范围（Calcalist 在 2026 年对其角色提出疑问；2026 年 1 月他仍在向媒体做简报） | 关键人物风险，以及由谁代表 VAST 阐述战略。 |
 | 42 | NetApp–DataPelago 收购的日期与条款（2026 年 7 月报道） | 作为向上层栈延伸的并购选项所引用的先例。 |
-| 42 | 基于 DFM 的 FlashBlade//EXA 数据节点的 GA 状态 | 与 VAST 介质经济性的对比表。 |
 | 43 | WEKApod 3 单机架带宽（10.2 TB/s）与 IOPS（210M）数字，仅见于二手报道（Unite.AI、NAND Research） | 用于第 43/45 章中与 FlashBlade//EXA 和 VAST 的密度/性能对比。 |
 | 43 | WEKA 的 NVIDIA STX 验证（GTC 2026）使用的是 BlueField-3 还是 BlueField-4 硬件；StorageReview 与 WEKA 新闻稿似乎相互矛盾 | 决定 WEKA 的"DPU 承载存储"说法当前是现实还是路线图。 |
 | 43 | SHI 经销商对 Lenovo 品牌 WEKA XPS 版的标价为 US$339/TB/年（单一列表） | WEKA 软件定价唯一的公开锚点；用于 ARR 与容量换算。 |
 | 43 | Calcalist 报道 Zvibel 预计 2025 年收入将增长两倍（变为三倍）、每月烧钱约 US$0.5M，该报道的日期与背景 | 是判断 WEKA 当前规模与估值倍数的关键输入。 |
 | 43 | Memorial Sloan Kettering 在 WEKA 上的 IO500 结果（得分 665.49），需对照官方 io500.org 榜单 | 表 43.2 中引用的客户与基准测试参考。 |
 | 43 | NeuralMesh 6 GA 与 WEKApod 3 首批出货（承诺于 2026 年下半年 / 2026 年秋季；截至 2026-11-01 未找到 GA 或出货公告） | 执行力信号；WEKA 开始销售硬件后，延期的影响更大。 |
-| 43 | 2024 年 5 月 E 轮之后 WEKA 的任何融资、老股转让或战略交易（截至 2026-11-01 未找到） | 会对第 43 章与第 54 章使用的 US$1.6B 参考估值重新定价。 |
+| 43 | 2024 年 5 月 Series E 之后 WEKA 的任何融资、老股转让或战略交易（截至 2026-12-23 未找到） | 会重新定价第 43 章和第 54 章使用的 US$1.6B 参考估值。 |
 | 43 | E 轮新股/老股的拆分（常被引用为 US$100M/US$40M；WEKA 新闻稿只说"primary and secondary"） | 公司募集的资本与流向原股东的现金之分。 |
 | 44 | DDN 收入基数：Blocks & Files（2025 年 1 月）称 2023 年为 $500M、2024 年估计为 $750M；Forbes（2026 年 8 月，转载版）给出 $400M（2024）与 $500M（2025）；Forbes 英文原文称历史上约每年 $300M。需获取完整的 Forbes 英文文章。（B&F 的 2023/2024 数字已在 2026-11-01 的第二次搜索摘要中再次确认。） | 驱动隐含估值倍数与增长叙事；这些数字不可能全都正确。 |
 | 44 | Infinia 的租户隔离是否包括按租户的加密密钥（一份非正式第三方说明称仅限访问层；该说法因无来源已从正文删除） | 在为新兴 GPU 云（neocloud）买家比较 Infinia 多租户与 FlashBlade//EXA 多租户时很重要。 |
 | 44 | 29 GB / 约 14 GB/s 算例中使用的 Qwen3-32B KV 缓存几何参数（64 层、8 个 KV 头、头维度 128） | 支撑对 DDN 27x KV 缓存说法的合理性检验。 |
 | 44 | AI400X3 MLPerf Storage v2.0 各工作负载的模拟加速器数量（DDN 与二手文章不一致：CosmoFlow 上 52 对 135；ResNet-50 上 208 对 640）以及 AI400X3 数据手册吞吐量（经销商列为读取 140 GB/s；DDN 产品页列为 190 GB/s，可能指 AI400X3M） | 与 FlashBlade//EXA 做同口径密度对比所需。 |
 | 44 | DDN 客户数量（资料中有 5,000+ 与 11,000+ 两种说法）与员工人数（据 Revelio Labs 估计约 1,334 人） | 规模与人均收入对比。 |
-| 44 | DDN 计划中的 2026 年战略融资是否已完成，以及投资方与估值 | 若有战略投资者（NVIDIA、超大规模云厂商、主权基金）入局，将改变 DDN 相对 Everpure 的渠道地位。 |
+| 44 | DDN 计划中的 2026 年战略融资轮是否已完成，以及投资方和估值（截至 2026-12-23 未找到） | 战略投资者（NVIDIA、超大规模云厂商或主权基金）会改变 DDN 相对于 Everpure 的渠道地位。 |
 | 44 | xAI Colossus 的存储在 DDN（EXAScaler 与 Infinia，声称有 350 PB Infinia 集群）与 VAST 之间的划分 | 两家厂商都声称担当主要角色；影响竞争性交易中如何使用客户参考。 |
 | 45 | Purity//DN 上 FlashBlade//EXA 数据节点的纠删码几何结构与数据缩减比（截至 2026-11-01 未公开） | EXA 与 VAST $/TB 对比中最大的未知数（保护开销 2.7% 对约 20%，在 50 PB 可用容量下相差约 11 PB 原始容量）。 |
 | 45 | VAST Azure Native ISV Service 的正式供货状态（2025 年 11 月 Ignite 大会宣布） | 决定 VAST 云可用性单元格写"两家超大规模云厂商"还是"一家 + 已宣布"。 |
 | 45 | WEKA 标价 US$339/TB/年来自单一 SHI 经销商列表（1–2.5 PB 档） | 四家软件订阅中唯一的公开价格点；用于消费模式一行。 |
-| 45 | Everpure 于 2026 年 3 月宣布将 NVCS 验证扩展至 EXA 后，FlashBlade//EXA 是否已完成任何 NVIDIA-Certified Storage 级别或 NCP 认证（B&F 报道 NCP 认证"later this year"；在 NVIDIA 认证存储列表的搜索摘录中未见 EXA 条目，截至 2026-11-01 无确认来源；第 27、34、45 章措辞现已统一） | 改变雷达图中的 NVIDIA 地位评分以及 SuperPOD/新兴 GPU 云交易各行。 |
 | 45 | NeuralMesh 6 的 GA 日期（2026-07-21 宣布于 2026 年下半年推出；未找到 GA 确认）以及多租户的租户数量（来源分别引用 50,000 个逻辑租户与 >1,000 个隔离租户） | 影响 WEKA 容量经济性与多租户对比。 |
 | 46 | HPE GreenLake for File Storage（运行在 Alletra MP 上的 VAST 软件）在 2026 年是否仍与 X10000 原生文件服务一同积极销售 | 决定第 16、46、49 章如何描述 HPE 对 VAST 的依赖。 |
 | 46 | Huawei 2025 年 ICT 基础设施收入（CNY 375.0B，+2.6%）仅见于搜索摘要；需核对 Huawei 2025 年年报分部表 | 用于衡量 Huawei 存储业务所属母业务的规模。 |
-| 46 | HPE Q3 FY26 存储收入（$1.29B，+10.2%）：约 $1.3B/+10.2% 已于 2026-11-01 由 Constellation Research 与 Blocks & Files 的摘要佐证；确切的 $1.29B 仍需 8-K Ex. 99.1 表格确认 | 为第 46 章收入图表与"关键数字"表提供数据。 |
 | 46 | NetApp AI Data Engine 的正式供货日期（发布报道预计为 2026 自然年 Q1） | 影响在正面对比中是否将 AIDE 描述为已出货。 |
-| 46 | IDC 2Q26 中 IBM 与 Hitachi Vantara 的份额（未获取） | 补全在位厂商份额全貌，以及"两者均在前五之外"的说法所需。 |
+| 46 | Hitachi Vantara 的 IDC 外部存储份额（公开的 3Q26 表格中没有） | 需要它来补全传统厂商的份额全景。 |
 | 46 | Dell Lightning FS 的 GA 日期（Dell GTC 博客称 2026-03-16 可用；新闻稿称 2026 年 4 月；NAND Research 将 GA 与 Dell Technologies World 挂钩） | 第 46 章与第 17 章时间线的准确性。 |
 | 47 | 自 2020 年 7 月 US$125M E 轮以来 Qumulo 的融资或股权变动 | 决定当前估值，以及 Qumulo 是合理的收购标的还是困境资产。 |
 | 47 | VDURA（原 Panasas）的融资总额及任何 2025–2026 年融资轮（CB Insights 称约 US$133M，含贷款；Caplight 称约 US$75M） | 判断 VDURA 在 HPC/AI 交易中的持久力所需。 |
@@ -415,11 +377,9 @@
 | 47 | Google Cloud Parallelstore 逐步退役、转向 Managed Lustre——仅有一个合作伙伴（innFactory）页面；Google 文档站点无法访问 | 影响对超大规模云 AI 文件存储格局的描述。 |
 | 47 | Hammerspace "Series B-II"（2026-02-23，TGC Square，未披露金额）——单一聚合网站（CB Insights） | 将更新 Hammerspace 的融资与估值轨迹。 |
 | 48 | 单一厂商（VDURA）给出的 SSD/HDD $/TB 溢价读数 22.6x（2026 年 Q1）与 18.6x（2026 年 Q3）；需找到 TrendForce 或 Coughlin 的佐证 | 驱动 HDD 与 QLC 的经济性论证以及"约 20x 溢价"的谈话要点 |
-| 48 | TrendForce 1Q26 修订后的预测（NAND +55-60%，企业级 SSD +53-58%）与 2Q26 预测（+70-75%），仅见于中文二手报道 | 图 48.2 中最大的两根柱子以及 4.7x 复合指数的算术 |
+| 48 | TrendForce 1Q26 修订预测（NAND +55-60%，企业级 SSD +53-58%）和 2Q26 预测（+70-75%），仅通过中文二手报道看到 | 图 48.2 中最高的两根柱以及 4.4 倍复合指数的计算 |
 | 48 | TrendForce 修订后的 4Q25 NAND 综合预测 +20-25%（中文二手报道） | 为图 48.2 与复合指数提供数据 |
 | 48 | Sandisk LTA 覆盖 FY27 超过 50% 的 bit 量（TIKR/二手来源；2026 年 5 月一手报道的数字为"over one-third"） | 衡量有多少 NAND 供应已被远期锁定，这会影响阵列厂商的现货可得性 |
-| 48 | Kioxia 到 2028 年 50% 出货量纳入 LTA 的目标（仅见于搜索摘要） | 供应商侧对 LTA 的意愿，与 Everpure 的供应协议选项相关 |
-| 48 | Everpure Q2 FY27 预付费用增加约 $577M（第三方对 10-Q 的解读） | 衡量 Everpure 的远期 NAND 头寸与库存风险 |
 | 48 | NetApp 内存成本上涨传导到定价的"三个季度"滞后（仅见于 Earnings Whispers 摘要） | 校准阵列厂商产品毛利率滞后于 NAND 上行周期的时长 |
 | 48 | 合作伙伴报告的 Everpure 价格调整：Evergreen//One 约 +5%，Evergreen//Forever 报价 30%+（Daymark 博客） | 衡量订阅业务账本上的 NAND 空头敞口 |
 | 48 | YMTC Xtacking 4.0 产品当前的 3D NAND 层数 | 补全供应商概况表 |
@@ -448,10 +408,8 @@
 | 53 | Gartner 预测目前 <1% 的存储负责人采用智能体（agentic）存储管理，到 2028 年将升至 20%（Blocks & Files 2025-12-02 搜索摘要） | 趋势 12 唯一引用的独立预测。 |
 | 53 | Meta 称计划采用最高 512 TB 的 QLC SSD（TechRadar，沿用自第 26 章） | 趋势 1 中通用产品追赶的信号。 |
 | 53 | Kioxia 1,000 层 NAND 的日期说法相互矛盾（技术路径为 2027 年，其他报道中的产品目标为 2031 年） | 影响 PLC/层数的时间判断。 |
-| 55 | Everpure 当前客户总数（Fusion 附加率算术中使用约 14,500–15,000） | 任何附加率计算的基数 |
 | 56 | Rob Lee 目前的职位与职责范围（官方简介为 Chief Technology and Growth Officer；2026 年其他来源称 CTO 或"VP, CTO & Chief Growth Officer"；仅见于搜索摘要） | 决定由谁负责长期技术押注，以及 CTO 办公室与增长/企业发展部门的关系 |
 | 60 | FlashArray NVMe/TCP 的正式供货日期（Purity//FA 6.4.2+ 是有证据的最早版本；第 2 部分审阅发现来源在 2022 与 2023 年之间存在矛盾，第 7 章现写为 2022） | 协议海报按传输方式标注 Everpure 的支持情况；该日期是"NVMe/TCP 发展轨迹"谈话要点的锚点 |
-| 60 | FlashBlade//S 的 S3-over-RDMA 正式供货（2025 年 3 月 GTC 大会宣布） | 对象存储专业厂商（MinIO、Cloudian、Dell、HPE）已出货；海报将其标注为仅已宣布 |
 
 ## 3. 向 Everpure 人员提出的问题（301）
 
@@ -592,8 +550,8 @@
 | 26 | CTO | 如果 FDP 在标准 QLC SSD 上普及，DirectFlash 的哪些优势在系统层面仍可测量（W/TB、TB/RU、省去的 DRAM、WAF）？幅度多大？ |
 | 26 | PM | 从 300 TB 到 600 TB DFM 的有日期的路径是什么？限制因素是什么：NAND die 密度、封装、功耗包络，还是重建/迁出时间？ |
 | 26 | CTO | 获得授权的超大规模云厂商最终能否将全局 FTL 内化？授权中的哪些内容（软件更新、NAND 认证支持）让它保持依赖？ |
-| 26 | PM | Q2 FY27 的 NAND 采购规模是如何确定的？它如何对冲固定价格的 Evergreen//One 承诺以应对 NAND 进一步涨价？ |
-| 27 | PM | FlashBlade//EXA 商机管道中，有多大比例卡在 DFM 数据节点上、多少卡在 NCP/SuperPOD 认证上？各自何时解除？ |
+| 26 | PM | $5.8–6.7B 的 2028 日历年元器件采购承诺，规模是如何确定的？如果 NAND 价格或需求下降，Everpure 有何保护？ |
+| 27 | PM | FlashBlade//EXA 的销售管道中，有多大比例受制于 DFM 数据节点，又有多大比例受制于 Enterprise/NCP 认证？每道关卡何时能通过？ |
 | 27 | Eng | 在 30 节点的 MLPerf v3.0 检查点测试中，是什么限制了每节点吞吐量（网卡、SSD、元数据）？换成 DFM 数据节点后会有何变化？ |
 | 27 | Eng | EXA 数据节点目前如何保护（HA 还是纠删码）？检查点进行中丢失一个数据节点时，客户端看到的是什么？ |
 | 27 | PM | FlashArray//ST 在哪些项目中能赢下配备 Purity Turbo 的 //XL190 会输掉的单子？这一市场是否大到足以支撑一个独立 SKU？ |
@@ -628,7 +586,7 @@
 | 33 | PM | 哪些湖仓引擎（Spark、Trino/Starburst、Dremio、Snowflake、Databricks）在生产中于 FlashBlade 上读写 Iceberg？托管压缩合并（compaction）是否在路线图讨论之中？ |
 | 33 | CTO | 长期押注是通过 Data Intelligence 掌控元数据/目录层，还是作为 Unity Catalog 和 Polaris 之下的中立底座？ |
 | 33 | Eng | Everpure 是否计划发布 MLPerf Storage v3.0 向量数据库工作负载的结果？ |
-| 34 | PM | FlashBlade//EXA NVIDIA 认证的目标季度和级别（Enterprise 还是 NCP）是什么？目前有哪些项目提到其缺失？ |
+| 34 | PM | FlashBlade//EXA 目前仅列为 NVIDIA-Certified Storage 的 Foundation 级别（2026 年 12 月）：Enterprise 和 NCP 的目标季度分别是什么？目前哪些交易提到了这一差距？ |
 | 34 | CTO | Purity 的数据服务能否在 BlueField-4 STX 控制器上运行？CMX 对 FlashBlade 是机会还是蚕食威胁？ |
 | 34 | PM | FlashBlade AI 商机管道中，经由 NVIDIA 主导、Cisco/OEM 主导和直接新兴 GPU 云渠道的各占多少？ |
 | 34 | Eng | 在 B300/Rubin 上，FlashBlade//S 和 //EXA 每个 SU 相对 SuperPOD 增强层有多少余量？什么最先成为瓶颈？ |
@@ -664,8 +622,8 @@
 | 40 | PM | 战略团队对 AI 存储采用哪种 TAM 定义？是否包括超大规模云厂商自建部分？ |
 | 41 | PM | 过去四个季度的 AI 存储丢单中，有多少输给了 VAST、WEKA 或 DDN？分别在哪个买方群体（新兴 GPU 云、AI 实验室、企业）？ |
 | 41 | CTO | 我们把挑战者的哪些优势视为可复制（架构、认证），哪些视为结构性（NVIDIA 股权、新兴 GPU 云锚定客户）？这如何影响自建/合作/收购的选择？ |
-| 41 | PM | 自 1Q26 以来，我们的 NAND 预付款头寸如何改变了相对纯软件厂商的赢单率或交付承诺？ |
-| 41 | Eng | 要让 FlashBlade//EXA 获得 NCP 级别的 NVIDIA 认证需要什么？关键的门槛测试是什么？ |
+| 41 | PM | 自 1Q26 以来，我们的 NAND 供应承诺如何改变了面对纯软件厂商时的赢单率或交付承诺？ |
+| 41 | Eng | FlashBlade//EXA 以 Foundation 级别列入 NVIDIA 认证名单（2026 年 12 月）。要达到 Enterprise、再到 NCP，需要做什么？卡点测试是哪一项？ |
 | 41 | CTO | 如果 NVIDIA 的 STX/CMX 将 KV 缓存层标准化，存储厂商的差异化会转移到哪里？ |
 | 42 | PM | 过去四个季度 EXA 对 VAST 的项目中，我们赢了多大比例？决定因素是架构、参考客户、认证，还是上层功能？ |
 | 42 | Eng | 在比拼测试中，我们在客户 AI 数据集（检查点、token 化分片、图像）上测得的缩减比，与 VAST 相似性缩减在同一数据上的结果相比如何？ |
@@ -697,7 +655,7 @@
 | 47 | PM | 自 2025 年 12 月以来，有多少前 MinIO 社区版或 Ceph 用户转向 FlashBlade 或 FlashArray S3？这些项目通常由什么决定？ |
 | 47 | CTO | 在 AWS 或 Google 上提供类第一方的 Purity 服务（类似 FSx for NetApp ONTAP 或基于 DDN 的 Google Managed Lustre），在技术和商业上是否可行？ |
 | 47 | Eng | 在 GPU 服务器失效时的检查点持久性上，FlashBlade//EXA 与 Hammerspace Tier 0 相比如何？EXA 能否把 GPU 本地 NVMe 用作一个层？ |
-| 48 | PM | （面向财务）Q2 FY27 的战略性 NAND 采购中，有多少是预付款、多少是库存？覆盖多少个季度的需求？基于什么合约价假设？ |
+| 48 | PM | （面向财务）$5.8-6.7B 的 2028 日历年采购承诺在数量和价格上有多大弹性？如果 NAND 合约价在 2027 年下跌，它假设的需求增长是多少？ |
 | 48 | PM | 在 NAND 成本已翻两番的情况下，现有 Evergreen//One 合同内的容量增长如何定价？续约时是否有重置或重新定价机制？ |
 | 48 | Eng | 为 DirectFlash Module 认证第三家 NAND 供应商的 die 需要多少个月和多少轮测试？是否有认证正在进行？ |
 | 48 | CTO | 鉴于数据缩减改进和 DFM 密度都能降低每有效 TB 的 NAND 用量，NAND 成本上升是否改变了两者在路线图中的优先级？ |
@@ -716,7 +674,7 @@
 | 51 | Eng | 下一轮钟摆摆动最可能首先冲击我们平台的哪里：CXL 内存池化、DPU 承载的存储服务，还是 KV 缓存卸载层？ |
 | 51 | PM | 对于新一轮浪潮所需的能力，Portworx 集成在收购与自建方面给了什么教训？我们会有哪些不同做法？ |
 | 52 | PM | 在 2018–19 年和 2022–23 年的 NAND 下行周期中，FlashArray 定价把介质成本下降的多少传导给了客户？用了多少个季度？ |
-| 52 | CTO | Everpure 是否曾考虑与 NAND 供应商签订预付款或产能预留（如 Apple 在 2005 年所做）？在 2026 年短缺中，什么会改变这一考量？ |
+| 52 | CTO | 2028 日历年的元器件采购承诺与 Apple 2005 年的 NAND 预付款相比如何？如果 NAND 价格在承诺期开始之前就下跌，有什么预案？ |
 | 52 | Eng | 装机基础在块、文件/对象和 AI 数据上实际达到的有效数据缩减比分别是多少？自 2015 年以来趋势如何？ |
 | 52 | PM | 在当前相对近线 HDD 约 18× 的原始溢价下，FlashBlade 赢下磁盘替换项目的盈亏平衡缩减比或电价是多少？ |
 | 52 | Eng | 认证工作在 Micron 和 Kioxia 各代产品间如何分配？供应商送样后，新一代 NAND 多快能进入 DFM？ |
@@ -745,7 +703,7 @@
 | 57 | Eng | 这些工程问题中，哪些无法用当前遥测回答？这一缺口本身是否是路线图事项？ |
 | 57 | CTO | 在差异化问题（FDP、共享介质、CMX 定位、可复制优势）中，CTO 办公室认为哪些已有定论、哪些仍是开放问题？ |
 | 57 | PM | 是否有内部赢/丢单资料库，能让战略岗新员工无需访谈销售就回答竞争类问题（Q117–Q131）？ |
-| 58 | PM | 当董事会问及 Everpure 为何在 FY27 指引中增长约 38% 时，管理层如何把答案拆分为 NAND 价格传导、份额提升和超大规模授权？ |
+| 58 | PM | 当董事会问 FY27 指引为何意味着约 42% 的增长时，管理层如何在 NAND 价格传导、份额提升和超大规模授权之间拆分答案？ |
 | 58 | PM | 对于 FlashBlade//EXA，产品管理会把哪一个数字摆在 CFO 面前：检查点 GB/s、每机柜支持的 GPU 数，还是每喂饱一块 GPU 的成本？ |
 | 58 | CTO | CTO 办公室认为哪种 30 秒的 DirectFlash 解释在系统层面是准确的？哪些常见简化说法（"没有 SSD 控制器"、"2 倍密度"）被认为有误导性？ |
 | 58 | Eng | 就 KV 缓存卸载而言，按 Everpure 自己的建模，上下文内存层的价值中有多少来自容量、多少来自带宽？ |
@@ -755,7 +713,7 @@
 | 59 | CTO | 在与 CTO 办公室的对话中，外部人士最常搞错哪项取舍（DirectFlash 与 FDP、pNFS 与专有客户端、KV 缓存层放置）？ |
 | 59 | PM | 战略岗新员工应逐季跟踪哪些 Everpure 指标（ARR、RPO、STaaS TCV、Fusion 采用情况）？它们最先在哪里公布？ |
 | 60 | PM | 新增 FlashArray 容量中，基于 NVMe/TCP、FC 和 iSCSI 出货的比例各是多少？自 VMware 授权调整以来有何变化？ |
-| 60 | Eng | S3 over RDMA（兼容 cuObject）是否已在 FlashBlade//S 上正式发布？是否计划用于 FlashBlade//EXA？ |
+| 60 | Eng | FlashBlade//EXA 上 S3 over RDMA（Purity//FB 4.8.4）的早期发布限制是什么？哪些 //S 型号支持它？是否兼容 cuObject？ |
 | 60 | CTO | Everpure 是否会推出专有并行客户端，还是坚持使用原生 pNFS 客户端作为永久设计承诺？ |
 | 60 | PM | 在 AI 项目中，Everpure 最常输在哪一架构行：DASE（VAST）还是专有并行文件系统（WEKA、DDN）？ |
 

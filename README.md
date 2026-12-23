@@ -10,6 +10,8 @@ It is written for a corporate-development / strategy professional with a semicon
 >
 > **简体中文参考译本 / Simplified Chinese reference edition:** the whole atlas (all 62 chapters, glossary, README/PROGRESS/CLAUDE and the `meta/` documents) is mirrored in Simplified Chinese under [`Chinese translation/`](Chinese%20translation/README.md). It is for reference; the English text is authoritative.
 >
+> **Current to 23 December 2026.** What changed in the latest refresh, and what was corrected, is at the top of [`PROGRESS.md`](PROGRESS.md).
+>
 > **Public information only.** Nothing here is confidential or speculates about non-public Everpure plans. Strategy content is framed as *options a strategy team might evaluate, based on public information*. Every time-sensitive number is footnoted with its source and date. Unverified items are marked `[VERIFY: …]` and collected in [`meta/open-questions.md`](meta/open-questions.md).
 
 ## Start here
@@ -63,16 +65,16 @@ flowchart LR
 <!-- README-TABLE -->
 | Part | Chapters drafted | Prose words / budget | Visuals |
 |---|---|---|---|
-| Part 0 — Start Here | 2/2 | 3,764 / 3,000 | 21 |
-| Part 1 — Storage Fundamentals | 6/6 | 17,018 / 14,000 | 54 |
-| Part 2 — Protocols and Networking | 6/6 | 14,054 / 12,000 | 50 |
-| Part 3 — Storage System Architecture | 12/12 | 20,742 / 17,500 | 97 |
-| Part 4 — Everpure | 5/5 | 10,999 / 10,000 | 36 |
-| Part 5 — AI Storage | 10/10 | 23,648 / 20,000 | 75 |
-| Part 6 — Industry and Competition | 11/11 | 33,140 / 28,500 | 89 |
-| Part 7 — History and Future | 4/4 | 11,515 / 10,000 | 27 |
-| Part 8 — Conversation Toolkit | 6/6 | 21,795 / 9,000 | 52 |
-| **Total** | **62/62** | **156,675 / 124,000** | **501** |
+| Part 0 — Start Here | 2/2 | 3,928 / 3,000 | 21 |
+| Part 1 — Storage Fundamentals | 6/6 | 17,188 / 14,000 | 54 |
+| Part 2 — Protocols and Networking | 6/6 | 14,412 / 12,000 | 50 |
+| Part 3 — Storage System Architecture | 12/12 | 20,823 / 17,500 | 97 |
+| Part 4 — Everpure | 5/5 | 10,940 / 10,000 | 36 |
+| Part 5 — AI Storage | 10/10 | 24,552 / 20,000 | 75 |
+| Part 6 — Industry and Competition | 11/11 | 35,076 / 28,500 | 90 |
+| Part 7 — History and Future | 4/4 | 12,174 / 10,000 | 27 |
+| Part 8 — Conversation Toolkit | 6/6 | 22,349 / 9,000 | 52 |
+| **Total** | **62/62** | **161,442 / 124,000** | **502** |
 <!-- /README-TABLE -->
 
 Detailed per-chapter status, visual counts and VERIFY counts are in [`PROGRESS.md`](PROGRESS.md). QA results are in [`meta/qa-report.md`](meta/qa-report.md), and independent reviewer reports in [`meta/reviews/`](meta/reviews/).
@@ -80,7 +82,7 @@ Detailed per-chapter status, visual counts and VERIFY counts are in [`PROGRESS.m
 ## How the atlas was built and how to trust it
 
 - **Sources.** Every quantitative or time-sensitive claim carries a footnote with publisher, publication date and retrieval date. The deduplicated bibliography is in [`meta/sources.md`](meta/sources.md). Private-company figures (VAST, WEKA, DDN and others) are labelled *company-stated*, *reported by press* or *estimated*.
-- **Known limits.** The build environment could not fetch many primary sites directly, including sec.gov, vendor sites and several trade publications. Those facts were taken from search results that surfaced the primary URL, cross-checked where possible, and otherwise tagged `[VERIFY: search-summary only]`. See [`meta/decisions.md`](meta/decisions.md) D13.
+- **Known limits.** The first build (November 2026) could not open many primary sites, so some older facts rest on search results that surfaced the primary URL and are tagged `[VERIFY: search-summary only]`. The December 2026 refresh read most sources directly. See [`meta/decisions.md`](meta/decisions.md) D13 and D28.
 - **Independent review.** Each Part was fact-checked by a reviewer that did not draft it, briefed as "a skeptical principal storage engineer and a buy-side analyst". The findings and fixes are in [`meta/reviews/`](meta/reviews/), and unresolved items are in [`meta/open-questions.md`](meta/open-questions.md).
 - **Judgment calls.** These are logged in [`meta/decisions.md`](meta/decisions.md). Quadrant placements, heatmap ratings and radar scores are the atlas's judgment and are labelled that way.
 - **Copyright.** All text is original, and all diagrams are original redrawings in Mermaid or SVG. Quotes are under 15 words.
