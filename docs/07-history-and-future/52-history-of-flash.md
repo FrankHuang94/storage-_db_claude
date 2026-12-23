@@ -1,6 +1,6 @@
 # 52. History of flash and NAND economics
 
-> **Depth:** L2 · **Reading time:** ~11 min · **Last verified:** 2026-11-01
+> **Depth:** L2 · **Reading time:** ~12 min · **Last verified:** 2026-12-23
 > **Prerequisites:** [Media physics for a semis person](../01-storage-fundamentals/02-media-physics.md) · [Data reduction](../01-storage-fundamentals/05-data-reduction.md) · [History of storage, 1956–2026](51-history-of-storage.md)
 
 ## TL;DR
@@ -9,13 +9,13 @@
 - **The cost levers ran out one after another.** Lithography carried the 2000s. Bits per cell (SLC→MLC→TLC→QLC) gave 50%, then 33%, then 25% cuts in cost per bit. 3D layers took over after Samsung's 24-layer V-NAND in 2013, and each new layer step now adds fewer bits per wafer and costs more capex.
 - **Flash never beat nearline disk on raw $/TB.** It beat *performance* disk (15K/10K RPM) on *effective* $/GB between about 2011 and 2015, because inline data reduction is cheap on flash and costly on disk. Latency, power and simpler operations did the rest.
 - **NAND consolidated by changing owners, not by exits.** Intel's fabs went to SK hynix (Solidigm), Toshiba's went to a Bain group (Kioxia), and SanDisk went to WD and was spun out again in 2025. DRAM consolidated through bankruptcies, to three players with ~88% of revenue. NAND still has five large suppliers, which partly explains its harsher cycles.
-- **The cycle is a bit-growth-versus-wafer story.** Booms bring capex, then supply overshoots and prices fall below cash cost (2008, 2012, 2018–19, 2022–23). The 2025–26 AI surge took spot NAND prices up roughly 13–15× from the 2023 trough. Suppliers are adding layers, not wafers.
+- **The cycle is a bit-growth-versus-wafer story.** Booms bring capex, then supply overshoots and prices fall below cash cost (2008, 2012, 2018–19, 2022–23). The 2025–26 AI surge took spot NAND prices up roughly 13–15× from the 2023 trough. In November 2026 TrendForce forecast that contract prices would fall from 1Q27[^70]; Micron, Kioxia, IDC and HPE disagree.
 
 ## Why this matters for Everpure strategy
 
 Everpure's whole history sits on this curve. Pure Storage was incorporated in 2009[^1], when NAND was still about $1/GB[^2]. It sold all-flash arrays priced per *usable* gigabyte after data reduction, against 15K disk, and won the effective-$/GB argument before the raw one was close. The company's DirectFlash strategy is a bet on capturing more of each NAND generation's cost decline than SSD vendors pass through ([Chapter 26](../04-everpure/26-purity-and-directflash.md)). Its gross margin and pricing power still move with the NAND cycle ([Chapter 48](../06-industry-and-competition/48-media-suppliers-and-nand-cycle.md)).
 
-The history informs three live questions. Will the 2026 spike end in overbuild, as earlier ones did? How far can "flash replaces disk" go at an ~18× raw premium over nearline disk? And how much are supplier relationships worth when fab owners have changed at least four times in a decade?
+The history informs three live questions. Is the price decline TrendForce forecasts for 2027 the start of the usual overbuild, or a pause? How far can "flash replaces disk" go at an ~18× raw premium over nearline disk? And how much are supplier relationships worth when fab owners have changed at least four times in a decade?
 
 ## Core concepts
 
@@ -28,7 +28,7 @@ timeline
     2005-2008 : iPod nano and Apple flash prepayments : IMFT formed : 2008 price crash and 30 percent output cut
     2011-2015 : All-flash arrays priced per usable GB : TLC reaches SSDs : Samsung 24-layer V-NAND : Flash arrays claim parity with 15K disk
     2016-2021 : WD buys SanDisk : First QLC SSD : Toshiba Memory sold and renamed Kioxia : Intel NAND becomes Solidigm
-    2022-2026 : Deep downturn and wafer cuts : Kioxia IPO and Sandisk spin : AI-driven price surge : All-flash passes half of array revenue
+    2022-2026 : Deep downturn and wafer cuts : Kioxia IPO and Sandisk spin : AI-driven price surge : All-flash passes half of array revenue : First forecast of 2027 price declines
 ```
 
 *Figure 52.1 — Flash went from invention to consumer scale in two decades, then won enterprise primary storage in about five years once data reduction made usable $/GB competitive.*
@@ -65,11 +65,11 @@ Cost per bit = wafer cost ÷ (good dies per wafer × bits per die). Every era of
 | SLC → MLC | Toshiba/SanDisk 1 Gb MLC NAND, announced November 2001 (first MLC NAND chip)[^20] | 1 → 2 | 50% | 4 voltage states; slower program, lower endurance |
 | MLC → TLC | Samsung SSD 840, 2012 (first TLC consumer SSD)[^20] | 2 → 3 | 33% | 8 states; Samsung put TLC ~50% slower than its MLC |
 | TLC → QLC | Micron 5210 ION, May 2018 (first QLC SSD)[^21] | 3 → 4 | 25% | 16 states; launched as an HDD replacement for read-heavy work |
-| QLC → PLC | Research only (SK hynix split-cell, IEDM 2025)[^22] | 4 → 5 | 20% | 32 states; needs new cell tricks to be usable |
+| QLC → PLC | No product yet (SK hynix split-cell research, IEDM 2025[^22]; Solidigm 2.5 Tb, 240-layer die due at ISSCC 2027[^76]) | 4 → 5 | 20% | 32 states; needs new cell tricks to be usable |
 
 *Table 52.1 — Each extra bit per cell buys a smaller cost cut (1 − n/(n+1)) and costs more in speed and endurance, so bits per cell is a diminishing lever. Ideal figures ignore extra ECC and spare area.*
 
-**Layers (2013 onward).** Toshiba announced its BiCS 3D concept in June 2007[^23], but Samsung reached mass production first, with 24-layer, 128 Gb V-NAND on 6 August 2013[^24]. Leading counts reached 321 (SK hynix, 2024)[^25] and 400+ (Samsung V10, 2026)[^26]. Layers are no free lunch. Going from 32 to 64 layers roughly doubled bits per wafer, but 96 to 128 layers added only ~33%. Meanwhile the greenfield cost per 3D NAND wafer start rose from ~1.5× planar to ~2.2× by 2021[^27]. Layer steps also need far more deposition and etch time per wafer.
+**Layers (2013 onward).** Toshiba announced its BiCS 3D concept in June 2007[^23], but Samsung reached mass production first, with 24-layer, 128 Gb V-NAND on 6 August 2013[^24]. Leading counts reached 321 (SK hynix, 2024)[^25] and 400+ (Samsung V10, 2026)[^26]. Samsung is due to present a ~500-layer part in February 2027[^77], and Micron is skipping a generation to go past 400 layers in 2H 2027[^78]. Layers are no free lunch. Going from 32 to 64 layers roughly doubled bits per wafer, but 96 to 128 layers added only ~33%. Meanwhile the greenfield cost per 3D NAND wafer start rose from ~1.5× planar to ~2.2× by 2021[^27]. Layer steps also need far more deposition and etch time per wafer.
 
 **Wafers.** Whatever the layers do not deliver, new fabs must. That makes the fourth lever the cyclical one.
 
@@ -90,7 +90,7 @@ flowchart LR
 
 *Figure 52.3 — The NAND cycle is a capacity-lag loop: margins fund wafers, wafers arrive late, and each bust ends with output cuts and ownership changes.*
 
-**Semiconductor bridge: NAND versus DRAM.** Both run the same loop, but DRAM consolidated through exits. Qimonda filed for insolvency in January 2009[^28], and Elpida filed for bankruptcy in February 2012 with 15.4% share[^29]; Micron completed its takeover of Elpida on 31 July 2013[^30]. In 2Q26, Samsung, SK hynix and Micron held 39.4%, 24.9% and 23.3% of DRAM revenue, about 88% together[^31]. NAND kept five large suppliers. In 2008, TrendForce put Samsung at 40.4%, Toshiba 28.1%, Hynix 15.1%, Micron 7.9% and Intel 5.8%[^32]. In 2Q26 the top five were Samsung (29.3%), SK hynix Group including Solidigm (18.2%), Micron (15.1%), Kioxia (13.6%) and Sandisk (11.4%), with $68.87B of revenue and 87.6% of the market between them[^33]. Summing the squared market shares of the top five gives a Herfindahl index of about 2,750 for 2008 and about 1,730 for 2Q26 (worked: 29.3² + 18.2² + 15.1² + 13.6² + 11.4²). DRAM's top three alone score about 2,715. The 2008 shares are search-summary figures, so treat the gap as directional. NAND has become *less* concentrated, and its pricing less disciplined, although Kioxia and Sandisk share fabs, so there are fewer capacity decisions than brands.
+**Semiconductor bridge: NAND versus DRAM.** Both run the same loop, but DRAM consolidated through exits. Qimonda filed for insolvency in January 2009[^28], and Elpida filed for bankruptcy in February 2012 with 15.4% share[^29]; Micron completed its takeover of Elpida on 31 July 2013[^30]. In 2Q26, Samsung, SK hynix and Micron held 39.4%, 24.9% and 23.3% of DRAM revenue, about 88% together[^31]. NAND kept five large suppliers. In 2008, TrendForce put Samsung at 40.4%, Toshiba 28.1%, Hynix 15.1%, Micron 7.9% and Intel 5.8%[^32]. In 2Q26 the top five were Samsung (29.3%), SK hynix Group including Solidigm (18.2%), Micron (15.1%), Kioxia (13.6%) and Sandisk (11.4%), with 87.6% of the market between them[^33]. Summing the squared market shares of the top five gives a Herfindahl index of about 2,750 for 2008 and about 1,730 for 2Q26 (worked: 29.3² + 18.2² + 15.1² + 13.6² + 11.4²). By 3Q26, with Kioxia back in third, it was about 1,650[^71]. DRAM's top three alone scored about 2,715 in 2Q26. The 2008 shares are search-summary figures, so treat the gap as directional. NAND has become *less* concentrated, and its pricing less disciplined, although Kioxia and Sandisk share fabs, so there are fewer capacity decisions than brands.
 
 ### Boom and bust, 2008–2026
 
@@ -98,9 +98,9 @@ flowchart LR
 - **2012:** Toshiba cut Yokkaichi NAND output by ~30% in July after card and USB prices fell more than 20%[^36]. In DRAM, the same year's bust killed Elpida.
 - **2018–19:** Prices that had held near 25¢/GB in 2016–17 collapsed to about 5¢ spot[^14]. A 13-minute power cut at Yokkaichi in June 2019 cost about 6 EB of wafer supply but did not reverse the slide[^37].
 - **2022–23:** SK hynix posted its first loss in a decade in Q4 2022[^38]. In April 2023 Samsung joined SK hynix, Micron and Kioxia in cutting output[^39]. The 512Gb TLC wafer spot price bottomed at about $1.40 (≈2.2¢/GB) in mid-2023[^16].
-- **2025–26:** AI servers absorbed enterprise SSD bits. TrendForce reported top-five NAND revenue up 77% QoQ to $68.87B in 2Q26[^33]. It forecast 4Q26 contract prices up another 15–20%, with most new supply already committed[^40]. Suppliers reportedly added almost no wafer capacity in 2026[^41], and TrendForce expects them to put DRAM and HBM capex ahead of new NAND capacity[^33].
+- **2025–26:** AI servers absorbed enterprise SSD bits. TrendForce reported top-five NAND revenue up 77% QoQ to $68.87B in 2Q26[^33] and up 25.2% to $86.25B in 3Q26[^71], while suppliers reportedly added almost no wafer capacity[^41]. Then the outlook split. In September TrendForce forecast 4Q26 contract prices up 15–20%[^40]. In November it cut that to 8–13% and forecast declines from 1Q27: Chinese cloud providers had cut 2027 enterprise-SSD orders, and it expects 2027 bit supply up 25–30% and capex up 26.7% to $29.9B[^70]. Spot prices had already corrected by more than 20%[^70]. Micron, IDC and HPE still expect tight supply until 2028 or later[^72][^74][^75], and Kioxia says its 2027 output is sold out[^73].
 
-For a deal team, the pattern is that most busts were followed by transactions.
+For a deal team, the pattern is that most busts were followed by transactions. Deals also stall: SK hynix shelved a planned Solidigm IPO in October 2026[^79].
 
 ### Consolidation: the same fabs, new owners
 
@@ -116,6 +116,7 @@ For a deal team, the pattern is that most busts were followed by transactions.
 | Kioxia IPO | Dec 2024 | ~¥784B at pricing[^52] | Bain gets a partial exit |
 | Sandisk spun from WD | Feb 2025 | Nasdaq: SNDK[^53] | Pure-play NAND again; WD back to HDD only |
 | Kioxia–Sandisk JV extended to 2034 | Jan 2026 | n/a[^54] | Shared Yokkaichi/Kitakami fabs locked in for another cycle |
+| SK hynix shelves Solidigm IPO | Oct 2026 | n/a[^79] | Solidigm stays a subsidiary; a $45B US fab plan is dropped in Dec 2026 |
 
 *Table 52.2 — In twenty years almost every NAND fab outside Samsung changed owner or ownership structure, but the number of fab bases barely moved. Consolidation redistributed capacity rather than removing it.*
 
@@ -146,7 +147,7 @@ An illustrative worked example: delivering 100,000 random IOPS from 15K drives a
 - **Operational simplicity.** No short-stroking, tiering policies or hot-spot tuning.
 - **Reduction economics.** Inline dedupe and compression became safe to run.
 
-The 15K drive died first; around 2017 ServeTheHome called Seagate's last Enterprise Performance 15K drives the likely final 15K series[^62]. By 1Q26 all-flash arrays were 52.6% of IDC's external enterprise storage revenue, the first time above half[^63].
+The 15K drive died first; around 2017 ServeTheHome called Seagate's last Enterprise Performance 15K drives the likely final 15K series[^62]. By 1Q26 all-flash arrays were 52.6% of IDC's external enterprise storage revenue, the first time above half[^63]; in 3Q26 they were 53.7%[^80].
 
 Nearline disk survived because it competes on raw $/TB at exabyte scale, not latency. Backup, archive and hyperscale bulk data reduce less or are already deduplicated upstream. At a 10–20× raw premium, power and density savings rarely close the gap. Coughlin estimates over 85% of data-centre data still sits on HDD [VERIFY: sponsored source][^64]. [Chapter 2](../01-storage-fundamentals/02-media-physics.md) has the media-level curves.
 
@@ -154,18 +155,18 @@ Nearline disk survived because it competes on raw $/TB at exabyte scale, not lat
 
 | Model | Who | How NAND cost reaches them | Cycle exposure | Strength | Weakness |
 |---|---|---|---|---|---|
-| Raw NAND in proprietary modules | Everpure (DirectFlash) | Buys NAND from qualified fabs (Micron, Kioxia)[^65] | Direct on arrays; hyperscaler licences avoid NAND procurement[^66] | Captures more of each generation's cost cut; 300 TB modules[^67] | Carries qualification and inventory risk itself |
+| Raw NAND in proprietary modules | Everpure (DirectFlash) | Buys NAND from qualified fabs (Micron, Kioxia)[^65] | Direct on arrays; hyperscaler licences avoid NAND procurement[^66] | Captures more of each generation's cost cut; 300 TB modules[^67] | Carries qualification, inventory and purchase-commitment risk itself[^81] |
 | Commodity SSD arrays | Dell, NetApp, HPE, VAST, WEKA, DDN | Buys finished SSDs | Pass-through with lag; SSD vendor margin stacked on NAND | Multi-source, quick to adopt 245 TB drives | Paying for drive-level FTL and spare area |
 | Vertically integrated NAND+SSD | Samsung, SK hynix/Solidigm, Micron, Kioxia, Sandisk | Owns fabs | Full cycle: windfall in 2026, losses in 2023 | Cost leadership and supply priority | Commodity volatility; array vendors are customers, not partners |
 | Disk-heavy capacity tiers | Seagate, WD, hyperscaler bulk tiers | n/a | Benefit when the flash premium widens | Lowest raw $/TB | IOPS per TB keep falling as drives grow |
 
 *Table 52.4 — Where a company sits in this stack decides whether a NAND spike is a windfall, a pass-through or a margin squeeze.*
 
-The steelman for commodity-SSD vendors: in a shortage, allocation and multi-sourcing matter more than FTL efficiency. Options a strategy team might evaluate, based on public information: long-term supply agreements or prepayments of the kind Apple used in 2005; whether the hyperscaler licensing model (customer buys the NAND) should extend to more segments while prices are high; and how much a structurally wider flash premium slows HDD-replacement deals.
+The steelman for commodity-SSD vendors: in a shortage, allocation and multi-sourcing matter more than FTL efficiency. Everpure has taken the Apple route in part: in Q3 FY27 it signed an agreement requiring $5.8–6.7B of component purchases in calendar 2028[^81]. Apple's case shows both edges. It secured supply, but consumer NAND fell from ~$45/GB to ~$0.90 within about three years[^9][^2]. Options a strategy team might evaluate, based on public information: how to balance that volume commitment against a falling market; whether the hyperscaler licensing model (customer buys the NAND) should extend to more segments; and how much a wide flash premium slows HDD-replacement deals.
 
 ## History and trajectory
 
-NAND cost declines have resumed after every spike, but not on a fixed schedule. The signal to watch is whether suppliers turn 2026 profits into new wafer starts, the classic precursor to a bust. Kioxia/Sandisk's 332-layer BiCS10 out-densities Samsung's 400+-layer part, so density beats layer count[^68]. PLC remains research[^22]. Standard SSDs have reached 245 TB[^61], and Sandisk has shown a 512 TB roadmap for 2027[^69]. Consolidation is not over: Kioxia and WD's flash unit (now Sandisk) failed to merge in 2023[^46]. [Chapter 53](53-future-trends.md) takes up the 2026–2032 outlook.
+NAND cost declines have resumed after every spike, but not on a fixed schedule. The classic precursor to a bust is suppliers turning profits into new supply. TrendForce's 2027 forecasts say that has begun[^70]; SK hynix dropping a US fab plan[^79] says discipline has not gone. The enterprise SSD contract price in 1H 2027 is the tie-breaker. Kioxia/Sandisk's 332-layer BiCS10 out-densities Samsung's 400+-layer part, so density beats layer count[^68]. No supplier ships PLC yet, though Solidigm will present a die in 2027[^76]. Standard SSDs have reached 245 TB[^61], and Sandisk has shown a 512 TB roadmap for 2027[^69]. Consolidation is not over: Kioxia and WD's flash unit (now Sandisk) failed to merge in 2023[^46]. [Chapter 53](53-future-trends.md) takes up the 2026–2032 outlook.
 
 ## Numbers that matter
 
@@ -174,12 +175,12 @@ NAND cost declines have resumed after every spike, but not on a fixed schedule. 
 | NAND price, 2005 | ~$45/GB | 1 GB in the volume market; iPod nano era | Semico/iSuppli via press, 2005[^9] |
 | NAND price, 2023 trough | ~2.2¢/GB | 512Gb TLC wafer spot $1.404 ÷ 64 | TrendForce, 2023-07-26[^16] |
 | Average annual decline 2005–23 | ~35% | Worked from the two rows above | Worked example |
-| 2026 spot level | ~29–33¢/GB | $18.8–21.2 per 512Gb wafer unit | TrendForce, 2026[^19] |
+| 2026 spot level | ~29–33¢/GB (March–October) | $18.8–21.2 per 512Gb wafer unit; TrendForce noted a correction of more than 20% by mid-November[^70] | TrendForce, 2026[^19] |
 | First 3D NAND mass production | 24 layers, Aug 2013 | Samsung V-NAND | Samsung, 2013[^24] |
 | Intel NAND to SK hynix | $7B + ~$1.9B net | Two closings, 2021 and 2025 | Intel, 2021; Intel 8-K, 2025[^50][^51] |
 | Toshiba Memory sale | ~¥2tn | Bain-led consortium, 2018 | Wikipedia (Kioxia)[^45] |
-| DRAM top-3 share vs NAND top-5 share | ~88% vs 87.6% ($68.87B) | 2Q26; NAND top-five HHI ~1,730 vs DRAM top-three ~2,715 | TrendForce, 2026[^31][^33] |
-| All-flash share of external storage | 52.6% | 1Q26, first time above half | IDC, 2026[^63] |
+| DRAM top-3 share vs NAND top-5 share | ~88% vs 87.6% ($68.87B) | 2Q26; NAND top-five HHI ~1,730 vs DRAM top-three ~2,715. NAND in 3Q26: 86.2%, $86.25B, HHI ~1,650 | TrendForce, 2026[^31][^33][^71] |
+| All-flash share of external storage | 53.7% (3Q26) | 52.6% in 1Q26 was the first reading above half | IDC, 2026[^80][^63] |
 | Enterprise SSD ÷ nearline HDD $/TB | 9.7× (2020) → 18.6× (Q3 2026) | Raw media premium | Blocks & Files; Hardware Busters[^59][^60] |
 
 ## Conversation playbook
@@ -188,7 +189,7 @@ NAND cost declines have resumed after every spike, but not on a fixed schedule. 
 
 1. *"In past NAND spikes, how long did it take for array pricing to catch up, and what is different with Evergreen subscriptions?"* Strong: separates list prices from contracted subscriptions, gives a lag in quarters, and names which lines absorb cost.
 2. *"Against nearline disk at an 18× raw premium, which workloads still convert, and on what effective ratio?"* Strong: names reduction ratios by data type (AI data reduces poorly) and a power or space constraint that makes the TCO case, not "flash is cheaper".
-3. *"If NAND suppliers overbuild in 2027–28 as they did after 2017, how do we turn cheaper bits into share?"* Strong: capacity-tier products, bigger DFMs and per-effective-TB pricing, plus how fast rivals' SSD costs follow.
+3. *"If NAND falls in 2027–28, as TrendForce forecasts and as it did after 2017, how do we turn cheaper bits into share?"* Strong: capacity-tier products, bigger DFMs and per-effective-TB pricing, how fast rivals' SSD costs follow, and how the 2028 purchase commitment limits flexibility.
 
 **Questions for an engineer**
 
@@ -201,7 +202,7 @@ NAND cost declines have resumed after every spike, but not on a fixed schedule. 
 - "Flash got cheaper than disk." Not on raw $/TB against nearline disk, ever. It beat 15K/10K performance disk on effective $/GB.
 - "NAND is like DRAM, a three-player market." DRAM has three; NAND has five large suppliers plus China's YMTC, and the structure has become less concentrated since 2008.
 - "More layers means cheaper bits." Each layer step adds fewer bits per wafer and more capex per wafer; density and yield decide.
-- "The 2026 shortage is a technology problem." It is supply discipline plus AI demand meeting a wafer-capacity freeze.
+- "The 2026 shortage is a technology problem." It was supply discipline plus AI demand meeting a wafer-capacity freeze.
 - "Toshiba invented flash in 1987." NOR flash came first, at IEDM 1984; the NAND cell followed at IEDM 1987 (one museum source says 1988).
 
 ## Going deeper (optional, L3 pointers)
@@ -293,3 +294,15 @@ NAND cost declines have resumed after every spike, but not on a fixed schedule. 
 [^67]: Blocks & Files, "Second hyperscaler plumps for Everpure's flash technology," 2026-08-11. https://www.blocksandfiles.com/flash/2026/08/11/second-hyperscaler-plumps-for-everpures-flash-technology/5285903 (retrieved 2026-11-01).
 [^68]: Tom's Hardware, "Kioxia and Sandisk sample world's densest 3D NAND — new 332-Layer beats Samsung's 400-Layer NAND," 2026. https://www.tomshardware.com/pc-components/ssds/kioxia-and-sandisk-sample-worlds-densest-3d-nand-new-332-layer-beats-samsungs-400-layer-nand (retrieved 2026-11-01).
 [^69]: Blocks & Files, "Sandisk unveils 256 TB SSD for AI workloads, shipping in 2026," 2025-08-05. https://www.blocksandfiles.com/ai-ml/2025/08/05/sandisk-unveils-256-tb-ssd-for-ai-workloads-shipping-in-2026/1589534 (retrieved 2026-11-01).
+[^70]: TrendForce, "NAND Flash Prices Set to Decline in 2027 as Chinese CSP Order Cuts Outweigh North American Demand Growth," 2026-11-19. https://www.trendforce.com/presscenter/news/20261119-13314.html (retrieved 2026-12-23).
+[^71]: TrendForce, "Global Top Five NAND Flash Suppliers' Combined Revenue Rose by 25.2% QoQ in 3Q26," 2026-12-02. https://www.trendforce.com/presscenter/news/20261202-13336.html (retrieved 2026-12-23).
+[^72]: Blocks & Files, "Tight DRAM and NAND supply powers strong Micron Q1," 2026-12-18. https://www.blocksandfiles.com/flash/2026/12/18/tight-dram-and-nand-supply-powers-strong-micron-q1/5317680 (retrieved 2026-12-23).
+[^73]: Blocks & Files, "Kioxia's SSD revenues explode," 2026-11-02. https://www.blocksandfiles.com/flash/2026/11/02/kioxias-ssd-revenues-explode/5306907 (retrieved 2026-12-23).
+[^74]: Blocks & Files, "IDC says enterprise storage is booming atop an AI surge," 2026-12-11. https://www.blocksandfiles.com/flash/2026/12/11/idc-says-enterprise-storage-is-booming-atop-an-ai-surge/5316121 (retrieved 2026-12-23).
+[^75]: Blocks & Files, "HPE customers ravenous for AI servers in its latest quarter," 2026-11-24. https://www.blocksandfiles.com/ai-ml/2026/11/24/hpe-customers-ravenous-for-ai-servers-in-its-latest-quarter/5311861 (retrieved 2026-12-23).
+[^76]: Blocks & Files, "Solidigm presenting penta-level cell flash at 2027 ISSCC conference," 2026-12-15. https://www.blocksandfiles.com/flash/2026/12/15/solidigm-presenting-penta-level-cell-flash-at-2027-isscc-conference/5316635 (retrieved 2026-12-23).
+[^77]: Blocks & Files, "Samsung 500-layer 3D-NAND coming next year," 2026-11-30. https://www.blocksandfiles.com/flash/2026/11/30/samsung-500-layer-3d-nand-coming-next-year/5313408 (retrieved 2026-12-23).
+[^78]: Blocks & Files, "Micron skipping planned NAND generation," 2026-10-22. https://www.blocksandfiles.com/flash/2026/10/22/micron-skipping-planned-nand-generation/5304729 (retrieved 2026-12-23).
+[^79]: Blocks & Files, "SK hynix shelves Solidigm IPO idea," 2026-10-23. https://www.blocksandfiles.com/flash/2026/10/23/sk-hynix-shelves-solidigm-ipo-idea/5304938 (retrieved 2026-12-23); Blocks & Files, "SK hynix and the charged Solidigm trap," 2026-12-07. https://www.blocksandfiles.com/flash/2026/12/07/sk-hynix-and-the-charged-solidigm-trap/5315027 (retrieved 2026-12-23).
+[^80]: IDC, Worldwide Quarterly Enterprise Storage Systems Tracker, 3Q26, 2026-12-10, as reprinted in IT-Online, "Massive growth for external enterprise storage," 2026-12-14. https://it-online.co.za/2026/12/14/massive-growth-for-external-enterprise-storage/ (retrieved 2026-12-23).
+[^81]: Everpure, Form 10-Q for the quarter ended 2026-11-01, filed 2026-12-09, Note 8. https://www.sec.gov/Archives/edgar/data/0001474432/000147443226000114/pstg-20261101.htm (retrieved 2026-12-23).

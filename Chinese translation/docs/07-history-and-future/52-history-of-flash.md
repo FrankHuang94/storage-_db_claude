@@ -2,7 +2,7 @@
 
 > 📄 英文原文：[docs/07-history-and-future/52-history-of-flash.md](../../../docs/07-history-and-future/52-history-of-flash.md) · 本文为简体中文参考译本，如有出入以英文原文为准。
 
-> **深度：** L2 · **阅读时间：** 约 11 分钟 · **最后核实：** 2026-11-01
+> **深度：** L2 · **阅读时间：** 约 12 分钟 · **最后核实：** 2026-12-23
 > **前置阅读：** [写给半导体从业者的介质物理](../01-storage-fundamentals/02-media-physics.md) · [数据缩减](../01-storage-fundamentals/05-data-reduction.md) · [存储发展史，1956–2026](51-history-of-storage.md)
 
 ## 要点速览（TL;DR）
@@ -11,13 +11,13 @@
 - **成本杠杆一个接一个地用尽。** 光刻微缩支撑了整个 2000 年代。每单元比特数（SLC→MLC→TLC→QLC）依次带来 50%、33%、25% 的每比特成本降幅。自 Samsung 于 2013 年推出 24 层 V-NAND 之后，3D 堆叠层数接过接力棒，而如今每一次层数跃升带来的每片晶圆比特增量越来越少，资本开支却越来越高。
 - **按原始 $/TB 计，闪存从未胜过近线硬盘。** 它在约 2011 年至 2015 年间，按*有效* $/GB 胜过了*高性能*硬盘（15K/10K RPM），因为在线数据缩减在闪存上成本很低、在硬盘上代价高昂。其余部分则由延迟、功耗和更简单的运维完成。
 - **NAND 的整合是通过易主而非退出实现的。** Intel 的晶圆厂归了 SK hynix（Solidigm），Toshiba 的归了 Bain 牵头的财团（Kioxia），SanDisk 先被 WD 收购、又于 2025 年被重新分拆。DRAM 则通过破产完成整合，最终剩下三家，合计约 88% 的收入。NAND 仍有五家大型供应商，这在一定程度上解释了其周期为何更剧烈。
-- **周期本质上是比特增长与晶圆产能之间的故事。** 繁荣带来资本开支，随后供给过冲，价格跌破现金成本（2008、2012、2018–19、2022–23）。2025–26 年的 AI 热潮使 NAND 现货价格较 2023 年谷底上涨约 13–15×。供应商增加的是层数，而不是晶圆。
+- **周期本质上是比特增长与晶圆产能之间的故事。** 繁荣带来资本开支，随后供给过冲，价格跌破现金成本（2008、2012、2018–19、2022–23）。2025–26 年的 AI 热潮使 NAND 现货价格较 2023 年谷底上涨约 13–15×。2026 年 11 月，TrendForce 预测合约价将自 1Q27 起下跌[^70]；Micron、Kioxia、IDC 和 HPE 则持不同看法。
 
 ## 对 Everpure 战略的意义
 
 Everpure 的整段历史都建立在这条曲线上。Pure Storage 于 2009 年注册成立[^1]，当时 NAND 价格仍约为 $1/GB[^2]。它按数据缩减后的*可用*容量计价销售全闪存阵列，对标 15K 硬盘，在原始价格还远未接近之前就赢下了有效 $/GB 之争。公司的 DirectFlash 战略押注的是：在每一代 NAND 的成本下降中，自己能比 SSD 厂商转嫁给客户的部分捕获得更多（[第 26 章](../04-everpure/26-purity-and-directflash.md)）。其毛利率和定价能力至今仍随 NAND 周期波动（[第 48 章](../06-industry-and-competition/48-media-suppliers-and-nand-cycle.md)）。
 
-这段历史有助于回答三个现实问题。2026 年的价格飙升会像以往那样以过度扩产收场吗？在对近线硬盘约 18× 的原始价格溢价下，"闪存取代硬盘"还能走多远？当晶圆厂的所有者在十年内至少换了四次，供应商关系究竟值多少？
+这段历史有助于回答三个现实问题。TrendForce 预测的 2027 年价格下跌，是惯常的过度扩产的开端，还是一次停顿？在对近线硬盘约 18× 的原始价格溢价下，"闪存取代硬盘"还能走多远？当晶圆厂的所有者在十年内至少换了四次，供应商关系究竟值多少？
 
 ## 核心概念
 
@@ -30,7 +30,7 @@ timeline
     2005-2008 : iPod nano 与 Apple 闪存预付款 : IMFT 成立 : 2008 年价格崩盘与 30% 减产
     2011-2015 : 全闪存阵列按可用 GB 计价 : TLC 进入 SSD : Samsung 24 层 V-NAND : 闪存阵列宣称与 15K 硬盘价格持平
     2016-2021 : WD 收购 SanDisk : 首款 QLC SSD : Toshiba Memory 出售并更名 Kioxia : Intel NAND 业务成为 Solidigm
-    2022-2026 : 深度下行与晶圆减产 : Kioxia IPO 与 Sandisk 分拆 : AI 驱动的价格飙升 : 全闪存超过阵列收入的一半
+    2022-2026 : 深度下行与晶圆减产 : Kioxia IPO 与 Sandisk 分拆 : AI 驱动的价格飙升 : 全闪存超过阵列收入的一半 : 首次出现 2027 年价格下跌的预测
 ```
 
 *图 52.1 — 闪存用二十年从发明走向消费级规模，之后在数据缩减让可用 $/GB 具备竞争力后，仅用约五年就赢下了企业级主存储。*
@@ -67,11 +67,11 @@ Apple 的 iPod nano 于 2005 年 9 月 7 日发布，2 GB 版售价 $199，4 GB 
 | SLC → MLC | Toshiba/SanDisk 1 Gb MLC NAND，2001 年 11 月发布（首款 MLC NAND 芯片）[^20] | 1 → 2 | 50% | 4 个电压状态；编程更慢，耐久度更低 |
 | MLC → TLC | Samsung SSD 840，2012 年（首款 TLC 消费级 SSD）[^20] | 2 → 3 | 33% | 8 个状态；Samsung 称 TLC 比其 MLC 慢约 50% |
 | TLC → QLC | Micron 5210 ION，2018 年 5 月（首款 QLC SSD）[^21] | 3 → 4 | 25% | 16 个状态；作为读密集型负载的 HDD 替代品推出 |
-| QLC → PLC | 仅处于研究阶段（SK hynix 分裂单元，IEDM 2025）[^22] | 4 → 5 | 20% | 32 个状态；需要新的单元技巧才能实用 |
+| QLC → PLC | 尚无产品（SK hynix 分裂单元研究，IEDM 2025[^22]；Solidigm 2.5 Tb、240 层裸片将于 ISSCC 2027 发表[^76]） | 4 → 5 | 20% | 32 个状态；需要新的单元技巧才能实用 |
 
 *表 52.1 — 每增加一个比特，换来的成本降幅更小（1 − n/(n+1)），而在速度和耐久度上的代价更大，因此每单元比特数是一个边际递减的杠杆。理想值未计入额外的 ECC 和备用区域。*
 
-**层数（2013 年起）。** Toshiba 于 2007 年 6 月公布了其 BiCS 3D 概念[^23]，但 Samsung 率先实现量产：2013 年 8 月 6 日推出 24 层、128 Gb 的 V-NAND[^24]。领先层数已达到 321 层（SK hynix，2024）[^25]和 400+ 层（Samsung V10，2026）[^26]。层数并非免费午餐。从 32 层到 64 层，每片晶圆比特数大致翻倍；但从 96 层到 128 层只增加了约 33%。与此同时，新建产能下每片 3D NAND 投片的成本从约 1.5× 平面 NAND 升至 2021 年的约 2.2×[^27]。层数跃升还需要每片晶圆花费多得多的沉积与刻蚀时间。
+**层数（2013 年起）。** Toshiba 于 2007 年 6 月公布了其 BiCS 3D 概念[^23]，但 Samsung 率先实现量产：2013 年 8 月 6 日推出 24 层、128 Gb 的 V-NAND[^24]。领先层数已达到 321 层（SK hynix，2024）[^25]和 400+ 层（Samsung V10，2026）[^26]。Samsung 将于 2027 年 2 月发表约 500 层的产品[^77]，Micron 则跳过一代，将在 2027 年下半年突破 400 层[^78]。层数并非免费午餐。从 32 层到 64 层，每片晶圆比特数大致翻倍；但从 96 层到 128 层只增加了约 33%。与此同时，新建产能下每片 3D NAND 投片的成本从约 1.5× 平面 NAND 升至 2021 年的约 2.2×[^27]。层数跃升还需要每片晶圆花费多得多的沉积与刻蚀时间。
 
 **晶圆。** 凡是层数无法提供的，都必须靠新建晶圆厂来补。这使得第四个杠杆成为周期性的那一个。
 
@@ -92,7 +92,7 @@ flowchart LR
 
 *图 52.3 — NAND 周期是一个产能滞后循环：利润为晶圆提供资金，晶圆姗姗来迟，每次崩盘都以减产和所有权变更告终。*
 
-**半导体类比：NAND 与 DRAM。** 两者运行着同样的循环，但 DRAM 是通过退出完成整合的。Qimonda 于 2009 年 1 月申请破产[^28]，Elpida 于 2012 年 2 月以 15.4% 的份额申请破产[^29]；Micron 于 2013 年 7 月 31 日完成对 Elpida 的收购[^30]。在 2Q26，Samsung、SK hynix 和 Micron 分别占 DRAM 收入的 39.4%、24.9% 和 23.3%，合计约 88%[^31]。NAND 则保留了五家大型供应商。2008 年，TrendForce 给出的份额为 Samsung 40.4%、Toshiba 28.1%、Hynix 15.1%、Micron 7.9%、Intel 5.8%[^32]。在 2Q26，前五名为 Samsung（29.3%）、含 Solidigm 的 SK hynix 集团（18.2%）、Micron（15.1%）、Kioxia（13.6%）和 Sandisk（11.4%），合计收入 $68.87B，占市场 87.6%[^33]。将前五名市场份额的平方相加，得到的赫芬达尔指数（Herfindahl index）在 2008 年约为 2,750，在 2Q26 约为 1,730（算例：29.3² + 18.2² + 15.1² + 13.6² + 11.4²）。仅 DRAM 前三名的得分就约为 2,715。2008 年的份额来自搜索摘要，因此这一差距应视为方向性的。NAND 变得*更不*集中，定价纪律也更差，不过 Kioxia 和 Sandisk 共享晶圆厂，因此产能决策方少于品牌数。
+**半导体类比：NAND 与 DRAM。** 两者运行着同样的循环，但 DRAM 是通过退出完成整合的。Qimonda 于 2009 年 1 月申请破产[^28]，Elpida 于 2012 年 2 月以 15.4% 的份额申请破产[^29]；Micron 于 2013 年 7 月 31 日完成对 Elpida 的收购[^30]。在 2Q26，Samsung、SK hynix 和 Micron 分别占 DRAM 收入的 39.4%、24.9% 和 23.3%，合计约 88%[^31]。NAND 则保留了五家大型供应商。2008 年，TrendForce 给出的份额为 Samsung 40.4%、Toshiba 28.1%、Hynix 15.1%、Micron 7.9%、Intel 5.8%[^32]。在 2Q26，前五名为 Samsung（29.3%）、含 Solidigm 的 SK hynix 集团（18.2%）、Micron（15.1%）、Kioxia（13.6%）和 Sandisk（11.4%），合计占市场 87.6%[^33]。将前五名市场份额的平方相加，得到的赫芬达尔指数（Herfindahl index）在 2008 年约为 2,750，在 2Q26 约为 1,730（算例：29.3² + 18.2² + 15.1² + 13.6² + 11.4²）。到 3Q26，Kioxia 重回第三，该指数约为 1,650[^71]。仅 DRAM 前三名在 2Q26 的得分就约为 2,715。2008 年的份额来自搜索摘要，因此这一差距应视为方向性的。NAND 变得*更不*集中，定价纪律也更差，不过 Kioxia 和 Sandisk 共享晶圆厂，因此产能决策方少于品牌数。
 
 ### 繁荣与萧条，2008–2026
 
@@ -100,9 +100,9 @@ flowchart LR
 - **2012 年：** 在存储卡和 USB 产品价格下跌超过 20% 之后，Toshiba 于 7 月将四日市（Yokkaichi）NAND 产量削减约 30%[^36]。在 DRAM 领域，同年的萧条让 Elpida 倒下。
 - **2018–19 年：** 2016–17 年维持在约 25¢/GB 的价格崩跌至约 5¢ 的现货价[^14]。2019 年 6 月四日市一次 13 分钟的停电造成约 6 EB 的晶圆供给损失，但并未扭转跌势[^37]。
 - **2022–23 年：** SK hynix 在 Q4 2022 录得十年来首次亏损[^38]。2023 年 4 月，Samsung 加入 SK hynix、Micron 和 Kioxia 的减产行列[^39]。512Gb TLC 晶圆现货价格在 2023 年年中触底，约 $1.40（≈2.2¢/GB）[^16]。
-- **2025–26 年：** AI 服务器吸纳了企业级 SSD 的比特。TrendForce 报告称，2Q26 前五大 NAND 厂商收入环比增长 77%，达到 $68.87B[^33]。它预测 4Q26 合约价格将再涨 15–20%，且大部分新增供给已被预订[^40]。据报道，供应商在 2026 年几乎没有新增晶圆产能[^41]，TrendForce 预计它们会优先投资 DRAM 和 HBM，而非新增 NAND 产能[^33]。
+- **2025–26 年：** AI 服务器吸纳了企业级 SSD 的比特。TrendForce 报告称，2Q26 前五大 NAND 厂商收入环比增长 77%，达到 $68.87B[^33]，3Q26 再增 25.2% 至 $86.25B[^71]，而据报道供应商几乎没有新增晶圆产能[^41]。随后各方展望出现分歧。9 月，TrendForce 预测 4Q26 合约价格上涨 15–20%[^40]。11 月，它将该预测下调至 8–13%，并预测价格自 1Q27 起下跌：中国云厂商削减了 2027 年企业级 SSD 订单，同时它预计 2027 年位元供给增长 25–30%，资本开支增长 26.7% 至 $29.9B[^70]。现货价格当时已回调超过 20%[^70]。Micron、IDC 和 HPE 仍预计供应紧张将持续到 2028 年或更晚[^72][^74][^75]，Kioxia 则称其 2027 年产出已售罄[^73]。
 
-对交易团队而言，规律是：大多数萧条之后都伴随着交易。
+对交易团队而言，规律是：大多数萧条之后都伴随着交易。交易也会搁浅：2026 年 10 月，SK hynix 搁置了计划中的 Solidigm IPO[^79]。
 
 ### 整合：同样的晶圆厂，新的所有者
 
@@ -118,6 +118,7 @@ flowchart LR
 | Kioxia IPO | 2024 年 12 月 | 定价时约 ¥784B[^52] | Bain 实现部分退出 |
 | Sandisk 从 WD 分拆 | 2025 年 2 月 | Nasdaq: SNDK[^53] | 重新成为纯 NAND 公司；WD 回归纯 HDD 业务 |
 | Kioxia–Sandisk 合资企业延长至 2034 年 | 2026 年 1 月 | n/a[^54] | 共享的四日市/北上（Kitakami）晶圆厂再锁定一个周期 |
+| SK hynix 搁置 Solidigm IPO | 2026 年 10 月 | n/a[^79] | Solidigm 仍为子公司；$45B 的美国晶圆厂计划于 2026 年 12 月放弃 |
 
 *表 52.2 — 二十年间，Samsung 以外几乎每一座 NAND 晶圆厂都更换了所有者或所有权结构，但晶圆厂基地的数量几乎没有变化。整合是在重新分配产能，而不是消除产能。*
 
@@ -148,7 +149,7 @@ Intel 带着优秀的技术离场，因为周期性的 NAND 业务在一家逻�
 - **运维简单。** 无需短行程、分层策略或热点调优。
 - **缩减经济性。** 在线去重和压缩变得可以放心运行。
 
-15K 硬盘首先消亡；约在 2017 年，ServeTheHome 称 Seagate 最后一代 Enterprise Performance 15K 硬盘很可能是最终的 15K 系列[^62]。到 1Q26，全闪存阵列占 IDC 统计的外置企业存储收入的 52.6%，首次超过一半[^63]。
+15K 硬盘首先消亡；约在 2017 年，ServeTheHome 称 Seagate 最后一代 Enterprise Performance 15K 硬盘很可能是最终的 15K 系列[^62]。到 1Q26，全闪存阵列占 IDC 统计的外置企业存储收入的 52.6%，首次超过一半[^63]；3Q26 为 53.7%[^80]。
 
 近线硬盘之所以存活，是因为它在 EB 级规模上比拼的是原始 $/TB，而不是延迟。备份、归档和超大规模云的大容量数据可缩减程度较低，或者已在上游完成去重。在 10–20× 的原始价格溢价下，功耗和密度节省很少能弥补差距。Coughlin 估计，超过 85% 的数据中心数据仍存放在 HDD 上 [VERIFY: 赞助来源][^64]。介质层面的曲线见[第 2 章](../01-storage-fundamentals/02-media-physics.md)。
 
@@ -156,18 +157,18 @@ Intel 带着优秀的技术离场，因为周期性的 NAND 业务在一家逻�
 
 | 模式 | 代表厂商 | NAND 成本如何传导 | 周期敞口 | 优势 | 劣势 |
 |---|---|---|---|---|---|
-| 原始 NAND 装入专有模块 | Everpure（DirectFlash） | 从经认证的晶圆厂（Micron、Kioxia）采购 NAND[^65] | 阵列业务直接暴露；超大规模云授权模式无需采购 NAND[^66] | 在每一代成本下降中捕获更多；300 TB 模块[^67] | 自行承担认证与库存风险 |
+| 原始 NAND 装入专有模块 | Everpure（DirectFlash） | 从经认证的晶圆厂（Micron、Kioxia）采购 NAND[^65] | 阵列业务直接暴露；超大规模云授权模式无需采购 NAND[^66] | 在每一代成本下降中捕获更多；300 TB 模块[^67] | 自行承担认证、库存与采购承诺风险[^81] |
 | 通用 SSD 阵列 | Dell、NetApp、HPE、VAST、WEKA、DDN | 采购成品 SSD | 滞后传导；SSD 厂商利润叠加在 NAND 之上 | 多源采购，能快速采用 245 TB 硬盘 | 要为盘级 FTL 和备用区域付费 |
 | 垂直整合的 NAND+SSD | Samsung、SK hynix/Solidigm、Micron、Kioxia、Sandisk | 自有晶圆厂 | 完整周期：2026 年获得意外之财，2023 年亏损 | 成本领先和供应优先权 | 大宗商品式波动；阵列厂商是客户而非合作伙伴 |
 | 以硬盘为主的容量层 | Seagate、WD、超大规模云大容量层 | n/a | 闪存溢价扩大时受益 | 最低的原始 $/TB | 随着硬盘容量增大，每 TB 的 IOPS 持续下降 |
 
 *表 52.4 — 一家公司在这条链条中的位置，决定了 NAND 价格飙升对它而言是意外之财、成本传导还是利润挤压。*
 
-通用 SSD 厂商一方的最强论证是：在短缺期间，配额分配和多源采购比 FTL 效率更重要。基于公开信息，战略团队可以评估的选项包括：Apple 在 2005 年使用过的那类长期供货协议或预付款；在价格高企时，超大规模云授权模式（由客户采购 NAND）是否应扩展到更多细分市场；以及结构性扩大的闪存溢价会在多大程度上拖慢 HDD 替换交易。
+通用 SSD 厂商一方的最强论证是：在短缺期间，配额分配和多源采购比 FTL 效率更重要。Everpure 在一定程度上走了 Apple 的路线：它在 Q3 FY27 签署了一份协议，要求在 2028 日历年采购 $5.8–6.7B 的元器件[^81]。Apple 的案例体现了利弊两面：它锁定了供应，但消费级 NAND 价格在签约后约三年内从约 $45/GB 跌至约 $0.90[^9][^2]。基于公开信息，战略团队可以评估的选项包括：如何在价格下行的市场中平衡这一采购量承诺；超大规模云授权模式（由客户采购 NAND）是否应扩展到更多细分市场；以及较高的闪存溢价会在多大程度上拖慢 HDD 替换交易。
 
 ## 历史与发展轨迹
 
-每次价格飙升之后，NAND 成本下降都会恢复，但并没有固定的时间表。需要关注的信号是：供应商是否把 2026 年的利润转化为新增投片——这是萧条的典型前兆。Kioxia/Sandisk 的 332 层 BiCS10 在密度上超过 Samsung 的 400+ 层产品，说明密度比层数更重要[^68]。PLC 仍处于研究阶段[^22]。标准 SSD 已达到 245 TB[^61]，Sandisk 展示了 2027 年 512 TB 的路线图[^69]。整合尚未结束：Kioxia 与 WD 的闪存业务（现为 Sandisk）在 2023 年合并失败[^46]。2026–2032 年展望见[第 53 章](53-future-trends.md)。
+每次价格飙升之后，NAND 成本下降都会恢复，但并没有固定的时间表。萧条的典型前兆，是供应商把利润转化为新增供给。TrendForce 对 2027 年的预测表明这已经开始[^70]；而 SK hynix 放弃美国晶圆厂计划[^79]，说明供给纪律并未消失。2027 年上半年的企业级 SSD 合约价将是决定性的判据。Kioxia/Sandisk 的 332 层 BiCS10 在密度上超过 Samsung 的 400+ 层产品，说明密度比层数更重要[^68]。目前尚无供应商出货 PLC，不过 Solidigm 将在 2027 年发表一款裸片[^76]。标准 SSD 已达到 245 TB[^61]，Sandisk 展示了 2027 年 512 TB 的路线图[^69]。整合尚未结束：Kioxia 与 WD 的闪存业务（现为 Sandisk）在 2023 年合并失败[^46]。2026–2032 年展望见[第 53 章](53-future-trends.md)。
 
 ## 关键数字
 
@@ -176,12 +177,12 @@ Intel 带着优秀的技术离场，因为周期性的 NAND 业务在一家逻�
 | NAND 价格，2005 年 | ~$45/GB | 批量市场 1 GB；iPod nano 时代 | Semico/iSuppli via press, 2005[^9] |
 | NAND 价格，2023 年谷底 | ~2.2¢/GB | 512Gb TLC 晶圆现货 $1.404 ÷ 64 | TrendForce, 2023-07-26[^16] |
 | 2005–23 年均降幅 | ~35% | 由上两行推算 | 算例 |
-| 2026 年现货水平 | ~29–33¢/GB | 每 512Gb 晶圆单位 $18.8–21.2 | TrendForce, 2026[^19] |
+| 2026 年现货水平 | ~29–33¢/GB（3 月至 10 月） | 每 512Gb 晶圆单位 $18.8–21.2；TrendForce 称到 11 月中旬已回调超过 20%[^70] | TrendForce, 2026[^19] |
 | 首次 3D NAND 量产 | 24 层，2013 年 8 月 | Samsung V-NAND | Samsung, 2013[^24] |
 | Intel NAND 售予 SK hynix | $7B + ~$1.9B 净额 | 两次交割，2021 年和 2025 年 | Intel, 2021; Intel 8-K, 2025[^50][^51] |
 | Toshiba Memory 出售 | ~¥2tn | Bain 牵头的财团，2018 年 | Wikipedia (Kioxia)[^45] |
-| DRAM 前三份额 vs NAND 前五份额 | ~88% vs 87.6%（$68.87B） | 2Q26；NAND 前五 HHI ~1,730 vs DRAM 前三 ~2,715 | TrendForce, 2026[^31][^33] |
-| 全闪存占外置存储份额 | 52.6% | 1Q26，首次超过一半 | IDC, 2026[^63] |
+| DRAM 前三份额 vs NAND 前五份额 | ~88% vs 87.6%（$68.87B） | 2Q26；NAND 前五 HHI ~1,730 vs DRAM 前三 ~2,715。3Q26 的 NAND：86.2%、$86.25B、HHI ~1,650 | TrendForce, 2026[^31][^33][^71] |
+| 全闪存占外置存储份额 | 53.7%（3Q26） | 1Q26 的 52.6% 为首次超过一半 | IDC, 2026[^80][^63] |
 | 企业级 SSD ÷ 近线 HDD $/TB | 9.7×（2020）→ 18.6×（Q3 2026） | 原始介质溢价 | Blocks & Files; Hardware Busters[^59][^60] |
 
 ## 对话手册
@@ -190,7 +191,7 @@ Intel 带着优秀的技术离场，因为周期性的 NAND 业务在一家逻�
 
 1. *"在以往的 NAND 价格飙升中，阵列定价需要多久才能跟上？有了 Evergreen 订阅之后有什么不同？"* 高质量回答：把目录价格与已签约的订阅区分开，给出以季度计的滞后时间，并指出哪些产品线在消化成本。
 2. *"面对近线硬盘 18× 的原始价格溢价，哪些工作负载仍会转换过来？需要多大的有效缩减比？"* 高质量回答：按数据类型给出缩减比（AI 数据缩减效果较差），并指出使 TCO 成立的功耗或空间约束，而不是说"闪存更便宜"。
-3. *"如果 NAND 供应商在 2027–28 年像 2017 年之后那样过度扩产，我们如何把更便宜的比特转化为市场份额？"* 高质量回答：容量层产品、更大的 DFM 和按有效 TB 计价，以及竞争对手的 SSD 成本会以多快的速度跟进。
+3. *"如果 NAND 价格在 2027–28 年像 TrendForce 预测的那样、也像 2017 年之后那样下跌，我们如何把更便宜的比特转化为市场份额？"* 高质量回答：容量层产品、更大的 DFM 和按有效 TB 计价，竞争对手的 SSD 成本会以多快的速度跟进，以及 2028 年采购承诺会如何限制灵活性。
 
 **向工程师提的问题**
 
@@ -203,7 +204,7 @@ Intel 带着优秀的技术离场，因为周期性的 NAND 业务在一家逻�
 - "闪存变得比硬盘便宜了。"按原始 $/TB 与近线硬盘相比，从来没有。它是在有效 $/GB 上胜过了 15K/10K 高性能硬盘。
 - "NAND 和 DRAM 一样，是三家寡头的市场。"DRAM 是三家；NAND 有五家大型供应商外加中国的 YMTC，而且自 2008 年以来结构变得更不集中。
 - "层数越多，比特越便宜。"每一次层数跃升带来的每片晶圆比特增量更少、每片晶圆资本开支更多；决定因素是密度和良率。
-- "2026 年的短缺是技术问题。"它是供给纪律加上 AI 需求，撞上了晶圆产能冻结。
+- "2026 年的短缺是技术问题。"它当时是供给纪律加上 AI 需求，撞上了晶圆产能冻结。
 - "Toshiba 在 1987 年发明了闪存。"NOR 闪存在先，发表于 IEDM 1984；NAND 单元随后发表于 IEDM 1987（一份博物馆资料称是 1988 年）。
 
 ## 深入阅读（可选，L3 指引）
@@ -295,3 +296,15 @@ Intel 带着优秀的技术离场，因为周期性的 NAND 业务在一家逻�
 [^67]: Blocks & Files, "Second hyperscaler plumps for Everpure's flash technology," 2026-08-11. https://www.blocksandfiles.com/flash/2026/08/11/second-hyperscaler-plumps-for-everpures-flash-technology/5285903 (retrieved 2026-11-01).
 [^68]: Tom's Hardware, "Kioxia and Sandisk sample world's densest 3D NAND — new 332-Layer beats Samsung's 400-Layer NAND," 2026. https://www.tomshardware.com/pc-components/ssds/kioxia-and-sandisk-sample-worlds-densest-3d-nand-new-332-layer-beats-samsungs-400-layer-nand (retrieved 2026-11-01).
 [^69]: Blocks & Files, "Sandisk unveils 256 TB SSD for AI workloads, shipping in 2026," 2025-08-05. https://www.blocksandfiles.com/ai-ml/2025/08/05/sandisk-unveils-256-tb-ssd-for-ai-workloads-shipping-in-2026/1589534 (retrieved 2026-11-01).
+[^70]: TrendForce, "NAND Flash Prices Set to Decline in 2027 as Chinese CSP Order Cuts Outweigh North American Demand Growth," 2026-11-19. https://www.trendforce.com/presscenter/news/20261119-13314.html (retrieved 2026-12-23).
+[^71]: TrendForce, "Global Top Five NAND Flash Suppliers' Combined Revenue Rose by 25.2% QoQ in 3Q26," 2026-12-02. https://www.trendforce.com/presscenter/news/20261202-13336.html (retrieved 2026-12-23).
+[^72]: Blocks & Files, "Tight DRAM and NAND supply powers strong Micron Q1," 2026-12-18. https://www.blocksandfiles.com/flash/2026/12/18/tight-dram-and-nand-supply-powers-strong-micron-q1/5317680 (retrieved 2026-12-23).
+[^73]: Blocks & Files, "Kioxia's SSD revenues explode," 2026-11-02. https://www.blocksandfiles.com/flash/2026/11/02/kioxias-ssd-revenues-explode/5306907 (retrieved 2026-12-23).
+[^74]: Blocks & Files, "IDC says enterprise storage is booming atop an AI surge," 2026-12-11. https://www.blocksandfiles.com/flash/2026/12/11/idc-says-enterprise-storage-is-booming-atop-an-ai-surge/5316121 (retrieved 2026-12-23).
+[^75]: Blocks & Files, "HPE customers ravenous for AI servers in its latest quarter," 2026-11-24. https://www.blocksandfiles.com/ai-ml/2026/11/24/hpe-customers-ravenous-for-ai-servers-in-its-latest-quarter/5311861 (retrieved 2026-12-23).
+[^76]: Blocks & Files, "Solidigm presenting penta-level cell flash at 2027 ISSCC conference," 2026-12-15. https://www.blocksandfiles.com/flash/2026/12/15/solidigm-presenting-penta-level-cell-flash-at-2027-isscc-conference/5316635 (retrieved 2026-12-23).
+[^77]: Blocks & Files, "Samsung 500-layer 3D-NAND coming next year," 2026-11-30. https://www.blocksandfiles.com/flash/2026/11/30/samsung-500-layer-3d-nand-coming-next-year/5313408 (retrieved 2026-12-23).
+[^78]: Blocks & Files, "Micron skipping planned NAND generation," 2026-10-22. https://www.blocksandfiles.com/flash/2026/10/22/micron-skipping-planned-nand-generation/5304729 (retrieved 2026-12-23).
+[^79]: Blocks & Files, "SK hynix shelves Solidigm IPO idea," 2026-10-23. https://www.blocksandfiles.com/flash/2026/10/23/sk-hynix-shelves-solidigm-ipo-idea/5304938 (retrieved 2026-12-23); Blocks & Files, "SK hynix and the charged Solidigm trap," 2026-12-07. https://www.blocksandfiles.com/flash/2026/12/07/sk-hynix-and-the-charged-solidigm-trap/5315027 (retrieved 2026-12-23).
+[^80]: IDC, Worldwide Quarterly Enterprise Storage Systems Tracker, 3Q26, 2026-12-10, as reprinted in IT-Online, "Massive growth for external enterprise storage," 2026-12-14. https://it-online.co.za/2026/12/14/massive-growth-for-external-enterprise-storage/ (retrieved 2026-12-23).
+[^81]: Everpure, Form 10-Q for the quarter ended 2026-11-01, filed 2026-12-09, Note 8. https://www.sec.gov/Archives/edgar/data/0001474432/000147443226000114/pstg-20261101.htm (retrieved 2026-12-23).
