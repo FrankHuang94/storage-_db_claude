@@ -2,7 +2,7 @@
 
 > 📄 英文原文：[docs/05-ai-storage/38-power-and-density.md](../../../docs/05-ai-storage/38-power-and-density.md) · 本文为简体中文参考译本，如有出入以英文原文为准。
 
-> **深度：** L2 · **阅读时间：** 约 10 分钟 · **最后核实：** 2026-11-01
+> **深度：** L2 · **阅读时间：** 约 10 分钟 · **最后核实：** 2026-12-23
 > **前置阅读：** [介质物理](../01-storage-fundamentals/02-media-physics.md) · [性能与经济性指标](../01-storage-fundamentals/04-performance-and-economics-metrics.md) · [Purity 与 DirectFlash](../04-everpure/26-purity-and-directflash.md) · [AI 工厂与新兴 GPU 云](35-ai-factories-and-neoclouds.md)
 
 ## 要点速览（TL;DR）
@@ -83,7 +83,7 @@ flowchart TD
 
 *表 38.2 — 示意：QLC 每机架容量约为 44 TB 磁盘的 5 倍，但功率约为 3 倍，因此实际机架常因功率上限而远低于理论最大值。*
 
-有两点保留意见可确保结论客观。一个约 32 kW 的满配闪存机架，超过了许多风冷机房 10–15 kW 的供电能力，因此运营方会把它分散到多个机架。此外，已部署的机架（例如 Meta 的">10 PB"）由于功率、制冷、网络端口和驱动器代际的限制，远低于理论上限。磁盘机架则撞上另一堵墙：楼板承重。一个装有 742 块近线驱动器的机架重量远超一吨。
+有两点保留意见可确保结论客观。一个约 32 kW 的满配闪存机架，超过了许多风冷机房 10–15 kW 的供电能力，因此运营方会把它分散到多个机架。此外，已部署的机架（例如 Meta 的">10 PB"）由于功率、制冷、网络端口和驱动器代际的限制，远低于理论上限。这一差距正在缩小：Dell 现已提供一款 ObjectScale 机架，采用 245.76 TB 驱动器，在 32U 内提供 157 PB 原始容量[^42]。磁盘机架则撞上另一堵墙：楼板承重。一个装有 742 块近线驱动器的机架重量远超一吨。
 
 ### 算例：100 PB、五年
 
@@ -124,19 +124,19 @@ flowchart TD
 |---|---|---|---|
 | Everpure | 在超大规模场景下，DFM 的功耗比磁盘低最多 75%（*公司自述*）[^29]；磁盘系统和 15 TB SSD 系统的功耗分别是其 75 TB DFM 系统的 2.4 倍、150 TB DFM 系统的 4.8 倍（*公司自述*）[^30]；Evergreen//One 提供每 TiB 瓦数保证[^31] | 自有系统模型；保证具合同效力 | 当 DFM 容量领先通用 SSD 时最有说服力；该保证假设大多数层级存在数据缩减（[第 4 章](../01-storage-fundamentals/04-performance-and-economics-metrics.md)） |
 | 通用 QLC（Micron、Solidigm） | 驱动器层面约 8.2 对约 4.4 TB/W（*厂商*）[^10]；1 EB 研究：在 Ceph 上比 HDD 功耗低 77%、空间少 90%（*厂商*）[^32] | 驱动器最大功耗；10 年模型 | 驱动器层面可信；系统层面结果取决于软件厂商 |
-| VAST | 使用 30 TB QLC 时每 PB 约 500 W（*公司自述*，2021）[^33] | DBox 加 CNode | 率先大规模采用 QLC；图 38.2 中使用 61 TB 驱动器的 DBox 落后于 245 TB 级设计，其 TB/W 随驱动器增大而提高 |
+| VAST | 使用 30 TB QLC 时每 PB 约 500 W（*公司自述*，2021）[^33] | DBox 加 CNode | 率先大规模采用 QLC；图 38.2 中使用 61 TB 驱动器的 DBox 落后于 245 TB 级设计，其 TB/W 随驱动器增大而提高；新的 Juno DBox 采用 122.88 TB QLC，1U 内原始容量最高约 2.95 PB[^43] |
 | HDD 厂商（Seagate、WD） | 对海量数据而言，磁盘每 TB 更具成本和能效优势（Seagate CEO）[^34]；Mozaic 3+ 使每 TB 功耗降低 40%、每 TB 隐含碳排放降低 55%，后者以 16 TB PMR 驱动器为基准（*厂商*）[^35] | 单驱动器，自设基准 | 在 $/TB 和隐含碳排放上正确；在每 TB 带宽上偏弱 |
 | VDURA（混合） | HDD 系统总碳排放更低（*厂商*）[^36]；2026 年第一季度 QLC 的 $/TB 为 HDD 的 22.6 倍[^25] | 闪存加 HDD 混合 | 价格数据真实；主张混合部署 |
 
 *表 38.4 — 每个阵营的功耗主张在其自选范围内都成立；反问永远是："整个系统、相同功耗口径、相同驱动器代际、你的每 TB 带宽"。*
 
-Everpure 的结构性优势在于它拥有闪存转换层（FTL），因此其模块容量可以领先通用 SSD。每当 245 TB 驱动器出货，这一优势就会收窄（[第 26 章](../04-everpure/26-purity-and-directflash.md)）。VAST 和 WEKA 的最强版本论证是：通用 245 TB QLC 能以更广泛的供应基础带来大部分 TB/W 收益。磁盘的最强版本论证就是上表：按 2026 年价格，冷数据的 EB 级容量仍会留在 HDD 上。基于公开信息，战略团队可以评估的选项包括：对照 NVIDIA 参考配置发布经审计的系统层面 TB/W 和每 kW 的 GB/s；以及针对无法缩减的 AI 数据，按*可用* TiB 为保证定价。
+Everpure 的结构性优势在于它拥有闪存转换层（FTL），因此其模块容量可以领先通用 SSD。其 10-K 称已于 2025 年发布 300 TB 模块[^44]。每当 245 TB 驱动器出货，这一优势就会收窄（[第 26 章](../04-everpure/26-purity-and-directflash.md)）。VAST 和 WEKA 的最强版本论证是：通用 245 TB QLC 能以更广泛的供应基础带来大部分 TB/W 收益。磁盘的最强版本论证就是上表：按 2026 年价格，冷数据的 EB 级容量仍会留在 HDD 上。基于公开信息，战略团队可以评估的选项包括：对照 NVIDIA 参考配置发布经审计的系统层面 TB/W 和每 kW 的 GB/s；以及针对无法缩减的 AI 数据，按*可用* TiB 为保证定价。
 
 ## 历史与发展轨迹
 
-2021 年，VAST 等闪存厂商主打每机架单元密度[^33]。2023 年，Pure Storage 推出每 TiB 瓦数 SLA[^31]，并以 FlashBlade//E 展示了约 1 W/TB[^15]。2024–25 年，电力进入 CEO 的话语体系：Zuckerberg[^4]、Huang[^1]、Jassy[^2]。Meta 发布了其 QLC 论证[^27]，被普遍解读为指向 DirectFlash，Pure 的超大规模云厂商收入随之起步。2026 年，245 TB QLC 驱动器出货[^10]，而 NAND 价格每个季度都在上涨[^37]。这恰在电力论点达到顶峰之际扩大了 $/TB 差距。
+2021 年，VAST 等闪存厂商主打每机架单元密度[^33]。2023 年，Pure Storage 推出每 TiB 瓦数 SLA[^31]，并以 FlashBlade//E 展示了约 1 W/TB[^15]。2024–25 年，电力进入 CEO 的话语体系：Zuckerberg[^4]、Huang[^1]、Jassy[^2]。Meta 发布了其 QLC 论证[^27]，被普遍解读为指向 DirectFlash，Pure 的超大规模云厂商收入随之起步。2026 年，245 TB QLC 驱动器出货[^10]，而 NAND 价格每个季度都在上涨[^37]，恰在电力论点达到顶峰之际扩大了 $/TB 差距。下一步走向存在争议。11 月，TrendForce 将其 4Q26 合约价预测下调至 +8–13%，并预计从 2Q27 起所有品类均会下跌[^38]。Micron 认为 NAND 在 2027 年会像 2026 年一样紧张[^39]，IDC 则预计 2028 年之前不会有实质性缓解[^40]。磁盘也没有变便宜：Seagate 称尚未发现价格上限[^41]。如果 NAND 价格真的下跌，对闪存论据的帮助将大于节省的任何一瓦电力。
 
-磁盘并未停滞不前。Western Digital 的目标是 2029 年 HAMR 达到 100 TB[^19]。按每块驱动器约 10 W 不变计算，即约 10 TB/W，大致相当于当今最佳 QLC 的驱动器层面水平。预计闪存将以 512 TB 级驱动器和更大的模块回应（[第 53 章](../07-history-and-future/53-future-trends.md)），竞争焦点将从 TB/W 转向每 kW 的 GB/s，而磁盘在这一维度上无法跟进。
+磁盘并未停滞不前。Western Digital 的目标是 2029 年 HAMR 达到 100 TB[^19]。按每块驱动器约 10 W 不变计算，即约 10 TB/W，大致相当于当今最佳 QLC 的驱动器层面水平。预计闪存将以 512 TB 级驱动器和更大的模块回应（[第 53 章](../07-history-and-future/53-future-trends.md)）。PLC 还更遥远：Solidigm 将在 ISSCC 2027 上展示一款裸片，但目前没有任何厂商出货 PLC[^45]。预计竞争焦点将从 TB/W 转向每 kW 的 GB/s，而磁盘在这一维度上无法跟进。
 
 ## 关键数字
 
@@ -156,7 +156,7 @@ Everpure 的结构性优势在于它拥有闪存转换层（FTL），因此其�
 **向产品经理提的问题**
 
 1. *"在一笔受功率上限约束的 AI 交易中，按客户的实际配置（含计算部分），我们的系统 TB/W 和每 kW 的 GB/s 是多少？"* 高质量回答：给出一个数字，并说明范围和功耗口径，同时点名一个竞争对手的配置。
-2. *"我们在哪些场景输给磁盘？我们是否放弃这些场景？"* 高质量回答：按 2026 年 NAND 价格，冷归档和备份；并给出各细分市场的盈亏平衡 $/TB 溢价。
+2. *"我们在哪些场景输给磁盘？我们是否放弃这些场景？"* 高质量回答：按 2026 年 NAND 价格，冷归档和备份；并给出各细分市场的盈亏平衡 $/TB 溢价，以及 2027 年 NAND 价格下跌会改变什么。
 3. *"对于无法缩减的 AI 数据，每 TiB 瓦数保证表现如何？"* 高质量回答：给出可用容量数字，并说明由谁承担风险。
 
 **向工程师提的问题**
@@ -229,3 +229,11 @@ Everpure 的结构性优势在于它拥有闪存转换层（FTL），因此其�
 [^35]: Seagate, "Seagate's Breakthrough 30TB+ Hard Drives Ramp Volume…," 2024-01-17. https://www.businesswire.com/news/home/20240117730823/en (retrieved via search 2026-11-01).
 [^36]: Blocks & Files, "VDURA argues HDD systems are greener than flash arrays," 2024-08-01. https://blocksandfiles.com/2024/08/01/vdura-hdd-storage-is-greener-than-flash/ (retrieved via search 2026-11-01).
 [^37]: TrendForce, "AI Server Demand Sustains Memory Contract Price Increases in 4Q26, While Consumer-Side Pressure Persists," 2026-09-30. https://www.trendforce.com/presscenter/news/20260930-13258.html (retrieved 2026-11-01).
+[^38]: TrendForce, "NAND Flash Prices Set to Decline in 2027 as Chinese CSP Order Cuts Outweigh North American Demand Growth," 2026-11-19. https://www.trendforce.com/presscenter/news/20261119-13314.html (retrieved 2026-12-23).
+[^39]: Blocks & Files, "Tight DRAM and NAND supply powers strong Micron Q1," 2026-12-18. https://www.blocksandfiles.com/flash/2026/12/18/tight-dram-and-nand-supply-powers-strong-micron-q1/5317680 (retrieved 2026-12-23).
+[^40]: Blocks & Files, "IDC says enterprise storage is booming atop an AI surge," 2026-12-11. https://www.blocksandfiles.com/flash/2026/12/11/idc-says-enterprise-storage-is-booming-atop-an-ai-surge/5316121 (retrieved 2026-12-23).
+[^41]: Blocks & Files, "Seagate seeing no disk drive price ceiling," 2026-12-14. https://www.blocksandfiles.com/disk/2026/12/14/seagate-seeing-no-disk-drive-price-ceiling/5316345 (retrieved 2026-12-23).
+[^42]: Blocks & Files, "Dell's 157 PB all-flash object storage rack," 2026-11-11. https://www.blocksandfiles.com/flash/2026/11/11/dells-157-pb-all-flash-object-storage-rack/5309080 (retrieved 2026-12-23).
+[^43]: Blocks & Files, "VAST Data and Supermicro's super-dense storage box," 2026-12-03. https://www.blocksandfiles.com/flash/2026/12/03/vast-data-and-supermicros-super-dense-storage-box/5314218 (retrieved 2026-12-23).
+[^44]: Everpure, Form 10-K for fiscal 2026, 2026-03. https://www.everpuredata.com/content/dam/pdf/en/legal/2026-form-10-k.pdf (retrieved 2026-12-23).
+[^45]: Blocks & Files, "Solidigm presenting penta-level cell flash at 2027 ISSCC conference," 2026-12-15. https://www.blocksandfiles.com/flash/2026/12/15/solidigm-presenting-penta-level-cell-flash-at-2027-isscc-conference/5316635 (retrieved 2026-12-23).

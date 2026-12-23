@@ -1,6 +1,6 @@
 # 38. Power, density and the AI datacenter
 
-> **Depth:** L2 · **Reading time:** ~10 min · **Last verified:** 2026-11-01
+> **Depth:** L2 · **Reading time:** ~10 min · **Last verified:** 2026-12-23
 > **Prerequisites:** [Media physics](../01-storage-fundamentals/02-media-physics.md) · [Performance and economics metrics](../01-storage-fundamentals/04-performance-and-economics-metrics.md) · [Purity and DirectFlash](../04-everpure/26-purity-and-directflash.md) · [AI factories and neoclouds](35-ai-factories-and-neoclouds.md)
 
 ## TL;DR
@@ -81,7 +81,7 @@ The lesson: compare systems at the same scope, watts basis and drive generation.
 
 *Table 38.2 — Illustrative: QLC holds about 5× the petabytes per rack of 44 TB disk, but at about 3× the kW, so real racks are often power-capped far below the theoretical maximum.*
 
-Two caveats keep this honest. A full flash rack at ~32 kW exceeds the 10–15 kW many air-cooled halls feed, so operators spread it across racks. And deployed racks, such as Meta's ">10 PB", run well below the theoretical ceiling because of power, cooling, network ports and drive generation. Disk racks hit a different wall: floor loading. A rack of 742 nearline drives weighs well over a tonne.
+Two caveats keep this honest. A full flash rack at ~32 kW exceeds the 10–15 kW many air-cooled halls feed, so operators spread it across racks. And deployed racks, such as Meta's ">10 PB", run well below the theoretical ceiling because of power, cooling, network ports and drive generation. That gap is closing: Dell now offers an ObjectScale rack with 157 PB raw in 32U, using 245.76 TB drives[^42]. Disk racks hit a different wall: floor loading. A rack of 742 nearline drives weighs well over a tonne.
 
 ### Worked example: 100 PB for five years
 
@@ -122,19 +122,19 @@ Disk wins cold data at rest: archives, backup copies and data lakes read rarely.
 |---|---|---|---|
 | Everpure | DFMs use up to 75% less power than disk in hyperscale (*company-stated*)[^29]; disk and 15 TB-SSD systems draw 2.4× its 75 TB-DFM system and 4.8× its 150 TB-DFM system (*company-stated*)[^30]; watts/TiB guarantee on Evergreen//One[^31] | Own system models; guarantee is contractual | Strongest when DFM size leads commodity SSDs; guarantee assumes data reduction on most tiers ([Chapter 4](../01-storage-fundamentals/04-performance-and-economics-metrics.md)) |
 | Commodity QLC (Micron, Solidigm) | ~8.2 vs ~4.4 TB/W drive-level (*vendor*)[^10]; 1 EB study: 77% less power, 90% less space than HDD on Ceph (*vendor*)[^32] | Drive max watts; 10-year model | Credible at drive level; system results depend on the software vendor |
-| VAST | ~500 W per PB with 30 TB QLC (*company-stated*, 2021)[^33] | DBox plus CNodes | Pioneered QLC at scale; the 61 TB-drive DBox in Figure 38.2 trails 245 TB-class designs, and its TB/W rises with larger drives |
+| VAST | ~500 W per PB with 30 TB QLC (*company-stated*, 2021)[^33] | DBox plus CNodes | Pioneered QLC at scale; the 61 TB-drive DBox in Figure 38.2 trails 245 TB-class designs, and its TB/W rises with larger drives; the new Juno DBox holds up to ~2.95 PB raw in 1U with 122.88 TB QLC[^43] |
 | HDD vendors (Seagate, WD) | Disk more cost- and energy-efficient per TB for mass data (Seagate CEO)[^34]; Mozaic 3+ cuts power per TB 40% and embodied carbon per TB 55%, the latter against a 16 TB PMR drive (*vendor*)[^35] | Per-drive, own baseline | Right on $/TB and embodied carbon; weak on bandwidth per TB |
 | VDURA (hybrid) | HDD systems lower total carbon (*vendor*)[^36]; QLC at 22.6× HDD $/TB in Q1 2026[^25] | Hybrid flash plus HDD | Price data is real; argues mixed fleets |
 
 *Table 38.4 — Every camp's power claim is true at its chosen scope; the counter-question is always "whole system, same watts basis, same drive generation, your bandwidth per TB".*
 
-Everpure's structural edge is that it owns the flash translation layer, so its module capacity can run ahead of commodity SSDs. That edge narrows whenever a 245 TB drive ships ([Chapter 26](../04-everpure/26-purity-and-directflash.md)). The steelman for VAST and WEKA is that commodity 245 TB QLC brings much of the TB/W benefit with a broader supply base. The steelman for disk is the table above: at 2026 prices, cold exabytes stay on HDD. Options a strategy team might evaluate, based on public information: publishing audited system-level TB/W and GB/s per kW against NVIDIA reference sizings, and pricing guarantees per *usable* TiB for AI data that does not reduce.
+Everpure's structural edge is that it owns the flash translation layer, so its module capacity can run ahead of commodity SSDs. Its 10-K says it released a 300 TB module in 2025[^44]. The edge narrows whenever a 245 TB drive ships ([Chapter 26](../04-everpure/26-purity-and-directflash.md)). The steelman for VAST and WEKA is that commodity 245 TB QLC brings much of the TB/W benefit with a broader supply base. The steelman for disk is the table above: at 2026 prices, cold exabytes stay on HDD. Options a strategy team might evaluate, based on public information: publishing audited system-level TB/W and GB/s per kW against NVIDIA reference sizings, and pricing guarantees per *usable* TiB for AI data that does not reduce.
 
 ## History and trajectory
 
-In 2021, flash vendors like VAST argued density per rack unit[^33]. In 2023, Pure Storage added a watts-per-TiB SLA[^31] and showed roughly 1 W/TB with FlashBlade//E[^15]. In 2024–25 power entered the CEO vocabulary: Zuckerberg[^4], Huang[^1], Jassy[^2]. Meta published its QLC case[^27], widely read as pointing to DirectFlash, and Pure's hyperscaler revenue began. In 2026, 245 TB QLC drives shipped[^10] while NAND prices rose every quarter[^37]. That widened the $/TB gap just as the power argument peaked.
+In 2021, flash vendors like VAST argued density per rack unit[^33]. In 2023, Pure Storage added a watts-per-TiB SLA[^31] and showed roughly 1 W/TB with FlashBlade//E[^15]. In 2024–25 power entered the CEO vocabulary: Zuckerberg[^4], Huang[^1], Jassy[^2]. Meta published its QLC case[^27], widely read as pointing to DirectFlash, and Pure's hyperscaler revenue began. In 2026, 245 TB QLC drives shipped[^10] while NAND prices rose every quarter[^37], widening the $/TB gap just as the power argument peaked. The next move is contested. In November TrendForce cut its 4Q26 contract forecast to +8–13% and predicted declines in every category from 2Q27[^38]. Micron sees NAND as tight in 2027 as in 2026[^39], and IDC expects no meaningful relief before 2028[^40]. Disk is not getting cheaper either: Seagate says it has found no price ceiling[^41]. If NAND does fall, that will help flash's case more than any watt saved.
 
-Disk is not standing still. Western Digital targets HAMR at 100 TB by 2029[^19]. At constant ~10 W per drive that is ~10 TB/W, about today's best QLC at the drive. Expect flash to answer with 512 TB-class drives and larger modules ([Chapter 53](../07-history-and-future/53-future-trends.md)), and the contest to shift from TB/W to GB/s per kW, where disk cannot follow.
+Disk is not standing still. Western Digital targets HAMR at 100 TB by 2029[^19]. At constant ~10 W per drive that is ~10 TB/W, about today's best QLC at the drive. Expect flash to answer with 512 TB-class drives and larger modules ([Chapter 53](../07-history-and-future/53-future-trends.md)). PLC is further out: Solidigm presents a die at ISSCC 2027, but nobody ships PLC today[^45]. Expect the contest to shift from TB/W to GB/s per kW, where disk cannot follow.
 
 ## Numbers that matter
 
@@ -154,7 +154,7 @@ Disk is not standing still. Western Digital targets HAMR at 100 TB by 2029[^19].
 **Questions for a PM**
 
 1. *"In a power-capped AI deal, what is our system TB/W and GB/s per kW at the customer's real configuration, including compute?"* Strong: a number with scope and watts basis stated, and a named competitor configuration.
-2. *"Where do we lose to disk, and do we walk away?"* Strong: cold archive and backup at 2026 NAND prices; a break-even $/TB premium per segment.
+2. *"Where do we lose to disk, and do we walk away?"* Strong: cold archive and backup at 2026 NAND prices; a break-even $/TB premium per segment; what a 2027 NAND price fall would change.
 3. *"How does the watts-per-TiB guarantee behave on AI data that does not reduce?"* Strong: the usable-capacity figure and who bears the risk.
 
 **Questions for an engineer**
@@ -227,3 +227,11 @@ Disk is not standing still. Western Digital targets HAMR at 100 TB by 2029[^19].
 [^35]: Seagate, "Seagate's Breakthrough 30TB+ Hard Drives Ramp Volume…," 2024-01-17. https://www.businesswire.com/news/home/20240117730823/en (retrieved via search 2026-11-01).
 [^36]: Blocks & Files, "VDURA argues HDD systems are greener than flash arrays," 2024-08-01. https://blocksandfiles.com/2024/08/01/vdura-hdd-storage-is-greener-than-flash/ (retrieved via search 2026-11-01).
 [^37]: TrendForce, "AI Server Demand Sustains Memory Contract Price Increases in 4Q26, While Consumer-Side Pressure Persists," 2026-09-30. https://www.trendforce.com/presscenter/news/20260930-13258.html (retrieved 2026-11-01).
+[^38]: TrendForce, "NAND Flash Prices Set to Decline in 2027 as Chinese CSP Order Cuts Outweigh North American Demand Growth," 2026-11-19. https://www.trendforce.com/presscenter/news/20261119-13314.html (retrieved 2026-12-23).
+[^39]: Blocks & Files, "Tight DRAM and NAND supply powers strong Micron Q1," 2026-12-18. https://www.blocksandfiles.com/flash/2026/12/18/tight-dram-and-nand-supply-powers-strong-micron-q1/5317680 (retrieved 2026-12-23).
+[^40]: Blocks & Files, "IDC says enterprise storage is booming atop an AI surge," 2026-12-11. https://www.blocksandfiles.com/flash/2026/12/11/idc-says-enterprise-storage-is-booming-atop-an-ai-surge/5316121 (retrieved 2026-12-23).
+[^41]: Blocks & Files, "Seagate seeing no disk drive price ceiling," 2026-12-14. https://www.blocksandfiles.com/disk/2026/12/14/seagate-seeing-no-disk-drive-price-ceiling/5316345 (retrieved 2026-12-23).
+[^42]: Blocks & Files, "Dell's 157 PB all-flash object storage rack," 2026-11-11. https://www.blocksandfiles.com/flash/2026/11/11/dells-157-pb-all-flash-object-storage-rack/5309080 (retrieved 2026-12-23).
+[^43]: Blocks & Files, "VAST Data and Supermicro's super-dense storage box," 2026-12-03. https://www.blocksandfiles.com/flash/2026/12/03/vast-data-and-supermicros-super-dense-storage-box/5314218 (retrieved 2026-12-23).
+[^44]: Everpure, Form 10-K for fiscal 2026, 2026-03. https://www.everpuredata.com/content/dam/pdf/en/legal/2026-form-10-k.pdf (retrieved 2026-12-23).
+[^45]: Blocks & Files, "Solidigm presenting penta-level cell flash at 2027 ISSCC conference," 2026-12-15. https://www.blocksandfiles.com/flash/2026/12/15/solidigm-presenting-penta-level-cell-flash-at-2027-isscc-conference/5316635 (retrieved 2026-12-23).
