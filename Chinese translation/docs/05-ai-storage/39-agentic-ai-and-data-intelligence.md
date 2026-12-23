@@ -2,7 +2,7 @@
 
 > 📄 英文原文：[docs/05-ai-storage/39-agentic-ai-and-data-intelligence.md](../../../docs/05-ai-storage/39-agentic-ai-and-data-intelligence.md) · 本文为简体中文参考译本，如有出入以英文原文为准。
 
-> **深度：** L2 · **阅读时间：** 约 9 分钟 · **最后核实：** 2026-11-01
+> **深度：** L2 · **阅读时间：** 约 9 分钟 · **最后核实：** 2026-12-23
 > **前置阅读：** [元数据](../03-system-architecture/21-metadata.md) · [控制平面](../03-system-architecture/22-control-planes.md) · [平台与软件](../04-everpure/28-platform-and-software.md) · [端到端 AI 数据管道](30-ai-data-pipeline.md) · [RAG、向量数据库与 AI 原生数据格式](33-rag-vector-lakehouse.md)
 
 ## 要点速览（TL;DR）
@@ -113,9 +113,9 @@ Gartner 于 2025 年 6 月预测，到 2027 年底将有超过 40% 的智能体 
 
 | 厂商 | 产品（首发时间） | 功能 | 能否覆盖其他厂商的数据？ | 智能体接口 | 状态（2026 年 11 月） |
 |---|---|---|---|---|---|
-| Everpure | Data Intelligence，原 1touch（2026 年 6 月 GA）[^17]；Data Stream | 数据发现、实体级分类、知识图谱、数据血缘、驻留与访问策略 | 分析师认为可以（数据库、SaaS、第三方存储）[^6] | 原生 MCP，2026 年 10 月[^18] | 已 GA；MCP 为新增 |
+| Everpure | Data Intelligence，原 1touch（2026 年 6 月 GA）[^17]；Data Stream | 数据发现、实体级分类、知识图谱、数据血缘、驻留与访问策略 | 分析师认为可以（数据库、SaaS、第三方存储）[^6] | 原生 MCP，2026 年 10 月[^18] | 已 GA；File Edition 已宣布[^28] |
 | VAST | InsightEngine（2024–25）、AgentEngine（2025 年 5 月）、PolicyEngine（2026 年 2 月）[^19][^20] | 平台内嵌入向量与 RAG；无服务器智能体运行时；内联策略检查与防篡改追踪（*公司自述*） | 主要是 VAST 上的数据 | AgentEngine 中提供兼容 MCP 的工具[^19] | PolicyEngine 预计 2026 年底前推出 |
-| NetApp | AI Data Engine（2025 年 10 月）[^21] | ONTAP 中的元数据引擎、数据整理与嵌入向量、护栏 | 扩展到任意 NFS、SMB、S3（2026 年 9 月）[^15] | NetApp Console 中的 MCP 服务器[^15] | Lighthouse 2026 [VERIFY: AIDE 正式发布（GA）日期]；PEAK:AIO 交易待完成 |
+| NetApp | AI Data Engine（2025 年 10 月）[^21] | ONTAP 中的元数据引擎、数据整理与嵌入向量、护栏 | 扩展到任意 NFS、SMB、S3（2026 年 9 月）[^15] | NetApp Console 中的 MCP 服务器[^15] | Lighthouse 2026 [VERIFY: AIDE 正式发布（GA）日期]；PEAK:AIO 收购已完成[^27] |
 | Dell | AI Data Platform、Data Orchestration Engine（2026 年 3 月）[^16] | 低代码的数据发现、准备与治理，生成 AI 就绪数据集；源自 Dataloop（约 US$120M，*媒体报道*）[^22] | 可以，据分析师[^16] | 工作流、NIM、应用市场 | 据 Dell 称于 CY26 第一季度可用 |
 | Hammerspace | AI Data Platform（2025 年 10 月）[^23] | 将现有存储的元数据吸收进全局命名空间；Milvus 向量 | 可以，设计即如此 | MCP 服务[^23] | 已出货，符合 NVIDIA 设计 |
 | Cohesity | Gaia（2024 年 3 月 GA）[^24]；Maestro（2026 年 6 月）[^25] | 基于备份副本的 RAG 搜索，可与 NVIDIA 合作本地部署 | 其保护的任何数据 | Gaia 现已支持 MCP；Maestro 将于 2026 年晚些时候支持 MCP | 部分 GA |
@@ -168,7 +168,7 @@ timeline
 
 *图 39.4 — 两年间，业界获得了一个智能体协议、一个语义层规范和一个监管时间表。*
 
-演进脉络从存储资源报告（2000 年代），到 GDPR 时代的分类工具（2010 年代），再到 AI 数据平台。NVIDIA 的 AI Data Platform 设计（2025 年 3 月）为厂商提供了一个把 GPU 和检索放在数据旁边的模板（[第 34 章](34-nvidia-ecosystem.md)）。2026 年的转变是从为 RAG *准备*数据，转向*治理*智能体访问。未来 12–18 个月值得关注的信号：数据智能收入的单独披露；MCP 对委托身份的支持；OSI 转为基金会治理；以及由 2027 年 12 月截止日期驱动的采购。
+演进脉络从存储资源报告（2000 年代），到 GDPR 时代的分类工具（2010 年代），再到 AI 数据平台。NVIDIA 的 AI Data Platform 设计（2025 年 3 月）为厂商提供了一个把 GPU 和检索放在数据旁边的模板（[第 34 章](34-nvidia-ecosystem.md)）。2026 年的转变是从为 RAG *准备*数据，转向*治理*智能体访问。未来 12–18 个月值得关注的信号：Everpure 是否会单独披露数据智能收入（它把 Data Intelligence 与 Portworx、Everpure Cloud 和 Everpure Protect 一并归入 Modern Data Software，并计划在每个财年末为新收入来源披露一个汇总数字[^28]）；MCP 对委托身份的支持；OSI 转为基金会治理；以及由 2027 年 12 月截止日期驱动的采购。
 
 ## 关键数字
 
@@ -245,3 +245,5 @@ timeline
 [^24]: Cohesity, "Cohesity Gaia is available now," 2024-03-15. https://www.cohesity.com/blogs/cohesity-gaia-is-available-now/ ; Business Wire, "Cohesity Introduces the Industry's First Generative AI-powered Conversational Search Assistant," 2024-02-28. https://www.businesswire.com/news/home/20240228412251/en/ (both retrieved 2026-11-01).
 [^25]: Blocks & Files, "Cohesity goes agentic with headless protection," 2026-06-18. https://www.blocksandfiles.com/ai-ml/2026/06/18/cohesity-goes-agentic-with-headless-protection/5258151 ; Cohesity, "AI conversational search" solution page, n.d. https://www.cohesity.com/solutions/ai-conversational-search/ (both retrieved 2026-11-01; read via search summary).
 [^26]: Rubrik via Business Wire, "Rubrik Unveils Agent Rewind For When AI Agents Go Awry," 2025-08-12. https://www.businesswire.com/news/home/20250812418116/en/Rubrik-Unveils-Agent-Rewind-For-When-AI-Agents-Go-Awry ; Blocks & Files, "Rubrik buying Predibase," 2025-06-26. https://blocksandfiles.com/2025/06/26/rubrik-buying-predibase/ (both retrieved 2026-11-01).
+[^27]: Blocks & Files, "Storage news ticker - 6 November," 2026-11-06. https://www.blocksandfiles.com/flash/2026/11/06/storage-news-ticker-6-november/5308146 (retrieved 2026-12-23).
+[^28]: Everpure, "Q3 FY27 Earnings: Prepared Remarks," 2026-11-18. https://s21.q4cdn.com/687136699/files/content_files/Everpure-Q3FY27-Prepared-Remarks.pdf (retrieved 2026-12-23).

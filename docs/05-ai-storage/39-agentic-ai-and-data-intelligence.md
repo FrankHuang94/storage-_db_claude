@@ -1,6 +1,6 @@
 # 39. Agentic AI and data intelligence
 
-> **Depth:** L2 · **Reading time:** ~9 min · **Last verified:** 2026-11-01
+> **Depth:** L2 · **Reading time:** ~9 min · **Last verified:** 2026-12-23
 > **Prerequisites:** [Metadata](../03-system-architecture/21-metadata.md) · [Control planes](../03-system-architecture/22-control-planes.md) · [Platform and software](../04-everpure/28-platform-and-software.md) · [The AI data pipeline end to end](30-ai-data-pipeline.md) · [RAG, vector databases and AI-native data formats](33-rag-vector-lakehouse.md)
 
 ## TL;DR
@@ -111,9 +111,9 @@ Gartner predicted in June 2025 that over 40% of agentic AI projects would be can
 
 | Vendor | Offering (first date) | What it does | Reaches other vendors' data? | Agent interface | Status (Nov 2026) |
 |---|---|---|---|---|---|
-| Everpure | Data Intelligence, ex-1touch (GA June 2026)[^17]; Data Stream | Discovery, entity-level classification, knowledge graph, lineage, residency and access policy | Analysts say yes (databases, SaaS, third-party storage)[^6] | Native MCP, Oct 2026[^18] | GA; MCP new |
+| Everpure | Data Intelligence, ex-1touch (GA June 2026)[^17]; Data Stream | Discovery, entity-level classification, knowledge graph, lineage, residency and access policy | Analysts say yes (databases, SaaS, third-party storage)[^6] | Native MCP, Oct 2026[^18] | GA; File Edition announced[^28] |
 | VAST | InsightEngine (2024–25), AgentEngine (May 2025), PolicyEngine (Feb 2026)[^19][^20] | Embedding and RAG in-platform; serverless agent runtime; inline policy checks and tamper-resistant traces (*company-stated*) | Mainly data on VAST | MCP-compatible tools in AgentEngine[^19] | PolicyEngine due by end-2026 |
-| NetApp | AI Data Engine (Oct 2025)[^21] | Metadata engine, curation and embeddings, guardrails in ONTAP | Expanded to any NFS, SMB, S3 (Sept 2026)[^15] | MCP server in NetApp Console[^15] | Lighthouse 2026 [VERIFY: AIDE GA date]; PEAK:AIO deal pending |
+| NetApp | AI Data Engine (Oct 2025)[^21] | Metadata engine, curation and embeddings, guardrails in ONTAP | Expanded to any NFS, SMB, S3 (Sept 2026)[^15] | MCP server in NetApp Console[^15] | Lighthouse 2026 [VERIFY: AIDE GA date]; PEAK:AIO acquisition completed[^27] |
 | Dell | AI Data Platform, Data Orchestration Engine (Mar 2026)[^16] | Low-code discovery, prep and governance into AI-ready datasets; from Dataloop (~US$120M, *reported*)[^22] | Yes, per analysts[^16] | Workflows, NIM, marketplace | Available Q1 CY26 per Dell |
 | Hammerspace | AI Data Platform (Oct 2025)[^23] | Assimilates metadata from existing storage into a global namespace; Milvus vectors | Yes, by design | MCP services[^23] | Shipping, NVIDIA design-aligned |
 | Cohesity | Gaia (GA Mar 2024)[^24]; Maestro (June 2026)[^25] | RAG search over backup copies, on-prem option with NVIDIA | Any data it protects | Gaia MCP now; Maestro MCP later 2026 | Partly GA |
@@ -166,7 +166,7 @@ timeline
 
 *Figure 39.4 — In two years the industry gained an agent protocol, a semantic-layer spec and a regulatory clock.*
 
-The arc runs from storage-resource reports (2000s) through GDPR-era classification tools (2010s) to AI data platforms. NVIDIA's AI Data Platform design (March 2025) gave vendors a template for GPUs and retrieval next to data ([Chapter 34](34-nvidia-ecosystem.md)). The 2026 shift is from *preparing* data for RAG to *governing* agent access. Signals to watch over the next 12–18 months: separate disclosure of data-intelligence revenue; delegated-identity support in MCP; OSI moving to a foundation; and buying driven by the December 2027 deadline.
+The arc runs from storage-resource reports (2000s) through GDPR-era classification tools (2010s) to AI data platforms. NVIDIA's AI Data Platform design (March 2025) gave vendors a template for GPUs and retrieval next to data ([Chapter 34](34-nvidia-ecosystem.md)). The 2026 shift is from *preparing* data for RAG to *governing* agent access. Signals to watch over the next 12–18 months: whether Everpure ever breaks out data-intelligence revenue (it groups Data Intelligence with Portworx, Everpure Cloud and Everpure Protect as Modern Data Software, and plans one aggregate figure for new revenue streams at each year-end[^28]); delegated-identity support in MCP; OSI moving to a foundation; and buying driven by the December 2027 deadline.
 
 ## Numbers that matter
 
@@ -243,3 +243,5 @@ The arc runs from storage-resource reports (2000s) through GDPR-era classificati
 [^24]: Cohesity, "Cohesity Gaia is available now," 2024-03-15. https://www.cohesity.com/blogs/cohesity-gaia-is-available-now/ ; Business Wire, "Cohesity Introduces the Industry's First Generative AI-powered Conversational Search Assistant," 2024-02-28. https://www.businesswire.com/news/home/20240228412251/en/ (both retrieved 2026-11-01).
 [^25]: Blocks & Files, "Cohesity goes agentic with headless protection," 2026-06-18. https://www.blocksandfiles.com/ai-ml/2026/06/18/cohesity-goes-agentic-with-headless-protection/5258151 ; Cohesity, "AI conversational search" solution page, n.d. https://www.cohesity.com/solutions/ai-conversational-search/ (both retrieved 2026-11-01; read via search summary).
 [^26]: Rubrik via Business Wire, "Rubrik Unveils Agent Rewind For When AI Agents Go Awry," 2025-08-12. https://www.businesswire.com/news/home/20250812418116/en/Rubrik-Unveils-Agent-Rewind-For-When-AI-Agents-Go-Awry ; Blocks & Files, "Rubrik buying Predibase," 2025-06-26. https://blocksandfiles.com/2025/06/26/rubrik-buying-predibase/ (both retrieved 2026-11-01).
+[^27]: Blocks & Files, "Storage news ticker - 6 November," 2026-11-06. https://www.blocksandfiles.com/flash/2026/11/06/storage-news-ticker-6-november/5308146 (retrieved 2026-12-23).
+[^28]: Everpure, "Q3 FY27 Earnings: Prepared Remarks," 2026-11-18. https://s21.q4cdn.com/687136699/files/content_files/Everpure-Q3FY27-Prepared-Remarks.pdf (retrieved 2026-12-23).
