@@ -1,6 +1,6 @@
 # 47. Other challengers and software-defined players
 
-> **Depth:** L2 · **Reading time:** ~10 min · **Last verified:** 2026-11-01
+> **Depth:** L2 · **Reading time:** ~10 min · **Last verified:** 2026-12-23
 > **Prerequisites:** [File protocols](../02-protocols-and-networking/08-file-protocols.md) · [Object storage and S3](../02-protocols-and-networking/09-object-storage-and-s3.md) · [Software-defined storage and HCI](../03-system-architecture/19-software-defined-and-hci.md) · [Incumbents](46-incumbents.md)
 
 ## TL;DR
@@ -90,13 +90,13 @@ flowchart TB
 
 **Worked example (illustrative).** Take 1,000 GPU servers with eight 3.84 TB NVMe drives each, a common DGX-class configuration: 1,000 × 8 × 3.84 TB ≈ **30.7 PB raw**, already paid for, or about 15 PB mirrored. At about 6 GB/s per Gen4 drive, aggregate local bandwidth is 1,000 × 8 × 6 ≈ **48 TB/s**, far more than any shared array. The catches: reboots take drives offline, mirror traffic shares the GPU network, and capacity follows the server refresh cycle. So Tier 0 suits checkpoints and scratch, later drained to a shared tier ([Chapter 31](../05-ai-storage/31-training-storage.md)).
 
-**Why it has customers.** Meta is the flagship. Its two 24,576-GPU GenAI clusters used parallel NFS co-developed with Hammerspace, alongside Tectonic[^6]. In April 2025 Hammerspace raised a US$100M Series B led by Altimeter, at a valuation above US$500M (*reported by press*), and talked of an IPO within about two years[^7]. Weak spots: no NVIDIA SuperPOD or NVIDIA-Certified Storage designation[^8], and performance bounded by the storage underneath.
+**Why it has customers.** Meta is the flagship. Its two 24,576-GPU GenAI clusters used parallel NFS co-developed with Hammerspace, alongside Tectonic[^6]. In April 2025 Hammerspace raised a US$100M Series B led by Altimeter, at a valuation above US$500M (*reported by press*), and talked of an IPO within about two years[^7]. Hitachi Vantara widened its partnership in December 2026[^51]. Hammerspace beat Dell Lightning on the SC26 IO500 10-node Research list, where entries are tuned or experimental; on the Production list it ranks #21, behind DDN, IBM and WEKA[^50]. Weak spots: no NVIDIA SuperPOD or NVIDIA-Certified Storage designation[^8], and performance bounded by the storage underneath. Meta's newer Prometheus cluster uses an object design on Tectonic[^58].
 
 ### Qumulo and VDURA: file specialists that changed their business model
 
 **Qumulo** sells a scale-out NAS with real-time capacity and activity analytics, popular in media, life sciences and research. Under CEO Doug Gourlay (from July 2024) it moved from its own hardware to software for cloud, on-premises and edge[^9]. Its distinctive asset is **Azure Native Qumulo**, a file service sold and billed inside Azure. In June 2026 it added tooling to migrate legacy NAS data into it[^10]. Its last priced round was a US$125M Series E at US$1.2B in July 2020 (*company-stated*)[^11] [VERIFY: Qumulo funding since 2020]. Customers buy simplicity and file analytics, not peak GPU throughput.
 
-**VDURA** is Panasas, rebranded in May 2024 as a software-first company[^12]. In 2025 it relaunched PanFS as an AI/HPC platform aimed at VAST, WEKA and DDN, with a V5000 all-flash appliance and, from March 2026, hybrid flash-plus-disk options[^13]. It claims one of the largest defense GPU installations (*company-stated*)[^14]. It offers lab-proven PanFS and disk economics while flash is dear; its risk is scale [VERIFY: VDURA funding].
+**VDURA** is Panasas, rebranded in May 2024 as a software-first company[^12]. In 2025 it relaunched PanFS as an AI/HPC platform aimed at VAST, WEKA and DDN, with a V5000 all-flash appliance and, from March 2026, hybrid flash-plus-disk options[^13]. It claims one of the largest defense GPU installations (*company-stated*)[^14]. It offers lab-proven PanFS and disk economics while flash is dear; its risks are the NAND price falls TrendForce forecasts for 2027[^52] and scale [VERIFY: VDURA funding].
 
 ### MinIO: the open-source object store that closed itself
 
@@ -126,9 +126,9 @@ Think RISC-V: the ISA is free; value goes to whoever makes it reliable for telco
 
 **Lightbits** sells software-defined block storage over NVMe/TCP, a standard it helped create ([Chapter 7](../02-protocols-and-networking/07-block-protocols.md)). Crusoe's AI-cloud block service runs on it at multi-petabyte scale[^30][^31]. Last disclosed funding was US$42M in 2022 (US$105.3M total)[^32]. Neoclouds use it to build EBS-like services.
 
-**Infinidat** builds InfiniBox, a high-end block array serving most reads from DRAM in front of large HDD or flash pools. Lenovo announced the purchase in January 2025 and closed it in April 2026; Infinidat is now a unit of Lenovo's Infrastructure Solutions Group[^33]. Calcalist estimated the undisclosed price at over US$500M (*estimated*)[^34]. The gain is Lenovo's distribution.
+**Infinidat** builds InfiniBox, a high-end block array serving most reads from DRAM in front of large HDD or flash pools. Lenovo announced the purchase in January 2025 and closed it in April 2026; Infinidat is now a unit of Lenovo's Infrastructure Solutions Group[^33]. Calcalist estimated the undisclosed price at over US$500M (*estimated*)[^34]. The gain is Lenovo's distribution: Infinidat's first full quarter there was its best ever (*company-stated*)[^53].
 
-**Nutanix** sells a platform: Nutanix Unified Storage (Files, Objects, Volumes) alongside the AHV hypervisor and NKP, its Kubernetes platform built from the D2iQ acquisition (2024)[^35]. Broadcom's VMware licensing changes are the tailwind. Nutanix reported more than 1,000 new logos in fiscal Q2 2026, its best in eight years, mostly ex-VMware [VERIFY: search-summary only][^36], and fiscal 2026 ARR of US$2.55B, up 16%[^37]. AHV now also accepts external arrays: Dell PowerFlex, Pure Storage FlashArray over NVMe/TCP (May 2025), then NetApp ONTAP and Dell PowerStore[^38][^39]. NUS also became NVIDIA-Certified in 2026[^40].
+**Nutanix** sells a platform: Nutanix Unified Storage (Files, Objects, Volumes) alongside the AHV hypervisor and NKP, its Kubernetes platform built from the D2iQ acquisition (2024)[^35]. Broadcom's VMware licensing changes are the tailwind. Nutanix reported more than 1,000 new logos in fiscal Q2 2026, its best in eight years, mostly ex-VMware [VERIFY: search-summary only][^36], and fiscal 2026 ARR of US$2.55B, up 16%[^37]. AHV now also accepts external arrays: Dell PowerFlex, Pure Storage FlashArray over NVMe/TCP (May 2025), then NetApp ONTAP and Dell PowerStore[^38][^39]. Everpure says its joint Nutanix deployments have passed 100 in production[^54]. NUS also became NVIDIA-Certified in 2026[^40].
 
 ### The biggest challenger: hyperscaler-native storage
 
@@ -145,7 +145,7 @@ The parallel is custom silicon: Graviton, Trainium and TPU did not beat merchant
 | Nutanix | HCI plus external arrays; NUS file and object | Software platform | Public (NASDAQ: NTNX); ARR US$2.55B[^37] | VMware-exit mid-market | **Medium.** Wins platform budgets, yet also a FlashArray channel. |
 | MinIO AIStor | Hash-placed erasure-coded object | Software (commercial) | Private; US$103M at US$1B, 2022 (*company-stated*)[^15] | Developer and neocloud S3 | **Medium-low.** Licensing fallout creates openings for FlashBlade S3. |
 | Ceph (IBM, Croit, Clyso, 45Drives) | Open-source unified block, file, object | Open source plus support/hardware | IBM (public); others private | Telcos, academia, sovereign clouds | **Medium** on price. Sets the floor for commodity object. |
-| Lenovo Infinidat | DRAM-cached high-end block | Appliance | Lenovo-owned, closed April 2026[^33] | Large enterprises, service providers | **Medium** in high-end block, through Lenovo's reach. |
+| Lenovo Infinidat | DRAM-cached high-end block | Appliance | Lenovo-owned, closed April 2026[^33] | Large enterprises, service providers; best quarter ever, 2026 (*company-stated*)[^53] | **Medium** in high-end block, through Lenovo's reach. |
 | Cloudian | S3-native object | Software / appliance | Private; ~US$256M raised (*company-stated*)[^22] | Regulated industries, HPE GreenLake | **Low-medium.** Strong on-premises S3 niche. |
 | Qumulo | Scale-out NAS; Azure Native Qumulo | Software / cloud | Private; last round 2020, US$1.2B (*company-stated*)[^11] | Media, life sciences | **Low-medium.** Competes with FlashBlade file in mid-range. |
 | Lightbits | NVMe/TCP software block | Software | Private; US$105.3M total by 2022[^32] | Crusoe[^30] | **Low-medium.** Neocloud block, where FlashArray rarely plays. |
@@ -153,7 +153,7 @@ The parallel is custom silicon: Graviton, Trainium and TPU did not beat merchant
 
 *Table 47.1 — The threat ranking follows layer, not size: whoever owns the namespace or the cloud account matters more than another box vendor.*
 
-Against **hyperscalers**, Everpure puts Purity in the cloud: Pure Storage Cloud Azure Native is a jointly developed managed Azure service[^47]. Its second top-five-hyperscaler DirectFlash design win (August 2026) makes a hyperscaler a customer[^48]. The steelman is NetApp, whose ONTAP is first-party on all three clouds; Everpure has no AWS or Google equivalent. Against **Hammerspace**, FlashBlade//EXA uses the same pNFS idea with Everpure's own metadata engine. Is Hammerspace a partner over FlashBlade, or a layer that commoditizes it? Against **Ceph, MinIO and Lightbits**, it sells simplicity and Evergreen against "free plus engineers", winning where staff are scarce. With **Nutanix**, Everpure wins when VMware exits land on AHV with FlashArray.
+Against **hyperscalers**, Everpure puts Purity in the cloud: Pure Storage Cloud Azure Native is a jointly developed managed Azure service[^47], and Everpure Cloud now supports Azure Red Hat OpenShift and AKS[^54]. Its second top-five-hyperscaler DirectFlash design win (August 2026) makes a hyperscaler a customer[^48]. The steelman is NetApp, whose ONTAP is first-party on all three clouds; Everpure has no AWS or Google equivalent. Against **Hammerspace**, FlashBlade//EXA uses the same pNFS idea with Everpure's own metadata engine. Is Hammerspace a partner over FlashBlade, or a layer that commoditizes it? Against **Ceph, MinIO and Lightbits**, it sells simplicity and Evergreen against "free plus engineers", winning where staff are scarce. With **Nutanix**, Everpure wins when VMware exits land on AHV with FlashArray.
 
 ## History and trajectory
 
@@ -162,12 +162,12 @@ timeline
     title Selected challenger funding, M&A and licensing events, 2024-2026
     2024 : May - Panasas rebrands as VDURA : Jun - Cloudian raises USD 23M growth financing : Jul - Qumulo appoints Doug Gourlay CEO : Oct - Lightbits expands Crusoe deal : Nov - Hammerspace launches Tier 0 : Nov - MinIO AIStor and Cloudian ship S3 over RDMA
     2025 : Jan - Lenovo agrees to buy Infinidat : Apr - Hammerspace raises USD 100M Series B : May - Nutanix adds FlashArray for AHV : Jun - MinIO strips community console : Jul - Google Managed Lustre GA on DDN : Dec - MinIO community enters maintenance mode
-    2026 : Jan - IBM Storage Ceph 9.0 : Mar - Cloudian earns NVIDIA certification : Apr - Lenovo closes Infinidat : Apr - MinIO repository archived : Jun - Qumulo expands Azure Native work : Aug - Nutanix FY26 ARR reaches USD 2.55B
+    2026 : Jan - IBM Storage Ceph 9.0 : Mar - Cloudian earns NVIDIA certification : Apr - Lenovo closes Infinidat : Apr - MinIO repository archived : Jun - Qumulo expands Azure Native work : Aug - Nutanix FY26 ARR reaches USD 2.55B : Nov - Dropbox agrees to buy Tigris Data
 ```
 
 *Figure 47.3 — Funding was small and sporadic. The defining events were a strategic acquisition, a licence retreat and the cloud and platform vendors moving in.*
 
-Three signals stand out. **Capital went elsewhere.** Hammerspace's US$100M is the largest disclosed primary raise here, while VAST raised about US$1B in 2026 alone ([Chapter 42](42-vast-data.md)). CB Insights also lists a Hammerspace "Series B-II" in February 2026 with no amount [VERIFY: single aggregator][^49]. **Open source is being monetized harder**, which strengthens Ceph as the neutral default. **Platform owners are absorbing storage:** Lenovo bought Infinidat, Nutanix bundles storage with AHV, and the clouds rent Lustre and ONTAP as their own services. Expect more platform acquisitions of sub-scale storage software; an analyst quoted at Hammerspace's Series B thought a sale likelier than an IPO[^7].
+Four signals stand out. **Capital went elsewhere.** Hammerspace's US$100M is the largest disclosed primary raise here, while VAST's 2026 round was about US$1B, primary plus secondary (*company-stated*)[^55] ([Chapter 42](42-vast-data.md)). CB Insights also lists a Hammerspace "Series B-II" in February 2026 with no amount [VERIFY: single aggregator][^49]. **Open source is being monetized harder**, which strengthens Ceph as the neutral default. **AI file is leaving the appliance.** DDN will run EXAScaler 7 on qualified third-party servers from 2027 and NetApp plans a software-only Novus[^57], so the commodity-server price ceiling is moving up-market. **Platform owners are absorbing storage:** Lenovo bought Infinidat, Dropbox agreed to buy object store Tigris Data for about US$350M[^56], Nutanix bundles storage with AHV, and the clouds rent Lustre and ONTAP as their own services. An analyst quoted at Hammerspace's Series B thought a sale likelier than an IPO[^7].
 
 ## Numbers that matter
 
@@ -175,6 +175,7 @@ Three signals stand out. **Capital went elsewhere.** Hammerspace's US$100M is th
 |---|---|---|---|
 | Amazon S3 scale | >500 trillion objects; >200M requests/s | Hundreds of exabytes | AWS, 2026-03-16[^41] |
 | Hammerspace Series B | US$100M; valuation >US$500M (*reported*) | Led by Altimeter; IPO talk | TechCrunch, 2025-04-16[^7] |
+| Hammerspace, SC26 IO500 10-node Research list | 688, #24 | Dell Lightning 569, #27; tuned entries, not production | Blocks & Files, 2026-11-24[^50] |
 | GPU-local NVMe in a 1,000-server cluster | ~30.7 PB raw; ~48 TB/s aggregate | 8 × 3.84 TB per server, ~6 GB/s per drive | Worked example |
 | MinIO Series B | US$103M at US$1B valuation | Jan 2022, led by Intel Capital | SiliconANGLE, 2022-01-26[^15] |
 | Nutanix ARR | US$2.55B, +16% YoY | FY ended 2026-07-31; methodology restated | Nutanix 8-K, 2026-08-26[^37] |
@@ -275,3 +276,12 @@ Three signals stand out. **Capital went elsewhere.** Hammerspace's US$100M is th
 [^47]: Microsoft Learn, "Pure Storage Cloud overview," n.d. https://learn.microsoft.com/en-us/azure/partner-solutions/pure-storage/overview (retrieved 2026-11-01).
 [^48]: Everpure, "Everpure Lands New Design Win with Second Top Five Hyperscaler," 2026-08-10. https://www.everpuredata.com/company/newsroom/press-releases/everpure-lands-new-design-win-with-second-top-five-hyperscaler.html (retrieved 2026-11-01).
 [^49]: CB Insights, "Hammerspace financials," 2026. https://www.cbinsights.com/company/hammerspace/financials (retrieved 2026-11-01).
+[^50]: Blocks & Files, "Hammerspace outpaces Dell, DDN, IBM and WEKA on IO500 10-node Research List," 2026-11-24. https://www.blocksandfiles.com/ai-ml/2026/11/24/hammerspace-outpaces-dell-ddn-ibm-and-weka-on-io500-10-node-research-list/5311907 (retrieved 2026-12-23).
+[^51]: Blocks & Files, "Hitachi Vantara gets closer to Hammerspace to sell more capable AI infrastructure," 2026-12-15. https://www.blocksandfiles.com/data-management/2026/12/15/hitachi-vantara-gets-closer-to-hammerspace-to-sell-more-capable-ai-infrastructure/5316746 (retrieved 2026-12-23).
+[^52]: TrendForce, "NAND Flash Prices Set to Decline in 2027 as Chinese CSP Order Cuts Outweigh North American Demand Growth," 2026-11-19. https://www.trendforce.com/presscenter/news/20261119-13314.html (retrieved 2026-12-23).
+[^53]: Blocks & Files, "Storage News Ticker - 19 November," 2026-11-19. https://www.blocksandfiles.com/ai-ml/2026/11/19/storage-news-ticker-19-november/5311097 (retrieved 2026-12-23).
+[^54]: Everpure, "Q3 FY27 Earnings: Prepared Remarks," 2026-11-18. https://s21.q4cdn.com/687136699/files/content_files/Everpure-Q3FY27-Prepared-Remarks.pdf (retrieved 2026-12-23).
+[^55]: VAST Data, "VAST Data Closes Series F Financing at $30 Billion Valuation," 2026-04-22. https://www.vastdata.com/press-releases/vast-series-f-financing-at-30-billion-valuation (retrieved 2026-12-23).
+[^56]: Blocks & Files, "Storage news ticker - 6 November," 2026-11-06. https://www.blocksandfiles.com/flash/2026/11/06/storage-news-ticker-6-november/5308146 (retrieved 2026-12-23).
+[^57]: Blocks & Files, "DDN frees EXAScaler from its own hardware lock-in," 2026-11-17. https://www.blocksandfiles.com/file/2026/11/17/ddn-frees-exascaler-from-its-own-hardware-lock-in/5310395 (retrieved 2026-12-23); Blocks & Files, "Lenovo OEMing latest NetApp EF-Series block arrays as NetApp's Novus hits the ground running," 2026-11-11. https://www.blocksandfiles.com/ai-ml/2026/11/11/lenovo-oeming-latest-netapp-ef-series-block-arrays-as-netapps-novus-hits-the-ground-running/5309159 (retrieved 2026-12-23).
+[^58]: Blocks & Files, "Meta's Prometheus using object storage for massive AI training jobs," 2026-10-20. https://www.blocksandfiles.com/ai-ml/2026/10/20/metas-prometheus-using-object-storage-for-massive-ai-training-jobs/5304117 (retrieved 2026-12-23).
