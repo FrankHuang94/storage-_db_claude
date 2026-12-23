@@ -2,7 +2,7 @@
 
 > 📄 英文原文：[docs/00-start-here/00a-how-to-use-this-atlas.md](../../../docs/00-start-here/00a-how-to-use-this-atlas.md) · 本文为简体中文参考译本，如有出入以英文原文为准。
 
-> **深度：** L1 · **阅读时间：** 约 8 分钟 · **最后核实：** 2026-11-01
+> **深度：** L1 · **阅读时间：** 约 8 分钟 · **最后核实：** 2026-12-23
 > **前置阅读：** 无。从这里开始，然后阅读 [0.2 一页总览图](00b-one-page-map.md)。建议在另一个标签页中打开[术语表](../glossary.md)。
 
 ## 要点速览（TL;DR）
@@ -158,10 +158,10 @@ flowchart LR
 
 | 标签 | 含义 | 示例 | 如何表述 |
 |---|---|---|---|
-| **已申报 / 公司报告** | 见于 SEC 申报文件或财报新闻稿；经审计或受信息披露规则约束 | Everpure 订阅 ARR 为 US$2.13B（+20%），Q2 FY27[^2] | "Everpure 报告称……" |
+| **已申报 / 公司报告** | 见于 SEC 申报文件或财报新闻稿；经审计或受信息披露规则约束 | Everpure 订阅 ARR 为 US$2.2B（+20%），Q3 FY27[^6] | "Everpure 报告称……" |
 | **公司自述** | 私营公司自己未经审计的数字 | VAST：已承诺 ARR 超过 US$500M[^3] | "VAST 称……" |
 | **媒体报道** | 记者给出的数字，通常来自匿名消息源 | DDN 2025 年收入接近 US$500M，基数说法相互矛盾[^4] | "据 Forbes 报道……；数字存在矛盾" |
-| **追踪机构估算** | 分析机构的追踪数据，采用其自有口径 | Everpure 占外部企业存储市场的 8.1%，2Q26[^5] | "按 IDC 的口径……" |
+| **追踪机构估算** | 分析机构的追踪数据，采用其自有口径 | Everpure 占外部企业存储市场的 8.8%，3Q26[^7] | "按 IDC 的口径……" |
 | **本图谱的判断** | 本图谱对公开事实的综合判断 | [第 49 章](../06-industry-and-competition/49-competitive-matrices.md)中的象限定位 | "根据我对公开信息的解读……" |
 | **算例 / 示意** | 基于明示假设的算术；图表会在标题中注明"Illustrative（示意）" | 405B 参数 × ~16 字节 ≈ 6.5 TB 检查点（[第 31 章](../05-ai-storage/31-training-storage.md)） | "粗略估算……" |
 | **VERIFY 标记**（行内，方括号中） | 未经一手来源或第二来源证实 | 仅见于搜索摘要的数字 | 核实之前不要复述 |
@@ -187,7 +187,7 @@ Everpure 与其竞争对手适用同样的证据标准；不做吹捧，对 Ever
 
 ## 历史与发展轨迹
 
-本图谱是截至 2026-11-01 的快照，涵盖自 2009 年起的 Pure Storage，以及自 2026 年 2 月更名后的 Everpure（自 2026-04-17 起股票代码为 P[^1]）。机制（第 1–3 部分）和历史老化得慢；第 4–6 部分过时得最快。每一次财报发布都会改变 ARR、RPO、利润率和业绩指引；MLPerf 各轮结果、NVIDIA 认证清单、NAND 价格和私营公司融资轮次也是如此。
+本图谱是截至 2026-12-23 的快照（首版为 2026-11-01），涵盖自 2009 年起的 Pure Storage，以及自 2026 年 2 月更名后的 Everpure（自 2026-04-17 起股票代码为 P[^1]）。机制（第 1–3 部分）和历史老化得慢；第 4–6 部分过时得最快。每一次财报发布都会改变 ARR、RPO、利润率和业绩指引；MLPerf 各轮结果、NVIDIA 认证清单、NAND 价格和私营公司融资轮次也是如此。
 
 ### 如何保持内容最新
 
@@ -205,7 +205,7 @@ Everpure 与其竞争对手适用同样的证据标准；不做吹捧，对 Ever
 | 术语表 | ≈870 个术语 | 由各章暂存文件合并，按 A–Z 排列 | 图谱统计，2026-11-01 |
 | 问题库 | 14 个主题共 150 个问题 | 按受众打标签 | [第 57 章](../08-conversation-toolkit/57-question-bank.md)，图谱统计 |
 | 一句话解释 | 66 | 四拍式 30 秒回答 | [第 58 章](../08-conversation-toolkit/58-explain-in-30-seconds.md)，图谱统计 |
-| 闪卡 | 279 | 按部分组织，另有战略混合组；该章标题仍写作 200 | [第 59 章](../08-conversation-toolkit/59-self-test-flashcards.md)，图谱统计 |
+| 闪卡 | 279 | 按部分组织，另有战略混合组 | [第 59 章](../08-conversation-toolkit/59-self-test-flashcards.md)，图谱统计 |
 | 不重复来源 | 1,243 | 按 URL 去重 | `meta/sources.md`，2026-11-01 |
 | 未解决的 VERIFY 标记 | ≈180 | 审阅后行内为 177 个；在重新生成前 `meta/open-questions.md` 显示为 200 | 图谱统计，2026-11-01 |
 
@@ -225,7 +225,7 @@ Everpure 与其竞争对手适用同样的证据标准；不做吹捧，对 Ever
 
 **不要这样说：**
 
-- 引用私营公司的数字却不带标签："VAST 有 $2B 的 ARR"是媒体的猜测；公司自述的数字是已承诺 ARR 超过 US$500M[^3]。
+- 引用私营公司的数字却不带标签："VAST 有 $2B 的 ARR"是媒体的猜测；公司自述的数字是已承诺 ARR 超过 US$500M[^3]。它所说的"US$10B"（同样为公司自述）是客户承诺金额，包含合作伙伴硬件，并不是收入[^8]。
 - 对 2026 年 2 月之后的事件说"Pure Storage"，或把"PSTG"说成现在的股票代码。
 - 说"我们在 MLPerf 中排名第一"，却不补充 VAST、WEKA、DDN、Dell、IBM 和 NetApp 都没有参加那一轮（[第 27 章](../04-everpure/27-flasharray-and-flashblade.md)、[第 37 章](../05-ai-storage/37-reading-benchmarks.md)）。
 - 做出你无法辩护的 L3 断言；应改为提问。
@@ -251,7 +251,8 @@ Everpure 与其竞争对手适用同样的证据标准；不做吹捧，对 Ever
 ## 资料来源
 
 [^1]: Nasdaq / PR Newswire, "Everpure to Change Ticker Symbol to 'P'," 2026-04-07. https://www.nasdaq.com/press-release/everpure-change-ticker-symbol-p-2026-04-07 (retrieved 2026-11-01).
-[^2]: Everpure, "Everpure Announces Second Quarter Fiscal 2027 Financial Results," 2026-08-26. https://investor.everpuredata.com/news-and-events/press-releases/press-release-details/2026/Everpure-Announces-Second-Quarter-Fiscal-2027-Financial-Results/default.aspx (retrieved 2026-11-01).
 [^3]: Futurum, "VAST Data Valuation Triples. Can a Unified Platform Scale AI Globally?," 2026-04. https://futurumgroup.com/insights/vast-data-valuation-triples-can-a-unified-platform-scale-ai-globally/ (retrieved 2026-11-01).
 [^4]: I. Martin, Forbes, "AI's Latest Rocket Ship Is An Old School, 28-Year-Old Data Company," 2026-08-06. https://www.forbes.com/sites/iainmartin/2026/08/06/ais-latest-rocket-ship-is-an-old-school-28-year-old-data-company/ (retrieved 2026-11-01; read via search extracts).
-[^5]: StorageReview, "IDC External Storage Tracker: $10.3 Billion in Q2 2026 as Server Market Tops $166 Billion on AI Demand," 2026-09. https://www.storagereview.com/news/idc-external-storage-tracker-q2-2026-10-3-billion-as-server-market-tops-166-billion (retrieved 2026-11-01).
+[^6]: Everpure, "Everpure Announces Third Quarter Fiscal 2027 Financial Results," 2026-11-18. https://www.everpuredata.com/content/dam/pdf/en/quarter-report/q3-2027.pdf (retrieved 2026-12-23).
+[^7]: IDC, Worldwide Quarterly Enterprise Storage Systems Tracker, 3Q26, 2026-12-10, as reprinted in IT-Online, "Massive growth for external enterprise storage," 2026-12-14. https://it-online.co.za/2026/12/14/massive-growth-for-external-enterprise-storage/ (retrieved 2026-12-23).
+[^8]: Blocks & Files, "VAST Data gets vast increase in orders for its all-flash storage," 2026-11-05. https://www.blocksandfiles.com/flash/2026/11/05/vast-data-gets-vast-increase-in-orders-for-its-all-flash-storage/5307771 (retrieved 2026-12-23).
