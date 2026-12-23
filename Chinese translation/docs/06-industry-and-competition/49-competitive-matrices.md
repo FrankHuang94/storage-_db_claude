@@ -2,7 +2,7 @@
 
 > 📄 英文原文：[docs/06-industry-and-competition/49-competitive-matrices.md](../../../docs/06-industry-and-competition/49-competitive-matrices.md) · 本文为简体中文参考译本，如有出入以英文原文为准。
 
-> **深度：** L2 · **阅读时间：** 约 7 分钟 · **最后核实：** 2026-11-01
+> **深度：** L2 · **阅读时间：** 约 7 分钟 · **最后核实：** 2026-12-23
 > **前置阅读：** [架构决策矩阵](../03-system-architecture/24-architecture-decision-matrix.md) · [市场结构](40-market-structure.md) · [VAST Data](42-vast-data.md) · [WEKA](43-weka.md) · [DDN](44-ddn.md) · [传统厂商](46-incumbents.md) · [其他挑战者](47-other-challengers.md)
 
 ## 要点速览（TL;DR）
@@ -15,19 +15,19 @@
 
 ## 对 Everpure 战略的意义
 
-战略团队会以各种形式被问到"我们相对于 X 处在什么位置？"。第 42–47 章逐个厂商作答；这些矩阵提供全景。每张图把整个领域压缩到决定某一类交易的两个维度上，热力图则显示是哪项能力或哪个买方细分市场决定了各厂商的位置。它们也是一种纪律：诸如"Everpure 是 AI 原生的"或"Dell 做不了 AI"之类的说法，必须在与十五家对手并列、并给出理由的情况下仍站得住脚。
+战略团队会以各种形式被问到"我们相对于 X 处在什么位置？"。每张图把整个领域压缩到决定某一类交易的两个维度上，热力图则显示是哪项能力或哪个买方细分市场决定了各厂商的位置。诸如"Everpure 是 AI 原生的"或"Dell 做不了 AI"之类的说法，必须在与十五家对手并列时仍站得住脚。
 
 ## 核心概念
 
 ### 矩阵的构建方法
 
-每个坐标都是 0 到 1 之间的序数得分，由本图谱依据前面章节中有出处的事实给出：0.8 对 0.6 表示"明显领先"，而不是"好 33%"。凡是某个坐标轴与[第 46 章](46-incumbents.md)图 46.5 重叠之处，均沿用相同的 y 值。看象限，不要看小数；所有内容的时间点均为 2026 年 11 月。"超大规模云厂商"是代表 AWS、Azure 和 Google 原生存储的单一点位，其规模与任何厂商都不可比：仅 S3 就存储了超过 500 trillion 个对象[^1]。
+每个坐标都是 0 到 1 之间的序数得分，由本图谱依据前面章节中有出处的事实给出：0.8 对 0.6 表示"明显领先"，而不是"好 33%"。凡是某个坐标轴与[第 46 章](46-incumbents.md)图 46.5 重叠之处，均沿用相同的 y 值。看象限，不要看小数；所有内容的时间点均为 2026 年 12 月。"超大规模云厂商"是代表 AWS、Azure 和 Google 原生存储的单一点位，其规模与任何厂商都不可比：仅 S3 就存储了超过 500 trillion 个对象[^1]。
 
 ### 矩阵 1：AI 原生深度与企业级数据服务广度
 
 ```mermaid
 quadrantChart
-    title AI 原生深度 vs 数据服务广度 - 本图谱判断 2026 年 11 月
+    title AI 原生深度 vs 数据服务广度 - 本图谱判断 2026 年 12 月
     x-axis 数据服务窄 --> 数据服务广
     y-axis 为 AI 后期改造 --> AI 原生架构
     quadrant-1 广度与 AI 深度兼具
@@ -68,7 +68,7 @@ y 轴与图 46.5 共用，衡量的是 AI 数据路径中有多少运行在厂�
 
 ```mermaid
 quadrantChart
-    title 硬件模式 vs 介质经济性 - 本图谱判断 2026 年 11 月
+    title 硬件模式 vs 介质经济性 - 本图谱判断 2026 年 12 月
     x-axis 垂直整合硬件 --> 硬件无关软件
     y-axis 通用化介质处理 --> 差异化介质经济性
     quadrant-1 具备介质经济性的软件
@@ -97,13 +97,14 @@ quadrantChart
 
 x 轴衡量厂商自行设计并供应的硬件比例。y 轴考察厂商是否通过自有闪存模块、原始 NAND 管理、QLC 上的超宽纠删码或全局数据缩减，把 NAND 转化为成本或密度优势。Everpure 是最靠左上角的点。Purity 在 DirectFlash 模块上直接管理原始 NAND，这正是两家排名前五的超大规模云厂商授权该设计的原因[^4]（[第 36 章](../05-ai-storage/36-hyperscaler-ai-storage.md)）；超大规模云厂商位于左侧，是因为它们自建系统。
 
-对应的半导体类比是 IDM 与 fabless（无晶圆厂）之别。Everpure 像一家整合器件制造商（IDM），掌控物料清单，但在 NAND 短缺时承担供应风险（[第 48 章](48-media-suppliers-and-nand-cycle.md)）。VAST 则是 fabless 模式：硬件按成本转手，因此由客户承担价格飙升[^5]。
+对应的半导体类比是 IDM 与 fabless（无晶圆厂）之别。Everpure 像一家整合器件制造商（IDM），掌控物料清单，但在 NAND 短缺时承担供应风险。它已承诺在 2028 自然年采购 US$5.8–6.7B 的部件[^55]，一旦价格下跌，这就会变成采购量风险（[第 48 章](48-media-suppliers-and-nand-cycle.md)）。VAST 则是 fabless 模式：硬件按成本转手，因此由客户承担价格飙升[^5]，不过它如今也声称签有供应协议，到 2029 年覆盖 200+ EB 闪存（*公司自述*）[^54]。
 
-有三个位置存在争议：
+有四个位置存在争议：
 
 - **Everpure 的 x = 0.20。** Portworx、Cloud Dedicated 以及 EXA 的第三方数据节点会把它往右拉。
 - **WEKA 的 y = 0.46。** 这一位置依赖于 NeuralMesh 6 尚未得到验证的最高 6x 数据缩减宣称[^6]。
 - **VAST** 随着与 Supermicro 和 Cisco 合作推出 CNode-X 而向左漂移。
+- **DDN 和 NetApp** 应会在 2027 年向右漂移，届时 EXAScaler 7 和纯软件版 Novus 预计将运行在第三方服务器上[^56]。
 
 左上角面临的主要威胁来自一项标准，而非某个对手：灵活数据放置（Flexible Data Placement，FDP）SSD 可能让超大规模云厂商重建类似 DirectFlash 的经济性。
 
@@ -111,7 +112,7 @@ x 轴衡量厂商自行设计并供应的硬件比例。y 轴考察厂商是否�
 
 ```mermaid
 quadrantChart
-    title 装机规模 vs AI 势头 2025-26 - 本图谱判断 2026 年 11 月
+    title 装机规模 vs AI 势头 2025-26 - 本图谱判断 2026 年 12 月
     x-axis 装机基数小 --> 装机基数大
     y-axis AI 势头弱 --> AI 势头强
     quadrant-1 规模与势头兼具
@@ -120,12 +121,12 @@ quadrantChart
     quadrant-4 规模大 AI 进展较慢
     超大规模云厂商: [0.97, 0.82]
     Dell: [0.90, 0.60]
-    Huawei: [0.70, 0.54]
-    NetApp: [0.66, 0.58]
+    Huawei: [0.68, 0.54]
+    NetApp: [0.68, 0.62]
     Everpure: [0.60, 0.76]
-    HPE: [0.55, 0.34]
+    HPE: [0.55, 0.40]
     Nutanix: [0.50, 0.26]
-    IBM: [0.45, 0.42]
+    IBM: [0.53, 0.47]
     Hitachi: [0.38, 0.46]
     VAST: [0.31, 0.95]
     DDN: [0.27, 0.82]
@@ -144,26 +145,27 @@ x 轴大致按存储收入或装机基数做对数式排序：
 |---|---|
 | Dell | FY26 存储收入 US$16.6B[^7] |
 | NetApp | 收入 US$6.9B[^8] |
-| Everpure | FY27 收入指引高于 US$5B[^9] |
-| HPE | 存储约每季度 US$1.3B[^10] |
+| Everpure | FY27 收入指引为 US$5.20–5.21B[^57] |
+| HPE | FY26 存储收入 US$5.0B[^58] |
 | VAST | 承诺 ARR 超过 US$500M *（公司自述）*[^11] |
 | DDN | 收入约 US$500M *（Forbes 报道）*[^12] |
 | WEKA | ARR 超过 US$100M *（公司自述）*[^13] |
 
-Huawei 依据其 11.3% 的 IDC 份额定位，高于 NetApp 的 9.6%[^14]。
+Huawei 和 IBM 依据 IDC 份额定位：Huawei（10.4%）与 NetApp（10.5%）持平，IBM 与 HPE 持平（各 6.3%）[^53]。
 
-y 轴汇总了 2025–26 年的证据：增长、订单、估值、设计导入（design win）、基准测试以及已出货的 KV 缓存产品。VAST 估值翻了三倍至 US$30B[^11]，并签下与 CoreWeave 的 US$1.17B 交易[^15]。DDN 表示订单正迈向 3x 以上[^16]。Everpure 在 Q2 FY27 收入增长 38%[^9]，赢得第二家超大规模云厂商[^4]，并在 MLPerf Storage v3.0 中取得最佳检查点成绩[^17]。WEKA 的估值自 2024 年以来没有变化，HPE 于 2026 年 3 月停止转售其产品[^18]。
+y 轴汇总了 2025–26 年的证据：增长、订单、估值、设计导入（design win）、基准测试以及已出货的 KV 缓存产品。VAST 估值翻了三倍至 US$30B[^11]，签下与 CoreWeave 的 US$1.17B 交易[^15]，并称 14 家客户已承诺超过 US$10B，其中包含合作伙伴硬件（*公司自述*）[^54]。DDN 表示订单正迈向 3x 以上[^16]。Everpure 在 Q3 FY27 收入增长 51%[^57]，赢得第二家超大规模云厂商[^4]，并在 MLPerf Storage v3.0 中取得最佳检查点成绩[^17]，不过 VAST、WEKA 和 DDN 均未参加[^63]。WEKA 的估值自 2024 年以来没有变化，HPE 于 2026 年 3 月停止转售其产品[^18]。
 
-需注意：IDC 统计的 2Q26 市场增长 33.6%，主要来自 NAND 价格传导（[第 40 章](40-market-structure.md)），因此收入增长会高估所有厂商的势头。有两个位置存在争议：
+需注意：IDC 统计的 3Q26 市场增长 39.8%，其中有价格传导和提前下单的推动（[第 40 章](40-market-structure.md)），因此收入增长会高估所有厂商的势头。有三个位置存在争议：
 
 - **Hitachi 的 y = 0.46。** 其存储增长 45%，但以块存储为主[^19]，因此不计入 AI 势头。
-- **Dell 的 y = 0.60。** Dell 存储在 Q2 FY27 增长 26%，而整个 FY26 仅增长 1%[^7]。
+- **Dell 的 y = 0.60。** Dell 存储在 Q3 FY27 增长 24%[^59]，而整个 FY26 仅增长 1%[^7]。
+- **NetApp 的 0.62、IBM 的 0.47 和 HPE 的 0.40。** 三者在 12 月因 IDC 口径下 58.2%、85.0% 和 59.2% 的增长而上移[^53]，其中部分来自提前下单；本章的来源均未把它归因于 AI。
 
 ### 能力热力图
 
 | 厂商 | 块 | 文件 | 对象 | 并行文件系统 / pNFS | KV 缓存产品 | NVIDIA 认证深度 | 数据缩减 | 多协议、单一系统 | 云可用性 | STaaS | 数据智能 / 编目 | 主权布局 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| **Everpure** | ● | ● | ● | ● | ◐ | ● | ● | ● | ◐ | ● | ◐ | ◐ |
+| **Everpure** | ● | ● | ● | ● | ● | ● | ● | ● | ◐ | ● | ◐ | ◐ |
 | VAST | ◐ | ● | ● | ◐ | ◐ | ● | ● | ● | ◐ | ○ | ● | ● |
 | WEKA | ○ | ● | ◐ | ● | ● | ● | ◐ | ◐ | ● | ○ | ○ | ◐ |
 | DDN | ○ | ● | ● | ● | ● | ● | ◐ | ◐ | ◐ | ○ | ◐ | ● |
@@ -180,14 +182,14 @@ y 轴汇总了 2025–26 年的证据：增长、订单、估值、设计导入�
 | Nutanix | ● | ● | ● | ○ | ○ | ◐ | ● | ● | ◐ | ○ | ○ | ◐ |
 | 超大规模云厂商 | ● | ● | ● | ● | ◐ | – | ○ | ◐ | ● | ● | ● | ◐ |
 
-**图例：** ● 已出货、成熟或核心优势 · ◐ 部分具备、新推出、依赖合作伙伴或范围有限 · ○ 缺失，或在本图谱查阅的公开资料中未发现 · – 不适用。评级为本图谱截至 2026 年 11 月的判断。
+**图例：** ● 已出货、成熟或核心优势 · ◐ 部分具备、新推出、依赖合作伙伴或范围有限 · ○ 缺失，或在本图谱查阅的公开资料中未发现 · – 不适用。评级为本图谱截至 2026 年 12 月的判断。
 
 *图 49.4 — Everpure 这一行最完整；它的三个 ◐ 单元格恰恰是 VAST、NetApp 和 DDN 最强的地方。*
 
 | 列 | 评级背后的证据 |
 |---|---|
-| KV 缓存产品 | Everpure 自 2025 年起提供与 Dynamo 配合的 Pure KVA，产品化为 PureKVA，并宣布于 2026 年 10 月上市[^20]（评为 ◐，与 VAST 相同：虽已宣布 2026 年 10 月正式发布，但截至 2026-11-01 尚未确认；不过其经同行评审的 MLPerf v3.0 KV 缓存成绩是业内最有力的公开证据）；WEKA Augmented Memory Grid 率先推出，2025 年 11 月[^21]；DDN Dynamo 集成，2026 年 6 月[^22]；Dell 在 PowerScale 上支持 NIXL[^23]；NetApp 将 LMCache 卸载至 ONTAP 和 StorageGRID[^24]；IBM Storage Scale KV 参考设计[^25] [VERIFY: Dell、NetApp 和 IBM 的 KV 缓存条目仅读自搜索摘要]；HPE 的证据为赞助内容[^26]；Huawei M900[^27]；VAST 评为 ◐，因为其 KV 软件（VUA，自 2025 年 4 月开源）是一个库而非产品，且其 BlueField-4 设计于 2H 2026 出货 |
-| NVIDIA 认证深度 | ● = DGX SuperPOD 加认证存储：Everpure（FlashBlade//S500；截至 2026-11-01，FlashBlade//EXA 尚未完成任何 NVIDIA 认证）[^28]、VAST、WEKA、DDN、NetApp、Dell、IBM。◐ = 范围较窄：HPE（X10000 Foundation）、Hitachi（BasePOD）、Nutanix[^29]、Cloudian（Foundation）[^30]。○ = Hammerspace[^31]；Huawei 不在 NVIDIA 的计划之内。参见[第 34 章](../05-ai-storage/34-nvidia-ecosystem.md) |
+| KV 缓存产品 | Everpure PureKVA（12 月由 ◐ 上调为 ●：1.0 版自 2026 年 6 月起正式发布[^50]，宣称首 token 延迟最多加快 20 倍的版本[^20]已在 Q3 FY27 交付[^51]；它拥有经同行评审的 MLPerf v3.0 KV 缓存成绩[^17]，但公司自己的测试显示，它只比 LMCache 快 1.7–2 倍[^52]）；WEKA Augmented Memory Grid 率先推出，2025 年 11 月[^21]；DDN Dynamo 集成，2026 年 6 月[^22]；Dell 在 PowerScale 上支持 NIXL[^23]；NetApp 将 LMCache 卸载至 ONTAP 和 StorageGRID[^24]；IBM Storage Scale KV 参考设计[^25] [VERIFY: Dell、NetApp 和 IBM 的 KV 缓存条目仅读自搜索摘要]；HPE 的证据为赞助内容[^26]；Huawei M900[^27]；VAST 评为 ◐，因为其 KV 软件（VUA，自 2025 年 4 月开源）是一个库而非产品，且截至 2026 年 12 月未发现其 BlueField-4 设计出货 |
+| NVIDIA 认证深度 | ● = DGX SuperPOD 加认证存储：Everpure（● 依据的是在所有级别均列名、但 NCP 级别仅有 HGX 设计的 FlashBlade//S500[^28]；截至 2026 年 12 月，FlashBlade//EXA 仅列于 Foundation 级别[^48]）、VAST、WEKA、DDN、NetApp、Dell、IBM。◐ = 范围较窄：HPE（X10000 获 Foundation 级别的文件和对象认证[^49]，但不在 Enterprise、NCP 和 SuperPOD 名单中）、Hitachi（从 Foundation 到 NCP，不含 SuperPOD）、Nutanix（Foundation 和 Enterprise）[^48][^29]、Cloudian（Foundation）[^30]。○ = Hammerspace[^31]；Huawei 不在 NVIDIA 的计划之内。NVIDIA 2026 年 12 月的数据处理参考架构列出了九家存储合作伙伴；Everpure 针对该架构的验证配置仍在开发中[^49]。参见[第 34 章](../05-ai-storage/34-nvidia-ecosystem.md) |
 | STaaS | 厂商拥有硬件、按消费量计费：Evergreen//One、Dell APEX、NetApp Keystone、HPE GreenLake[^32]；IBM[^33] 和 Hitachi EverFlex[^34] 范围较窄，以块存储为中心 |
 | 云可用性 | ● = 在多个云中提供原生或第一方服务（NetApp；WEKA[^35]）。Everpure ◐：Azure Native 和 Cloud Dedicated 覆盖块存储，没有托管版 EXA[^36] |
 | 数据智能 | Everpure ◐：Data Intelligence（原 1touch）直到 2026 年 6 月才 GA[^37] |
@@ -215,7 +217,7 @@ y 轴汇总了 2025–26 年的证据：增长、订单、估值、设计导入�
 | Nutanix | ● | ◐ | ○ | ○ | ◐ | ● |
 | 超大规模云厂商 | ◐ | ● | ○ | – | ◐ | ◐ |
 
-**图例：** ● 有公开具名参考客户的已验证契合 · ◐ 可信但有限、区域性或由合作伙伴主导 · ○ 很少参与竞争 · – 自供。超大规模云厂商契合度指向超大规模云厂商自身的基础设施销售，而不是在其云市场上运行。本图谱判断，2026 年 11 月。
+**图例：** ● 有公开具名参考客户的已验证契合 · ◐ 可信但有限、区域性或由合作伙伴主导 · ○ 很少参与竞争 · – 自供。超大规模云厂商契合度指向超大规模云厂商自身的基础设施销售，而不是在其云市场上运行。本图谱判断，2026 年 12 月。
 
 *图 49.6 — 只有 Everpure 在企业主存储和超大规模云厂商供应两项上都是 ●；它的短板在新兴 GPU 云和 HPC。*
 
@@ -227,12 +229,12 @@ Everpure 在超大规模云厂商契合度上获得 ●，是因为两家排名�
 
 | 选项 | 它推动的矩阵单元格 | 可依托的公开证据 | 主要风险 |
 |---|---|---|---|
-| 将基准测试领先转化为新兴 GPU 云份额 | 细分市场热力图：新兴 GPU 云 ◐ → ● | MLPerf v3.0 检查点和 KV 缓存成绩[^17]；面向新兴 GPU 云的 EXA 多租户与 QoS[^41] [VERIFY: 仅有二手摘要] | VAST 对 CoreWeave 的锁定；新兴 GPU 云的 GPU 融资周期 |
+| 将基准测试领先转化为新兴 GPU 云份额 | 细分市场热力图：新兴 GPU 云 ◐ → ● | MLPerf v3.0 检查点和 KV 缓存成绩[^17]；面向新兴 GPU 云的 EXA 多租户与 QoS[^41] [VERIFY: 仅有二手摘要] | VAST 对 CoreWeave 的锁定；EXA 仅获得 Foundation 级别认证（最多 256 块 GPU）[^48]；新兴 GPU 云的 GPU 融资周期 |
 | 将云覆盖范围扩展到 Azure 之外 | 能力：云 ◐ → ● | 与 Microsoft 共同开发的 Pure Storage Cloud Azure Native[^36] | NetApp 的三云第一方地位领先十年 |
 | 把数据智能做成完整能力 | 能力：编目 ◐ → ●；矩阵 1 向右移 | Data Intelligence GA，2026 年 10 月新增 MCP 支持[^37][^20] | 与 VAST DataBase 以及 NetApp 的 AI Data Engine 加 DataPelago 竞争[^42] |
-| 将 DirectFlash 作为商用 IP 扩展 | 矩阵 2 左上角；超大规模云厂商 ● | Meta 加上第二家前五名设计导入[^4] | FDP SSD 作为替代品；仅有两家客户 |
+| 将 DirectFlash 作为商用 IP 扩展 | 矩阵 2 左上角；超大规模云厂商 ● | Meta 加上第二家前五名设计导入[^4]；超大规模业务毛利率 75–85%（*公司自述*）[^51] | FDP SSD 作为替代品；仅有两家客户 |
 | 就命名空间层做出决定 | 矩阵 2 右边缘 | Hammerspace 在 Meta 内部[^39]；EXA 采用相同的 pNFS 理念 | 命名空间可能使其下方的阵列沦为通用品 |
-| 通过合作弥补主权与 HPC 短板 | 细分市场热力图：HPC/政府 ◐ | DDN 和 HPE 的参考案例表明了所需条件[^43] | 销售周期长；客户关系掌握在传统厂商手中 |
+| 通过合作弥补主权与 HPC 短板 | 细分市场热力图：HPC/政府 ◐ | DDN 和 HPE 的参考案例表明了所需条件[^43] | 销售周期长；客户关系掌握在传统厂商手中；SC26 IO500 Production 榜单上没有 Everpure，而 DDN 的条目最多[^61] |
 
 *表 49.7 — 大多数选项是把一个 ◐ 推成 ●；命名空间层的决定将决定阵列能否继续作为控制点。*
 
@@ -243,8 +245,8 @@ Everpure 在超大规模云厂商契合度上获得 ●，是因为两家排名�
 2025–26 年的变化：
 
 - **KV 缓存层。** 这一列从 2025 年末只有一款商业产品，到 2026 年 10 月大多数有分量的厂商都已具备（[第 32 章](../05-ai-storage/32-inference-and-kv-cache.md)）。
-- **认证。** NVIDIA 于 2026 年 3 月推出的 STX 计划列出了十二家存储协同设计合作伙伴，包括 Everpure、VAST、WEKA 和 DDN，排除了 Huawei[^44]。认证对厂商的区分度已不如 2024 年。
-- **传统厂商**凭借 NetApp AFX、Dell Lightning 和 HPE X10000 在矩阵 1 中上移；NetApp 还收购了 AI 软件[^42]。
+- **认证。** NVIDIA 于 2026 年 3 月推出的 STX 计划列出了十二家存储协同设计合作伙伴，包括 Everpure、VAST、WEKA 和 DDN，排除了 Huawei[^44]。认证对厂商的区分度已不如 2024 年，但认证级别仍有区分作用[^48]。
+- **传统厂商**凭借 NetApp AFX 与 Novus、Dell Lightning 和 HPE X10000 在矩阵 1 中上移；NetApp 还收购了 AI 软件[^42]。
 - **开源对象存储。** MinIO 归档其代码仓库（2026 年 4 月）[^45]，使其在矩阵 3 中下移。
 - **Everpure** 凭借 MLPerf、第二家超大规模云厂商的设计导入和 PureKVA 在矩阵 3 中上移。
 
@@ -253,17 +255,18 @@ Everpure 在超大规模云厂商契合度上获得 ●，是因为两家排名�
 1. VAST 的数据库引擎能否赢得公开的参考客户。
 2. WEKA 是否完成新一轮定价融资或被收购。
 3. FDP 的采用是否会侵蚀 DirectFlash 的左上角位置。
-4. NAND 价格正常化是否会暴露 2026 年的"势头"中有多少其实来自价格。
+4. TrendForce 预测的 2027 年 NAND 价格下跌[^62]，是否会暴露 2026 年的"势头"中有多少其实来自价格。
 
 ## 关键数字
 
 | 指标 | 数值 | 背景 | 来源 / 日期 |
 |---|---|---|---|
-| IDC 外置存储份额，2Q26 | Dell 23.8%、Huawei 11.3%、NetApp 9.6%、Everpure 8.1%、HPE 6.8% | 矩阵 3 的规模轴 | IDC via StorageReview, 2026-09[^14] |
+| IDC 外置存储份额，3Q26 | Dell 23.9%、NetApp 10.5%、Huawei 10.4%、Everpure 8.8%、HPE 6.3%、IBM 6.3% | 矩阵 3 的规模轴 | IDC, 2026-12-10[^53] |
 | VAST 估值 / 承诺 ARR | US$30B / >US$500M（公司自述） | 约 60x；位于势头轴顶端 | VAST, 2026-04[^11] |
 | DDN 估值 | US$5B（Blackstone，US$300M） | 约为报道收入的 10x | Blackstone, 2025-01[^46] |
 | WEKA 最近一次定价估值 | US$1.6B（2024 年 5 月） | VAST 估值翻了三倍，而它持平 | WEKA, 2024-05[^13] |
-| Everpure Q2 FY27 收入 | US$1.19B，+38% | 中等规模下高于中线的势头 | Everpure, 2026-08-26[^9] |
+| Everpure Q3 FY27 收入 | US$1.46B，+51% | 中等规模下高于中线的势头 | Everpure, 2026-11-18[^57] |
+| Gartner AI 数据存储"Market Shapers" | Dell、Everpure、Huawei、IBM、NetApp、VAST | 对这些图表的外部参照；WEKA 和 DDN 不在该格 | Blocks & Files, 2026-11-18[^60] |
 | STX 存储协同设计合作伙伴 | 12 | NVIDIA 认证的区分度下降 | StorageNewsletter, 2026-03-17[^44] |
 | 拥有已出货 KV 缓存层的厂商 | 16 行中约 10 行评为 ● 或 ◐ | WEKA 的 AMG 是首款商业产品，2025 年 11 月 | 根据图 49.4 推算 |
 
@@ -284,8 +287,8 @@ Everpure 在超大规模云厂商契合度上获得 ●，是因为两家排名�
 **不要这样说：**
 
 - "我们在每张图上都位于右上角。"没有任何厂商做到，包括 Everpure。
-- "Huawei 无关紧要。"按 IDC 份额它排名第 2，而且是 Gartner 领导者（Leader）[^47]。
-- "NVIDIA 认证是我们的护城河。"大多数对手持有相同的认证标识，EXA 目前还没有，而且十二家厂商共享 STX 参考设计。
+- "Huawei 无关紧要。"按 IDC 份额它并列第 2，而且是 Gartner 领导者（Leader）[^47]。
+- "NVIDIA 认证是我们的护城河。"大多数对手持有相同的认证标识，EXA 仅列于 Foundation 级别（不含 NCP 或 SuperPOD），而且十二家厂商共享 STX 参考设计。
 - "超大规模云厂商是客户，不是竞争对手。"两种说法同时成立。
 
 ## 深入阅读（可选，L3 指引）
@@ -307,12 +310,9 @@ Everpure 在超大规模云厂商契合度上获得 ●，是因为两家排名�
 [^6]: WEKA (via Yahoo Finance), "WEKA Debuts NeuralMesh 6 to Power Enterprise and Agentic AI Workloads at Production Scale," 2026-07-21. https://finance.yahoo.com/technology/ai/articles/weka-debuts-neuralmesh-6-power-130000874.html (retrieved 2026-11-01).
 [^7]: Dell Technologies (Business Wire), "Dell Technologies Delivers Fourth Quarter and Full Year Fiscal 2026 Results," 2026-02-26. https://www.businesswire.com/news/home/20260226276981/en/Dell-Technologies-Delivers-Fourth-Quarter-and-Full-Year-Fiscal-2026-Results (retrieved 2026-11-01); StorageNewsletter, "Dell Technologies: Fiscal 2Q27 Financial Results," 2026-09-03. https://www.storagenewsletter.com/2026/09/03/dell-technologies-fiscal-2q27-financial-results/ (retrieved 2026-11-01).
 [^8]: NetApp (Business Wire), "NetApp Reports Fourth Quarter and Fiscal Year 2026 Results," 2026-05-28. https://www.businesswire.com/news/home/20260528348500/en/NetApp-Reports-Fourth-Quarter-and-Fiscal-Year-2026-Results (retrieved 2026-11-01).
-[^9]: Everpure, "Everpure Announces Second Quarter Fiscal 2027 Financial Results," 2026-08-26. https://investor.everpuredata.com/news-and-events/press-releases/press-release-details/2026/Everpure-Announces-Second-Quarter-Fiscal-2027-Financial-Results/default.aspx (retrieved 2026-11-01).
-[^10]: SEC, "Hewlett Packard Enterprise Co. Form 8-K, Exhibit 99.1 (fiscal 2026 third quarter results)," 2026-09-02. https://www.sec.gov/Archives/edgar/data/0001645590/000164559026000078/ex-991x922026x8k.htm (retrieved 2026-11-01).
 [^11]: CNBC, "Nvidia backs AI company Vast Data at $30 billion valuation," 2026-04-22. https://www.cnbc.com/2026/04/22/nvidia-backs-ai-company-vast-data.html (retrieved 2026-11-01); Futurum, "VAST Data Valuation Triples. Can a Unified Platform Scale AI Globally?," 2026-04. https://futurumgroup.com/insights/vast-data-valuation-triples-can-a-unified-platform-scale-ai-globally/ (retrieved 2026-11-01).
 [^12]: I. Martin, Forbes, "AI's Latest Rocket Ship Is An Old School, 28-Year-Old Data Company," 2026-08-06. https://www.forbes.com/sites/iainmartin/2026/08/06/ais-latest-rocket-ship-is-an-old-school-28-year-old-data-company/ (retrieved 2026-11-01; read via search extracts).
 [^13]: WEKA, "A Strategic Step Forward for WEKA: An Open Letter From Our CEO," 2025-02. https://www.weka.io/article/a-strategic-step-forward-for-weka-an-open-letter-from-our-ceo (retrieved 2026-11-01); WEKA, "WEKA Nets $140M in Series E Funding at $1.6B Valuation," 2024-05-15. https://www.weka.io/news/weka-nets-140m-in-series-e-funding-at-1-6b-valuation (retrieved 2026-11-01).
-[^14]: StorageReview, "IDC External Storage Tracker: $10.3 Billion in Q2 2026 as Server Market Tops $166 Billion on AI Demand," 2026-09. https://www.storagereview.com/news/idc-external-storage-tracker-q2-2026-10-3-billion-as-server-market-tops-166-billion (retrieved 2026-11-01).
 [^15]: Reuters (via Yahoo Finance), "Exclusive: Nvidia-backed Vast Data inks $1.17 billion AI deal with CoreWeave," 2025-11-06. https://finance.yahoo.com/news/exclusive-nvidia-backed-vast-data-120456403.html (retrieved 2026-11-01).
 [^16]: vmblog (D. Marshall), "DDN says bookings are heading past 3x, and its pitch is simple: stop letting your GPUs sit around," 2026-10-14. https://vmblog.com/bylines/ddn-says-bookings-are-heading-past-3x-and-its-pitch-is-simple-stop-letting-your-gpus-sit-around/ (retrieved 2026-11-01; search extract only).
 [^17]: MLCommons via GlobeNewswire, "MLCommons Releases New MLPerf Storage v3.0 Benchmark Results," 2026-09-01. https://www.globenewswire.com/news-release/2026/09/01/3354412/0/en/mlcommons-releases-new-mlperf-storage-v3-0-benchmark-results.html (retrieved 2026-11-01); StorageReview, "MLPerf Storage v3.0: 877 GiB/s Checkpoints, a Cloud First, and a Leaderboard Turned Over," 2026-09. https://www.storagereview.com/news/mlperf-storage-v3-0-877-gib-s-checkpoints-a-cloud-first-and-a-leaderboard-turned-over (retrieved 2026-11-01).
@@ -346,3 +346,19 @@ Everpure 在超大规模云厂商契合度上获得 ●，是因为两家排名�
 [^45]: GitHub, "minio/minio" repository page (archive banner dated 2026-04-25), n.d. https://github.com/minio/minio (retrieved 2026-11-01).
 [^46]: Blackstone, "Blackstone Invests $300 Million at a $5 Billion Valuation in DDN, AI and Data Intelligence Solutions Leader, to Fuel Further Rapid Growth," 2025-01-08. https://www.blackstone.com/news/press/blackstone-invests-300-million-at-a-5-billion-valuation-in-ddn-ai-and-data-intelligence-solutions-leader-to-fuel-further-rapid-growth/ (retrieved 2026-11-01).
 [^47]: Everpure, "Everpure Named a Leader in the 2026 Gartner Magic Quadrant for Enterprise Storage Platforms," 2026-08-21. https://www.everpuredata.com/company/newsroom/press-releases/everpure-named-leader-2026-gmq-enterprise-storage-platforms.html (retrieved 2026-11-01); StorageReview, "Gartner MQ for Enterprise Storage 2026: Everpure tops both axes again as the six leaders hold," 2026-08. https://www.storagereview.com/news/gartner-magic-quadrant-for-enterprise-storage-2026-everpure-tops-both-axes-again-as-the-six-leaders-hold (retrieved 2026-11-01).
+[^48]: NVIDIA, "NVIDIA-Certified Storage: Certified Systems List," undated page. https://docs.nvidia.com/certification-technology/certified-storage/systems-list (retrieved 2026-12-23).
+[^49]: Blocks & Files, "Nvidia abandons BlueField-4 for heavy agentic AI storage read workloads," 2026-12-02. https://www.blocksandfiles.com/flash/2026/12/02/nvidia-abandons-bluefield-4-for-heavy-agentic-ai-storage-read-workloads/5313998 (retrieved 2026-12-23).
+[^50]: Everpure, "Pure KVA 1.0," blog, 2026-06-26. https://blog.everpuredata.com/perspectives/pure-kva-1-solution/ (retrieved 2026-12-23).
+[^51]: Everpure, "Q3 FY27 Earnings: Prepared Remarks," 2026-11-18. https://s21.q4cdn.com/687136699/files/content_files/Everpure-Q3FY27-Prepared-Remarks.pdf (retrieved 2026-12-23).
+[^52]: Everpure, "Squeezing inference from your GPUs with Pure KVA," blog, 2026-11-18. https://blog.everpuredata.com/solutions/squeezing-inference-from-your-gpus-with-pure-kva/ (retrieved 2026-12-23).
+[^53]: IDC, Worldwide Quarterly Enterprise Storage Systems Tracker, 3Q26, 2026-12-10, as reprinted in IT-Online, "Massive growth for external enterprise storage," 2026-12-14. https://it-online.co.za/2026/12/14/massive-growth-for-external-enterprise-storage/ (retrieved 2026-12-23).
+[^54]: Blocks & Files, "VAST Data gets vast increase in orders for its all-flash storage," 2026-11-05. https://www.blocksandfiles.com/flash/2026/11/05/vast-data-gets-vast-increase-in-orders-for-its-all-flash-storage/5307771 (retrieved 2026-12-23).
+[^55]: Everpure, Form 10-Q for the quarter ended 2026-11-01, filed 2026-12-09, Note 8. https://www.sec.gov/Archives/edgar/data/0001474432/000147443226000114/pstg-20261101.htm (retrieved 2026-12-23).
+[^56]: Blocks & Files, "DDN frees EXAScaler from its own hardware lock-in," 2026-11-17. https://www.blocksandfiles.com/file/2026/11/17/ddn-frees-exascaler-from-its-own-hardware-lock-in/5310395 (retrieved 2026-12-23); Blocks & Files, "Lenovo OEMing latest NetApp EF-Series block arrays as NetApp's Novus hits the ground running," 2026-11-11. https://www.blocksandfiles.com/ai-ml/2026/11/11/lenovo-oeming-latest-netapp-ef-series-block-arrays-as-netapps-novus-hits-the-ground-running/5309159 (retrieved 2026-12-23).
+[^57]: Everpure, "Everpure Announces Third Quarter Fiscal 2027 Financial Results," 2026-11-18. https://www.everpuredata.com/content/dam/pdf/en/quarter-report/q3-2027.pdf (retrieved 2026-12-23).
+[^58]: HPE, "HPE reports fiscal 2026 fourth quarter results," 2026-11-23. https://www.hpe.com/us/en/newsroom/press-release/2026/11/hpe-reports-fiscal-2026-fourth-quarter-results.html (search summary, retrieved 2026-12-23).
+[^59]: Dell Technologies, "Dell Technologies Delivers Third Quarter Fiscal 2027 Financial Results," 2026-11-24. https://investors.delltechnologies.com/news-events/press-releases/detail/1665/dell-technologies-delivers-third-quarter-fiscal-2027-financial-results (search summary, retrieved 2026-12-23).
+[^60]: Blocks & Files, "Gartner spins up emerging market quadrant for AI Data Storage," 2026-11-18. https://www.blocksandfiles.com/ai-ml/2026/11/18/gartner-spins-up-emerging-market-quadrant-for-ai-data-storage/5310786 (retrieved 2026-12-23).
+[^61]: IO500, "SC26 Production List," 2026-11. https://io500.org/ (retrieved 2026-12-23).
+[^62]: TrendForce, "NAND Flash Prices Set to Decline in 2027 as Chinese CSP Order Cuts Outweigh North American Demand Growth," 2026-11-19. https://www.trendforce.com/presscenter/news/20261119-13314.html (retrieved 2026-12-23).
+[^63]: MLCommons, "storage_results_v3.0" official results repository, 2026-09-01. https://github.com/mlcommons/storage_results_v3.0 (retrieved 2026-12-23).
