@@ -1,6 +1,6 @@
 # 26. Core technology: Purity and DirectFlash
 
-> **Depth:** L2 · **Reading time:** ~11 min · **Last verified:** 2026-11-01
+> **Depth:** L2 · **Reading time:** ~11 min · **Last verified:** 2026-12-23
 > **Prerequisites:** [Media physics for a semis person](../01-storage-fundamentals/02-media-physics.md) · [Inside an SSD](../01-storage-fundamentals/03-inside-an-ssd.md) · [Data reduction](../01-storage-fundamentals/05-data-reduction.md) · [Interfaces and emerging tech](../02-protocols-and-networking/12-interfaces-and-emerging-tech.md) · [Glossary](../glossary.md)
 
 ## TL;DR
@@ -9,11 +9,11 @@
 - **DirectFlash removes the SSD's own brain.** Purity runs one flash translation layer (FTL) across raw-NAND modules. That gives one log, one garbage collector and one pool of spare flash, where an SSD-based array has one per drive.
 - **That is why DFMs ship bigger than SSDs:** 300 TB per module by 2026[^1], against 245.76 TB for the largest standard SSD confirmed shipping[^2] (Sandisk has announced 256 TB[^3]). Everpure's power advantages are vendor claims, best checked at system level.
 - **Semis frame:** it is the integrated-memory-controller move, made by a fabless-style player. Global scheduling is the gain; qualifying every NAND generation itself, with NAND bought from IDMs that also sell finished SSDs, is the cost.
-- **Exposure cuts both ways.** Everpure buys NAND for its enterprise arrays, and strategic NAND purchases turned Q2 FY27 operating cash flow negative[^4]. It does not buy NAND for hyperscaler licences[^5]. Flexible Data Placement (FDP) SSDs and hyperscaler do-it-yourself designs are the main threats to the moat.
+- **Exposure cuts both ways.** Everpure buys NAND for its enterprise arrays. Component buying turned Q2 FY27 operating cash flow negative[^4], and a supply agreement now requires $5.8–6.7B of purchases in calendar 2028[^46]. It does not buy NAND for hyperscaler licences[^5]. Flexible Data Placement (FDP) SSDs and hyperscaler do-it-yourself designs are the main threats to the moat.
 
 ## Why this matters for Everpure strategy
 
-DirectFlash is the technical root of three things investors pay Everpure (NYSE: P, formerly PSTG) for. The first is product gross margin, which a lower bill of materials supports but does not protect: non-GAAP product GM fell to 66.2% in Q2 FY27 from a royalty-flattered 72.9% in Q3 FY26 as NAND costs rose[^6][^7]. The second is the hyperscaler licensing business: Meta, then a second unnamed top-five hyperscaler in August 2026[^8]. The third is the power-and-density pitch to replace disk in power-constrained AI datacenters ([Chapter 38](../05-ai-storage/38-power-and-density.md)). If FDP gives commodity SSDs most of the benefit, or a hyperscaler builds its own equivalent, all three weaken together.
+DirectFlash is the technical root of three things investors pay Everpure (NYSE: P, formerly PSTG) for. The first is product gross margin, which a lower bill of materials supports but does not protect: non-GAAP product GM fell from a royalty-flattered 72.9% in Q3 FY26 to 66.2% in Q2 FY27 as NAND costs rose[^6][^7], and recovered only to 67.3% in Q3[^47]. The second is the hyperscaler licensing business, at a company-stated 75–85% gross margin[^48]: Meta, then a second unnamed top-five hyperscaler in August 2026[^8]. The third is the power-and-density pitch to replace disk in power-constrained AI datacenters ([Chapter 38](../05-ai-storage/38-power-and-density.md)). If FDP gives commodity SSDs most of the benefit, or a hyperscaler builds its own equivalent, all three weaken together.
 
 The strategy question is which moat layer is durable: the global FTL, module design, NAND qualification know-how or supply relationships. Owning the module also makes Everpure a direct raw-NAND buyer in the 2026 shortage, competing for allocation with the IDMs' own SSD businesses.
 
@@ -106,13 +106,17 @@ flowchart LR
 *Figure 26.4 — DFMs went from 75 TB to 300 TB in about two years and stayed above the largest standard SSD; the next steps, 600 TB and 1 PB, are undated ambitions.*
 Data: `data/ch26_dfm_capacity.csv`
 
-The 75 TB QLC DFM launched with FlashArray//E in 2023[^21]. In March 2023 Pure Storage set targets of 150 TB in 2024 and 300 TB in 2026[^22]. The 150 TB module was announced in September 2024 for availability by year-end[^23]. Everpure's FY2026 10-K says the 300 TB DFM was released in 2025, ahead of target[^24] [VERIFY: search-summary only], and trade press confirmed 300 TB modules in August 2026[^1]. A co-founder has spoken of 600 TB and then 1 PB-plus modules without dates[^25]. The commodity side is closing in: Sandisk shows 512 TB on its 2027 roadmap[^3], and Meta plans QLC drives up to 512 TB[^26].
+The 75 TB QLC DFM launched with FlashArray//E in 2023[^21]. In March 2023 Pure Storage set targets of 150 TB in 2024 and 300 TB in 2026[^22]. The 150 TB module was announced in September 2024 for availability by year-end[^23]. Everpure's FY2026 10-K says the 300 TB DFM was released in 2025, ahead of target[^49], and trade press confirmed 300 TB modules in August 2026[^1]; no list of supported arrays was found. A co-founder has spoken of 600 TB and then 1 PB-plus modules without dates[^25]. The commodity side is closing in: Sandisk shows 512 TB on its 2027 roadmap[^3], and Meta plans QLC drives up to 512 TB[^26].
 
 ### NAND supplier exposure and the 2026 shortage
 
 Everpure qualified Micron's G8 QLC for the 150 TB DFM and is taking Micron G9 QLC into future DFMs, including hyperscaler ones[^27]. Kioxia, whose BiCS8 generation includes a 2 Tb QLC die, is a long-standing partner[^28]. Two suppliers give leverage and resilience at the cost of qualifying each new die.
 
-Everpure raised prices on 9 February 2026, citing component costs[^29]. Strategic NAND and component purchases in Q2 FY27 took operating cash flow to −$136M and free cash flow to −$238M; a ~$577M build in prepaid expenses has been read as advance NAND buying[^30] [VERIFY: prepaid figure from third-party reading of the 10-Q]. Management said cash flow should normalise over two quarters[^4]. TrendForce forecasts NAND contract prices up another 15–20% quarter on quarter in Q4 2026, with enterprise SSDs reportedly up 23–28%[^31][^32].
+Everpure raised prices on 9 February 2026, citing component costs[^29], then cut average prices on most models from the start of Q4 FY27[^48]. Component buying took Q2 FY27 free cash flow to −$238M[^30]; Q3 rebounded to +$264.8M[^47]. The money did not go into prepaid NAND: true prepaid expenses barely moved ($80.3M to $81.4M). The build was in "other receivables", up from $250.0M to $784.1M in nine months, mainly owed by contract manufacturers for components Everpure bought and sold on to them[^50].
+
+The larger exposure is ahead. A supply agreement signed in Q3 FY27 requires $5.8–6.7B of component purchases in calendar 2028, on top of about $1.1B through calendar 2027. Everpure expects contract manufacturers to buy substantially all of it but must cover any shortfall[^46]. Even the low end exceeds guided FY27 revenue of $5.20–5.21B[^47]; pricing terms were not visible in the filing text reviewed.
+
+In the atlas's reading, the deal buys supply security but adds volume risk, and forecasts conflict. Micron sees NAND staying tight into 2028[^51], and IDC expects no meaningful relief before then[^52]. TrendForce has cut its Q4 2026 contract-price forecast from +15–20%[^31] to +8–13% and sees every category falling from 2Q27[^53], though for blended NAND, not enterprise SSDs specifically.
 
 The hyperscaler model sidesteps this: the customer licenses the design and buys its own NAND and hardware, so Everpure procures no NAND for it[^1][^5]. That is closer to Arm than to a fabless chip vendor ([Chapter 29](29-hyperscaler-ecosystem-financials.md)).
 
@@ -130,7 +134,7 @@ The hyperscaler model sidesteps this: the customer licenses the design and buys 
 
 *Table 26.1 — DirectFlash wins on DRAM, spare flash and write amplification; commodity SSDs win on supply flexibility and on who carries the qualification burden.*
 
-Middle paths exist. IBM builds its own FlashCore Modules for FlashSystem, putting compression, encryption and threat detection inside the module, so it keeps an in-module FTL and adds compute instead of removing it[^34]. Everpure itself uses commercial SSDs in FlashArray//ST[^35] and in FlashBlade//EXA's launch data nodes[^36]. DirectFlash is a choice made per product, not a dogma.
+Middle paths exist. IBM builds its own FlashCore Modules for FlashSystem, putting compression, encryption and threat detection inside the module, so it keeps an in-module FTL and adds compute instead of removing it[^34]. Everpure itself uses commercial SSDs in FlashArray//ST[^35] and in FlashBlade//EXA's data nodes[^36], which a December 2026 company blog calls "the exception"[^54]. DirectFlash is a choice made per product, not a dogma.
 
 **Steelman the counter-case:**
 
@@ -164,21 +168,23 @@ Signals to watch: a date for 600 TB DFMs, standard SSDs reaching 512 TB, FDP ado
 
 | Metric | Value | Context | Source / date |
 |---|---|---|---|
-| Largest DFM | 300 TB | Released 2025 per 10-K; "now up to 300 TB" | Everpure 10-K FY26[^24]; B&F 2026-08-11[^1] |
+| Largest DFM | 300 TB | Released 2025 per 10-K; "now up to 300 TB" | Everpure 10-K FY26[^49]; B&F 2026-08-11[^1] |
 | Largest standard SSD shipping | 245.76 TB | Micron 6600 ION, G9 QLC | Micron, 2026-05-05[^2] |
 | 75 TB DFM power | < 10 W (vs 25 W max for 61.44 TB SSD) | ~0.13 vs ~0.41 W/TB; typical vs max | B&F, 2023-03-01[^22] |
 | System power vs HDD / small-SSD systems | 2.4× (75 TB DFM), 4.8× (150 TB DFM) | Vendor claim | B&F, 2025-08-11[^16] |
 | SSD DRAM at 4 KiB mapping | ~1 GB per TB | 4 B per 4 KiB page | Worked example |
 | Hidden spare in standard SSD | ~15–37% of user capacity | 8 TiB raw sold as 7.68 or 6.4 TB | Worked example |
-| Q2 FY27 operating cash flow | −$136M | Strategic NAND and component buys | Yahoo Finance, 2026-08[^30] |
-| Q2 FY27 product gross margin | 66.2% (non-GAAP) | Down from 72.9% in Q3 FY26 | Investing.com, 2026-08[^6] |
+| Operating cash flow | −$136M in Q2 FY27; +$442.7M in Q3 FY27 | Component buys, then recovery | Yahoo Finance, 2026-08[^30]; Q3 FY27 release[^47] |
+| Inventory | $379.5M at end of Q3 FY27 | Up from $75.9M at FY26 year-end | Q3 FY27 release[^47] |
+| Component purchase commitment, calendar 2028 | $5.8–6.7B | On top of ~$1.1B through calendar 2027; Everpure covers any shortfall | 10-Q, 2026-12-09[^46] |
+| Product gross margin (non-GAAP) | 67.3% in Q3 FY27 | 72.9% in Q3 FY26; 66.2% in Q2 FY27[^6]. Management says it deliberately runs core margin, excluding hyperscale, at the low end of 65–70%[^48] | Q3 FY27 release[^47] |
 
 ## Conversation playbook
 
 **Questions for a PM**
 
 1. *"When a 512 TB standard SSD ships, what keeps DFMs ahead?"* Strong answer: a dated next module step and the system-level gap in W/TB, TB/RU and DRAM avoided.
-2. *"How does NAND inflation flow through Evergreen//One pricing versus capex sales?"* Strong answer: separates pass-through on new sales from absorption on fixed-price subscriptions, and how the Q2 FY27 NAND buys hedge the gap.
+2. *"How do NAND price swings flow through Evergreen//One pricing versus capex sales?"* Strong answer: separates pass-through on new sales from absorption on fixed-price subscriptions, and says what the 2028 purchase commitment does if NAND prices fall.
 3. *"Why does FlashArray//ST use commercial SSDs?"* Strong answer: small latency-optimised configurations where DFM capacity is overkill, with a clear rule for when DirectFlash wins.
 
 **Questions for an engineer**
@@ -191,6 +197,7 @@ Signals to watch: a date for 600 TB DFMs, standard SSDs reaching 512 TB, FDP ado
 
 - "DFMs are just big SSDs." They have no drive FTL; that is the entire point.
 - "DirectFlash makes Everpure immune to NAND prices." Enterprise arrays still consume purchased NAND; only the hyperscaler licence model avoids it.
+- "Everpure prepaid for its NAND." The balance-sheet build is mostly receivables from contract manufacturers[^50].
 - "Everpure makes its own flash." It designs modules and software; Micron and Kioxia make the NAND.
 - "Up to 75% less power" as a fact. It is a vendor claim against disk, sensitive to the baseline.
 
@@ -235,15 +242,13 @@ Signals to watch: a date for 600 TB DFMs, standard SSDs reaching 512 TB, FDP ado
 [^21]: StorageReview, "Pure Storage adds 75TB flash module, FlashArray//E and new FlashArray//X, //C R4 nodes," 2023. https://www.storagereview.com/news/pure-storage-adds-75tb-flash-module-flasharray-e-and-new-flasharray-x-c-r4-nodes (retrieved 2026-11-01).
 [^22]: Blocks & Files, "300TB flash drives coming from Pure Storage," 2023-03-01. https://blocksandfiles.com/2023/03/01/300tb-flash-drives-coming-from-pure-storage/ (retrieved via search 2026-11-01); roadmap corroborated by Gigazine, "Pure Storage sets goal of realizing 300 TB SSD by 2026," 2023-03-08. https://gigazine.net/gsc_news/en/20230308-pure-storage-300-tb-ssd (retrieved 2026-11-01).
 [^23]: Blocks & Files, "Pure extends FlashBlade file services and adds 150TB flash drive," 2024-09-24. https://blocksandfiles.com/2024/09/24/pure-extends-flashblade-file-services-and-adds-150tb-flash-drive/ (retrieved via search 2026-11-01).
-[^24]: Everpure, "Form 10-K for fiscal year ended February 1, 2026," 2026-03-24. https://www.sec.gov/Archives/edgar/data/1474432/000147443226000027/pstg-20260201.htm (seen via search summary of the annual report, 2026-11-01).
 [^25]: Pure Storage, "Eliminating Disk for Good" (webinar with co-founder John Colgrove), 2025. https://www.everpuredata.com/video/webinars/eliinating-disk-for-good/6374611414112.html (seen via search summary, 2026-11-01).
 [^26]: TechRadar Pro, "Facebook engineers say bigger hard disk drives is making one critical metric far, far worse," 2025. https://www.techradar.com/pro/facebook-engineers-say-that-bigger-hard-disk-drives-is-making-one-critical-metric-far-far-worse (retrieved via search 2026-11-01).
 [^27]: Blocks & Files, "Pure qualifies Micron's 276-layer flash," 2025-01-08. https://blocksandfiles.com/2025/01/08/pure-qualifies-microns-276-layer-flash/ (retrieved 2026-11-01); TechTarget, "Pure Storage, Micron expand QLC NAND partnership," 2025. https://techtarget.com/searchstorage/news/366617703/Pure-Storage-Micron-expand-QLC-NAND-partnership (retrieved 2026-11-01).
 [^28]: Blocks & Files, "Kioxia 2 terabit NAND," 2024-07-03. https://blocksandfiles.com/2024/07/03/kioxia-2-terabit-nand/ (retrieved 2026-11-01).
 [^29]: Alpha Spread, "P Q4-2026 Earnings Call," 2026-02-25. https://www.alphaspread.com/security/nyse/p/investor-relations/earnings-call/q4-2026 (retrieved 2026-11-01).
-[^30]: Yahoo Finance, "Everpure (P) Grew Revenue 38% but Free Cash Flow Was Negative," 2026-08. https://finance.yahoo.com/markets/stocks/articles/everpure-p-grew-revenue-38-023544268.html (retrieved 2026-11-01); prepaid-expense reading from Finsee, "Everpure (P) Q2 2027 earnings review," 2026-08. https://finsee.ai/earnings/p/2027/q2/en/ (seen via search summary, 2026-11-01).
-[^31]: TrendForce, "AI Server Demand Sustains Memory Contract Price Increases in 4Q26, While Consumer-Side Pressure Persists," 2026-09-30. https://www.trendforce.com/presscenter/news/20260930-13258.html (retrieved 2026-11-01; enterprise SSD range from secondary coverage).
-[^32]: Tech Insider, "Enterprise SSD prices Q4 2026: the NAND supplier race," 2026-09/10, reporting a TrendForce forecast. https://tech-insider.org/enterprise-ssd-prices-q4-2026-nand-supplier-race/ (seen via search summary, 2026-11-01).
+[^30]: Yahoo Finance, "Everpure (P) Grew Revenue 38% but Free Cash Flow Was Negative," 2026-08. https://finance.yahoo.com/markets/stocks/articles/everpure-p-grew-revenue-38-023544268.html (retrieved 2026-11-01).
+[^31]: TrendForce, "AI Server Demand Sustains Memory Contract Price Increases in 4Q26, While Consumer-Side Pressure Persists," 2026-09-30. https://www.trendforce.com/presscenter/news/20260930-13258.html (retrieved 2026-11-01).
 [^33]: NVM Express, "Overcoming the Write Amplification Problem with NVM Express Flexible Data Placement," n.d. https://nvmexpress.org/nvmeflexible-data-placement-fdp-blog/ (retrieved 2026-11-01).
 [^34]: IBM, "IBM FlashSystem," n.d. https://www.ibm.com/flashsystem (retrieved via search 2026-11-01); Blocks & Files, "IBM FlashSystem 5300," 2024-04-25. https://blocksandfiles.com/2024/04/25/ibm-flashsystem-5300/ (retrieved via search 2026-11-01).
 [^35]: Techzine, "Pure surprises: FlashArray gets S3 support, FlashArray//ST without DFMs," 2025-06. https://www.techzine.eu/blogs/infrastructure/132388/pure-surprises-flasharray-gets-s3-support-flasharray-st-without-dfms/ (retrieved 2026-11-01).
@@ -257,3 +262,12 @@ Signals to watch: a date for 600 TB DFMs, standard SSDs reaching 512 TB, FDP ado
 [^43]: Everpure blog, "FlashArray//C Capacity: The 49TB Milestone Revisited," n.d. https://blog.everpuredata.com/products/capacity-workloads-49tb-qlc/ (retrieved via search 2026-11-01).
 [^44]: SiliconANGLE, "Shares of Pure Storage jump on impressive earnings beat and strong guidance," 2024-12-03. https://siliconangle.com/2024/12/03/shares-pure-storage-jump-impressive-earnings-beat-strong-guidance/ (retrieved 2026-11-01).
 [^45]: SEC, "Pure Storage, Inc. Form 10-K for fiscal year ended February 2, 2025," 2025-04. https://www.sec.gov/Archives/edgar/data/1474432/000162828025015044/pstg-20250202.htm (seen via search summary, 2026-11-01).
+[^46]: Everpure, Form 10-Q for the quarter ended 2026-11-01, filed 2026-12-09, Note 8. https://www.sec.gov/Archives/edgar/data/0001474432/000147443226000114/pstg-20261101.htm (retrieved 2026-12-23).
+[^47]: Everpure, "Everpure Announces Third Quarter Fiscal 2027 Financial Results," 2026-11-18. https://www.everpuredata.com/content/dam/pdf/en/quarter-report/q3-2027.pdf (retrieved 2026-12-23).
+[^48]: Everpure, "Q3 FY27 Earnings: Prepared Remarks," 2026-11-18. https://s21.q4cdn.com/687136699/files/content_files/Everpure-Q3FY27-Prepared-Remarks.pdf (retrieved 2026-12-23).
+[^49]: Everpure, Form 10-K for fiscal 2026, 2026-03. https://www.everpuredata.com/content/dam/pdf/en/legal/2026-form-10-k.pdf (retrieved 2026-12-23).
+[^50]: Everpure, Form 10-Q for the quarter ended 2026-11-01, filed 2026-12-09, Note 5. https://www.sec.gov/Archives/edgar/data/0001474432/000147443226000114/pstg-20261101.htm (retrieved 2026-12-23).
+[^51]: Blocks & Files, "Tight DRAM and NAND supply powers strong Micron Q1," 2026-12-18. https://www.blocksandfiles.com/flash/2026/12/18/tight-dram-and-nand-supply-powers-strong-micron-q1/5317680 (retrieved 2026-12-23).
+[^52]: Blocks & Files, "IDC says enterprise storage is booming atop an AI surge," 2026-12-11. https://www.blocksandfiles.com/flash/2026/12/11/idc-says-enterprise-storage-is-booming-atop-an-ai-surge/5316121 (retrieved 2026-12-23).
+[^53]: TrendForce, "NAND Flash Prices Set to Decline in 2027 as Chinese CSP Order Cuts Outweigh North American Demand Growth," 2026-11-19. https://www.trendforce.com/presscenter/news/20261119-13314.html (retrieved 2026-12-23).
+[^54]: Everpure, "Operator's review of VAST DASE architecture," blog, 2026-12-15 (competitive content; vendor view). https://blog.everpuredata.com/purely-technical/operators-review-of-vast-dase-architecture/ (retrieved 2026-12-23).
