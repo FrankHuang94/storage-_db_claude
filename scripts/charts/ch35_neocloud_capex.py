@@ -39,7 +39,7 @@ def build(out_dir: Path) -> Path:
         if kind == "guidance":
             ax.barh(i, mid, color="white", edgecolor=SKY, hatch="//", linewidth=1.5)
             ax.errorbar(mid, i, xerr=[[mid - lo], [hi - mid]], color="#0072B2", capsize=5, linewidth=1.5)
-            txt = f"${lo:.0f}–{hi:.0f}B"
+            txt = f"${lo:.0f}B" if lo == hi else f"${lo:.0f}–{hi:.0f}B"
             x = hi
         elif kind == "contract":
             ax.barh(i, mid, color=VAST)
@@ -66,7 +66,7 @@ def build(out_dir: Path) -> Path:
     ax.legend(handles=handles, loc="lower right", fontsize=9)
     ax.set_title("Neocloud capex versus the largest disclosed neocloud storage contract",
                  loc="left", fontsize=12.5)
-    _style.source_note(fig, "Sources: CoreWeave and Nebius results coverage (Aug 2026); Oracle FY2026 results coverage; "
+    _style.source_note(fig, "Sources: CoreWeave and Nebius results coverage (Nov 2026); Oracle FY2026 results coverage; "
                             "StorageNewsletter 2025-11-07 (VAST, company-stated total; 3–5-year term is VAST's stated typical range, "
                             "annualised here). † = from search summaries, not checked against the filing. Oracle's fiscal year ends in May. "
                             "Data: data/ch35_neocloud_capex.csv")

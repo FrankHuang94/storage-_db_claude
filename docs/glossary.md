@@ -346,7 +346,7 @@
 - **Foreign-investment review** — Government screening of cross-border acquisitions on national-security grounds, such as CFIUS in the United States. ([Ch 54](07-history-and-future/54-strategic-option-map.md))
 - **Forever Flash** — Pure Storage's 2014 maintenance programme that bundled controller refreshes with maintenance renewals, the predecessor of Evergreen. ([Ch 25](04-everpure/25-company-history-and-strategy.md))
 - **Forklift upgrade** — Replacing an entire storage system and migrating its data, the incumbent refresh model that Evergreen was designed to remove. ([Ch 25](04-everpure/25-company-history-and-strategy.md), [Ch 51](07-history-and-future/51-history-of-storage.md))
-- **Foundation level** — The entry NVIDIA-Certified Storage tier, testing workloads that simulate up to 128 GPUs. ([Ch 34](05-ai-storage/34-nvidia-ecosystem.md))
+- **Foundation level** — The entry NVIDIA-Certified Storage tier, validating storage for deployments of up to 256 GPUs; it must be earned before the Enterprise and NCP levels. ([Ch 34](05-ai-storage/34-nvidia-ecosystem.md))
 - **FoundationDB** — An open-source distributed transactional key-value database used as the metadata store by systems such as DeepSeek's 3FS and Snowflake. ([Ch 21](03-system-architecture/21-metadata.md))
 - **Four-beat answer** — The structure of a 30-second explanation: what it is, why it matters, one number, and the implication for the company. ([Ch 58](08-conversation-toolkit/58-explain-in-30-seconds.md))
 - **Front-end / back-end network** — In AI clusters, the north-south network for users, ingest and often storage, versus the east-west fabric for GPU-to-GPU traffic. ([Ch 10](02-protocols-and-networking/10-datacenter-networking.md))

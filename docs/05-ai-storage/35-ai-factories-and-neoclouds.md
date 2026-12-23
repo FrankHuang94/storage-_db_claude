@@ -1,19 +1,19 @@
 # 35. AI factories and neoclouds
 
-> **Depth:** L2 · **Reading time:** ~10 min · **Last verified:** 2026-11-01
+> **Depth:** L2 · **Reading time:** ~10 min · **Last verified:** 2026-12-23
 > **Prerequisites:** [The GPU data path](../02-protocols-and-networking/11-gpu-data-path.md) · [Consumption models](../03-system-architecture/23-consumption-models.md) · [Training storage](31-training-storage.md) · [NVIDIA's ecosystem and certifications](34-nvidia-ecosystem.md)
 
 ## TL;DR
 
-- **Neoclouds are GPU-specialist clouds that rent accelerator capacity to AI labs, enterprises and even hyperscalers.** The leaders now operate at utility scale: CoreWeave ended 2025 with more than 850 MW of active power in 43 data centres[^1] and guides 2026 capex to US$35–39 billion[^2].
+- **Neoclouds are GPU-specialist clouds that rent accelerator capacity to AI labs, enterprises and even hyperscalers.** The leaders now operate at utility scale: CoreWeave ended 2025 with more than 850 MW of active power in 43 data centres[^1] and guides 2026 capex to US$37–39 billion[^42].
 - **They buy storage as a product to resell, not as infrastructure to consume.** It must be multi-tenant, API-provisioned and metered in $/GB-month, and it must clear a margin over its own cost.
-- **The largest disclosed storage contract is about 1% a year of its customer's capex, and storage is about 4% of a GPU row's power, but it can idle 100% of the GPUs.** Neoclouds therefore weight reliability, time-to-deploy and NVIDIA alignment above price.
-- **VAST is the incumbent of record.** Its US$1.17 billion CoreWeave agreement is the largest disclosed deal[^3]. WEKA and DDN hold multi-vendor positions, and the biggest neoclouds increasingly build their own object tier.
-- **Everpure is a challenger here.** It has a CoreWeave equity stake, small FlashBlade//EXA neocloud wins and a fitting consumption model, but no large anchor account.
+- **The largest storage contract disclosed with a named customer is about 1% a year of that customer's capex, and storage is about 4% of a GPU row's power, but it can idle 100% of the GPUs.** Neoclouds therefore weight reliability, time-to-deploy and NVIDIA alignment above price.
+- **VAST is the incumbent of record.** Its US$1.17 billion CoreWeave agreement is the largest deal with a named customer[^3], and it says 14 customers committed more than US$10 billion to VAST-powered systems in nine months, partner hardware included (*company-stated*)[^44]. WEKA and DDN hold multi-vendor positions, and the biggest neoclouds increasingly build their own object tier.
+- **Everpure is a challenger here.** It has a CoreWeave equity stake, small FlashBlade//EXA neocloud wins and a fitting consumption model, but no large anchor account, and EXA holds only the entry level of NVIDIA's storage certification[^47].
 
 ## Why this matters for Everpure strategy
 
-Neoclouds are the fastest-growing new class of storage buyer, and they buy differently from the enterprises that built Everpure's franchise. CoreWeave alone had a backlog of roughly US$104 billion in August 2026[^2]. The storage chosen there shapes reference designs, benchmarks and buyer expectations far beyond their own data centres. VAST's rise ([Chapter 42](../06-industry-and-competition/42-vast-data.md)) is in large part a neocloud story.
+Neoclouds are the fastest-growing new class of storage buyer, and they buy differently from the enterprises that built Everpure's franchise. CoreWeave alone had a backlog of roughly US$132.5 billion at the end of September 2026[^42], up from about US$104 billion reported in August[^2]. The storage chosen there shapes reference designs, benchmarks and buyer expectations far beyond their own data centres. VAST's rise ([Chapter 42](../06-industry-and-competition/42-vast-data.md)) is in large part a neocloud story.
 
 The strategic question is which neocloud business is worth winning. Mega-neocloud deals are huge, concentrated and increasingly contested by in-house builds. Tier-2, sovereign and inference neoclouds are smaller, more numerous and less locked up. Each needs a different product, pricing and financing posture.
 
@@ -25,7 +25,7 @@ An **AI factory** is NVIDIA's term for a data centre whose output is tokens: GPU
 
 The semiconductor bridge is the foundry model. Hyperscalers resemble IDMs: they design their own storage stacks ([Chapter 36](36-hyperscaler-ai-storage.md)), much as an IDM runs its own process. Neoclouds resemble a young pure-play foundry: they buy tools and compete on capacity, time-to-volume and yield (here, utilisation). They adopt whatever tool the reference flow qualifies, and NVIDIA Cloud Partner (NCP) reference designs play the role of the PDK. A storage vendor outside the qualified flow rarely gets evaluated.
 
-Scale has moved fast. CoreWeave reported a fleet of about 250,000 GPUs and 360 MW of active power at its 2025 IPO[^5]. It ended 2025 with more than 850 MW active and about 3.1 GW contracted[^1]. By June 2026 it had about 1.5 GW active and 3.7 GW contracted, and it targets more than 1.85 GW active by end-2026[^6][^2]. Nebius raised its end-2026 contracted-power target to 5 GW in August 2026; contracted power means land and power commitments, not running capacity, and Nebius expects 0.8–1 GW connected by then[^7]. Oracle acts as a quasi-neocloud: its remaining performance obligations passed US$455 billion in fiscal Q1 2026[^8]. Fluidstack is building data centres for Anthropic's US$50 billion programme[^9].
+Scale has moved fast. CoreWeave reported a fleet of about 250,000 GPUs and 360 MW of active power at its 2025 IPO[^5]. It ended 2025 with more than 850 MW active and about 3.1 GW contracted[^1]. By June 2026 it had about 1.5 GW active and 3.7 GW contracted, and it targets more than 1.85 GW active by end-2026[^6][^2]. Nebius raised its end-2026 contracted-power target (land and power commitments, not running capacity) to 5 GW in August 2026, and expects 0.8–1 GW connected by then[^7]. Revenue is following: in Q3 2026 CoreWeave's rose 168% to US$3.66 billion[^42] and Nebius's 571% to US$980.8 million[^43]. Oracle acts as a quasi-neocloud: its remaining performance obligations passed US$455 billion in fiscal Q1 2026[^8]. Fluidstack is building data centres for Anthropic's US$50 billion programme[^9].
 
 ### Anatomy of an AI-factory row
 
@@ -47,22 +47,22 @@ How much storage does the row need? Reference designs disagree. Cisco's NCP high
 
 **2. Multi-tenancy is the product.** An enterprise array serves one company with trusted administrators. A neocloud serves hundreds of tenants who must not see each other's data or noisy I/O. That means hard isolation (namespaces, VRF separation, per-tenant keys), QoS, quotas, metering and self-service APIs. Crusoe, for example, exposes VAST-backed shared disks through its API, CLI and Terraform[^16].
 
-**3. Reliability and time-to-deploy beat price.** Storage is a rounding error in neocloud capex. The VAST–CoreWeave agreement is US$1.17 billion over what VAST describes as typical 3–5-year terms[^17], or about US$0.23–0.39 billion a year. Against CoreWeave's US$35–39 billion of 2026 capex that is roughly 0.6–1.1% (Figure 35.3). Yet a storage outage idles every GPU attached to it ([Chapter 11](../02-protocols-and-networking/11-gpu-data-path.md) prices GPU idle time). Blocks & Files summarised the neocloud view: reliability beats storage price because GPU downtime costs far more[^18].
+**3. Reliability and time-to-deploy beat price.** Storage is a rounding error in neocloud capex. The VAST–CoreWeave agreement is US$1.17 billion over what VAST describes as typical 3–5-year terms[^17], or about US$0.23–0.39 billion a year. Against CoreWeave's US$37–39 billion of 2026 capex that is roughly 0.6–1.1% (Figure 35.3). Yet a storage outage idles every GPU attached to it ([Chapter 11](../02-protocols-and-networking/11-gpu-data-path.md) prices GPU idle time). Blocks & Files summarised the neocloud view: reliability beats storage price because GPU downtime costs far more[^18].
 
 **4. Power per rack is the binding constraint.** Using the Figure 35.1 assumptions, three storage racks at about 15 kW draw 45 kW. That equals 45 ÷ 125 ≈ 0.36 of an NVL72 rack, about 26 GPUs' worth of power. Where contracted megawatts cap revenue, TB/W and TB per rack matter even when storage $/TB does not ([Chapter 38](38-power-and-density.md)).
 
 **5. NVIDIA alignment is the entry ticket.** Neoclouds want storage certified at NVIDIA's NCP tier and present in NCP reference designs ([Chapter 34](34-nvidia-ecosystem.md)). They also want it on NVIDIA's roadmap: CoreWeave, Crusoe, Lambda, Nebius, OCI and others are named early adopters of the BlueField-4 STX context-memory architecture[^19]. And buyers rank neoclouds with SemiAnalysis's ClusterMAX ratings, whose ten criteria include storage[^20].
 
-**6. Software-defined is preferred.** Large neoclouds want storage on the same qualified servers, spares and automation as their compute. WEKA, for example, runs natively on Nebius's servers[^21]. Appliances win when they are the fastest route to a certified configuration.
+**6. Software-defined is preferred.** Large neoclouds want storage on the same qualified servers, spares and automation as their compute. WEKA, for example, runs natively on Nebius's servers[^21]. Appliances win when they are the fastest route to a certified configuration. Even DDN, long appliance-only, will offer EXAScaler 7 on qualified third-party servers (limited beta early 2027)[^45].
 
-**7. Financing shapes the deal.** Neoclouds fund GPUs with debt secured on customer contracts, plus customer prepayments and convertible bonds. Nebius expects more than US$9 billion of customer prepayments in 2026, covering roughly 50–60% of the capex on the related deals[^7]. It also priced US$2.75 billion of convertible notes in September 2025, up to about US$3.16 billion if the purchasers' option was exercised in full[^22]. Vendors are asked to match with consumption pricing or deferred payments, and they take counterparty risk.
+**7. Financing shapes the deal.** Neoclouds fund GPUs with debt secured on customer contracts, plus customer prepayments and convertible bonds. Nebius expects more than US$9 billion of customer prepayments in 2026, covering roughly 50–60% of the capex on the related deals[^7]. It also priced US$2.75 billion of convertible notes in September 2025, up to about US$3.16 billion if the purchasers' option was exercised in full[^22]. Lambda was *reported by press* in October to be raising up to US$4 billion at US$14.5 billion pre-money before a planned 2027 IPO; no close is confirmed[^49]. Vendors are asked to match with consumption pricing or deferred payments, and they take counterparty risk.
 
 | Criterion | Why it matters to a neocloud | Architectures that score well |
 |---|---|---|
 | Hard multi-tenancy and QoS | Hundreds of tenants share a cluster; a noisy or leaky neighbour is a lost customer | VAST (built-in tenancy); WEKA; FlashBlade//EXA since 2026 multi-tenancy/QoS release[^23] |
 | API/Terraform provisioning and metering | Storage is sold self-service and billed per GB-month | In-house object stores; VAST; WEKA |
 | Throughput per rack and per watt | Power caps revenue; checkpoint bursts set sizing | Disaggregated flash (VAST, FlashBlade//EXA); DDN appliances for raw GB/s |
-| NVIDIA NCP certification and STX roadmap | Entry ticket to reference designs and NVIDIA-led deals | VAST, WEKA, DDN, Everpure, IBM, NetApp all pursue it[^19] |
+| NVIDIA NCP certification and STX roadmap | Entry ticket to reference designs and NVIDIA-led deals | VAST, WEKA, DDN, Everpure, IBM, NetApp all pursue it[^19] and all hold NCP listings; Everpure's is FlashBlade//S500, not EXA[^47] |
 | Runs on the neocloud's own hardware | One supply chain, spares pool and automation stack | Software-defined (WEKA, VAST software, Lightbits, in-house) |
 | Time-to-deploy at scale | Storage readiness milestones run weeks ahead of GPU handover; revenue starts at handover | Vendors with pre-validated racks and field teams at scale |
 | Consumption pricing and financing | Matches debt- and prepayment-funded capex | Subscription models (Evergreen//One, VAST/WEKA licences) |
@@ -109,15 +109,15 @@ flowchart LR
 
 *Figure 35.2 — VAST touches every large neocloud, but the biggest buyers run several vendors in parallel plus their own object tier; dashed edges are reported but not confirmed by both parties.*
 
-Edge sources: CoreWeave (its storage page also lists IBM Storage Scale)[^24][^25][^3][^26][^27]; Nebius[^21][^28][^29][^30]; Lambda and Crusoe[^31][^16][^32]; OCI[^33][^34]. Nscale appears only in a Next Platform list of VAST partners[^35]; Fluidstack's 2025 VAST deal may not cover the Anthropic sites[^36]. Together AI has disclosed no storage vendor [VERIFY: Together AI storage vendor].
+Edge sources: CoreWeave (its storage page also lists IBM Storage Scale)[^24][^25][^3][^26][^27]; Nebius[^21][^28][^29][^30]; Lambda and Crusoe[^31][^16][^32]; OCI[^33][^34]. Nscale appears only in a Next Platform list of VAST partners[^35]; Fluidstack's 2025 VAST deal may not cover the Anthropic sites[^36]. Smaller clouds also mix vendors: Dutch neocloud Nebul uses DDN Infinia for KV cache alongside NetApp, EXAScaler and VAST[^46]. Together AI has disclosed no storage vendor [VERIFY: Together AI storage vendor].
 
 ### The build-it-yourself threat
 
 The largest neoclouds are copying the hyperscaler playbook. CoreWeave's AI Object Storage runs **LOTA** (Local Object Transport Accelerator), a cache on every GPU node's local NVMe, and claims up to 7 GB/s per GPU[^25]. Nebius's own shared filesystem now has validated cluster sizes of 100 PB [VERIFY: search-summary only][^30]. The emerging pattern is in-house object for bulk data, third-party file for the hottest tier and a cheap partner for capacity, such as CoreWeave's five-year, multi-exabyte deal with Backblaze, which supplies HDD-based tiers behind CoreWeave AI Object Storage (about US$335 million over the initial orders)[^27]. Vendors keep the performance tier only while measurably better than a commodity-flash build, the dynamic that led Everpure to license DirectFlash to Meta rather than sell arrays[^37] ([Chapter 29](../04-everpure/29-hyperscaler-ecosystem-financials.md)).
 
-![Horizontal bar chart: CoreWeave capex US$14.9B in 2025 and US$35–39B guided for 2026; Nebius US$20–25B guided for 2026; Oracle US$55.7B in fiscal 2026; the VAST–CoreWeave storage contract at US$1.17B total, about US$0.23–0.39B a year.](../assets/charts/ch35-neocloud-capex.svg)
+![Horizontal bar chart: CoreWeave capex US$14.9B in 2025 and US$37–39B guided for 2026; Nebius about US$27B guided for 2026; Oracle US$55.7B in fiscal 2026; the VAST–CoreWeave storage contract at US$1.17B total, about US$0.23–0.39B a year.](../assets/charts/ch35-neocloud-capex.svg)
 
-*Figure 35.3 — The largest disclosed neocloud storage deal is about 1% a year of its customer's capex, which is why neoclouds buy storage on risk and speed, not price.*
+*Figure 35.3 — The largest neocloud storage deal with a named customer is about 1% a year of that customer's capex, which is why neoclouds buy storage on risk and speed, not price. Guidance is as of November 2026: CoreWeave US$37–39B[^42], Nebius about US$27B (search summary; US$20–25B in August)[^43].*
 
 Data: `data/ch35_neocloud_capex.csv`
 
@@ -125,10 +125,10 @@ Data: `data/ch35_neocloud_capex.csv`
 
 | Vendor | Neocloud position (public) | Fit to neocloud criteria | Weak spot |
 |---|---|---|---|
-| VAST Data | Primary platform at CoreWeave (US$1.17B); Lambda, Crusoe, Nebius, many tier-2s[^3][^31] | Native multi-tenancy, software on partner hardware, NVIDIA closeness | Concentration in one customer; neoclouds building their own object tier |
+| VAST Data | Primary platform at CoreWeave (US$1.17B); Lambda, Crusoe, Nebius, many tier-2s[^3][^31] | Native multi-tenancy, software on partner hardware, NVIDIA closeness | Concentration in a few very large buyers (14 customers behind >US$10B of commitments, *company-stated*)[^44]; neoclouds building their own object tier |
 | WEKA | Nebius premium tier; CoreWeave option; OCI launch partner[^21][^33] | Software-defined, runs on neocloud servers, strong KV-cache story | Smaller scale and balance sheet; client software on GPU nodes |
-| DDN | CoreWeave option, Nebius, OCI; xAI heritage[^28][^34] | Raw throughput, HPC credibility, NVIDIA reference designs | Appliance-centric; Lustre operations burden for multi-tenant service |
-| Everpure (FlashBlade//EXA) | CoreWeave equity stake and dedicated option; STN, beyond.pl wins[^26][^38] | Standard pNFS client, DirectFlash density in the metadata tier, Evergreen//One for EXA[^38], NCP reference architecture[^39] | Multi-tenancy only arrived in 2026[^23]; EXA data nodes are still third-party NVMe servers, so DFM power density does not yet reach the data tier ([Chapter 37](37-reading-benchmarks.md)); no mega-neocloud anchor |
+| DDN | CoreWeave option, Nebius, OCI, Nebul; xAI heritage[^28][^34][^46] | Raw throughput, HPC credibility, NVIDIA reference designs | Appliance-only until EXAScaler 7 reaches third-party servers in 2027[^45]; Lustre operations burden for multi-tenant service |
+| Everpure (FlashBlade//EXA) | CoreWeave equity stake and dedicated option; STN, beyond.pl wins[^26][^38] | Standard pNFS client, DirectFlash density in the metadata tier, Evergreen//One for EXA[^38], NCP reference architecture[^39] | Multi-tenancy only arrived in 2026[^23]; EXA is at NVIDIA's Foundation level, not NCP[^47]; its data nodes are still third-party NVMe servers[^50], so DFM power density does not yet reach the data tier ([Chapter 37](37-reading-benchmarks.md)); no mega-neocloud anchor |
 | In-house / open | CoreWeave AI Object Storage, Nebius filesystem, Lightbits at Crusoe[^25][^32] | Lowest cost, full control, same hardware | Engineering burden; harder for hottest file tier |
 
 *Table 35.2 — VAST holds the neocloud anchor accounts, WEKA and DDN hold multi-vendor seats, and Everpure enters as a challenger whose levers are financing and, once DFM data nodes ship, power density.*
@@ -140,14 +140,14 @@ Data: `data/ch35_neocloud_capex.csv`
 1. **Software-first EXA.** License EXA software on neocloud-qualified servers, as with hyperscalers, trading gross dollars for presence.
 2. **Finance the ramp.** Evergreen//One already covers EXA[^38]. Terms tied to tenant sell-through would address criteria 1 and 7, at the cost of credit exposure.
 3. **Lead on power.** Publish TB/W and TB/rack against NCP sizings.
-4. **Target tier-2, sovereign and inference neoclouds.** Demand is shifting towards enterprise inference[^18], where KV-cache tiers (PureKVA, STX) are new and contested ([Chapter 32](32-inference-and-kv-cache.md)).
+4. **Target tier-2, sovereign and inference neoclouds.** Demand is shifting towards enterprise inference[^18], where KV-cache tiers (PureKVA, STX) are new and contested ([Chapter 32](32-inference-and-kv-cache.md)). VAST is there too: in December 2026 it announced a long-term, nine-figure agreement with Abu Dhabi's Aleria, a published DDN customer in March[^48].
 5. **Use the CoreWeave relationship.** Aim for a tier or region, not head-on displacement.
 
 ## History and trajectory
 
 - **2023–2024:** H100 scarcity creates the boom. VAST becomes CoreWeave's and then Lambda's storage platform (2023)[^40]. Crusoe launches VAST-backed shared disks in September 2024[^16]. Pure Storage invests in CoreWeave in November 2024[^26].
 - **2025:** CoreWeave IPOs (March) and launches AI Object Storage with LOTA[^25]. Nebius adds DDN (May) and WEKA (June)[^28][^21]. In September Nebius signs the Microsoft contract[^4]. In October Microsoft contracts Nscale for about 200,000 GB300 GPUs (*company-stated*; no value disclosed)[^41]. In November VAST expands its CoreWeave relationship into the US$1.17 billion agreement[^3] and Anthropic picks Fluidstack[^9].
-- **2026:** NVIDIA's STX names neocloud early adopters (March)[^19]. Everpure reports EXA neocloud wins and extends Evergreen//One to EXA (March)[^38], then adds EXA multi-tenancy (June)[^23]. CoreWeave signs a US$335M capacity deal with Backblaze (June)[^27] and raises capex guidance to US$35–39B (August)[^2].
+- **2026:** NVIDIA's STX names neocloud early adopters (March)[^19]. Everpure reports EXA neocloud wins and extends Evergreen//One to EXA (March)[^38], then adds EXA multi-tenancy (June)[^23]. CoreWeave signs a US$335M capacity deal with Backblaze (June)[^27] and raises capex guidance to US$35–39B (August)[^2], then US$37–39B (November)[^42].
 - **Where it goes:** inference over training, KV-cache tiers, more in-house object storage at the top, and credit stress among weaker neoclouds if GPU rental prices fall faster than debt amortises.
 
 ## Numbers that matter
@@ -155,8 +155,8 @@ Data: `data/ch35_neocloud_capex.csv`
 | Metric | Value | Context | Source / date |
 |---|---|---|---|
 | CoreWeave active / contracted power | >850 MW / ~3.1 GW; ~1.5 GW / ~3.7 GW | 43 data centres at end-2025; June 2026 | 10-K FY2025[^1]; Q2 2026 call[^6] |
-| CoreWeave 2026 capex guidance | US$35–39B | Raised from US$31–35B in August 2026 | Q2 2026 coverage[^2] |
-| CoreWeave revenue backlog | ~US$104B | Before US$25B+ of new commitments in early Q3 | Q2 2026 coverage[^2] |
+| CoreWeave 2026 capex guidance | US$37–39B | Was US$35–39B in August 2026 | Q3 2026 coverage[^42] |
+| CoreWeave revenue backlog | ~US$132.5B | 30 September 2026; ~US$104B a quarter earlier[^2] | Q3 2026 coverage[^42] |
 | VAST–CoreWeave agreement | US$1.17B (*company-stated*) | Typically 3–5 years, ≈ 0.6–1.1% of 2026 capex a year | Reuters, 2025-11-06[^3] |
 | CoreWeave file / hot object list price | US$0.07 / US$0.06 per GB-month | No egress or request fees | CoreWeave docs[^15] |
 | NVL72 rack power | ~120–130 kW | Liquid-cooled; drives row power math | SemiAnalysis; Gigabyte[^10][^11] |
@@ -180,7 +180,7 @@ Data: `data/ch35_neocloud_capex.csv`
 
 **Don't say this:**
 
-- "Neoclouds are price-driven buyers." Not for storage: the largest disclosed deal is about 1% a year of capex, so risk, speed and power dominate.
+- "Neoclouds are price-driven buyers." Not for storage: the largest deal with a named customer is about 1% a year of capex, so risk, speed and power dominate.
 - "VAST owns all neoclouds." CoreWeave and Nebius run several vendors plus in-house storage.
 - "NCP certification wins the deal." It qualifies you. Reference-design placement and the anchor account win it.
 - "Multi-tenancy is a feature." For a neocloud it is the product.
@@ -246,3 +246,12 @@ Data: `data/ch35_neocloud_capex.csv`
 [^39]: Pure Storage, "High-Performance Storage for NVIDIA Cloud Partners (Reference Architecture)," n.d. https://www.purestorage.com/content/dam/pdf/en/reference-architectures/ra-high-performance-storage-for-nvidia-cloud-partners.pdf (retrieved 2026-11-01).
 [^40]: Blocks & Files, "VAST Data bags second GPU cloud customer, Lambda Labs," 2023-10-23. https://www.blocksandfiles.com/ai-ml/2023/10/23/vast-data-bags-second-gpu-cloud-customer-lambda-labs/1595654 (retrieved 2026-11-01).
 [^41]: Nscale, "Nscale Contracts Approximately 200,000 NVIDIA GB300 GPUs with Microsoft to Deliver NVIDIA AI Infrastructure Across Europe and the U.S.," 2025-10-15. https://nscale.com/press-releases/nscale-microsoft-2025 ; TechCrunch, "Nscale inks massive AI infrastructure deal with Microsoft," 2025-10-15. https://techcrunch.com/2025/10/15/nscale-inks-massive-ai-infrastructure-deal-with-microsoft/ (both retrieved 2026-11-01).
+[^42]: Pulse 2.0, "CoreWeave: Record Q3 Revenue Reaches $3.66 Billion As Backlog Grows To $132.5 Billion," 2026-11-11. https://pulse2.com/coreweave-record-q3-revenue-reaches-3-66-billion-as-backlog-grows-to-132-5-billion/ (retrieved 2026-12-23).
+[^43]: Nebius, "Nebius Reports Third Quarter 2026 Financial Results," 2026-11 (via Finviz). https://finviz.com/news/421548/nebius-reports-third-quarter-2026-financial-results (retrieved 2026-12-23).
+[^44]: Blocks & Files, "VAST Data gets vast increase in orders for its all-flash storage," 2026-11-05. https://www.blocksandfiles.com/flash/2026/11/05/vast-data-gets-vast-increase-in-orders-for-its-all-flash-storage/5307771 (retrieved 2026-12-23).
+[^45]: Blocks & Files, "DDN frees EXAScaler from its own hardware lock-in," 2026-11-17. https://www.blocksandfiles.com/file/2026/11/17/ddn-frees-exascaler-from-its-own-hardware-lock-in/5310395 (retrieved 2026-12-23).
+[^46]: Blocks & Files, "DDN joins NetApp and VAST Data at Dutch neocloud Nebul," 2026-10-22. https://www.blocksandfiles.com/object/2026/10/22/ddn-joins-netapp-and-vast-data-at-dutch-neocloud-nebul/5304767 (retrieved 2026-12-23).
+[^47]: NVIDIA, "NVIDIA-Certified Storage: Certified Systems List," undated page. https://docs.nvidia.com/certification-technology/certified-storage/systems-list (retrieved 2026-12-23).
+[^48]: Blocks & Files, "VAST Data inks mega infrastructure deal with Aleria," 2026-12-08. https://www.blocksandfiles.com/ai-ml/2026/12/08/vast-data-inks-mega-infrastructure-deal-with-aleria/5315310 (retrieved 2026-12-23).
+[^49]: TechCrunch, "AI computing startup Lambda to raise $4B ahead of planned IPO," 2026-10-06. https://techcrunch.com/2026/10/06/ai-computing-startup-lambda-to-raise-4b-ahead-of-planned-ipo (search summary, retrieved 2026-12-23).
+[^50]: Everpure, "Operator's review of VAST DASE architecture," blog, 2026-12-15 (competitive content; vendor view). https://blog.everpuredata.com/purely-technical/operators-review-of-vast-dase-architecture/ (retrieved 2026-12-23).
