@@ -28,7 +28,7 @@ Liran Zvibel（CEO）、Maor Ben-Dayan 和 Omri Palmon 于 2013 年在以色列�
 - **WekaFS / WEKA Data Platform（至 2025 年年中）：** 带 S3 对象层的 POSIX 并行文件系统。WEKA 4（2022 年 6 月）使其可原生运行于 AWS、Google Cloud、Azure 和 OCI[^2]。
 - **NeuralMesh（2025 年 6 月）：** 重构为面向数据、元数据、审计和可观测性的容器化微服务，形成可自愈的网格[^3]。它先以有限发布形式推出，计划 2025 年秋季 GA[^4]。
 - **NeuralMesh Axon（2025 年 7 月）：** 同一套软件运行在 GPU 服务器*内部*、使用其本地 NVMe。Cohere 和 CoreWeave 是首发参考客户[^5]。
-- **NeuralMesh 6（2026-07-21 发布）：** 新增多租户、数据缩减、原生对象存储和增强版 AMG。计划 2026 年下半年 GA，作为免费升级提供[^6]。
+- **NeuralMesh 6（2026-07-21 发布）：** 新增多租户、数据缩减、原生对象存储和增强版 AMG。计划 2026 年下半年 GA，作为免费升级提供[^6]；截至 2026-12-23 未找到 GA 公告。
 
 无共享（[第 15 章](../03-system-architecture/15-scale-out-shared-nothing.md)）和并行文件系统（[第 17 章](../03-system-architecture/17-parallel-file-systems.md)）的机制同样适用；本章只讨论 WEKA 的不同之处。
 

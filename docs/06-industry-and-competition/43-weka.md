@@ -26,7 +26,7 @@ Liran Zvibel (CEO), Maor Ben-Dayan and Omri Palmon founded WekaIO in Israel in 2
 - **WekaFS / WEKA Data Platform (to mid-2025):** a POSIX parallel file system with an S3 object tier. WEKA 4 (June 2022) ran it natively on AWS, Google Cloud, Azure and OCI[^2].
 - **NeuralMesh (June 2025):** a re-architecture into containerised microservices for data, metadata, auditing and observability, forming a self-healing mesh[^3]. It shipped in limited release first, with GA planned for fall 2025[^4].
 - **NeuralMesh Axon (July 2025):** the same software running *inside* GPU servers on their local NVMe. Cohere and CoreWeave were the launch references[^5].
-- **NeuralMesh 6 (announced 2026-07-21):** adds multi-tenancy, data reduction, native object and an enhanced AMG. GA is planned for 2H 2026 and is a free upgrade[^6].
+- **NeuralMesh 6 (announced 2026-07-21):** adds multi-tenancy, data reduction, native object and an enhanced AMG. GA is planned for 2H 2026, as a free upgrade[^6]; no GA announcement had been found by 2026-12-23.
 
 Shared-nothing ([Chapter 15](../03-system-architecture/15-scale-out-shared-nothing.md)) and parallel-file-system ([Chapter 17](../03-system-architecture/17-parallel-file-systems.md)) mechanics apply; this chapter covers only what WEKA does differently.
 
