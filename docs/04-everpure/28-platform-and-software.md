@@ -1,21 +1,21 @@
 # 28. Platform and software
 
-> **Depth:** L2 · **Reading time:** ~10 min · **Last verified:** 2026-11-01
+> **Depth:** L2 · **Reading time:** ~9 min · **Last verified:** 2026-12-23
 > **Prerequisites:** [Control planes and fleet management](../03-system-architecture/22-control-planes.md) · [Consumption models](../03-system-architecture/23-consumption-models.md) · [Purity and DirectFlash](26-purity-and-directflash.md) · [FlashArray and FlashBlade](27-flasharray-and-flashblade.md)
 
 ## TL;DR
 
-- **One software stack, many kinds of hardware.** Purity runs on every array, Fusion and Pure1 manage the fleet, Portworx and Everpure Cloud extend it to Kubernetes and public cloud, and Data Intelligence (ex-1touch) reads what the data *is*. Umbrella names: Enterprise Data Cloud (2025), "Data Primacy" (2026).
-- **Evergreen is the business model that makes the platform work.** Customers subscribe to an architecture; controllers and media are refreshed in place with no data migration. Subscription ARR reached $2.13B (+20%) in Q2 FY27[^1].
-- **Switching costs now live in the control plane.** Fusion presets and automation outlast any hardware refresh. Over 1,200 customers used Fusion by Q1 FY27, double the prior quarter[^2], still under a tenth of the base.
-- **1touch ($125.0M, closed 2026-05-07)[^3] bets that storage metadata plus content classification becomes a governance and AI-readiness product.** It is small next to Portworx (~$353M, 2020)[^4] but enters categories owned by data catalogs and data-security vendors.
-- **Every incumbent is making the same pitch.** Dell, NetApp, HPE and VAST all sell a "data platform"; the differences are what sits beneath (one OS or a portfolio), reach beyond own hardware, and whether customers buy the top layers.
+- **One software stack, many kinds of hardware.** Purity runs on every array, Fusion and Pure1 manage the fleet, Portworx and Everpure Cloud extend it to Kubernetes and public cloud, and Data Intelligence (ex-1touch) reads what the data *is*.
+- **Evergreen is the business model that makes the platform work.** Customers subscribe to an architecture; controllers and media are refreshed in place with no data migration. Subscription ARR reached $2.2B (+20%) in Q3 FY27[^44].
+- **Switching costs now live in the control plane.** Fusion presets and automation outlast any hardware refresh. Over 1,200 customers used Fusion by Q1 FY27, double the prior quarter[^2].
+- **1touch ($125.0M, closed 2026-05-07)[^3] bets that storage metadata plus content classification becomes a governance and AI-readiness product.** It enters categories owned by data catalogs and data-security vendors.
+- **Every incumbent is making the same pitch.** Dell, NetApp, HPE and VAST all sell a "data platform"; the differences are what sits beneath and whether customers buy the top layers.
 
 ## Why this matters for Everpure strategy
 
-Hardware margins ride the NAND cycle; Everpure raised prices in February 2026 as component costs surged ([Chapter 29](29-hyperscaler-ecosystem-financials.md)). Subscription gross margin was 74.9% in Q2 FY27 against 66.2% for product (both non-GAAP)[^5]. The platform aims to make revenue compound through attach and expansion. Subscription net dollar retention was 113% in FY26[^6], so a cohort paying $100 one year paid $113 the next.
+Hardware margins ride the NAND cycle; Everpure raised prices in February 2026 as component costs surged, then cut average prices on most models from the start of Q4 FY27[^45] ([Chapter 29](29-hyperscaler-ecosystem-financials.md)). Subscription gross margin was 72.6% in Q3 FY27 against 67.3% for product (both non-GAAP)[^44], a narrower gap than the 74.9% against 66.2% of Q2[^5]. So the platform case rests less on margin than on compounding through attach and expansion. Subscription net dollar retention was 113% in FY26[^6], so a cohort paying $100 one year paid $113 the next.
 
-The risk: if Fusion, Portworx and Data Intelligence mostly ship inside array deals rather than winning standalone budgets, "data management company" is a rebrand on a storage P&L. The options a strategy team might evaluate, based on public information, turn on that distinction.
+The risk: if Fusion, Portworx and Data Intelligence mostly ship inside array deals rather than winning standalone budgets, "data management company" is a rebrand on a storage P&L. Disclosure will only partly settle it: **Modern Data Software** (Portworx, Everpure Cloud, Everpure Protect, Data Intelligence) is now a named area, but newer streams will be reported in aggregate, yearly[^45]. The options a strategy team might evaluate, based on public information, turn on that distinction.
 
 ## Core concepts
 
@@ -41,13 +41,13 @@ flowchart TB
     EV -.-> AR
 ```
 
-*Figure 28.1 — One OS on every array, one control plane over every array, and the newest layers (Portworx, cloud, data intelligence) plugged into that control plane rather than into individual boxes.*
+*Figure 28.1 — One OS on every array and one control plane over them; the newest layers plug into that control plane, not into boxes.*
 
-The bottom three layers are covered in [Chapter 26](26-purity-and-directflash.md), [Chapter 27](27-flasharray-and-flashblade.md) and [Chapter 22](../03-system-architecture/22-control-planes.md). The layers above need no Everpure hardware: **Portworx** serves Kubernetes anywhere, **Everpure Cloud** runs Purity in AWS and Azure, and **Data Intelligence** classifies data wherever it lives.
+The bottom three layers are covered in [Chapter 26](26-purity-and-directflash.md), [Chapter 27](27-flasharray-and-flashblade.md) and [Chapter 22](../03-system-architecture/22-control-planes.md). The layers above need no Everpure hardware.
 
 **Semiconductor bridge:** this is Synopsys and Cadence moving from point tools to flows. A simulator is easy to swap; a sign-off flow with years of scripts and qualified recipes is not. Fusion presets and automation are Everpure's "flow"; the arrays are the tools.
 
-Naming has shifted, so be precise. The **Enterprise Data Cloud** (June 2025) was a unified on-premises-plus-cloud control plane with Fusion at its core[^7]; the CEO tied the February 2026 Everpure name to it and to Evergreen[^8]. Counsel and filings now say "Everpure Platform"[^9]. At Accelerate 2026 the framing became **Data Primacy**, trusted data rather than applications at the centre[^10], with pillars of data management, a unified data plane and an intelligent control plane[^11]. "Pure Storage Cloud" is now **Everpure Cloud**[^12].
+Naming has shifted. The **Enterprise Data Cloud** (June 2025) was a unified on-premises-plus-cloud control plane with Fusion at its core[^7]; the CEO tied the February 2026 Everpure name to it and to Evergreen[^8]. Counsel and filings now say "Everpure Platform"[^9]. At Accelerate 2026 the framing became **Data Primacy**, trusted data rather than applications at the centre[^10], with pillars of data management, a unified data plane and an intelligent control plane[^11]. "Pure Storage Cloud" is now **Everpure Cloud**[^12].
 
 ### Evergreen: subscribing to an architecture
 
@@ -59,7 +59,7 @@ Evergreen began in 2015; Evergreen Gold became Evergreen//Forever in the 2022 re
 | Evergreen//Flex | Customer | Capacity actually used, with fleet-level pooling | Same as //Forever; capacity can be moved across the fleet | Pay-per-use on owned arrays[^15] |
 | Evergreen//One | Everpure | A performance tier, priced per unit of used capacity, with a minimum commit | Everpure's responsibility, invisible to the customer | Up to ten SLAs, including 99.9999% availability, a 25% capacity buffer, energy efficiency, zero planned downtime and zero data loss[^17][^18] |
 
-*Table 28.1 — The three Evergreen tiers move risk progressively from the customer (owns and plans) to Everpure (owns, plans and guarantees).*
+*Table 28.1 — The three tiers move risk progressively from the customer to Everpure.*
 
 The enabler is architectural. In a Purity dual-controller array, persistent state (data, metadata, write log) lives on flash modules and NVRAM in the chassis, not in the controllers ([Chapter 14](../03-system-architecture/14-scale-up-dual-controller.md)), so controllers swap one at a time while the partner serves I/O, and media is replaced by adding modules and evacuating old ones.
 
@@ -77,13 +77,11 @@ flowchart LR
     R --> T
 ```
 
-*Figure 28.2 — The Evergreen loop: telemetry tells Everpure when to ship hardware, and the architecture lets that hardware go in with no data migration, which is what makes the subscription renewable.*
+*Figure 28.2 — The Evergreen loop: telemetry tells Everpure when to ship hardware, and the architecture lets that hardware go in with no data migration.*
 
 By July 2021 Pure Storage cited more than 7,000 non-disruptive controller upgrades for over 2,700 customers since 2015 (company-stated)[^19]. Evergreen//One's SLAs are underwritable only because Pure1 watches every array; the buffer is sized from historical growth via Pure1's workload planner[^17]. **Overdrive**, announced for Q3 2026, allows bursts up to 25% above the subscribed level[^20] [VERIFY: Overdrive terms from secondary summaries only].
 
 **Worked example (illustrative).** A customer uses 800 TiB under Evergreen//One. With a 25% buffer, Everpure keeps at least 1,000 TiB effective on site, on hardware it owns; if data reduces worse than planned, it adds flash at its own cost. The vendor carries utilisation and data-reduction risk a capex buyer would carry, priced into the per-TiB rate and profitable only if telemetry keeps forecasts accurate. [Chapter 23](../03-system-architecture/23-consumption-models.md) covers the cash-flow side.
-
-Evergreen//One bookings growth is tracked in [Chapter 29](29-hyperscaler-ecosystem-financials.md).
 
 ### Fusion and Pure1: the control plane as the product
 
@@ -103,21 +101,21 @@ flowchart TB
 
 *Figure 28.3 — Users and agents ask for an outcome through one API; presets encode policy, Pure1 telemetry informs placement, and the arrays become interchangeable capacity behind it.*
 
-Fusion has been embedded in Purity since 2024, with nothing separate to deploy[^21]. Its central object is the **preset**, a fleet-wide template of performance limits, snapshot and replication policy, and tags[^22], much like a Kubernetes storage class. Pure1 supplies forecasts, workload planning and predictive support. In 2026 both became agent-addressable: Everpure offers a **Pure1 Manage MCP server** and a **Fusion MCP server**, so AI tools can query fleet state and carry out supervised actions[^23]. Fusion Compliance and Agentic Triage (configuration-drift detection with AI root-cause suggestions) and Workload Rebalance and Mobility were slated for Q4 2026[^24] [VERIFY: GA status].
+Fusion has been embedded in Purity since 2024, with nothing separate to deploy[^21]. Its central object is the **preset**, a fleet-wide template of performance limits, snapshot and replication policy, and tags[^22], much like a Kubernetes storage class. In 2026 Fusion and Pure1 became agent-addressable: Everpure offers a **Pure1 Manage MCP server** and a **Fusion MCP server**, so AI tools can query fleet state and carry out supervised actions[^23]. Fusion Compliance and Agentic Triage (configuration-drift detection with AI root-cause suggestions) and Workload Rebalance and Mobility were slated for Q4 2026[^24] [VERIFY: GA status].
 
-Watch adoption: over 1,200 Fusion customers against roughly 14,500–15,000 in total [VERIFY: two different base figures] is about 8%, and control-plane lock-in is real only for them.
+Watch adoption: over 1,200 Fusion customers against more than 14,500 in total at the end of FY26[^6] is about 8%, and control-plane lock-in is real only for them.
 
 ### Portworx: storage for Kubernetes, then for VMs
 
 Portworx (acquired October 2020[^4]) pools whatever disks or cloud volumes sit under a Kubernetes cluster and gives containers persistent volumes, replication, snapshots, backup and DR, on any hardware or cloud, or directly on FlashArray. Everpure books Portworx term licences as product revenue and its other offerings as subscription services revenue[^3], so no standalone Portworx revenue figure is public.
 
-Portworx's second act came from Broadcom, whose post-2023 VMware licensing changes raised many renewal bills[^25] and pushed enterprises to evaluate **KubeVirt**, which runs VMs as Kubernetes objects (often via OpenShift Virtualization). Portworx Enterprise 3.6 (March 2026) added validated KubeVirt frameworks and a VM-readiness tool; customers run over 100,000 VM volumes on it (company-stated)[^26]. Everpure's own IT moved more than 5,000 VMs to KubeVirt on Portworx (company-stated)[^27]. An OpenShift plugin and an Edge SKU followed at Red Hat Summit 2026[^28].
+Portworx's second act came from Broadcom, whose post-2023 VMware licensing changes raised many renewal bills[^25] and pushed enterprises to evaluate **KubeVirt**, which runs VMs as Kubernetes objects. Portworx Enterprise 3.6 (March 2026) added validated KubeVirt frameworks and a VM-readiness tool; customers run over 100,000 VM volumes on it (company-stated)[^26]. Everpure's own IT moved more than 5,000 VMs to KubeVirt on Portworx (company-stated)[^27]. An OpenShift plugin and an Edge SKU followed at Red Hat Summit 2026[^28], and Portworx Kube Datastore reached GA on supported SAN arrays in November 2026[^46].
 
-Everpure hedges the VMware exit both ways: Portworx for Kubernetes, and the May 2025 Nutanix partnership (FlashArray as external AHV storage) for another hypervisor[^29]. Either way the array can stay Everpure.
+Everpure hedges the VMware exit both ways: Portworx for Kubernetes, and the May 2025 Nutanix partnership (FlashArray as external AHV storage) for another hypervisor[^29], now past 100 joint deployments in production[^45].
 
 ### Everpure Cloud
 
-**Everpure Cloud Dedicated** (ex-Cloud Block Store) is customer-managed Purity in the customer's AWS or Azure account, with replication and snapshot parity with on-premises arrays[^12]. **Everpure Cloud Azure Native**, co-developed with Microsoft and launched September 2025[^30], is a fully managed Azure Native ISV service, first for Azure VMware Solution[^31], with Azure VM support GA from June 2026[^20] [VERIFY: Azure VM GA date]. The role is mainly defensive: a workload moving to cloud can stay under Fusion and Evergreen-style billing rather than native EBS or Azure Disk. Against NetApp's first-party ONTAP services in all three hyperscalers, Everpure's reach is narrower ([Chapter 46](../06-industry-and-competition/46-incumbents.md)).
+**Everpure Cloud Dedicated** (ex-Cloud Block Store) is customer-managed Purity in the customer's AWS or Azure account, with replication and snapshot parity with on-premises arrays[^12]. **Everpure Cloud Azure Native**, co-developed with Microsoft and launched September 2025[^30], is a fully managed Azure Native ISV service, first for Azure VMware Solution[^31], with Azure VM support GA from June 2026[^20] [VERIFY: Azure VM GA date]. Everpure Cloud also supports Azure Red Hat OpenShift and AKS[^45]. The role is mainly defensive: a workload moving to cloud can stay under Fusion and Evergreen-style billing rather than native EBS or Azure Disk.
 
 ### 1touch and the data-intelligence thesis
 
@@ -131,17 +129,17 @@ flowchart LR
     KG --> AI["AI readiness: Data Stream ingest, index, vectorize via MCP"]
 ```
 
-*Figure 28.4 — The thesis: the storage layer already knows where every byte is and who touched it; add knowledge of what the bytes mean, and you can sell governance, cyber recovery and AI-ready data from the same graph.*
+*Figure 28.4 — The thesis: the storage layer already knows where every byte is and who touched it; add what the bytes mean, and one graph sells governance, cyber recovery and AI-ready data.*
 
-1touch closed on 2026-05-07, the $125.0M subject to adjustments and escrow[^3]. As **Everpure Data Intelligence** (GA June 2026)[^10] it discovers structured and unstructured data, classifies it at entity level (flagging PII and PHI) into a semantic knowledge graph, tracks lineage, and enforces attribute-based access and residency policy[^32]. Analysts also describe it as reaching databases, SaaS and third-party storage, not only Everpure arrays[^11]. Native MCP support (September 2026) lets agents query it[^33]. **Data Stream**, on FlashBlade with NVIDIA GPUs and NVIDIA's AI Data Platform reference design, ingests, indexes and vectorises that data for RAG and inference[^34] ([Chapter 39](../05-ai-storage/39-agentic-ai-and-data-intelligence.md), [Chapter 33](../05-ai-storage/33-rag-vector-lakehouse.md)).
+1touch closed on 2026-05-07, the $125.0M subject to adjustments and escrow[^3]. As **Everpure Data Intelligence** (GA June 2026)[^10] it discovers structured and unstructured data, classifies it at entity level (flagging PII and PHI) into a semantic knowledge graph, tracks lineage, and enforces attribute-based access and residency policy[^32]. Analysts also describe it as reaching databases, SaaS and third-party storage, not only Everpure arrays[^11]. Native MCP support (September 2026) lets agents query it[^33], and a File Edition has been announced[^45]. **Data Stream**, on FlashBlade with NVIDIA GPUs and NVIDIA's AI Data Platform reference design, ingests, indexes and vectorises that data for RAG and inference[^34] ([Chapter 39](../05-ai-storage/39-agentic-ai-and-data-intelligence.md), [Chapter 33](../05-ai-storage/33-rag-vector-lakehouse.md)).
 
 Why a storage company? The array already holds the **inventory** (every volume, file, object, snapshot and access) and sits on the **write path**, so classification can trigger as data lands rather than by weekly crawls, as a catalog above storage must. **Semiconductor bridge:** on-die telemetry sees every transaction; external test equipment only samples.
 
 ### How "storage vendor → data platform" is meant to work commercially
 
-The model has three levers:
+Three levers:
 
-1. **Attach.** Each layer sells into ~15,000 customers who already trust the vendor and run Pure1. *Illustrative:* if 5% of 15,000 customers attach Data Intelligence at an assumed $150k ARR, that is 750 × $150k ≈ $113M of ARR, about 5% on top of the $2.13B base. That is roughly one year's revenue to recover the $125M price.
+1. **Attach.** Each layer sells into ~15,000 customers (the CEO's count, September 2026)[^49] who already trust the vendor and run Pure1. *Illustrative:* if 5% of 15,000 customers attach Data Intelligence at an assumed $150k ARR, that is 750 × $150k ≈ $113M of ARR, about 5% on top of the $2.2B base. That is roughly one year's revenue to recover the $125M price.
 2. **ARR quality.** Software raises subscription mix, margin and net retention beyond capacity growth alone.
 3. **Switching costs.** They shift from the box (which Evergreen makes easy to refresh) to policy, automation and the knowledge graph, which are costly to rebuild elsewhere.
 
@@ -157,9 +155,9 @@ The model has three levers:
 | HPE | GreenLake cloud with GreenLake Intelligence[^38] | Alletra MP (block, file, object), Zerto, Data Fabric[^39] | Inline metadata enrichment on X10000; agentic ops | GreenLake[^36] | Full-stack (compute, networking via Juniper) under one cloud console | Storage is a small slice of HPE; many products |
 | VAST | AI Operating System[^40] | One software stack (DASE) on partner hardware | DataBase, DataEngine, InsightEngine, AgentEngine, PolicyEngine in-platform | Software subscription | Most integrated: database and compute live in the storage layer | Asks customers to replace analytics tools too; private-company disclosure |
 
-*Table 28.2 — All five vendors call themselves data platforms; Everpure's distinctive claim is one OS plus a non-disruptive subscription, while VAST goes furthest up the stack and NetApp furthest across clouds.*
+*Table 28.2 — Everpure's distinctive claim is one OS plus a non-disruptive subscription, while VAST goes furthest up the stack and NetApp furthest across clouds.*
 
-Dell and HPE stitch several OSes under one console; NetApp has one OS but a less clean refresh subscription; VAST puts database and functions inside storage ([Chapter 42](../06-industry-and-competition/42-vast-data.md)), where Everpure stops short. The strongest steelman is NetApp: first-party ONTAP services in all three hyperscalers against Everpure's one native service plus a customer-managed virtual array.
+Dell and HPE stitch several OSes under one console; NetApp has one OS but a less clean refresh subscription; VAST puts database and functions inside storage ([Chapter 42](../06-industry-and-competition/42-vast-data.md)), and now GPU nodes that run RAG, vector search and SQL (CNode-X)[^47]; Everpure stops short. The strongest steelman is NetApp: first-party ONTAP services in all three hyperscalers against Everpure's one native service plus a customer-managed virtual array ([Chapter 46](../06-industry-and-competition/46-incumbents.md)).
 
 ## History and trajectory
 
@@ -177,22 +175,23 @@ timeline
     2026 : Everpure rebrand, 1touch closed, Data Intelligence GA, MCP servers
 ```
 
-*Figure 28.5 — Every step moved value from hardware toward subscription and software, but the data-layer step in 2026 is the first that reaches beyond Everpure's own boxes.*
+*Figure 28.5 — Every step moved value from hardware toward subscription and software.*
 
-Timeline sources: All Software Included[^41], Pure1 META[^42], Evergreen//One[^14], AI copilot[^43]. Portworx was the first product needing no Pure hardware. Signals for the next 12–18 months: whether Fusion adoption keeps doubling, whether Data Intelligence is priced and reported separately and wins non-Everpure estates, and whether Everpure joins metadata-interoperability efforts.
+Timeline sources: All Software Included[^41], Pure1 META[^42], Evergreen//One[^14], AI copilot[^43]. Portworx was the first product needing no Pure hardware. Signals for the next 12–18 months: whether Fusion adoption keeps doubling, whether Data Intelligence wins non-Everpure estates at its own price, and whether Everpure joins metadata-interoperability efforts.
 
 ## Numbers that matter
 
 | Metric | Value | Context | Source / date |
 |---|---|---|---|
-| Subscription ARR | $2.13B (+20% YoY) | Evergreen, Portworx, Pure1, cloud subscriptions | Q2 FY27 release[^1] |
+| Subscription ARR | $2.2B (+20% YoY) | Evergreen, Portworx, Pure1, cloud subscriptions | Q3 FY27 release[^44] |
 | Subscription net dollar retention | 113% (FY25: 117%) | Expansion within existing subscribers | FY26 10-K[^6] |
-| Fusion customers | >1,200, doubled QoQ | ≈8% of ~15k customers (worked) | Q1 FY27 remarks, 2026-05-27[^2] |
+| Fusion customers | >1,200, doubled QoQ | ≈8% of 14,500+ customers (worked) | Q1 FY27 remarks, 2026-05-27[^2] |
 | Evergreen//One availability SLA | 99.9999% | Plus 25% capacity buffer, up to 1 PiB | Everpure SLA brief[^17] |
 | Non-disruptive controller upgrades | >7,000 for >2,700 customers | Cumulative 2015 to July 2021, company-stated | Pure press release, 2021[^19] |
 | 1touch purchase price | $125.0M cash | Closed 2026-05-07 | 10-Q Q1 FY27[^3] |
 | Portworx purchase consideration | $352.9M (+$32.2M retention) | Closed Oct 2020 | FY21 10-K[^4] |
 | VM volumes on Portworx | >100,000 | Company-stated, March 2026 | IT Brief[^26] |
+| Newer businesses' share of revenue | ~20% by FY30 | Modern Data Software, Scale AI and Hyperscale Solutions together; company outlook | Release, 2026-09-23[^48] |
 | Attach illustration | ~$113M ARR | 5% × 15,000 × $150k, illustrative | Worked example |
 
 ## Conversation playbook
@@ -227,15 +226,11 @@ Timeline sources: All Software Included[^41], Pure1 META[^42], Evergreen//One[^1
 - **Everpure Platform / Enterprise Data Cloud / Data Primacy** — names for the stack and strategy.
 - **Evergreen//Forever, //Flex, //One** — owned, owned pay-per-use, and as-a-service subscription tiers.
 - **Fusion preset** — a fleet-wide policy template for provisioning.
-- **Portworx** — Kubernetes data services that run on any infrastructure.
-- **KubeVirt** — runs VMs as Kubernetes objects.
 - **Everpure Cloud Dedicated / Azure Native** — customer-managed and fully managed cloud Purity.
-- **Everpure Data Intelligence** — discovery and classification product from 1touch.
 - See the [glossary](../glossary.md).
 
 ## Sources
 
-[^1]: Everpure, "Everpure Announces Second Quarter Fiscal 2027 Financial Results," 2026-08-26. https://investor.everpuredata.com/news-and-events/press-releases/press-release-details/2026/Everpure-Announces-Second-Quarter-Fiscal-2027-Financial-Results/default.aspx (retrieved 2026-11-01).
 [^2]: Everpure, "Q1 FY27 Prepared Remarks," 2026-05-27. https://s21.q4cdn.com/687136699/files/doc_financials/2027/q1/Everpure-Q1FY27-Prepared-Remarks.pdf (retrieved 2026-11-01); prior figure (>600 customers) from Everpure, "Q4FY26 Prepared Remarks," 2026-02-25. https://s21.q4cdn.com/687136699/files/doc_financials/2026/q4/Q4FY26-Everpure-Prepared-Remarks.pdf (retrieved 2026-11-01).
 [^3]: SEC, "Everpure, Inc. Form 10-Q for the quarter ended May 3, 2026," 2026-06. https://www.sec.gov/Archives/edgar/data/0001474432/000147443226000061/pstg-20260503.htm (retrieved 2026-11-01).
 [^4]: SEC, "Pure Storage, Inc. Form 10-K for fiscal year 2021," 2021-03. https://www.sec.gov/Archives/edgar/data/1474432/000162828021005538/pstg-20210131.htm (retrieved 2026-11-01).
@@ -278,3 +273,9 @@ Timeline sources: All Software Included[^41], Pure1 META[^42], Evergreen//One[^1
 [^41]: SEC, "Pure Storage, Inc. Form S-1," 2015-08-27. https://www.sec.gov/Archives/edgar/data/0001474432/000119312515287576/d895532ds1.htm (retrieved 2026-11-01).
 [^42]: Pure Storage, "Pure Storage Delivers Industry-First Performance and Capacity Prediction Capabilities Powered by Machine Learning" (Pure1 META), 2017-06. https://www.everpuredata.com/company/news-and-events/press/ps_release_accelerate2017_meta.html (retrieved 2026-11-01).
 [^43]: ITPro, "Pure Storage looks to 'fundamentally change' cloud storage management with new AI copilot tool," 2024-06. https://itpro.com/cloud/cloud-storage/pure-storage-looks-to-fundamentally-change-cloud-storage-management-with-new-ai-copilot-tool (retrieved 2026-11-01).
+[^44]: Everpure, "Everpure Announces Third Quarter Fiscal 2027 Financial Results," 2026-11-18. https://www.everpuredata.com/content/dam/pdf/en/quarter-report/q3-2027.pdf (retrieved 2026-12-23).
+[^45]: Everpure, "Q3 FY27 Earnings: Prepared Remarks," 2026-11-18. https://s21.q4cdn.com/687136699/files/content_files/Everpure-Q3FY27-Prepared-Remarks.pdf (retrieved 2026-12-23).
+[^46]: Everpure, "Portworx unveils advanced AI and VM capabilities on Kubernetes," blog, 2026-11-10. https://blog.everpuredata.com/news-events/portworx-unveils-advanced-ai-and-vm-capabilities-on-kubernetes/ (retrieved 2026-12-23).
+[^47]: Blocks & Files, "VAST Data's GPU-powered storage controllers," 2026-12-04. https://www.blocksandfiles.com/ai-ml/2026/12/04/vast-datas-gpu-powered-storage-controllers/5314600 (retrieved 2026-12-23).
+[^48]: Everpure, "Expanding Business Model Fuels New Long-Term Outlook," 2026-09-23. https://www.everpuredata.com/company/newsroom/press-releases/expanding-business-model-fuels-new-long-term-outlook.html (retrieved 2026-12-23).
+[^49]: Everpure Financial Analyst Meeting, 2026-09-23, third-party transcript, StockAnalysis. https://stockanalysis.com/stocks/p/transcripts/740447-analyst-day-2026/ (retrieved 2026-12-23).
