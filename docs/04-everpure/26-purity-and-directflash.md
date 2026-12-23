@@ -7,7 +7,7 @@
 
 - **Purity is a log-structured, database-like storage OS.** It appends instead of overwriting, reduces data inline, and keeps all mappings in a key-value metadata store.
 - **DirectFlash removes the SSD's own brain.** Purity runs one flash translation layer (FTL) across raw-NAND modules. That gives one log, one garbage collector and one pool of spare flash, where an SSD-based array has one per drive.
-- **That is why DFMs ship bigger than SSDs:** 300 TB per module by 2026[^1], against 245.76 TB for the largest standard SSD confirmed shipping[^2] (Sandisk has announced 256 TB[^3]). Everpure's power advantages are vendor claims, best checked at system level.
+- **That is why DFMs ship bigger than SSDs:** 300 TB per module by 2026[^1], against 245.76 TB for the largest standard SSD confirmed shipping[^2] (Sandisk has announced 256 TB[^3]).
 - **Semis frame:** it is the integrated-memory-controller move, made by a fabless-style player. Global scheduling is the gain; qualifying every NAND generation itself, with NAND bought from IDMs that also sell finished SSDs, is the cost.
 - **Exposure cuts both ways.** Everpure buys NAND for its enterprise arrays. Component buying turned Q2 FY27 operating cash flow negative[^4], and a supply agreement now requires $5.8–6.7B of purchases in calendar 2028[^46]. It does not buy NAND for hyperscaler licences[^5]. Flexible Data Placement (FDP) SSDs and hyperscaler do-it-yourself designs are the main threats to the moat.
 
@@ -15,13 +15,13 @@
 
 DirectFlash is the technical root of three things investors pay Everpure (NYSE: P, formerly PSTG) for. The first is product gross margin, which a lower bill of materials supports but does not protect: non-GAAP product GM fell from a royalty-flattered 72.9% in Q3 FY26 to 66.2% in Q2 FY27 as NAND costs rose[^6][^7], and recovered only to 67.3% in Q3[^47]. The second is the hyperscaler licensing business, at a company-stated 75–85% gross margin[^48]: Meta, then a second unnamed top-five hyperscaler in August 2026[^8]. The third is the power-and-density pitch to replace disk in power-constrained AI datacenters ([Chapter 38](../05-ai-storage/38-power-and-density.md)). If FDP gives commodity SSDs most of the benefit, or a hyperscaler builds its own equivalent, all three weaken together.
 
-The strategy question is which moat layer is durable: the global FTL, module design, NAND qualification know-how or supply relationships. Owning the module also makes Everpure a direct raw-NAND buyer in the 2026 shortage, competing for allocation with the IDMs' own SSD businesses.
+The strategy question is which moat layer is durable: the global FTL, module design, NAND qualification know-how or supply relationships.
 
 ## Core concepts
 
 ### Purity in one picture
 
-Purity was built in 2009–2012 to make commodity SSDs behave like enterprise storage, borrowing from databases and key-value stores. Every write is monotonic (append-only), and deletes are recorded as predicates that hide old records rather than overwriting them[^9]. That one choice explains most of the product.
+Purity was built in 2009–2012 to make commodity SSDs behave like enterprise storage, borrowing from databases and key-value stores. Every write is monotonic (append-only), and deletes are recorded as predicates that hide old records rather than overwriting them[^9].
 
 ```mermaid
 flowchart TB
@@ -89,7 +89,7 @@ flowchart LR
 
 ### What owning the FTL buys
 
-**Density.** Without a per-drive DRAM map, module capacity is limited by NAND packages and power, not controller memory, which is why DFMs have led the largest standard SSD at each step (Figure 26.4).
+**Density.** Without a per-drive DRAM map, module capacity is limited by NAND packages and power, not controller memory (Figure 26.4).
 
 **Power.** Everpure's CTO put the 75 TB DFM under 10 W, against a 25 W maximum for a 61.44 TB Solidigm SSD[^22]: about 0.13 W/TB against 0.41 W/TB, though comparing a typical draw with a maximum flatters the DFM. At system level, Everpure claims HDD-based and 15.36 TB-SSD systems need 2.4× the power of its 75 TB-DFM system and 4.8× that of its 150 TB-DFM system[^16], and up to 75% less power than disk in hyperscale use[^17]. NetApp's rebuttal is fair: compare whole systems, not modules[^18].
 
@@ -110,7 +110,7 @@ The 75 TB QLC DFM launched with FlashArray//E in 2023[^21]. In March 2023 Pure S
 
 ### NAND supplier exposure and the 2026 shortage
 
-Everpure qualified Micron's G8 QLC for the 150 TB DFM and is taking Micron G9 QLC into future DFMs, including hyperscaler ones[^27]. Kioxia, whose BiCS8 generation includes a 2 Tb QLC die, is a long-standing partner[^28]. Two suppliers give leverage and resilience at the cost of qualifying each new die.
+Everpure qualified Micron's G8 QLC for the 150 TB DFM and is taking Micron G9 QLC into future DFMs, including hyperscaler ones[^27]. Kioxia, whose BiCS8 generation includes a 2 Tb QLC die, is a long-standing partner[^28].
 
 Everpure raised prices on 9 February 2026, citing component costs[^29], then cut average prices on most models from the start of Q4 FY27[^48]. Component buying took Q2 FY27 free cash flow to −$238M[^30]; Q3 rebounded to +$264.8M[^47]. The money did not go into prepaid NAND: true prepaid expenses barely moved ($80.3M to $81.4M). The build was in "other receivables", up from $250.0M to $784.1M in nine months, mainly owed by contract manufacturers for components Everpure bought and sold on to them[^50].
 
@@ -134,13 +134,13 @@ The hyperscaler model sidesteps this: the customer licenses the design and buys 
 
 *Table 26.1 — DirectFlash wins on DRAM, spare flash and write amplification; commodity SSDs win on supply flexibility and on who carries the qualification burden.*
 
-Middle paths exist. IBM builds its own FlashCore Modules for FlashSystem, putting compression, encryption and threat detection inside the module, so it keeps an in-module FTL and adds compute instead of removing it[^34]. Everpure itself uses commercial SSDs in FlashArray//ST[^35] and in FlashBlade//EXA's data nodes[^36], which a December 2026 company blog calls "the exception"[^54]. DirectFlash is a choice made per product, not a dogma.
+Middle paths exist. IBM builds its own FlashCore Modules for FlashSystem, putting compression, encryption and threat detection inside the module, so it keeps an in-module FTL and adds compute instead of removing it[^34]. Everpure itself uses commercial SSDs in FlashArray//ST[^35] and in FlashBlade//EXA's data nodes[^36], which a December 2026 company blog calls "the exception"[^54].
 
 **Steelman the counter-case:**
 
 1. **FDP closes much of the gap without lock-in.** NVMe FDP, ratified in 2022 and backed by Meta and Google with Samsung, lets hosts tag writes so drives keep lifetimes apart, cutting write amplification while drives stay standard[^33][^37]. Meta is deploying standard QLC SSDs alongside DFMs[^38].
 2. **R&D scale.** Each NAND IDM funds controller and firmware teams from a far larger SSD revenue base, with process data first.
-3. **Single-design risk and qualification burden.** One module design and one FTL serve FlashArray, FlashBlade and two hyperscalers, so a latent bug or NAND-generation defect is correlated across the base; and each new die must be characterised without fab data.
+3. **Single-design risk.** One module design and one FTL serve FlashArray, FlashBlade and two hyperscalers, so a latent bug or NAND-generation defect is correlated across the base.
 4. **Hyperscalers can build it.** Open-channel SSDs (LightNVM) were the industry's attempt at host-managed flash, and they were set aside in favour of zoned and placement-hint designs[^39]. Yet when Meta wanted raw-flash control at scale, it licensed rather than built[^38].
 
 ## History and trajectory
@@ -160,7 +160,7 @@ timeline
 
 *Figure 26.5 — Purity began by taming commodity SSDs, then spent a decade replacing them, and is now licensing the replacement to hyperscalers.*
 
-Sources for the timeline: FlashBlade's 2016 blades already carried raw NAND chips, not SSDs[^40]; DirectFlash arrived in FlashArray//X in April 2017[^41]; QLC DFMs reached 24.7 TB and then 49 TB in FlashArray//C[^42][^43]. In December 2024 a "top-four hyperscaler" licensed DirectFlash[^44], and the FY2025 10-K later named it as Meta[^45]. The second top-five win (August 2026) is expected to matter from FY2028[^8].
+Sources for the timeline: raw-NAND blades in 2016[^40]; DirectFlash in FlashArray//X, April 2017[^41]; 24.7 TB, then 49 TB QLC DFMs[^42][^43]; and the December 2024 "top-four hyperscaler" licence[^44], later named as Meta[^45]. The second top-five win should matter from FY2028[^8].
 
 Signals to watch: a date for 600 TB DFMs, standard SSDs reaching 512 TB, FDP adoption, and NAND costs in product margin.
 
@@ -210,12 +210,8 @@ Signals to watch: a date for 600 TB DFMs, standard SSDs reaching 512 TB, FDP ado
 ## Key terms
 
 - **DirectFlash Module (DFM)** — Everpure's raw-NAND module, with no drive-level FTL.
-- **Global FTL** — one flash translation layer for every module in an array.
-- **Log-on-log** — stacked log-structured layers whose GC and write amplification compound.
-- **RAID-HA** — Purity's dual-parity protection across modules.
 - **FDP** — NVMe Flexible Data Placement: host hints that let drives separate data lifetimes.
 - **Indirection unit** — the granularity an SSD's map tracks; larger units cut DRAM but penalise small writes.
-- **NAND qualification** — characterising a new NAND die so firmware or software can drive it reliably.
 
 ## Sources
 
