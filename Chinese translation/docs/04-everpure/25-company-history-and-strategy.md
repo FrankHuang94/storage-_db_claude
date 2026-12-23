@@ -2,15 +2,15 @@
 
 > 📄 英文原文：[docs/04-everpure/25-company-history-and-strategy.md](../../../docs/04-everpure/25-company-history-and-strategy.md) · 本文为简体中文参考译本，如有出入以英文原文为准。
 
-> **深度：** L2 · **阅读时间：** 约 9 分钟 · **最后核实：** 2026-11-01
+> **深度：** L2 · **阅读时间：** 约 9 分钟 · **最后核实：** 2026-12-23
 > **前置阅读：** [数据缩减](../01-storage-fundamentals/05-data-reduction.md) · [消费模式](../03-system-architecture/23-consumption-models.md) · [Purity 与 DirectFlash](26-purity-and-directflash.md)
 
 ## 要点速览（TL;DR）
 
 - **Pure Storage 于 2009 年创立，立足于一个洞见**：消费级闪存加上激进的数据缩减，可以在每可用 TB 成本上追平磁盘。FlashArray 于 2012 年 5 月正式发布（GA）；IPO 随后于 2015 年 10 月完成。
-- **其持久的护城河是商业模式，而非硬件本身**。Forever Flash（2014）和 Evergreen（2015）把控制器升级变成了订阅；FY2026 订阅 ARR 为 $1.92B。
+- **其持久的护城河是商业模式，而非硬件本身**。Forever Flash（2014）和 Evergreen（2015）把控制器升级变成了订阅；订阅 ARR 在 FY2026 为 $1.92B，到 Q3 FY2027 已达 $2.2B[^47]。
 - **收购规模小、以获取能力为导向**。StorReduce、Compuverde、Portworx 和 1touch 合计已披露对价约 $0.6B，不到一年的自由现金流。其中一笔（StorReduce）形成的产品后来被悄然撤下。
-- **最新的增长引擎是出售 IP 而非阵列**。与 Meta（2024 年 12 月）以及第二家前五大超大规模云厂商（2026 年 8 月）达成的 DirectFlash 授权合作是实打实的，但超大规模业务在 FY2027 收入指引 $5.03–5.07B（约 +38%）中仍只占一小部分。
+- **最新的增长引擎是出售 IP 而非阵列**。与 Meta（2024 年 12 月）以及第二家前五大超大规模云厂商（2026 年 8 月）达成的 DirectFlash 授权合作是实打实的，但公司没有披露超大规模业务的美元金额，且第三季度的收入增量主要来自核心业务[^48]。FY2027 收入指引现为 $5.20–5.21B（约 +42%）[^47]。
 - **2026 年 2 月更名为 Everpure（NYSE: P，原 PSTG）是一种主张，尚未成为结果**。它在争取数据平台式的估值，而收入仍主要来自阵列及其附带订阅。
 
 ## 对 Everpure 战略的意义
@@ -38,7 +38,7 @@ timeline
     2022 : Meta RSC 基于 FlashArray 与 FlashBlade 构建 : Evergreen 产品家族重新发布
     2024 : 前四大超大规模云厂商 DirectFlash 设计导入 : 投资 CoreWeave
     2025 : 发布 FlashBlade EXA : Enterprise Data Cloud : Meta 批量部署
-    2026 : 更名为 Everpure : 股票代码改为 P : 1touch 交割 : 第二家超大规模厂商合作
+    2026 : 更名为 Everpure : 股票代码改为 P : 1touch 交割 : 第二家超大规模厂商合作 : 9 月加入标普 500 指数 : Q3 FY27 收入 14.6 亿美元（1.46B）
 ```
 
 *图 25.1 — 每个时代都在同一套 Purity 与 DirectFlash 核心之上叠加一层：阵列（2012）、商业模式（2014–15）、文件与对象（2016–20）、云原生软件（2020）、IP 授权（2024）和数据智能（2026）。*
@@ -77,7 +77,7 @@ FY2021 收入仅增长 2%，公司将其归因于 COVID-19。FY2022 随后增长
 
 ### 第四阶段，2024–2025：从阵列厂商到 IP 授权方
 
-2024 年 12 月 3 日，Pure 宣布与一家"前四大超大规模云厂商"达成 DirectFlash 设计导入（design win）[^28]。FY2025 10-K 随后披露该客户为 Meta[^29]。该超大规模厂商自行采购硬件和 NAND；Pure 授权 Purity 与 DirectFlash 技术并提供支持[^28]。这是一种 Arm 式 IP 授权：Pure 以硬件收入换取利润率与覆盖面。批量部署于 FY2026 第二季度开始，CFO 的目标是到该财年末出货 1–2 EB[^30]。
+2024 年 12 月 3 日，Pure 宣布与一家"前四大超大规模云厂商"达成 DirectFlash 设计导入（design win）[^28]。FY2025 10-K 随后披露该客户为 Meta[^29]。该超大规模厂商自行采购硬件和 NAND；Pure 授权 Purity 与 DirectFlash 技术并提供支持[^28]。这是一种 Arm 式 IP 授权：Pure 以硬件收入换取覆盖面与利润率，公司目前称该业务毛利率为 75–85%[^48]。批量部署于 FY2026 第二季度开始，CFO 的目标是到该财年末出货 1–2 EB[^30]。
 
 2025 年又新增了面向 AI 级吞吐量的 FlashBlade//EXA（3 月）[^31]，以及 *Enterprise Data Cloud*——借助 Fusion 将整个设备群作为一个策略驱动的资源池来运营（6 月）[^32]（[第 28 章](28-platform-and-software.md)）。
 
@@ -104,31 +104,33 @@ flowchart LR
 
 ### 第五阶段，2026：Everpure
 
-2026 年 2 月 23 日，Pure Storage 更名为 Everpure，并于同日宣布收购 1touch[^33]。4 月 7 日，公司宣布 NYSE 股票代码将从 PSTG 改为 **P**，自 2026 年 4 月 17 日起生效[^34]。在 6 月的 Pure//Accelerate 大会上，公司宣布 Data Intelligence（原 1touch）和 Data Stream（一条从 GPU 数据摄取到推理的流水线）正式可用[^21]。8 月 10 日，第二家未具名的前五大超大规模云厂商签署了 DirectFlash 设计导入与供货协议。预计自 FY2028 起产生有意义的收入[^35]。
+2026 年 2 月 23 日，Pure Storage 更名为 Everpure，并于同日宣布收购 1touch[^33]。NYSE 股票代码于 4 月 17 日从 PSTG 改为 **P**[^34]。在 6 月的 Pure//Accelerate 大会上，公司宣布 Data Intelligence（原 1touch）和 Data Stream（一条从 GPU 数据摄取到推理的流水线）正式可用[^21]。8 月 10 日，第二家未具名的前五大超大规模云厂商签署了 DirectFlash 设计导入与供货协议。预计自 FY2028 起产生有意义的收入[^35]。
+
+Everpure 于 9 月加入标普 500 指数（S&P 500），Q3 FY2027 收入增长 51% 至 $1,459.8M[^47]。管理层如今按四个领域介绍业务：Core、Hyperscale Solutions、Scale AI（即 FlashBlade//EXA）和 Modern Data Software[^48]。公司预计后三者到 FY2030 合计约占收入的 20%[^51]。
 
 ### 各阶段背后的数字
 
-![FY2016 至 FY2026 年度收入柱状图，并附 FY2027 指引。收入从 FY2016 的 0.44 billion 美元增至 FY2026 的 3.66 billion 美元，其中 FY2021（+2%）和 FY2024（+3%）几乎持平。带阴影的 FY2027 指引柱约为 5.05 billion，+38%。](../assets/charts/ch25-revenue.svg)
+![FY2016 至 FY2026 年度收入柱状图，并附 FY2027 指引。收入从 FY2016 的 0.44 billion 美元增至 FY2026 的 3.66 billion 美元，其中 FY2021（+2%）和 FY2024（+3%）几乎持平。带阴影的 FY2027 指引柱约为 5.21 billion，+42%，并注明指引从 4.3–4.4 billion 起已三次上调。](../assets/charts/ch25-revenue.svg)
 
 *图 25.3 — 十年间收入以约 24% 的年复合增速增长，但并不均匀。两个几乎持平的年份体现了转型的代价；而 FY2027 指引一年新增的收入，将超过 FY2021–FY2024 三年的增量。*
 数据：`data/ch25_revenue.csv`
 
-算例：FY2016 收入为 $440.3M，FY2026 为 $3,662.8M[^36][^37]。即 (3,662.8 ÷ 440.3)^(1/10) ≈ 8.32^0.1 ≈ 1.236，**约 23.6% 的 CAGR**。FY2027 指引 $5.03–5.07B[^38] 意味着按中值计算约新增 $1.39B 收入。而 FY2021 至 FY2024 仅新增 $1.15B（2,830.6 − 1,684.2）。FY2017–FY2018 按原始报告口径列示，早于 ASC 606 会计准则变更，因此并不严格可比。
+算例：FY2016 收入为 $440.3M，FY2026 为 $3,662.8M[^36][^37]。即 (3,662.8 ÷ 440.3)^(1/10) ≈ 8.32^0.1 ≈ 1.236，**约 23.6% 的 CAGR**。FY2027 指引 $5.20–5.21B[^47] 意味着按中值计算约新增 $1.54B 收入。而 FY2021 至 FY2024 仅新增 $1.15B（2,830.6 − 1,684.2）。FY2017–FY2018 按原始报告口径列示，早于 ASC 606 会计准则变更，因此并不严格可比。
 
 ### 哪些成功、哪些耗时更久、更名意味着什么
 
-**成功的**：Evergreen——它让订阅服务收入达到 $1,691M，占 FY2026 收入的 46%，ARR 为 $1,924M[^37]；Purity 在 FlashArray 与 FlashBlade 之间共用单一代码库；以及超大规模厂商授权——它在一个财年内就实现了批量出货，尽管收入目前仍然较小。
+**成功的**：Evergreen——它让订阅服务收入达到 $1,691M，占 FY2026 收入的 46%，ARR 为 $1,924M[^37]；Purity 在 FlashArray 与 FlashBlade 之间共用单一代码库；以及超大规模厂商授权——它在一个财年内就实现了批量出货。不过在 Q3 FY2027，由于产品收入增长 77%，订阅占总收入的比重降至 35%[^47]。
 
-**耗时更久或落地范围更窄的**：FlashArray 的原生文件服务从 Compuverde 交易到 Purity 6.0 用了一年，另有报道称又花了两年才成熟 [VERIFY: Purity//FA 6.4 是否为文件服务成熟的版本]。Portworx 没有单独披露的收入项，其定位也从容器转向了从 VMware 迁出虚拟机。超大规模业务收入在 FY2027 第一季度被描述为规模较小且集中在下半年[^39]。2028 年"磁盘终结"的论断仍未得到验证。
+**耗时更久或落地范围更窄的**：FlashArray 的原生文件服务从 Compuverde 交易到 Purity 6.0 用了一年，另有报道称又花了两年才成熟 [VERIFY: Purity//FA 6.4 是否为文件服务成熟的版本]。Portworx 没有单独披露的收入项，其定位也从容器转向了从 VMware 迁出虚拟机。超大规模业务销售额在 Q3 FY2027 大幅增长，但基数未披露[^48]。2028 年"磁盘终结"的论断仍未得到验证：Meta 的 Prometheus AI 集群仍以 HDD 作为数据的最终可信来源（source of truth）[^52]。
 
-**更名的信号**：旧名称把公司与闪存介质绑定，而此时其定位正转向软件、数据服务和授权。基于公开信息，战略团队可能评估的选项包括：数据智能收入能否足够独立地披露，以支撑平台型估值倍数；是否需要更多 1touch 规模的交易（数据治理、向量、湖仓连接器），才能让"数据至上"（data primacy）在面对 VAST 的 AI OS 时具备可信度；以及在 NAND 成本上升之际，如何让阵列业务继续为这一切提供资金。Everpure 于 2026 年 2 月提价[^40]，而在战略性采购 NAND 和元器件之后，FY2027 第二季度自由现金流为 −$238M[^41]。
+**更名的信号**：旧名称把公司与闪存介质绑定，而此时其定位正转向软件、数据服务和授权。基于公开信息，战略团队可能评估的选项包括：在新业务收入只会每年一次合并披露的情况下[^48]，数据智能收入能否足够独立地披露，以支撑平台型估值倍数；是否需要更多 1touch 规模的交易（数据治理、向量、湖仓连接器），才能让"数据至上"（data primacy）在面对 VAST 的 AI OS 时具备可信度；以及在 NAND 周期起伏之中，如何让阵列业务继续为这一切提供资金。Everpure 于 2026 年 2 月提价[^40]，又自 Q4 FY2027 起下调多数型号的价格[^48]。自由现金流从第二季度的 −$238M[^41] 回升至第三季度的 +$264.8M[^47]。一份供货协议现要求在 2028 日历年采购 $5.8–6.7B 的元器件[^53]。
 
 ## Everpure 的做法与竞争对手对比
 
 | 公司 | 起点 | 平台化举措 | AI 举措 | 资本模式 |
 |---|---|---|---|---|
 | Everpure | 全闪存阵列，单一操作系统（Purity） | Evergreen 订阅；Fusion/EDC；借助 1touch 实现数据智能 | FlashBlade//EXA；向超大规模厂商授权 DFM | 上市公司；以 FCF 支持小型补强收购 |
-| NetApp | 统一文件/块存储（ONTAP），先混合后全闪存 | 云原生 ONTAP 服务 | AFX 分解式 ONTAP 加 AI Data Engine（2025 年 10 月）[^42] | 上市公司；有软件收购历史 |
+| NetApp | 统一文件/块存储（ONTAP），先混合后全闪存 | 云原生 ONTAP 服务 | AFX 分解式 ONTAP 加 AI Data Engine（2025 年 10 月）[^42]；面向 AI 工厂的 Novus 现已 GA[^54] | 上市公司；有软件收购历史 |
 | Dell | 收购 EMC 后拥有最广泛的产品组合 | 各产品线使用不同操作系统 | PowerScale 并行 NFS（"Lightning"）[^43] | 上市综合集团；渠道规模 |
 | VAST Data | 分解式软件平台（2016） | 重新定位为"AI Operating System"（2025 年 5 月）[^44] | GPU 云与新兴 GPU 云（neocloud） | 私营；估值 $30B（2026 年 4 月，*CNBC 报道*）[^45] |
 | DDN | HPC 并行文件系统 | "AI 与数据智能"定位 | NVIDIA SuperPOD 在位优势 | Blackstone 以 $5B 估值投资 $300M（2025 年 1 月）[^46] |
@@ -141,10 +143,10 @@ flowchart LR
 
 截至 2027 年值得关注的、有明确日期的公开信号：
 
-- **FY2027 第三季度**业绩将于 2026 年 11 月下旬发布，这是管理层预期超大规模业务收入显著增长的第一个季度[^39]。
-- **第二家超大规模厂商**的收入预计自 FY2028 起体现[^35]。第三家合作将证明这一模式可复制。
-- **NAND 定价**：2026 年的元器件价格飙升，将检验 Evergreen 合同究竟是保护还是挤压产品毛利率（[第 48 章](../06-industry-and-competition/48-media-suppliers-and-nand-cycle.md)）。
-- **Data Intelligence 的采用情况**：目前尚未披露任何指标；首个客户数或 ARR 数据将是对更名的真正检验（[第 39 章](../05-ai-storage/39-agentic-ai-and-data-intelligence.md)）。
+- **FY2027 全年业绩**：第四季度指引为 $1.505–1.515B[^47]，管理层计划届时首次合并披露新业务收入[^48]。
+- **第二家超大规模厂商**的出货预计在 2027 年年中前后[^55]。第三家合作将证明这一模式可复制。
+- **NAND 定价**：TrendForce 现预测 2027 年合约价下跌[^56]；IDC 则认为 2028 年之前不会有实质性缓解[^57]。无论哪种走势，都将检验产品毛利率（[第 48 章](../06-industry-and-competition/48-media-suppliers-and-nand-cycle.md)）。
+- **Data Intelligence 的采用情况**：首个客户数或 ARR 数据将是对更名的真正检验（[第 39 章](../05-ai-storage/39-agentic-ai-and-data-intelligence.md)）。
 
 ## 关键数字
 
@@ -152,20 +154,23 @@ flowchart LR
 |---|---|---|---|
 | IPO | $17/股；募资 $425M | 2015 年 10 月，NYSE: PSTG | 新闻稿，2015-10-06[^6] |
 | FY2016 → FY2026 收入 | $440.3M → $3,662.8M | ≈23.6% CAGR（见上文算例） | 10-K[^36][^37] |
-| FY2026 订阅 ARR | $1,924.3M（+16%） | 约占收入的 52% | FY2026 10-K[^37] |
+| 订阅 ARR | FY2026 为 $1,924.3M（+16%）；Q3 FY2027 为 $2.2B（+20%） | 约占 FY2026 收入的 52% | FY2026 10-K[^37]；Q3 FY27 新闻稿[^47] |
 | FY2026 自由现金流 | $616M | 高于已披露并购总支出 | Q4 FY26 新闻稿[^22] |
 | 已披露并购对价 | 4 笔交易合计 ≈$594M | 2018–2026 | 基于表 25.1 的算例 |
 | Portworx 价格 | $352.9M + $32.2M 留任激励 | 迄今最大一笔交易 | FY2021 10-K[^14] |
 | 1touch 价格 | 现金 $125.0M | 2026-05-07 交割 | Q1 FY27 10-Q[^20] |
-| FY2027 收入指引 | $5.03–5.07B（≈+38%） | 初始指引（2026 年 2 月）为 $4.3–4.4B | Q2 FY27 新闻稿，2026-08-26[^38] |
+| Q3 FY2027 收入 | $1,459.8M（+51%） | 产品 $947.8M（+77%）；订阅服务 $512.0M（+19%） | Q3 FY27 新闻稿，2026-11-18[^47] |
+| FY2027 收入指引 | $5.20–5.21B（≈+42%） | 第三次上调：2026 年 2 月为 $4.3–4.4B，2026 年 8 月为 $5.03–5.07B[^38] | Q3 FY27 新闻稿，2026-11-18[^47] |
+| FY2028 初步展望 | 收入 $7.0–7.3B；非 GAAP 营业利润 $1.7–1.9B | 相对上调后的 FY2027 指引约增长 34–40%（推算） | Everpure，2026-09-23[^51] |
+| 市场地位，3Q26 | 第四，份额 8.8%（$992M） | 一年前为 7.9%。在 Gartner 首份 AI 数据存储象限中为六家"Market Shapers"之一[^50] | IDC，2026-12-10[^49] |
 | Meta DirectFlash 目标 | FY2026 末前 1–2 EB | 首次批量部署于 Q2 FY26 | Blocks & Files，2025-08-29[^30] |
 
 ## 对话手册
 
 **向产品经理提的问题**
 
-1. *"在 NAND 上行周期中，哪项 Evergreen 承诺让我们付出的成本最高？它是如何定价的？"* 高质量回答：点明具体权益（控制器更新、容量保障、//One 按有效容量计量），量化风险敞口，并说明合同中的保护条款。
-2. *"要让 Data Intelligence 成为单独披露的业务线，需要什么条件？何时能实现？"* 高质量回答：给出附加销售率（attach rate）、单独定价与捆绑定价的对比，以及一个可报告的指标，而不只是"平台"二字。
+1. *"当 NAND 价格大幅波动时，哪项 Evergreen 承诺让我们付出的成本最高？它是如何定价的？"* 高质量回答：点明具体权益（控制器更新、容量保障、//One 按有效容量计量），量化风险敞口，并说明合同中的保护条款。
+2. *"要让 Data Intelligence 成为单独披露的业务线，需要什么条件？何时能实现？"* 高质量回答：给出附加销售率（attach rate）、单独定价与捆绑定价的对比，以及一个超出既定年度合并披露的可报告指标。
 3. *"Portworx 在 FY2026 赢在哪里：容器、虚拟机迁移，还是两者兼有？"* 高质量回答：把 KubeVirt 和 VMware 迁出类交易与云原生类交易区分开，并给出客户数量。
 
 **向工程师提的问题**
@@ -236,7 +241,6 @@ flowchart LR
 [^36]: SEC, "Pure Storage, Inc. Form 10-K for fiscal 2016," 2016-03. https://www.sec.gov/Archives/edgar/data/0001474432/000156459016015322/pstg-10k_20160131.htm (retrieved 2026-11-01) [VERIFY: search-summary only].
 [^37]: SEC, "Everpure, Inc. Form 10-K for fiscal 2026," 2026-03-24. https://www.sec.gov/Archives/edgar/data/1474432/000147443226000027/pstg-20260201.htm (retrieved 2026-11-01).
 [^38]: Everpure, "Everpure Announces Second Quarter Fiscal 2027 Financial Results," 2026-08-26. https://investor.everpuredata.com/news-and-events/press-releases/press-release-details/2026/Everpure-Announces-Second-Quarter-Fiscal-2027-Financial-Results/default.aspx (retrieved 2026-11-01).
-[^39]: Everpure, "Q1 FY27 Prepared Remarks," 2026-05-27. https://s21.q4cdn.com/687136699/files/doc_financials/2027/q1/Everpure-Q1FY27-Prepared-Remarks.pdf (retrieved 2026-11-01).
 [^40]: Alpha Spread, "Everpure (P) Q4-2026 Earnings Call," 2026-02-25. https://www.alphaspread.com/security/nyse/p/investor-relations/earnings-call/q4-2026 (retrieved 2026-11-01).
 [^41]: Yahoo Finance, "Everpure (P) Grew Revenue 38% but Free Cash Flow Was Negative," 2026-08. https://finance.yahoo.com/markets/stocks/articles/everpure-p-grew-revenue-38-023544268.html (retrieved 2026-11-01).
 [^42]: Blocks & Files, "NetApp disaggregates ONTAP storage and provides an AI Data Engine," 2025-10-14. https://blocksandfiles.com/2025/10/14/netapp-disaggregates-ontap-storage-and-provides-an-ai-data-engine/ (retrieved 2026-11-01).
@@ -244,3 +248,14 @@ flowchart LR
 [^44]: Blocks & Files, "VAST Data launches AI operating system," 2025-05-21. https://www.blocksandfiles.com/ai-ml/2025/05/21/vast-data-launches-ai-operating-system/1613219 (retrieved 2026-11-01).
 [^45]: CNBC, "Nvidia backs AI company Vast Data at $30 billion valuation," 2026-04-22. https://www.cnbc.com/2026/04/22/nvidia-backs-ai-company-vast-data.html (retrieved 2026-11-01).
 [^46]: Blackstone, "Blackstone Invests $300 Million at a $5 Billion Valuation in DDN," 2025-01-08. https://www.blackstone.com/news/press/blackstone-invests-300-million-at-a-5-billion-valuation-in-ddn-ai-and-data-intelligence-solutions-leader-to-fuel-further-rapid-growth/ (retrieved 2026-11-01).
+[^47]: Everpure, "Everpure Announces Third Quarter Fiscal 2027 Financial Results," 2026-11-18. https://www.everpuredata.com/content/dam/pdf/en/quarter-report/q3-2027.pdf (retrieved 2026-12-23).
+[^48]: Everpure, "Q3 FY27 Earnings: Prepared Remarks," 2026-11-18. https://s21.q4cdn.com/687136699/files/content_files/Everpure-Q3FY27-Prepared-Remarks.pdf (retrieved 2026-12-23).
+[^49]: IDC, Worldwide Quarterly Enterprise Storage Systems Tracker, 3Q26, 2026-12-10, as reprinted in IT-Online, "Massive growth for external enterprise storage," 2026-12-14. https://it-online.co.za/2026/12/14/massive-growth-for-external-enterprise-storage/ (retrieved 2026-12-23).
+[^50]: Blocks & Files, "Gartner spins up emerging market quadrant for AI Data Storage," 2026-11-18. https://www.blocksandfiles.com/ai-ml/2026/11/18/gartner-spins-up-emerging-market-quadrant-for-ai-data-storage/5310786 (retrieved 2026-12-23).
+[^51]: Everpure, "Expanding Business Model Fuels New Long-Term Outlook," 2026-09-23. https://www.everpuredata.com/company/newsroom/press-releases/expanding-business-model-fuels-new-long-term-outlook.html (retrieved 2026-12-23).
+[^52]: Blocks & Files, "Meta's Prometheus using object storage for massive AI training jobs," 2026-10-20. https://www.blocksandfiles.com/ai-ml/2026/10/20/metas-prometheus-using-object-storage-for-massive-ai-training-jobs/5304117 (retrieved 2026-12-23).
+[^53]: Everpure, Form 10-Q for the quarter ended 2026-11-01, filed 2026-12-09, Note 8. https://www.sec.gov/Archives/edgar/data/0001474432/000147443226000114/pstg-20261101.htm (retrieved 2026-12-23).
+[^54]: Blocks & Files, "Lenovo OEMing latest NetApp EF-Series block arrays as NetApp's Novus hits the ground running," 2026-11-11. https://www.blocksandfiles.com/ai-ml/2026/11/11/lenovo-oeming-latest-netapp-ef-series-block-arrays-as-netapps-novus-hits-the-ground-running/5309159 (retrieved 2026-12-23).
+[^55]: The Motley Fool, "Everpure (P) Q3 2027 Earnings Call Transcript," 2026-11-19. https://www.fool.com/earnings/call-transcripts/2026/11/19/everpure-p-q3-2027-earnings-call-transcript/ (retrieved 2026-12-23).
+[^56]: TrendForce, "NAND Flash Prices Set to Decline in 2027 as Chinese CSP Order Cuts Outweigh North American Demand Growth," 2026-11-19. https://www.trendforce.com/presscenter/news/20261119-13314.html (retrieved 2026-12-23).
+[^57]: Blocks & Files, "IDC says enterprise storage is booming atop an AI surge," 2026-12-11. https://www.blocksandfiles.com/flash/2026/12/11/idc-says-enterprise-storage-is-booming-atop-an-ai-surge/5316121 (retrieved 2026-12-23).
