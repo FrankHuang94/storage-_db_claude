@@ -15,7 +15,7 @@
 
 The portfolio is the revenue engine: product revenue grew 77% year on year in Q3 FY27, to US$947.8 million[^46]. Each FlashArray tier meets a different incumbent, each FlashBlade tier a different challenger. EXA is the entry ticket to the GPU-cluster deals that VAST, WEKA and DDN have been winning ([Chapter 41](../06-industry-and-competition/41-why-ai-native-vendors-won.md)). Management now presents it as its own area, Scale AI, but plans to report revenue from its newer businesses only in aggregate[^47].
 
-Placing a model against a workload is the minimum for credible PM conversations; knowing *what the benchmarks actually measured* is the minimum for the Office of the CTO. The technology underneath is in [Chapter 26](26-purity-and-directflash.md), the software layer on top in [Chapter 28](28-platform-and-software.md).
+The technology underneath is in [Chapter 26](26-purity-and-directflash.md), the software layer on top in [Chapter 28](28-platform-and-software.md).
 
 ## Core concepts
 
@@ -56,7 +56,7 @@ Sources for the nodes: FA-300 and //m[^8]; //XL[^9]; //E, //X R4 and //C R4[^10]
 Every FlashArray is a two-controller, scale-up system ([Chapter 14](../03-system-architecture/14-scale-up-dual-controller.md)). The models differ in three things: controller horsepower, media and which data services stay switched on.
 
 - **//X and //C share controllers.** In the R5 refresh (September 2025) both moved to Intel Emerald Rapids. Pure reported //X about 30% faster and //C about 40% faster than R4. The default 3RU chassis grew to 28 drive slots[^12]. //X uses TLC DFMs for sub-millisecond tier-1 work. //C uses QLC for capacity at millisecond-class latency.
-- **//XL is the big-controller variant.** It launched in December 2021 at up to 5.78 PB effective, with NVRAM moved onto the flash modules[^9]. The R5 datasheet cites up to 7.4 PB effective and 45 GB/s, a large-block (512 KB) read figure[^15]. The XL190, GA in January 2026, adds **Purity Turbo**, which lets the *secondary* controller serve reads[^13]. That is a notable change for an active/passive-style design ([Chapter 14](../03-system-architecture/14-scale-up-dual-controller.md)).
+- **//XL is the big-controller variant.** It launched in December 2021 at up to 5.78 PB effective, with NVRAM moved onto the flash modules[^9]. The R5 datasheet cites up to 7.4 PB effective and 45 GB/s, a large-block (512 KB) read figure[^15]. The XL190, GA in January 2026, adds **Purity Turbo**, which lets the *secondary* controller serve reads[^13].
 - **//E is the disk-replacement tier.** It launched in June 2023 with 75 TB QLC DFMs and an entry size of about 1 PB[^10].
 - **//ST is the deliberate exception.** It uses commercial PCIe SSDs, not DFMs. It is block-only. It turns off deduplication, compression and synchronous replication to shorten the I/O path. Everpure claims more than 10 million IOPS per 5RU[^16].
 
@@ -79,7 +79,7 @@ Every FlashArray is a two-controller, scale-up system ([Chapter 14](../03-system
 
 FlashBlade//S separates per-blade compute from DirectFlash capacity inside a 5U chassis. This lets customers add blades for performance or larger DFMs for capacity[^6]. Partner listings for the R2 generation cite up to 1,200 TB per blade with 300 TB DFMs and 400GbE networking[^13] [VERIFY: per-blade figure is a partner claim]. FlashBlade//E keeps CPUs only in a control chassis and adds storage-only chassis behind it. That design lowers $/TB for cold unstructured data[^7]. Purity DeepReduce reached //E in early 2026[^13]. In September 2026 Everpure made it always-on, with a median 2:1 global reduction expected on //E and //S200 R2[^18].
 
-In AI, FlashBlade//S is the workhorse. FlashBlade//S500 earned DGX SuperPOD certification over Ethernet in November 2024[^19]. In March 2025 FlashBlade earned NVIDIA-Certified Storage at the Foundation and Enterprise levels, plus NCP high-performance-storage certification for HGX B200/H200 reference architectures[^20]. Everpure says the //S R2 platform is certified for GB200 and GB300 SuperPODs[^21] [VERIFY: search-summary only]. One gap shows in NVIDIA's December 2026 list: the //S500 NCP entry links only an HGX design, while most rivals' entries also link GBx00 NVL72. Nor does Everpure appear in the separate object-storage list, where Cloudian, HPE and VAST do[^44].
+In AI, FlashBlade//S500 earned DGX SuperPOD certification over Ethernet in November 2024[^19]. In March 2025 FlashBlade earned NVIDIA-Certified Storage at the Foundation and Enterprise levels, plus NCP high-performance-storage certification for HGX B200/H200 reference architectures[^20]. Everpure says the //S R2 platform is certified for GB200 and GB300 SuperPODs[^21] [VERIFY: search-summary only]. One gap shows in NVIDIA's December 2026 list: the //S500 NCP entry links only an HGX design, while most rivals' entries also link GBx00 NVL72. Nor does Everpure appear in the separate object-storage list, where Cloudian, HPE and VAST do[^44].
 
 ### FlashBlade//EXA: metadata core plus data nodes
 
@@ -109,7 +109,7 @@ flowchart LR
     M1 -.-> D3
 ```
 
-*Figure 27.2 — Clients go to the metadata core only for the map. Bulk data travels straight between GPU servers and data nodes, so throughput scales with data-node count while metadata scales with blades.*
+*Figure 27.2 — Clients go to the metadata core only for the map, so throughput scales with data nodes and metadata with blades.*
 
 1. **The metadata core** is FlashBlade hardware running Purity//FB. It holds the namespace, file layouts and locks on DFM blades. Pure Storage's launch materials described one to ten chassis of ten blades each[^17].
 2. **Data nodes** at launch were off-the-shelf Linux servers with NVMe SSDs, running Everpure's Purity//DN stack[^17][^23]. Under the EXA terms of use, a data node is a third-party server paired with the metadata core. Each node comes with a 160 TiB usable-capacity entitlement, and larger capacity is licensed per TB[^24]. The SPECstorage submission used Supermicro ASG-1115S-NE316R servers as data nodes[^23].
@@ -129,7 +129,7 @@ sequenceDiagram
 
 *Figure 27.3 — The pNFS read path: one metadata round trip, then many parallel direct transfers. This is the parallel-file-system pattern of [Chapter 17](../03-system-architecture/17-parallel-file-systems.md) with Purity as the metadata server.*
 
-Clients speak standard pNFS. Metadata travels as NFSv4.1 over TCP, and data moves over RDMA[^27]. No proprietary client driver is needed, which helps in locked-down GPU images. That is a fair point against WEKA and Lustre, whose clients buy finer client-side control in exchange; VAST makes the same standard-client argument with NFS over RDMA. Two consequences matter for the portfolio. First, EXA's data-node hardware is customer-sourceable, which helps neoclouds with server supply deals. Second, EXA's data services, including protection, reduction and multi-tenancy, mature on a separate release train (Purity//DN) from Purity//FB[^23]. Multi-tenancy and QoS for neoclouds arrived at Accelerate 2026 in June[^28].
+Clients speak standard pNFS. Metadata travels as NFSv4.1 over TCP, and data moves over RDMA[^27]. No proprietary client driver is needed, which helps in locked-down GPU images. That is a fair point against WEKA and Lustre, whose clients buy finer client-side control in exchange; VAST makes the same standard-client argument with NFS over RDMA. EXA's data-node hardware is also customer-sourceable, which helps neoclouds with server supply deals. Its data services, including protection, reduction and multi-tenancy, mature on a separate release train (Purity//DN) from Purity//FB[^23]. Multi-tenancy and QoS for neoclouds arrived at Accelerate 2026 in June[^28].
 
 ### What the benchmarks actually measured
 
@@ -213,7 +213,6 @@ Signals for 2026–2027: in March 2026 Everpure said it was extending NVIDIA-Cer
 - "EXA beat VAST and WEKA in MLPerf." They did not submit to v3.0.
 - "Every Everpure product runs on DirectFlash." //ST and EXA data nodes use commercial SSDs.
 - "FlashBlade//EXA is SuperPOD-certified," or "EXA has no NVIDIA certification." NVIDIA's list shows EXA at Foundation only; Everpure's SuperPOD and NCP entries are //S500[^44].
-- "R5 is a new product." It is a controller refresh that Evergreen customers can apply in place.
 - "877 GiB/s means 877 GB/s." GiB is about 7% larger, so the figure is ≈942 GB/s.
 
 ## Going deeper (optional, L3 pointers)
@@ -224,11 +223,7 @@ Signals for 2026–2027: in March 2026 Everpure said it was extending NVIDIA-Cer
 
 ## Key terms
 
-- **R-generation** — a FlashArray controller refresh (for example R5) applied in place.
-- **Purity Turbo** — XL190 feature letting the secondary controller serve reads.
 - **Metadata core / data node** — EXA's Purity//FB blade tier and its Purity//DN Linux data servers.
-- **pNFS layout** — the map a metadata server returns so clients can read data servers directly.
-- **MLPerf Storage checkpointing / KV-cache workloads** — emulated tests of checkpoint bandwidth and inference-context reads.
 - See the [glossary](../glossary.md) for the rest.
 
 ## Sources

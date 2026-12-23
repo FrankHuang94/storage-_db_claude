@@ -17,7 +17,7 @@
 
 产品组合是收入引擎：Q3 FY27 产品收入同比增长 77%，达到 US$947.8 million[^46]。每个 FlashArray 层级面对不同的传统厂商（在位者），每个 FlashBlade 层级面对不同的挑战者。EXA 是进入 GPU 集群交易的入场券，而这类交易此前一直由 VAST、WEKA 和 DDN 拿下（[第 41 章](../06-industry-and-competition/41-why-ai-native-vendors-won.md)）。管理层如今将其作为独立领域（Scale AI）介绍，但计划只以合并口径披露各项新业务的收入[^47]。
 
-能把型号与工作负载对应起来，是与产品经理进行可信对话的最低要求；知道*基准测试究竟测了什么*，则是与 Office of the CTO 对话的最低要求。底层技术见[第 26 章](26-purity-and-directflash.md)，上层软件见[第 28 章](28-platform-and-software.md)。
+底层技术见[第 26 章](26-purity-and-directflash.md)，上层软件见[第 28 章](28-platform-and-software.md)。
 
 ## 核心概念
 
@@ -58,7 +58,7 @@ flowchart LR
 每一台 FlashArray 都是双控制器、纵向扩展系统（[第 14 章](../03-system-architecture/14-scale-up-dual-controller.md)）。各型号在三方面有所不同：控制器算力、介质，以及哪些数据服务保持开启。
 
 - **//X 与 //C 共用控制器。** 在 R5 换代（2025 年 9 月）中，两者都迁移到 Intel Emerald Rapids。Pure 公布 //X 比 R4 快约 30%，//C 快约 40%。默认 3RU 机箱的驱动器槽位增至 28 个[^12]。//X 使用 TLC DFM，承担亚毫秒级的一级（tier-1）工作负载；//C 使用 QLC，以毫秒级延迟提供容量。
-- **//XL 是大控制器版本。** 它于 2021 年 12 月推出，有效容量最高 5.78 PB，NVRAM 被移到闪存模块上[^9]。R5 数据表给出的指标为有效容量最高 7.4 PB、45 GB/s（大块 512 KB 读取）[^15]。2026 年 1 月 GA 的 XL190 新增 **Purity Turbo**，允许*备用（secondary）*控制器服务读请求[^13]。对于一个主备（active/passive）式设计而言，这是一个值得注意的变化（[第 14 章](../03-system-architecture/14-scale-up-dual-controller.md)）。
+- **//XL 是大控制器版本。** 它于 2021 年 12 月推出，有效容量最高 5.78 PB，NVRAM 被移到闪存模块上[^9]。R5 数据表给出的指标为有效容量最高 7.4 PB、45 GB/s（大块 512 KB 读取）[^15]。2026 年 1 月 GA 的 XL190 新增 **Purity Turbo**，允许*备用（secondary）*控制器服务读请求[^13]。
 - **//E 是替代磁盘的层级。** 它于 2023 年 6 月推出，采用 75 TB QLC DFM，入门容量约 1 PB[^10]。
 - **//ST 是刻意为之的例外。** 它使用商用 PCIe SSD 而非 DFM，仅支持块存储，并关闭重复数据删除、压缩和同步复制，以缩短 I/O 路径。Everpure 声称每 5RU 超过 1,000 万（10 million）IOPS[^16]。
 
@@ -81,7 +81,7 @@ flowchart LR
 
 FlashBlade//S 在 5U 机箱内将每块刀片的计算与 DirectFlash 容量分离，使客户可以通过增加刀片提升性能，或通过更大的 DFM 扩充容量[^6]。合作伙伴对 R2 代的介绍称，使用 300 TB DFM 时每块刀片最高 1,200 TB，并配备 400GbE 网络[^13] [VERIFY: 单刀片容量数据为合作伙伴说法]。FlashBlade//E 仅在控制机箱中保留 CPU，在其后挂接纯存储机箱，这种设计降低了冷非结构化数据的 $/TB[^7]。Purity DeepReduce 于 2026 年初登陆 //E[^13]。2026 年 9 月，Everpure 将其改为始终开启，预计在 //E 和 //S200 R2 上实现中位数 2:1 的全局缩减[^18]。
 
-在 AI 领域，FlashBlade//S 是主力产品。FlashBlade//S500 于 2024 年 11 月获得基于以太网的 DGX SuperPOD 认证[^19]。2025 年 3 月，FlashBlade 获得 Foundation 和 Enterprise 级别的 NVIDIA-Certified Storage，以及面向 HGX B200/H200 参考架构的 NCP 高性能存储认证[^20]。Everpure 称 //S R2 平台已通过 GB200 和 GB300 SuperPOD 认证[^21] [VERIFY: 仅见于搜索摘要]。NVIDIA 2026 年 12 月的清单显示出一处差距：//S500 的 NCP 条目只链接了 HGX 设计，而多数竞争对手的条目还链接了 GBx00 NVL72。另外，对象存储的单独清单中有 Cloudian、HPE 和 VAST，却没有 Everpure[^44]。
+在 AI 领域，FlashBlade//S500 于 2024 年 11 月获得基于以太网的 DGX SuperPOD 认证[^19]。2025 年 3 月，FlashBlade 获得 Foundation 和 Enterprise 级别的 NVIDIA-Certified Storage，以及面向 HGX B200/H200 参考架构的 NCP 高性能存储认证[^20]。Everpure 称 //S R2 平台已通过 GB200 和 GB300 SuperPOD 认证[^21] [VERIFY: 仅见于搜索摘要]。NVIDIA 2026 年 12 月的清单显示出一处差距：//S500 的 NCP 条目只链接了 HGX 设计，而多数竞争对手的条目还链接了 GBx00 NVL72。另外，对象存储的单独清单中有 Cloudian、HPE 和 VAST，却没有 Everpure[^44]。
 
 ### FlashBlade//EXA：元数据核心加数据节点
 
@@ -111,7 +111,7 @@ flowchart LR
     M1 -.-> D3
 ```
 
-*图 27.2 — 客户端只为获取"地图"才访问元数据核心。大块数据直接在 GPU 服务器与数据节点之间传输，因此吞吐量随数据节点数量扩展，而元数据能力随刀片数量扩展。*
+*图 27.2 — 客户端只为获取"地图"才访问元数据核心，因此吞吐量随数据节点数量扩展，元数据能力随刀片数量扩展。*
 
 1. **元数据核心**是运行 Purity//FB 的 FlashBlade 硬件，在 DFM 刀片上保存命名空间、文件布局和锁。Pure Storage 的发布材料描述为一到十个机箱、每箱十块刀片[^17]。
 2. **数据节点**在发布时是配备 NVMe SSD 的现成 Linux 服务器，运行 Everpure 的 Purity//DN 软件栈[^17][^23]。根据 EXA 使用条款，数据节点是与元数据核心配对的第三方服务器。每个节点附带 160 TiB 可用容量授权，超出部分按 TB 授权[^24]。SPECstorage 提交使用 Supermicro ASG-1115S-NE316R 服务器作为数据节点[^23]。
@@ -131,7 +131,7 @@ sequenceDiagram
 
 *图 27.3 — pNFS 读路径：一次元数据往返，随后是大量并行直接传输。这正是[第 17 章](../03-system-architecture/17-parallel-file-systems.md)中的并行文件系统模式，只是由 Purity 担任元数据服务器。*
 
-客户端使用标准 pNFS。元数据以基于 TCP 的 NFSv4.1 传输，数据则通过 RDMA 传输[^27]。无需专有客户端驱动，这在锁定的 GPU 镜像环境中颇有帮助。这是针对 WEKA 和 Lustre 的一个合理论点——二者的客户端以此换取更精细的客户端侧控制；VAST 则以 NFS over RDMA 提出同样的标准客户端论点。对产品组合而言有两点影响。第一，EXA 的数据节点硬件可由客户自行采购，这有利于已有服务器供货协议的新兴 GPU 云。第二，EXA 的数据服务（包括保护、缩减和多租户）在一条独立于 Purity//FB 的发布线（Purity//DN）上成熟[^23]。面向新兴 GPU 云的多租户和 QoS 功能于 2026 年 6 月的 Accelerate 2026 上推出[^28]。
+客户端使用标准 pNFS。元数据以基于 TCP 的 NFSv4.1 传输，数据则通过 RDMA 传输[^27]。无需专有客户端驱动，这在锁定的 GPU 镜像环境中颇有帮助。这是针对 WEKA 和 Lustre 的一个合理论点——二者的客户端以此换取更精细的客户端侧控制；VAST 则以 NFS over RDMA 提出同样的标准客户端论点。EXA 的数据节点硬件还可由客户自行采购，这有利于已有服务器供货协议的新兴 GPU 云。它的数据服务（包括保护、缩减和多租户）在一条独立于 Purity//FB 的发布线（Purity//DN）上成熟[^23]。面向新兴 GPU 云的多租户和 QoS 功能于 2026 年 6 月的 Accelerate 2026 上推出[^28]。
 
 ### 基准测试究竟测了什么
 
@@ -215,7 +215,6 @@ Everpure 最强的地方在于一套操作系统横跨多个层级（FlashArray 
 - "EXA 在 MLPerf 中击败了 VAST 和 WEKA。"它们没有参加 v3.0。
 - "Everpure 的每款产品都运行在 DirectFlash 上。"//ST 和 EXA 数据节点使用商用 SSD。
 - "FlashBlade//EXA 已获 SuperPOD 认证"，或"EXA 没有任何 NVIDIA 认证"。NVIDIA 的清单显示 EXA 仅列于 Foundation 级别；Everpure 的 SuperPOD 和 NCP 条目是 //S500[^44]。
-- "R5 是新产品。"它是控制器换代，Evergreen 客户可以原地升级。
 - "877 GiB/s 就是 877 GB/s。"GiB 大约大 7%，所以该数字约为 942 GB/s。
 
 ## 深入阅读（可选，L3 指引）
@@ -226,11 +225,7 @@ Everpure 最强的地方在于一套操作系统横跨多个层级（FlashArray 
 
 ## 关键术语
 
-- **R 代（R-generation）** — FlashArray 的控制器换代（例如 R5），可原地升级。
-- **Purity Turbo** — XL190 的功能，允许备用控制器服务读请求。
 - **元数据核心 / 数据节点** — EXA 的 Purity//FB 刀片层，以及运行 Purity//DN 的 Linux 数据服务器。
-- **pNFS 布局（layout）** — 元数据服务器返回的映射图，使客户端可以直接读取数据服务器。
-- **MLPerf Storage 检查点 / KV 缓存工作负载** — 对检查点带宽和推理上下文读取的模拟测试。
 - 其余术语见[术语表](../glossary.md)。
 
 ## 资料来源
