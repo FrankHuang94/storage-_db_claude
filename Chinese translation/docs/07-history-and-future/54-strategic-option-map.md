@@ -275,6 +275,6 @@ timeline
 [^51]: NVIDIA, "NVIDIA-Certified Storage: Certified Systems List," undated page. https://docs.nvidia.com/certification-technology/certified-storage/systems-list (retrieved 2026-12-23).
 [^52]: Everpure, "Pure KVA 1.0," blog, 2026-06-26. https://blog.everpuredata.com/perspectives/pure-kva-1-solution/ (retrieved 2026-12-23).
 [^53]: Blocks & Files, "DDN frees EXAScaler from its own hardware lock-in," 2026-11-17. https://www.blocksandfiles.com/file/2026/11/17/ddn-frees-exascaler-from-its-own-hardware-lock-in/5310395 (retrieved 2026-12-23).
-[^54]: Blocks & Files, "Rising AI tide lifting NetApp's flash and hybrid boats," 2026-12-02. https://www.blocksandfiles.com/flash/2026/12/02/rising-ai-tide-lifting-netapps-flash-and-hybrid-boats/5313963 (retrieved 2026-12-23).
+[^54]: Blocks & Files, "Storage news ticker - 6 November," 2026-11-06. https://www.blocksandfiles.com/flash/2026/11/06/storage-news-ticker-6-november/5308146 (retrieved 2026-12-23).
 [^55]: Blocks & Files, "IDC says enterprise storage is booming atop an AI surge," 2026-12-11. https://www.blocksandfiles.com/flash/2026/12/11/idc-says-enterprise-storage-is-booming-atop-an-ai-surge/5316121 (retrieved 2026-12-23).
 [^56]: NVIDIA, Form 8-K Exhibit 99.1, press release on CEO reinstatement, 2026-11-23. https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000090/nov23pressrelease.htm (retrieved 2026-12-23).
