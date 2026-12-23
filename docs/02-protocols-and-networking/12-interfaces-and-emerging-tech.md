@@ -1,6 +1,6 @@
 # 12. Interfaces and emerging tech
 
-> **Depth:** L2 · **Reading time:** ~10 min · **Last verified:** 2026-11-01
+> **Depth:** L2 · **Reading time:** ~10 min · **Last verified:** 2026-12-23
 > **Prerequisites:** [Media physics for a semis person](../01-storage-fundamentals/02-media-physics.md) · [Inside an SSD](../01-storage-fundamentals/03-inside-an-ssd.md) · [Block protocols and NVMe-oF](07-block-protocols.md) · [The GPU data path](11-gpu-data-path.md)
 
 ## TL;DR
@@ -83,7 +83,7 @@ flowchart LR
 
 - **Direct attach:** Azure's M-series preview (November 2025) uses Astera Labs' CXL 2.0 controllers, up to 2 TB each[^14].
 - **Pooling:** Marvell has a CXL 2.0 switch in production and its next one sampling in Q3 2026[^15].
-- **Rack-scale AI pooling:** demonstrations, such as Samsung with AMD at OCP 2026[^16].
+- **Rack-scale AI pooling:** demonstrations, such as Samsung with AMD at OCP 2026[^16], and Micron with Liqid, whose shared CXL memory gave 2.8× the KV-cache throughput of same-size DRAM caches (vendor test, 90% shared prefixes)[^45].
 
 The economics are modest: Pond estimated a 16-socket pool trims DRAM needs by about 7%[^17]. CXL memory is DRAM at DRAM prices.
 
@@ -103,7 +103,7 @@ SNIA's EDSFF family replaced the 2.5-inch U.2 shape with ones designed for airfl
 
 Two constraints bind at the top end. First, **controller DRAM**: a conventional SSD's flash translation layer keeps ~4 bytes of map per 4 KiB page, i.e. 1 GB of DRAM per TB, or ~245 GB for a 245 TB drive. Big QLC drives therefore map in coarser units, and small random writes pay in read-modify-write amplification. Second, the standard's **power and volume per bay**.
 
-Everpure's **DirectFlash Module** escapes both because it is not an SSD. Purity runs one global FTL and treats modules as raw NAND, so no drive-sized DRAM map is needed, and Everpure sets the module's shape and thermals ([Chapter 26](../04-everpure/26-purity-and-directflash.md)). DFMs reached 300 TB by 2026[^24], on a roadmap first set in 2023[^25], while the largest standard drives ship at 245.76 TB. The price: only Purity can drive a DFM. Meanwhile, in July 2025 the SFF TA reopened the E1/E3 power and thermal specs[^26].
+Everpure's **DirectFlash Module** escapes both because it is not an SSD. Purity runs one global FTL and treats modules as raw NAND, so no drive-sized DRAM map is needed, and Everpure sets the module's shape and thermals ([Chapter 26](../04-everpure/26-purity-and-directflash.md)). DFMs reached 300 TB[^24], released in 2025 per Everpure's 10-K[^44], on a roadmap first set in 2023[^25], while the largest standard drives ship at 245.76 TB. The price: only Purity can drive a DFM. Meanwhile, in July 2025 the SFF TA reopened the E1/E3 power and thermal specs[^26].
 
 ### Data placement: ZNS, FDP and host-managed flash
 
@@ -172,7 +172,7 @@ The July 2022 wind-down and US$559 million charge are documented[^32][^33], as a
 
 - **Price gap.** CXL memory is DRAM: a *bigger* tier, not a *cheap* one. Flash keeps a wide gap below DRAM, and TrendForce links part of 4Q26 SSD demand to hyperscalers buying QLC for KV cache[^36]. Synopsys claims CXL offloads KV 3.6× faster than SSDs[^37]; the test is cost per token.
 - **Ecosystem.** CXL runs on Intel and AMD, an improvement. KV-cache frameworks (Dynamo, KVBM, LMCache) are this cycle's persistent-memory rewrite: the tier is only as useful as the software driving it.
-- **Single supplier.** The risk moved from media to platform: NVIDIA's BlueField-4 design sets the KV-tier reference[^31], and every vendor's KV product, PureKVA included[^38], must fit it.
+- **Single supplier.** The risk moved from media to platform: NVIDIA's BlueField-4 design sets the KV-tier reference[^31], and every vendor's KV product, PureKVA included[^38], must fit it. That reference can move: in December NVIDIA routed scan-heavy storage reads around BlueField-4 to its ConnectX SuperNICs[^46], and we found no vendor shipping BlueField-4 context storage, which NVIDIA's November results release does not mention[^47]. High-bandwidth flash (HBF, NAND stacked like HBM) faces the older version of the test. Sandisk has taped out a first die, with samples planned for 2027[^48], but Kioxia is outside the consortium[^49].
 
 ## How Everpure approaches it vs. competitors
 
@@ -296,3 +296,9 @@ Watch through 2027: Gen6 platform volume, CXL 3.x switches leaving sampling, a b
 [^41]: CXL Consortium, "CXL Overview and Evolution," Hot Chips 34 tutorial, 2022-08. https://hc34.hotchips.org/assets/program/tutorials/CXL/Hot%20Chips%202022%20CXL%20Overview%20and%20evolution.pdf (retrieved 2026-11-01; search-summary only).
 [^42]: Phoronix, "CXL 3.0 Specification Released - Doubles The Data Rate Of CXL 2.0," 2022-08-02. https://www.phoronix.com/news/CXL-3.0-Specification-Released (retrieved 2026-11-01).
 [^43]: D. Das Sharma, R. Blankenship, D. Berger, "An Introduction to the Compute Express Link (CXL) Interconnect," arXiv 2306.11227, 2023. https://arxiv.org/pdf/2306.11227 (retrieved 2026-11-01).
+[^44]: Everpure, Form 10-K for fiscal 2026, 2026-03. https://www.everpuredata.com/content/dam/pdf/en/legal/2026-form-10-k.pdf (retrieved 2026-12-23).
+[^45]: Blocks & Files, "Breaking the KV cache memory wall using Dynamo and Liqid CXL shared memory," 2026-10-26. https://www.blocksandfiles.com/architecture/2026/10/26/breaking-the-kv-cache-memory-wall-using-dynamo-and-liqid-cxl-shared-memory/5305130 (retrieved 2026-12-23).
+[^46]: Blocks & Files, "Nvidia abandons BlueField-4 for heavy agentic AI storage read workloads," 2026-12-02. https://www.blocksandfiles.com/flash/2026/12/02/nvidia-abandons-bluefield-4-for-heavy-agentic-ai-storage-read-workloads/5313998 (retrieved 2026-12-23).
+[^47]: NVIDIA, "NVIDIA Announces Financial Results for Third Quarter Fiscal 2027," 2026-11-17. https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027 (retrieved 2026-12-23).
+[^48]: Blocks & Files, "Sandisk's flash revenue rocket accelerates some more," 2026-10-30. https://www.blocksandfiles.com/flash/2026/10/30/sandisks-flash-revenue-rocket-accelerates-some-more/5306734 (retrieved 2026-12-23).
+[^49]: Blocks & Files, "High-band memory capacity bottleneck avoidance by Kioxia and Nvidia," 2026-11-30. https://www.blocksandfiles.com/flash/2026/11/30/high-band-memory-capacity-bottleneck-avoidance-by-kioxia-and-nvidia/5313350 (retrieved 2026-12-23).

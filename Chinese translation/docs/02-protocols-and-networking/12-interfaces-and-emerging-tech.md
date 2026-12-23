@@ -2,7 +2,7 @@
 
 > 📄 英文原文：[docs/02-protocols-and-networking/12-interfaces-and-emerging-tech.md](../../../docs/02-protocols-and-networking/12-interfaces-and-emerging-tech.md) · 本文为简体中文参考译本，如有出入以英文原文为准。
 
-> **深度：** L2 · **阅读时间：** 约 10 分钟 · **最后核实：** 2026-11-01
+> **深度：** L2 · **阅读时间：** 约 10 分钟 · **最后核实：** 2026-12-23
 > **前置阅读：** [写给半导体从业者的介质物理](../01-storage-fundamentals/02-media-physics.md) · [SSD 内部](../01-storage-fundamentals/03-inside-an-ssd.md) · [块协议与 NVMe-oF](07-block-protocols.md) · [GPU 数据路径](11-gpu-data-path.md)
 
 ## 要点速览（TL;DR）
@@ -85,7 +85,7 @@ flowchart LR
 
 - **直连：** Azure 的 M 系列预览版（2025 年 11 月）采用 Astera Labs 的 CXL 2.0 控制器，每个最多 2 TB[^14]。
 - **池化：** Marvell 已有一款 CXL 2.0 交换机量产，下一代产品于 2026 年第三季度送样[^15]。
-- **机架级 AI 内存池化：** 仍为演示阶段，例如 Samsung 与 AMD 在 OCP 2026 上的演示[^16]。
+- **机架级 AI 内存池化：** 仍为演示阶段，例如 Samsung 与 AMD 在 OCP 2026 上的演示[^16]，以及 Micron 与 Liqid 的演示：其共享 CXL 内存的 KV 缓存吞吐量是同等容量 DRAM 缓存的 2.8 倍（厂商测试，90% 前缀共享）[^45]。
 
 经济效益有限：Pond 估算，一个 16 路的内存池可将 DRAM 需求削减约 7%[^17]。CXL 内存就是按 DRAM 价格出售的 DRAM。
 
@@ -105,7 +105,7 @@ SNIA 的 EDSFF 系列以一系列为气流而设计的外形取代了 2.5 英寸
 
 在高端有两个约束。第一是**控制器 DRAM**：传统 SSD 的闪存转换层（FTL）每 4 KiB 页需约 4 字节映射，即每 TB 需 1 GB DRAM，一块 245 TB 的硬盘就需约 245 GB。因此大容量 QLC 硬盘以更粗的粒度做映射，小块随机写则要为读-改-写放大付出代价。第二是标准规定的**每盘位功耗与体积**。
 
-Everpure 的 **DirectFlash Module** 能同时摆脱这两个约束，因为它不是 SSD。Purity 运行一个全局 FTL，把模块当作裸 NAND 对待，因此不需要与硬盘容量成比例的 DRAM 映射表，而且模块的外形和散热由 Everpure 自行决定（[第 26 章](../04-everpure/26-purity-and-directflash.md)）。DFM 到 2026 年已达 300 TB[^24]，这一路线图最早于 2023 年设定[^25]；而最大的标准硬盘出货容量为 245.76 TB。代价是：只有 Purity 能驱动 DFM。与此同时，SFF TA 于 2025 年 7 月重新开启了 E1/E3 功耗和散热规范的修订[^26]。
+Everpure 的 **DirectFlash Module** 能同时摆脱这两个约束，因为它不是 SSD。Purity 运行一个全局 FTL，把模块当作裸 NAND 对待，因此不需要与硬盘容量成比例的 DRAM 映射表，而且模块的外形和散热由 Everpure 自行决定（[第 26 章](../04-everpure/26-purity-and-directflash.md)）。DFM 已达 300 TB[^24]，据 Everpure 的 10-K 于 2025 年发布[^44]，这一路线图最早于 2023 年设定[^25]；而最大的标准硬盘出货容量为 245.76 TB。代价是：只有 Purity 能驱动 DFM。与此同时，SFF TA 于 2025 年 7 月重新开启了 E1/E3 功耗和散热规范的修订[^26]。
 
 ### 数据放置：ZNS、FDP 与主机管理闪存
 
@@ -174,7 +174,7 @@ timeline
 
 - **价格差距。** CXL 内存就是 DRAM：它是一个*更大*的层级，而不是*更便宜*的层级。闪存相对 DRAM 仍保持着很大的价格差距，TrendForce 将 4Q26 部分 SSD 需求归因于超大规模云厂商为 KV 缓存采购 QLC[^36]。Synopsys 宣称 CXL 卸载 KV 的速度比 SSD 快 3.6×[^37]；真正的检验标准是每 token 成本。
 - **生态。** CXL 可在 Intel 和 AMD 平台上运行，这是一个进步。KV 缓存框架（Dynamo、KVBM、LMCache）就是这一轮周期里的"持久内存软件重写"：一个层级的价值取决于驱动它的软件。
-- **单一供应商。** 风险从介质转移到了平台：NVIDIA 的 BlueField-4 设计确立了 KV 层的参考标准[^31]，每家厂商的 KV 产品——包括 PureKVA[^38]——都必须适配它。
+- **单一供应商。** 风险从介质转移到了平台：NVIDIA 的 BlueField-4 设计确立了 KV 层的参考标准[^31]，每家厂商的 KV 产品——包括 PureKVA[^38]——都必须适配它。但这一参考标准也会变：12 月，NVIDIA 让扫描密集型存储读取绕开 BlueField-4，改走 ConnectX SuperNIC[^46]；我们也尚未发现有厂商出货基于 BlueField-4 的上下文存储，NVIDIA 11 月的财报新闻稿也未提及它[^47]。高带宽闪存（HBF，像 HBM 一样堆叠的 NAND）面对的则是这项考验的旧版本：Sandisk 已完成首款裸片流片，计划于 2027 年送样[^48]，但 Kioxia 不在该联盟之内[^49]。
 
 ## Everpure 的做法与竞争对手对比
 
@@ -298,3 +298,9 @@ NVMe 闪存阵列（包括 DirectFlash）成长于 PCIe 3.0 时代；随后 GPU 
 [^41]: CXL Consortium, "CXL Overview and Evolution," Hot Chips 34 tutorial, 2022-08. https://hc34.hotchips.org/assets/program/tutorials/CXL/Hot%20Chips%202022%20CXL%20Overview%20and%20evolution.pdf (retrieved 2026-11-01; search-summary only).
 [^42]: Phoronix, "CXL 3.0 Specification Released - Doubles The Data Rate Of CXL 2.0," 2022-08-02. https://www.phoronix.com/news/CXL-3.0-Specification-Released (retrieved 2026-11-01).
 [^43]: D. Das Sharma, R. Blankenship, D. Berger, "An Introduction to the Compute Express Link (CXL) Interconnect," arXiv 2306.11227, 2023. https://arxiv.org/pdf/2306.11227 (retrieved 2026-11-01).
+[^44]: Everpure, Form 10-K for fiscal 2026, 2026-03. https://www.everpuredata.com/content/dam/pdf/en/legal/2026-form-10-k.pdf (retrieved 2026-12-23).
+[^45]: Blocks & Files, "Breaking the KV cache memory wall using Dynamo and Liqid CXL shared memory," 2026-10-26. https://www.blocksandfiles.com/architecture/2026/10/26/breaking-the-kv-cache-memory-wall-using-dynamo-and-liqid-cxl-shared-memory/5305130 (retrieved 2026-12-23).
+[^46]: Blocks & Files, "Nvidia abandons BlueField-4 for heavy agentic AI storage read workloads," 2026-12-02. https://www.blocksandfiles.com/flash/2026/12/02/nvidia-abandons-bluefield-4-for-heavy-agentic-ai-storage-read-workloads/5313998 (retrieved 2026-12-23).
+[^47]: NVIDIA, "NVIDIA Announces Financial Results for Third Quarter Fiscal 2027," 2026-11-17. https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027 (retrieved 2026-12-23).
+[^48]: Blocks & Files, "Sandisk's flash revenue rocket accelerates some more," 2026-10-30. https://www.blocksandfiles.com/flash/2026/10/30/sandisks-flash-revenue-rocket-accelerates-some-more/5306734 (retrieved 2026-12-23).
+[^49]: Blocks & Files, "High-band memory capacity bottleneck avoidance by Kioxia and Nvidia," 2026-11-30. https://www.blocksandfiles.com/flash/2026/11/30/high-band-memory-capacity-bottleneck-avoidance-by-kioxia-and-nvidia/5313350 (retrieved 2026-12-23).
