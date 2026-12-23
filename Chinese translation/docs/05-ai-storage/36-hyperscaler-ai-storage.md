@@ -2,14 +2,14 @@
 
 > 📄 英文原文：[docs/05-ai-storage/36-hyperscaler-ai-storage.md](../../../docs/05-ai-storage/36-hyperscaler-ai-storage.md) · 本文为简体中文参考译本，如有出入以英文原文为准。
 
-> **深度：** L2 · **阅读时间：** 约 10 分钟 · **最后核实：** 2026-11-01
+> **深度：** L2 · **阅读时间：** 约 10 分钟 · **最后核实：** 2026-12-23
 > **前置阅读：** [并行文件系统](../03-system-architecture/17-parallel-file-systems.md) · [对象存储架构](../03-system-architecture/18-object-storage-architecture.md) · [元数据](../03-system-architecture/21-metadata.md) · [训练存储](31-training-storage.md) · [Purity 与 DirectFlash](../04-everpure/26-purity-and-directflash.md)
 
 ## 要点速览（TL;DR）
 
 - **超大规模云厂商自建文件系统、外购零部件。** Google（Colossus）、Meta（Tectonic）和 AWS（S3）运行自研软件，将一个数据中心的通用硬盘整合为一个资源池。它们不为自身工作负载采购任何阵列。
 - **这些设计是近亲。** 智能客户端库、建在可扩展数据库上的元数据（Colossus 用 Bigtable，Tectonic 用 ZippyDB）以及简单的数据服务器，数据路径上没有控制器。
-- **AI 推动它们从磁盘走向闪存。** 这些系统原本基于 HDD 加少量闪存构建，如今面对的是每 TB 需要高得多带宽的 GPU 集群。Meta 的 GenAI 集群运行在针对闪存优化的 Tectonic 上；Google、AWS 和 Azure 则出售按可用区部署、紧邻 GPU 的存储层。
+- **AI 推动它们从磁盘走向闪存。** 这些系统原本基于 HDD 加少量闪存构建，如今面对的是每 TB 需要高得多带宽的 GPU 集群。Meta 的 GenAI 集群运行在针对闪存优化的 Tectonic 上；Google、AWS 和 Azure 则出售按可用区部署、紧邻 GPU 的存储层。磁盘并未退场：Meta 的 Prometheus 集群用闪存做缓存，但仍以 HDD 为最终数据源[^33]。
 - **超大规模云厂商即便外购，买的也是组件和 IP，而非系统。** Meta 和另一家前五大超大规模云厂商授权使用了 Everpure 的 DirectFlash 设计，同时自行采购 NAND。云*服务*确实会向租户转售合作伙伴产品（Google 上的 DDN Lustre、VAST 上架服务）。
 - **这与 TPU、Trainium 和 Nitro 的逻辑相同。** 在规模足以摊薄工程投入、且该部件能形成差异化的地方自建；在商用供应商规模更大的地方外购。供应商在缝隙中取胜。
 
@@ -89,6 +89,8 @@ flowchart TB
 
 Meta 2026 年 7 月发布的"AI 存储蓝图"增加了与 GPU 同址部署、基于闪存的区域级 BLOB 存储；一个嵌入 Tectonic 块客户端以绕过代理的客户端 SDK；针对尾延迟的对冲读取（hedged read）；以及将 GPU 主机内存和本地闪存用作 L1/L2 缓存[^10]：这是围绕单一可信数据源构建的缓存层级（[第 31 章](31-training-storage.md)）。
 
+**Prometheus** 是 Meta 的吉瓦级训练集群，展示了这一蓝图的实际应用。它放弃了文件式接口，改用构建在 Tectonic 之上、带缓存的对象（BLOB）存储，共分四层：GPU 主机上的内存和闪存（L1 与 L2）、区域级闪存（L3），以及作为最终数据源的 HDD（L4）[^33]。这是"超大规模 AI 走向全闪存"的一个反例：闪存提供带宽，数据仍存放在磁盘上。
+
 2025 年 3 月，Meta 主张将 QLC 闪存作为中间层，因为随着硬盘容量增大，HDD 每 TB 的带宽在下降。Meta 将 QLC 用于仍需约 10 MB/s per TB 的工作负载，介于 HDD 和 TLC 之间；目前一些需要 15–20 MB/s/TB 的批处理工作负载运行在 TLC 上[^11]。算术如下：一块约 250 MB/s 的硬盘在 20 TB 时最多提供 12.5 MB/s/TB，在 30 TB 时只有 8.3 MB/s/TB。在混合访问下，真实 HDD 集群的表现更差：Meta 在 2025 年一次会议演示中给出的 HDD 集群供给为 5–7 MB/s/TB[^12]。Meta 点名了 Pure Storage 的 DirectFlash Module 以及其他厂商的标准 QLC SSD[^11][^13]。
 
 ### AWS：对象存储居中，文件与缓存在边缘
@@ -143,7 +145,7 @@ DeepSeek 于 2025 年 2 月开源了其 **Fire-Flyer File System（3FS）**[^26]
 
 | 厂商 | 如何触达超大规模云厂商 | 超大规模云厂商获得什么 | 优势 | 弱点 |
 |---|---|---|---|---|
-| Everpure | DirectFlash 软件与模块设计授权，外加非 NAND 部件；客户自行采购 NAND[^1][^2] | 在自有文件系统之下实现高密度的裸 NAND 管理 | 公开已知唯一进入前五大超大规模云厂商自有存储内部的阵列厂商；无 NAND 库存风险 | 仅两家客户；超大规模云厂商可借助 FDP SSD 重建该功能 |
+| Everpure | DirectFlash 软件与模块设计授权，外加非 NAND 部件；客户自行采购 NAND[^1][^2] | 在自有文件系统之下实现高密度的裸 NAND 管理 | 公开已知唯一进入前五大超大规模云厂商自有存储内部的阵列厂商；无 NAND 库存风险；超大规模业务毛利率 75–85%（*公司自述*）[^35] | 仅两家客户；超大规模云厂商可借助 FDP SSD 重建该功能 |
 | DDN | 作为第一方云服务（Google Cloud Managed Lustre）的引擎[^6] | 为云租户提供成熟的 Lustre | Lustre 积累深厚；Google 品牌背书 | 卖给的是云*服务*，而非 Google 的内部存储 |
 | VAST | Google Cloud 和 Azure 上的托管市场服务[^25][^31] | 面向租户的一站式 AI 数据平台 | 市场进入快；与本地部署相同的软件 | 属于市场上架收入，而非内部基础设施 |
 | Hammerspace | 为 Meta 的 GenAI 集群联合开发并行 NFS[^9] | 基于标准、构建在现有存储之上的 NFS | 进入 Meta 的 AI 技术栈 | 是建在他人存储之上的软件层 |
@@ -151,7 +153,7 @@ DeepSeek 于 2025 年 2 月开源了其 **Fire-Flyer File System（3FS）**[^26]
 
 *表 36.2 — 供应商进入超大规模云厂商有两条路：以 IP 或组件形式进入内部基础设施，或以托管合作伙伴形式进入云服务；只有前者能触及那些 EB 级数据。*
 
-针对 Everpure 的最强反方论证（steelman）是：超大规模云厂商可以自己做。由 Meta 和 Google 推动的 NVMe 灵活数据放置（Flexible Data Placement，FDP）让标准 SSD 能接收放置提示，从而消除 DirectFlash 所针对的大部分写放大（[第 26 章](../04-everpure/26-purity-and-directflash.md)）。Meta 在使用 DFM 的同时也在使用标准 QLC SSD[^11]。反驳的论据是显示性偏好：当 Meta 需要大规模掌控裸闪存时，它选择了授权；另一家前五大超大规模云厂商于 2026 年 8 月跟进，预计从 FY2028 起产生收入[^2]。基于公开信息，战略团队可能评估的选项包括：还有哪些超大规模云厂商的文件系统面临同样的 HDD 向闪存迁移压力，以及授权能否延伸到 FTL 之上的软件。
+针对 Everpure 的最强反方论证（steelman）是：超大规模云厂商可以自己做。由 Meta 和 Google 推动的 NVMe 灵活数据放置（Flexible Data Placement，FDP）让标准 SSD 能接收放置提示，从而消除 DirectFlash 所针对的大部分写放大（[第 26 章](../04-everpure/26-purity-and-directflash.md)）。Meta 在使用 DFM 的同时也在使用标准 QLC SSD[^11]。反驳的论据是显示性偏好：当 Meta 需要大规模掌控裸闪存时，它选择了授权；另一家前五大超大规模云厂商于 2026 年 8 月跟进，预计 2027 年年中前后开始出货[^34]，并从 FY2028 起产生收入[^2]。基于公开信息，战略团队可能评估的选项包括：还有哪些超大规模云厂商的文件系统面临同样的 HDD 向闪存迁移压力，以及授权能否延伸到 FTL 之上的软件。
 
 ## 历史与发展轨迹
 
@@ -165,7 +167,7 @@ timeline
     2023 : Mountpoint for S3 正式发布 : S3 Express One Zone 推出
     2024 : Meta GenAI 集群运行于闪存 Tectonic : FSx for Lustre 支持 GPUDirect : Pure DirectFlash 获得设计导入
     2025 : DeepSeek 开源 3FS : Meta 提出 QLC 论证 : S3 Vectors 正式发布
-    2026 : Rapid Bucket 正式发布 : Meta 发布 AI 存储蓝图 : 第二家超大规模云厂商签约 DirectFlash
+    2026 : Rapid Bucket 正式发布 : Meta 发布 AI 存储蓝图，随后 Prometheus 采用带缓存的对象存储 : 第二家超大规模云厂商签约 DirectFlash
 ```
 
 *图 36.4 — 2003–2021 年磁盘时代的文件系统，在 2023–2026 年间围绕闪存和 GPU 就近性被重新构建。*
@@ -204,6 +206,7 @@ timeline
 
 - "超大规模云厂商采购存储阵列。" 在内部，它们采购的是介质，偶尔采购 IP。
 - "Meta 用 Pure 替换了它的磁盘。" Meta 是在 HDD 之外增加 QLC 作为中间层，同时也使用标准 QLC SSD。
+- "超大规模 AI 正在走向全闪存。" Meta 的 Prometheus 把闪存用作 HDD 前面的缓存。
 - "我们与 Colossus 或 Tectonic 竞争。" 它们是内部系统；我们竞争的是建在它们之上的服务，例如 Rapid Bucket。
 - "3FS 证明存储软件一文不值。" 工作负载单一的实验室可以自建；企业仍会为支持和功能付费。
 
@@ -257,3 +260,6 @@ timeline
 [^30]: Amazon Science, "How silicon innovation became the 'secret sauce' behind AWS's success," n.d. https://amazon.science/how-silicon-innovation-became-the-secret-sauce-behind-awss-success (retrieved via search 2026-11-01).
 [^31]: Blocks & Files, "VAST supports Google Cloud TPUs in managed service with Red Stapler's SW," 2025-11-11. https://blocksandfiles.com/2025/11/11/vast-supports-google-cloud-tpus-in-managed-service-with-red-staplers-sw/ (retrieved 2026-11-01).
 [^32]: Blocks & Files, "Pure knocking it out of the park," 2025-08-29. https://blocksandfiles.com/2025/08/29/pure-knocking-it-out-of-the-park/ (retrieved 2026-11-01).
+[^33]: Blocks & Files, "Meta's Prometheus using object storage for massive AI training jobs," 2026-10-20. https://www.blocksandfiles.com/ai-ml/2026/10/20/metas-prometheus-using-object-storage-for-massive-ai-training-jobs/5304117 (retrieved 2026-12-23).
+[^34]: The Motley Fool, "Everpure (P) Q3 2027 Earnings Call Transcript," 2026-11-19. https://www.fool.com/earnings/call-transcripts/2026/11/19/everpure-p-q3-2027-earnings-call-transcript/ (retrieved 2026-12-23).
+[^35]: Everpure, "Q3 FY27 Earnings: Prepared Remarks," 2026-11-18. https://s21.q4cdn.com/687136699/files/content_files/Everpure-Q3FY27-Prepared-Remarks.pdf (retrieved 2026-12-23).

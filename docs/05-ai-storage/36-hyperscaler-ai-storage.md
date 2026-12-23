@@ -1,13 +1,13 @@
 # 36. How hyperscalers build AI storage
 
-> **Depth:** L2 · **Reading time:** ~10 min · **Last verified:** 2026-11-01
+> **Depth:** L2 · **Reading time:** ~10 min · **Last verified:** 2026-12-23
 > **Prerequisites:** [Parallel file systems](../03-system-architecture/17-parallel-file-systems.md) · [Object storage architecture](../03-system-architecture/18-object-storage-architecture.md) · [Metadata](../03-system-architecture/21-metadata.md) · [Training storage](31-training-storage.md) · [Purity and DirectFlash](../04-everpure/26-purity-and-directflash.md)
 
 ## TL;DR
 
 - **Hyperscalers build the file system and buy the parts.** Google (Colossus), Meta (Tectonic) and AWS (S3) run home-grown software that turns a datacenter of commodity drives into one pool. They buy no arrays for their own workloads.
 - **The designs are close cousins.** A smart client library, metadata on a scalable database (Bigtable for Colossus, ZippyDB for Tectonic) and simple data servers, with no controller in the data path.
-- **AI pushed them from disk toward flash.** Built on HDDs with a little flash, these systems met GPU clusters that need far more bandwidth per terabyte. Meta's GenAI clusters run on flash-optimized Tectonic; Google, AWS and Azure sell zonal, GPU-adjacent tiers.
+- **AI pushed them from disk toward flash.** Built on HDDs with a little flash, these systems met GPU clusters that need far more bandwidth per terabyte. Meta's GenAI clusters run on flash-optimized Tectonic; Google, AWS and Azure sell zonal, GPU-adjacent tiers. Disk has not gone: Meta's Prometheus cluster caches in flash but keeps HDD as the source of truth[^33].
 - **Where hyperscalers do buy, they buy components and IP, not systems.** Meta and a second top-five hyperscaler licensed Everpure's DirectFlash design while buying their own NAND. Cloud *services* do resell partners (DDN Lustre at Google, VAST listings) for tenants.
 - **It is the same logic as TPU, Trainium and Nitro.** Build where volume amortizes engineering and the part differentiates. Buy where a merchant supplier has more scale. Vendors win at the seams.
 
@@ -87,6 +87,8 @@ Two ideas matter. **Disaggregated metadata**: names, files and blocks are separa
 
 Meta's July 2026 "AI storage blueprint" adds regional, flash-backed BLOB storage colocated with GPUs, a client SDK embedding Tectonic's block client to skip proxies, hedged reads against tail latency, and GPU-host memory and local flash as L1/L2 caches[^10]: a cache hierarchy around one source of truth ([Chapter 31](31-training-storage.md)).
 
+**Prometheus**, Meta's gigawatt training cluster, shows the blueprint in use. It dropped the file-style interface for cached object (BLOB) storage on Tectonic, in four layers: memory and flash on the GPU hosts (L1 and L2), regional flash (L3), and HDD as the source of truth (L4)[^33]. That is a counter-example to "hyperscale AI goes all-flash". Flash supplies the bandwidth; disk still holds the data.
+
 In March 2025 Meta argued for QLC flash as a middle tier, because HDD bandwidth per terabyte falls as drives grow. Meta places QLC at workloads that still need about 10 MB/s per TB, between HDD and TLC; some batch workloads at 15–20 MB/s/TB sit on TLC today[^11]. The arithmetic: a ~250 MB/s drive gives 12.5 MB/s/TB at 20 TB at best, but only 8.3 MB/s/TB at 30 TB. Under mixed access real HDD clusters deliver less: a 2025 Meta conference deck put HDD-cluster supply at 5–7 MB/s/TB[^12]. Meta named Pure Storage's DirectFlash Module and standard QLC SSDs from other vendors[^11][^13].
 
 ### AWS: object store at the centre, file and cache at the edge
@@ -141,7 +143,7 @@ The logic mirrors silicon. Google ran the TPU for about a year before announcing
 
 | Vendor | How it reaches hyperscalers | What the hyperscaler gets | Strength | Weakness |
 |---|---|---|---|---|
-| Everpure | DirectFlash software and module design licence plus non-NAND parts; the customer buys NAND[^1][^2] | Raw-NAND management at high density under its own file system | The only array vendor publicly known to sit inside a top-five hyperscaler's own storage; no NAND inventory risk | Two customers; a hyperscaler could rebuild the function with FDP SSDs |
+| Everpure | DirectFlash software and module design licence plus non-NAND parts; the customer buys NAND[^1][^2] | Raw-NAND management at high density under its own file system | The only array vendor publicly known to sit inside a top-five hyperscaler's own storage; no NAND inventory risk; hyperscale gross margin of 75–85% (*company-stated*)[^35] | Two customers; a hyperscaler could rebuild the function with FDP SSDs |
 | DDN | Engine of a first-party cloud service (Google Cloud Managed Lustre)[^6] | Proven Lustre for cloud tenants | Lustre depth; Google brand | Sells to the cloud *service*, not Google's internal storage |
 | VAST | Managed marketplace services on Google Cloud and Azure[^25][^31] | A turnkey AI data platform for tenants | Fast GTM; same software as on-prem | Marketplace revenue, not internal infrastructure |
 | Hammerspace | Co-developed parallel NFS for Meta's GenAI clusters[^9] | Standards-based NFS over existing storage | Inside Meta's AI stack | Software layer over others' storage |
@@ -149,7 +151,7 @@ The logic mirrors silicon. Google ran the TPU for about a year before announcing
 
 *Table 36.2 — Vendors enter hyperscalers either through internal infrastructure as IP or components, or through cloud services as managed partners; only the first touches the exabytes.*
 
-The steelman against Everpure is that hyperscalers can build it. NVMe Flexible Data Placement, driven by Meta and Google, lets standard SSDs take placement hints and removes much of the write amplification DirectFlash targets ([Chapter 26](../04-everpure/26-purity-and-directflash.md)). Meta runs standard QLC SSDs alongside DFMs[^11]. The counter-argument is revealed preference: when Meta wanted raw-flash control at scale, it licensed it, and a second top-five hyperscaler followed in August 2026, with revenue expected from FY2028[^2]. Options a strategy team might evaluate, based on public information: which other hyperscaler file systems face the same HDD-to-flash pressure, and whether the licence can extend to software above the FTL.
+The steelman against Everpure is that hyperscalers can build it. NVMe Flexible Data Placement, driven by Meta and Google, lets standard SSDs take placement hints and removes much of the write amplification DirectFlash targets ([Chapter 26](../04-everpure/26-purity-and-directflash.md)). Meta runs standard QLC SSDs alongside DFMs[^11]. The counter-argument is revealed preference: when Meta wanted raw-flash control at scale, it licensed it, and a second top-five hyperscaler followed in August 2026, with shipments expected around mid-2027[^34] and revenue from FY2028[^2]. Options a strategy team might evaluate, based on public information: which other hyperscaler file systems face the same HDD-to-flash pressure, and whether the licence can extend to software above the FTL.
 
 ## History and trajectory
 
@@ -163,7 +165,7 @@ timeline
     2023 : Mountpoint for S3 GA : S3 Express One Zone launches
     2024 : Meta GenAI clusters on flash Tectonic : FSx for Lustre adds GPUDirect : Pure DirectFlash design win
     2025 : DeepSeek opens 3FS : Meta QLC case : S3 Vectors GA
-    2026 : Rapid Bucket GA : Meta AI storage blueprint : Second hyperscaler signs DirectFlash
+    2026 : Rapid Bucket GA : Meta AI storage blueprint, then Prometheus on cached object storage : Second hyperscaler signs DirectFlash
 ```
 
 *Figure 36.4 — The disk-era file systems of 2003–2021 were rebuilt around flash and GPU locality in 2023–2026.*
@@ -202,6 +204,7 @@ Two signals point forward. **Storage is moving next to the GPUs**: zonal buckets
 
 - "Hyperscalers buy storage arrays." Internally they buy media and occasional IP.
 - "Meta replaced its disks with Pure." Meta adds QLC as a middle tier alongside HDDs and also uses standard QLC SSDs.
+- "Hyperscale AI is going all-flash." Meta's Prometheus uses flash as a cache in front of HDD.
 - "We compete with Colossus or Tectonic." They are internal; we compete with services built on them, such as Rapid Bucket.
 - "3FS proves storage software is worthless." A lab with a narrow workload can build its own; enterprises still pay for support and features.
 
@@ -255,3 +258,6 @@ Two signals point forward. **Storage is moving next to the GPUs**: zonal buckets
 [^30]: Amazon Science, "How silicon innovation became the 'secret sauce' behind AWS's success," n.d. https://amazon.science/how-silicon-innovation-became-the-secret-sauce-behind-awss-success (retrieved via search 2026-11-01).
 [^31]: Blocks & Files, "VAST supports Google Cloud TPUs in managed service with Red Stapler's SW," 2025-11-11. https://blocksandfiles.com/2025/11/11/vast-supports-google-cloud-tpus-in-managed-service-with-red-staplers-sw/ (retrieved 2026-11-01).
 [^32]: Blocks & Files, "Pure knocking it out of the park," 2025-08-29. https://blocksandfiles.com/2025/08/29/pure-knocking-it-out-of-the-park/ (retrieved 2026-11-01).
+[^33]: Blocks & Files, "Meta's Prometheus using object storage for massive AI training jobs," 2026-10-20. https://www.blocksandfiles.com/ai-ml/2026/10/20/metas-prometheus-using-object-storage-for-massive-ai-training-jobs/5304117 (retrieved 2026-12-23).
+[^34]: The Motley Fool, "Everpure (P) Q3 2027 Earnings Call Transcript," 2026-11-19. https://www.fool.com/earnings/call-transcripts/2026/11/19/everpure-p-q3-2027-earnings-call-transcript/ (retrieved 2026-12-23).
+[^35]: Everpure, "Q3 FY27 Earnings: Prepared Remarks," 2026-11-18. https://s21.q4cdn.com/687136699/files/content_files/Everpure-Q3FY27-Prepared-Remarks.pdf (retrieved 2026-12-23).
