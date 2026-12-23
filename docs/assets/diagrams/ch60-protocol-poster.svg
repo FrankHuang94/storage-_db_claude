@@ -3,7 +3,7 @@
   <desc id="d">A table-style poster comparing eleven storage access protocols in three bands. Block: FC, iSCSI, FC-NVMe, NVMe over RoCE and NVMe over TCP. File: NFSv3, NFSv4.1 and pNFS, SMB3 and proprietary parallel file system clients. Object: S3 and S3 over RDMA. For each it gives the transport, the typical latency adder, who uses it, and Everpure support. The same content appears as Table 60.2 in the chapter.</desc>
   <rect x="0" y="0" width="1000" height="773" fill="#FFFFFF"/>
   <text x="20" y="34" font-size="20" font-weight="700" fill="#222222">Protocol poster: how hosts reach storage, and what each path costs</text>
-  <text x="20" y="56" font-size="13" fill="#555555">Eleven protocols in three families. Shaded column: Everpure support as of November 2026 (Chapters 7–9, 27).</text>
+  <text x="20" y="56" font-size="13" fill="#555555">Eleven protocols in three families. Shaded column: Everpure support as of December 2026 (Chapters 7–9, 27).</text>
   <rect x="20" y="70" width="960" height="30" fill="#222222"/>
   <text x="30" y="90" font-size="13" font-weight="700" fill="#FFFFFF">Protocol</text>
   <text x="165" y="90" font-size="13" font-weight="700" fill="#FFFFFF">Transport</text>
@@ -164,8 +164,8 @@
   <text x="365" y="704" font-size="12" fill="#222222">vs 12.16 s over HTTP</text>
   <text x="565" y="674" font-size="12" fill="#222222">GPU data loading, checkpoints,</text>
   <text x="565" y="689" font-size="12" fill="#222222">KV-cache tiers</text>
-  <text x="770" y="674" font-size="12" fill="#0B4F7C">FlashBlade//S: announced</text>
-  <text x="770" y="689" font-size="12" fill="#0B4F7C">Mar 2025 (GA to verify)</text>
+  <text x="770" y="674" font-size="12" fill="#0B4F7C">In shipping Purity//FB;</text>
+  <text x="770" y="689" font-size="12" fill="#0B4F7C">first release to verify</text>
   <text x="20" y="731" font-size="12" fill="#555555">Latency adders for block are per I/O versus local NVMe, from SNIA tests and vendor claims cited in Chapter 7. File and object rows say</text>
   <text x="20" y="747" font-size="12" fill="#555555">where the time goes; the S3 figure is AWS's guidance for its cloud service, not an on-premises flash system. Original drawing, Chapter 60.</text>
 </svg>

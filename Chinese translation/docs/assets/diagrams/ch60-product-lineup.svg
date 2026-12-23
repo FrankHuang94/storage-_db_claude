@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 962" width="1000" role="img" aria-labelledby="t d" font-family="Inter, Helvetica, Arial, sans-serif">
-  <title id="t">Everpure product lineup poster, November 2026</title>
+  <title id="t">Everpure product lineup poster, December 2026</title>
   <desc id="d">A layered poster of Everpure's portfolio with a one-line positioning for each product. Top: the Everpure Platform umbrella. Data and AI services: Everpure Data Intelligence, Data Stream and PureKVA. Control plane and reach: Fusion, Pure1, Portworx and Everpure Cloud (Dedicated and Azure Native). Arrays: the FlashArray family (//XL, //X, //ST, //C, //E) on Purity//FA and the FlashBlade family (//S, //E, //EXA) on Purity//FB. A Purity band describes the storage OS family (Purity//FA and //FB) and Purity//DN, the software that manages EXA's third-party data nodes. DirectFlash media: TLC DFMs, QLC DFMs of 75, 150 and 300 TB, DFMD modules with NVRAM, and hyperscaler licensing. Bottom: Evergreen//Forever, //Flex and //One subscriptions. The same content appears as Table 60.4.</desc>
   <rect x="0" y="0" width="1000" height="962" fill="#FFFFFF"/>
   <text x="20" y="34" font-size="20" font-weight="700" fill="#222222">Product-lineup poster: the Everpure portfolio on one page</text>
@@ -18,7 +18,7 @@
   <rect x="670.6666666666666" y="136" width="309.3333333333333" height="70" rx="6" fill="#E8F1F8" stroke="#0072B2"/>
   <text x="680.6666666666666" y="156" font-size="14" fill="#0B4F7C" text-anchor="start" font-weight="700">PureKVA</text>
   <text x="680.6666666666666" y="174" font-size="12" fill="#222222" text-anchor="start">KV-cache offload on FlashBlade (S3, NFS);</text>
-  <text x="680.6666666666666" y="189" font-size="12" fill="#222222" text-anchor="start">announced Sep 2026; up to 20× TTFT (vendor)</text>
+  <text x="680.6666666666666" y="189" font-size="12" fill="#222222" text-anchor="start">1.0 GA Jun 2026; up to 20× TTFT (vendor)</text>
   <text x="20" y="232" font-size="13" fill="#555555" text-anchor="start" font-weight="700">CONTROL PLANE AND REACH BEYOND THE ARRAY</text>
   <rect x="20.0" y="240" width="228.0" height="86" rx="6" fill="#E8F1F8" stroke="#0072B2"/>
   <text x="30.0" y="260" font-size="14" fill="#0B4F7C" text-anchor="start" font-weight="700">Fusion</text>
@@ -78,7 +78,7 @@
   <text x="640" y="515" font-size="12" fill="#222222" text-anchor="start">third-party Linux/NVMe data nodes, pNFS;</text>
   <text x="640" y="530" font-size="12" fill="#222222" text-anchor="start">877.5 GiB/s MLPerf v3.0 checkpoint write</text>
   <text x="520" y="562" font-size="12" fill="#555555" text-anchor="start">EXA data nodes: third-party servers today; DFM-based</text>
-  <text x="520" y="577" font-size="12" fill="#555555" text-anchor="start">nodes were planned for 2H 2025, GA unconfirmed.</text>
+  <text x="520" y="577" font-size="12" fill="#555555" text-anchor="start">nodes planned for 2H 2025, not seen shipping.</text>
   <rect x="20" y="634" width="960" height="48" rx="6" fill="#F3F6F9" stroke="#888888"/>
   <text x="32" y="654" font-size="12" fill="#222222"><tspan font-weight="700">Purity</tspan> — storage OS family: <tspan font-weight="700">Purity//FA</tspan> (FlashArray), <tspan font-weight="700">Purity//FB</tspan> (FlashBlade and EXA metadata core), <tspan font-weight="700">Purity//DN</tspan> (EXA data-node stack).</text>
   <text x="32" y="671" font-size="12" fill="#222222">Purity//FA and //FB: inline data reduction, a key-value metadata store, and one global flash translation layer driving raw NAND across every DFM.</text>
@@ -112,6 +112,6 @@
   <text x="680.6666666666666" y="842" font-size="13" fill="#222222" text-anchor="start" font-weight="700">Evergreen//One</text>
   <text x="680.6666666666666" y="860" font-size="12" fill="#222222" text-anchor="start">Everpure owns it: STaaS with up to ten SLAs,</text>
   <text x="680.6666666666666" y="875" font-size="12" fill="#222222" text-anchor="start">incl. 99.9999% availability, 25% buffer</text>
-  <text x="20" y="922" font-size="12" fill="#555555" text-anchor="start">Names and positioning as of November 2026, per Chapters 26–28. Performance figures are company-stated or benchmark results</text>
+  <text x="20" y="922" font-size="12" fill="#555555" text-anchor="start">Names and positioning as of December 2026, per Chapters 26–28. Performance figures are company-stated or benchmark results</text>
   <text x="20" y="938" font-size="12" fill="#555555" text-anchor="start">cited in Chapter 27. Original drawing, Chapter 60.</text>
 </svg>

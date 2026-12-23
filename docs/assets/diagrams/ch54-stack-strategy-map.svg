@@ -3,7 +3,7 @@
 <desc id="d">Eight layers from NAND media at the bottom to AI data platform and agents at the top. For each layer the map marks Everpure's current public position (owns and differentiated, present and contested, early entrant, or depends on others) and lists build options, buy options as categories of target with one public precedent, and partner options. A vertical arrow notes that disclosed deal prices and neutrality conflicts rise up the stack while capex and supply exposure rise down the stack.</desc>
 <rect x="0" y="0" width="1000" height="870" fill="#FFFFFF"/>
 <text x="20" y="34" font-size="20" font-weight="700" fill="#222222">Strategic option map: where Everpure sits on each layer, and the build / buy / partner options</text>
-<text x="20" y="56" font-size="13" fill="#555555">Atlas synthesis from public sources, November 2026. Options a strategy team might evaluate, not Everpure plans. Company names illustrate a</text>
+<text x="20" y="56" font-size="13" fill="#555555">Atlas synthesis from public sources, December 2026. Options a strategy team might evaluate, not Everpure plans. Company names illustrate a</text>
 <text x="20" y="73" font-size="13" fill="#555555">category or a past public deal; no transaction or partnership is implied. Original drawing for the Everpure Tech Atlas, Chapter 54.</text>
 <rect x="48" y="92" width="198" height="30" fill="#F3F6F9" stroke="#DDDDDD"/>
 <text x="56" y="112" font-size="12.5" font-weight="700" fill="#222222">LAYER</text>
@@ -85,7 +85,7 @@
 <text x="56" y="417" font-size="14" font-weight="700" fill="#222222">context memory</text>
 <text x="56" y="439" font-size="12" fill="#555555">inference tiers G3.5 / G4</text>
 <circle cx="260" cy="396" r="7" fill="#FFFFFF" stroke="#E69F00" stroke-width="3"/>
-<text x="274" y="400" font-size="12" fill="#222222" font-weight="700">PureKVA, Sept 2026</text>
+<text x="274" y="400" font-size="12" fill="#222222" font-weight="700">PureKVA, GA June 2026</text>
 <text x="274" y="418" font-size="12" fill="#222222">STX partner; MLPerf v3.0 KV</text>
 <text x="274" y="436" font-size="12" fill="#222222">NVIDIA defines the tier</text>
 <text x="476" y="400" font-size="12" fill="#222222">Upstream NIXL, LMCache</text>
@@ -129,7 +129,7 @@
 <circle cx="260" cy="556" r="8" fill="#0072B2"/>
 <text x="274" y="560" font-size="12" fill="#222222" font-weight="700">Purity//FA and //FB: one OS</text>
 <text x="274" y="578" font-size="12" fill="#222222">Evergreen refresh model</text>
-<text x="274" y="596" font-size="12" fill="#222222">IDC #4, 8.1% (2Q26)</text>
+<text x="274" y="596" font-size="12" fill="#222222">IDC #4, 8.8% (3Q26)</text>
 <text x="476" y="560" font-size="12" fill="#222222">Core competence: keep the</text>
 <text x="476" y="578" font-size="12" fill="#222222">one-OS discipline</text>
 <text x="652" y="560" font-size="12" fill="#222222">Category: array vendors</text>
@@ -147,7 +147,7 @@
 <text x="56" y="661" font-size="12" fill="#555555">raw-NAND management</text>
 <circle cx="260" cy="636" r="8" fill="#0072B2"/>
 <text x="274" y="640" font-size="12" fill="#222222" font-weight="700">DirectFlash, global FTL</text>
-<text x="274" y="658" font-size="12" fill="#222222">300 TB DFMs (2026)</text>
+<text x="274" y="658" font-size="12" fill="#222222">300 TB DFMs</text>
 <text x="274" y="676" font-size="12" fill="#222222">Licensed to 2 hyperscalers</text>
 <text x="476" y="640" font-size="12" fill="#222222">Larger DFMs; stay ahead</text>
 <text x="476" y="658" font-size="12" fill="#222222">of FDP commodity SSDs</text>
@@ -166,7 +166,7 @@
 <circle cx="260" cy="716" r="7" fill="#999999"/>
 <text x="274" y="720" font-size="12" fill="#222222" font-weight="700">Buys raw NAND (Micron,</text>
 <text x="274" y="738" font-size="12" fill="#222222">Kioxia); owns no fabs</text>
-<text x="274" y="756" font-size="12" fill="#222222">Hyperscalers buy own NAND</text>
+<text x="274" y="756" font-size="12" fill="#222222">2028 parts buy: $5.8–6.7B</text>
 <text x="476" y="720" font-size="12" fill="#222222">Not viable: multi-billion</text>
 <text x="476" y="738" font-size="12" fill="#222222">capex per node</text>
 <text x="652" y="720" font-size="12" fill="#222222">Category: NAND makers</text>
@@ -188,5 +188,5 @@
 <circle cx="722.2" cy="802" r="6" fill="#999999"/>
 <text x="734.2" y="806" font-size="12" fill="#222222">Buys from or depends on others</text>
 <text x="48" y="832" font-size="12" fill="#555555">Orange "e.g." lines are public precedents for the target category (acquirer–target, disclosed or reported value), not suggested targets.</text>
-<text x="48" y="852" font-size="12" fill="#555555">Sources: Everpure filings and releases FY2021–FY2027; IDC via StorageReview (2Q26); NVIDIA STX release (Mar 2026); deal releases cited in Chapter 54.</text>
+<text x="48" y="852" font-size="12" fill="#555555">Sources: Everpure filings and releases FY2021–FY2027; IDC via IT-Online (3Q26); NVIDIA STX release (Mar 2026); deal releases cited in Chapter 54.</text>
 </svg>
