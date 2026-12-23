@@ -2,7 +2,7 @@
 
 > 📄 英文原文：[docs/05-ai-storage/31-training-storage.md](../../../docs/05-ai-storage/31-training-storage.md) · 本文为简体中文参考译本，如有出入以英文原文为准。
 
-> **深度：** L2 · **阅读时间：** 约 11 分钟 · **最后核实：** 2026-11-01
+> **深度：** L2 · **阅读时间：** 约 11 分钟 · **最后核实：** 2026-12-23
 > **前置阅读：** [GPU 数据路径](../02-protocols-and-networking/11-gpu-data-path.md) · [端到端 AI 数据管线](30-ai-data-pipeline.md) · [性能与经济性指标](../01-storage-fundamentals/04-performance-and-economics-metrics.md) · [并行文件系统](../03-system-architecture/17-parallel-file-systems.md)
 
 ## 要点速览（TL;DR）
@@ -120,7 +120,7 @@ sequenceDiagram
 故障发生后，坏节点被替换，每个 rank 同时读取最新的检查点。有三点使恢复比保存更难：
 
 1. **读放大。** 优化器状态是分片的，但 bf16 权重在各数据并行组之间是复制的。朴素做法下，每个副本都读取自己的那一份。对于有 128 个数据并行副本的 Llama 3 405B，这意味着 0.81 TB × 128 的 bf16 权重，加上 4.86 TB 分片的 fp32 主权重与动量 ≈ **用 109 TB 的读取来恢复约 5.7 TB 的唯一检查点数据**。好的框架每个字节只读一次，再通过更快的 GPU 互连网络广播。
-2. **冷读与元数据。** 缓存中可能已不再有检查点，数千个 rank 同时打开文件并执行 stat。在 Everpure 自己的 MLPerf Storage v3.0 成绩中，检查点*读取*为 588 GiB/s，而*写入*为 877 GiB/s[^1]。即便对领先者而言，恢复也是较慢的方向。
+2. **冷读与元数据。** 缓存中可能已不再有检查点，数千个 rank 同时打开文件并执行 stat。在 Everpure 自己的 MLPerf Storage v3.0 成绩中，检查点*读取*为 588 GiB/s，而*写入*为 877 GiB/s，均为两次运行的平均值[^1][^21]。即便对领先者而言，恢复也是较慢的方向。
 3. **其他一切也要重启。** 容器镜像和 Python 环境会在同一时刻冲击共享存储；Meta 缩短了作业启动时间，以使有效训练时间保持在 90% 以上[^4]。
 
 一个有用的规划目标是恢复时间，而不是带宽。在两分钟内读取 5.7–6.5 TB 唯一数据需要 47–54 GB/s。同样的恢复若采用朴素的逐副本读取，则需要约 900 GB/s。
@@ -178,7 +178,7 @@ flowchart LR
 
 *表 31.5 — 每种架构都能吸收检查点；区别在于突发落在共享闪存、快速缓冲层，还是 GPU 服务器自身。*
 
-**Everpure 的定位。** FlashBlade//EXA 的卖点是通过客户端直连数据节点的路径获得聚合写入能力，并以元数据核心应对大规模文件创建。v3.0 提交中，1,024 个模拟加速器在 17.74 秒内写完一个 1.25T 参数的检查点仿真[^1]。这意味着每个检查点约 16–17 TB（本图谱推算），与图 31.1 一致。Everpure 还将 FlashBlade 与 PyTorch 异步检查点搭配推广，宣称检查点开销至少降低 10 倍（公司自述）[^18]。其中大部分收益来自软件模式，而该模式在任何存储上都适用。
+**Everpure 的定位。** FlashBlade//EXA 的卖点是通过客户端直连数据节点的路径获得聚合写入能力，并以元数据核心应对大规模文件创建。v3.0 提交中，1,024 个模拟加速器在 17.74 秒内写完一个 1.25T 参数的检查点仿真[^1]。这意味着每个检查点约 16–17 TB（本图谱推算），与图 31.1 一致。EXA 只提交了检查点和 KV 缓存成绩，没有提交训练工作负载[^21]，因此该结果无法说明数据加载的表现。Everpure 还将 FlashBlade 与 PyTorch 异步检查点搭配推广，宣称检查点开销至少降低 10 倍（公司自述）[^18]。其中大部分收益来自软件模式，而该模式在任何存储上都适用。
 
 **为替代方案构建最强论证（steelman）。** DDN 的 Lustre 谱系二十年来一直在国家实验室中吸收每进程一个文件的检查点风暴。VAST 的写缓冲无需按突发来配置 QLC 即可吸收突发。节点本地层级直击根源：如果检查点很少离开 GPU 服务器，共享存储只需保存较慢的持久副本。此外，VAST、WEKA 和 DDN 均未提交 v3.0[^2]，因此 Everpure 的领先仅限于提交者之中，而非整个市场。
 
@@ -199,7 +199,7 @@ timeline
 
 HPC 最先解决了这个问题：超级计算机的重启转储推动了 2000 年代的并行文件系统（[第 17 章](../03-system-architecture/17-parallel-file-systems.md)）。MLPerf Storage 在 v2.0（2025 年 8 月）中将检查点列为计分工作负载，使用 Llama 3 8B、70B、405B 和 1T 模型[^19]。其指标刻意偏保守：耗时取最慢进程，吞吐量取所有进程中的最小值，共写入并读取 10 个检查点[^20]。
 
-三个趋势指向未来：**检查点向 GPU 靠近**（主机 DRAM、本地 NVMe、对等副本），共享存储作为持久化兜底；**更低精度的优化器状态**降低每参数字节数，而总参数量持续增长；随着故障数随 GPU 数量增长，**恢复训练所需时间（time-to-resume）成为评判供应商的指标**。
+三个趋势指向未来：**检查点向 GPU 靠近**（主机 DRAM、本地 NVMe、对等副本），共享存储作为持久化兜底（Meta 的 Prometheus 集群在主机内存、本地闪存和区域闪存中做缓存，以 HDD 为最终数据源[^22]）；**更低精度的优化器状态**降低每参数字节数，而总参数量持续增长；随着故障数随 GPU 数量增长，**恢复训练所需时间（time-to-resume）成为评判供应商的指标**。
 
 ## 关键数字
 
@@ -212,7 +212,7 @@ HPC 最先解决了这个问题：超级计算机的重启转储推动了 2000 �
 | Llama 3 每 GPU 检查点状态 | 1 MB 至 4 GB | 分片到 16K 块 GPU | Meta[^4]，2024-07 |
 | MTTF，1,024-GPU 作业 | 7.9 h（8 GPU 为 47.7 天） | Meta 研究集群 | Kokolis et al.[^10]，2025-02 |
 | 异步检查点停机时间，7B | 148.8 s → 6.3 s | PyTorch DCP 与 IBM 合作 | PyTorch[^5]，2024 |
-| MLPerf Storage v3.0 检查点写入最高值 | 877.5 GiB/s（读 588.3 GiB/s） | Everpure FlashBlade//EXA，30 个数据节点，1.25T 场景；供应商提交 | HPCwire[^1]，2026-09-02 |
+| MLPerf Storage v3.0 检查点写入最高值 | 877.5 GiB/s（读 588.3 GiB/s） | Everpure FlashBlade//EXA，30 个数据节点，1.25T 场景；两次运行的平均值；供应商提交 | HPCwire[^1]，2026-09-02；MLCommons 原始文件[^21] |
 | 文本 token 输入，405B 于 16K GPU | 全集群 ~11 MB/s | 167 tokens/s/GPU × 4 B | 算例 |
 
 ## 对话手册
@@ -276,3 +276,5 @@ HPC 最先解决了这个问题：超级计算机的重启转储推动了 2000 �
 [^18]: Everpure Blog, "How to Accelerate Training for Large AI Models with Pure Storage FlashBlade and PyTorch Checkpointing," n.d. https://blog.everpuredata.com/purely-technical/pure-storage-flashblade-and-pytorch-asynchronous-checkpointing/ (retrieved 2026-11-01).
 [^19]: MLCommons via GlobeNewswire, "New MLPerf Storage v2.0 Benchmark Results Demonstrate the Critical Role of Storage Performance in AI Training Systems," 2025-08-04. https://www.globenewswire.com/news-release/2025/08/04/3126718/0/en/new-mlperf-storage-v2-0-benchmark-results-demonstrate-the-critical-role-of-storage-performance-in-ai-training-systems.html (retrieved 2026-11-01).
 [^20]: Lawrence Livermore National Laboratory, "MLPerf Storage," LLNL Benchmarks documentation, n.d. https://software.llnl.gov/benchmarks/81_mlpstor/mlpstor.html (retrieved 2026-11-01).
+[^21]: MLCommons, "storage_results_v3.0" official results repository, 2026-09-01. https://github.com/mlcommons/storage_results_v3.0 (retrieved 2026-12-23).
+[^22]: Blocks & Files, "Meta's Prometheus using object storage for massive AI training jobs," 2026-10-20. https://www.blocksandfiles.com/ai-ml/2026/10/20/metas-prometheus-using-object-storage-for-massive-ai-training-jobs/5304117 (retrieved 2026-12-23).

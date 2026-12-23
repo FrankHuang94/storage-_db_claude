@@ -1,6 +1,6 @@
 # 31. Training storage
 
-> **Depth:** L2 · **Reading time:** ~11 min · **Last verified:** 2026-11-01
+> **Depth:** L2 · **Reading time:** ~11 min · **Last verified:** 2026-12-23
 > **Prerequisites:** [The GPU data path](../02-protocols-and-networking/11-gpu-data-path.md) · [The AI data pipeline end to end](30-ai-data-pipeline.md) · [Performance and economics metrics](../01-storage-fundamentals/04-performance-and-economics-metrics.md) · [Parallel file systems](../03-system-architecture/17-parallel-file-systems.md)
 
 ## TL;DR
@@ -118,7 +118,7 @@ At 16K GPUs, 10.4% overhead idles ~1,700 GPUs, tens of millions of dollars a yea
 After a failure, bad nodes are swapped and every rank reads the latest checkpoint at once. Three things make this harder than the save:
 
 1. **Read amplification.** The optimizer state is sharded, but the bf16 weights are replicated across data-parallel groups. In the naive approach every replica reads its own copy. For Llama 3 405B with 128 data-parallel replicas, that is 0.81 TB × 128 of bf16 weights plus 4.86 TB of sharded fp32 master weights and moments ≈ **109 TB of reads to recover ~5.7 TB of unique checkpoint data**. Good frameworks read each byte once and broadcast it over the faster GPU fabric.
-2. **Cold reads and metadata.** Caches may no longer hold the checkpoint, and thousands of ranks open and stat files simultaneously. In Everpure's own MLPerf Storage v3.0 result, checkpoint *read* was 588 GiB/s against 877 GiB/s *write*[^1]. Restore was the slower direction even for the leader.
+2. **Cold reads and metadata.** Caches may no longer hold the checkpoint, and thousands of ranks open and stat files simultaneously. In Everpure's own MLPerf Storage v3.0 result, checkpoint *read* was 588 GiB/s against 877 GiB/s *write*, each the average of two runs[^1][^21]. Restore was the slower direction even for the leader.
 3. **Everything else restarts too.** Container images and Python environments hit shared storage at the same moment; Meta cut job-startup time to keep effective training time above 90%[^4].
 
 A useful sizing target is a restore time, not a bandwidth. Reading 5.7–6.5 TB of unique data in two minutes needs 47–54 GB/s. The same restore with naive replica reads needs about 900 GB/s.
@@ -176,7 +176,7 @@ Capacity example: the last 10 checkpoints of a 405B run plus 20 evaluation miles
 
 *Table 31.5 — Every architecture can absorb checkpoints; they differ in whether the burst lands on shared flash, a fast buffer tier, or the GPU servers themselves.*
 
-**Everpure's position.** FlashBlade//EXA pitches aggregate write through a direct client-to-data-node path plus a metadata core for mass file creates. The v3.0 submission wrote a 1.25T-parameter checkpoint emulation from 1,024 simulated accelerators in 17.74 seconds[^1]. That implies roughly 16–17 TB per checkpoint (atlas arithmetic), consistent with Figure 31.1. Everpure also markets FlashBlade with PyTorch asynchronous checkpointing and claims at least 10× lower checkpoint overhead (company-stated)[^18]. Most of that gain is the software pattern, which works on any storage.
+**Everpure's position.** FlashBlade//EXA pitches aggregate write through a direct client-to-data-node path plus a metadata core for mass file creates. The v3.0 submission wrote a 1.25T-parameter checkpoint emulation from 1,024 simulated accelerators in 17.74 seconds[^1]. That implies roughly 16–17 TB per checkpoint (atlas arithmetic), consistent with Figure 31.1. EXA submitted checkpoint and KV-cache results only, with no training workload[^21], so the result says nothing about data loading. Everpure also markets FlashBlade with PyTorch asynchronous checkpointing and claims at least 10× lower checkpoint overhead (company-stated)[^18]. Most of that gain is the software pattern, which works on any storage.
 
 **Steelman the alternatives.** DDN's Lustre lineage has absorbed file-per-process checkpoint storms in national labs for two decades. VAST's write buffer absorbs bursts without sizing QLC for them. Node-local tiers attack the root: if checkpoints rarely leave GPU servers, shared storage holds only slower, durable copies. And VAST, WEKA and DDN did not submit to v3.0[^2], so Everpure's lead covers the submitters, not the market.
 
@@ -197,7 +197,7 @@ timeline
 
 HPC solved this first: supercomputer restart dumps drove the parallel file systems of the 2000s ([Chapter 17](../03-system-architecture/17-parallel-file-systems.md)). MLPerf Storage made checkpointing a scored workload in v2.0 (August 2025), using Llama 3 8B, 70B, 405B and 1T models[^19]. Its metrics are deliberately pessimistic: duration is the slowest process and throughput is the minimum across processes, over 10 checkpoints written and read[^20].
 
-Three trends point forward: **checkpoints move closer to the GPU** (host DRAM, local NVMe, peer replicas), with shared storage as durable backstop; **lower-precision optimizer states** shrink bytes per parameter while total parameter counts keep growing; and as failures scale with GPU count, **time-to-resume becomes the metric** vendors are judged on.
+Three trends point forward: **checkpoints move closer to the GPU** (host DRAM, local NVMe, peer replicas), with shared storage as durable backstop (Meta's Prometheus cluster caches in host memory, local flash and regional flash, and keeps HDD as the source of truth[^22]); **lower-precision optimizer states** shrink bytes per parameter while total parameter counts keep growing; and as failures scale with GPU count, **time-to-resume becomes the metric** vendors are judged on.
 
 ## Numbers that matter
 
@@ -210,7 +210,7 @@ Three trends point forward: **checkpoints move closer to the GPU** (host DRAM, l
 | Per-GPU checkpoint state, Llama 3 | 1 MB to 4 GB | Sharded across 16K GPUs | Meta[^4], 2024-07 |
 | MTTF, 1,024-GPU job | 7.9 h (vs 47.7 days for 8 GPUs) | Meta research clusters | Kokolis et al.[^10], 2025-02 |
 | Async checkpoint downtime, 7B | 148.8 s → 6.3 s | PyTorch DCP with IBM | PyTorch[^5], 2024 |
-| MLPerf Storage v3.0 checkpoint write, top | 877.5 GiB/s (read 588.3 GiB/s) | Everpure FlashBlade//EXA, 30 data nodes, 1.25T case; vendor-submitted | HPCwire[^1], 2026-09-02 |
+| MLPerf Storage v3.0 checkpoint write, top | 877.5 GiB/s (read 588.3 GiB/s) | Everpure FlashBlade//EXA, 30 data nodes, 1.25T case; averages of two runs; vendor-submitted | HPCwire[^1], 2026-09-02; MLCommons raw files[^21] |
 | Text token input, 405B on 16K GPUs | ~11 MB/s cluster-wide | 167 tokens/s/GPU × 4 B | Worked example |
 
 ## Conversation playbook
@@ -274,3 +274,5 @@ Three trends point forward: **checkpoints move closer to the GPU** (host DRAM, l
 [^18]: Everpure Blog, "How to Accelerate Training for Large AI Models with Pure Storage FlashBlade and PyTorch Checkpointing," n.d. https://blog.everpuredata.com/purely-technical/pure-storage-flashblade-and-pytorch-asynchronous-checkpointing/ (retrieved 2026-11-01).
 [^19]: MLCommons via GlobeNewswire, "New MLPerf Storage v2.0 Benchmark Results Demonstrate the Critical Role of Storage Performance in AI Training Systems," 2025-08-04. https://www.globenewswire.com/news-release/2025/08/04/3126718/0/en/new-mlperf-storage-v2-0-benchmark-results-demonstrate-the-critical-role-of-storage-performance-in-ai-training-systems.html (retrieved 2026-11-01).
 [^20]: Lawrence Livermore National Laboratory, "MLPerf Storage," LLNL Benchmarks documentation, n.d. https://software.llnl.gov/benchmarks/81_mlpstor/mlpstor.html (retrieved 2026-11-01).
+[^21]: MLCommons, "storage_results_v3.0" official results repository, 2026-09-01. https://github.com/mlcommons/storage_results_v3.0 (retrieved 2026-12-23).
+[^22]: Blocks & Files, "Meta's Prometheus using object storage for massive AI training jobs," 2026-10-20. https://www.blocksandfiles.com/ai-ml/2026/10/20/metas-prometheus-using-object-storage-for-massive-ai-training-jobs/5304117 (retrieved 2026-12-23).
