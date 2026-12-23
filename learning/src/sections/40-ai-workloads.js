@@ -103,7 +103,7 @@
       sens: { en: 'Latency — time to first token', zh: '延迟——首 token 延迟' },
       iface: { en: 'File/S3; KV over RDMA · GB–TB weights, KB–MB KV blocks', zh: '文件/S3；KV 经 RDMA · GB–TB 级权重，KB–MB 级 KV 块' },
       num: { en: 'Loading 810 GB of weights at 10 GB/s takes 81 s. Llama 3 70B needs ~320 KiB of KV per token, so a 128K context is ~40 GiB — half an 80 GB GPU’s HBM.', zh: '以 10 GB/s 加载 810 GB 权重需要 81 s。Llama 3 70B 每 token 约需 320 KiB KV，因此 128K 上下文约 40 GiB——相当于一块 80 GB GPU 的 HBM 的一半。' },
-      value: { pays: { en: 'Time to first token, tokens per dollar', zh: '首 token 延迟、每美元 token 数' }, ep: { en: 'PureKVA (claims up to 20× faster TTFT; test details unpublished)', zh: 'PureKVA（宣称 TTFT 最高加快 20 倍；测试细节未公开）' },
+      value: { pays: { en: 'Time to first token, tokens per dollar', zh: '首 token 延迟、每美元 token 数' }, ep: { en: 'PureKVA (headline up to 20× faster TTFT; own test 1.7–2× vs LMCache)', zh: 'PureKVA（宣传 TTFT 最高加快 20 倍；自测比 LMCache 快 1.7–2 倍）' },
         alt: { en: 'WEKA Augmented Memory Grid, VAST on BlueField-4, NVIDIA STX/CMX', zh: 'WEKA Augmented Memory Grid、运行于 BlueField-4 的 VAST、NVIDIA STX/CMX' }, wins: { en: 'Too early to call', zh: '尚无定论' } } },
     { key: 'rag', label: { en: '7 · RAG retrieval', zh: '7 · RAG 检索' }, bound: 'lat', read: 95, tiers: ['mem', 'file', 'lake'],
       pattern: { en: 'Search a vector index, then fetch the matching chunks: small random reads on a millisecond budget, plus re-embedding writes as documents change.', zh: '检索向量索引，再取回匹配的文本块：毫秒级预算下的小随机读取，外加文档变化时重新生成嵌入向量的写入。' },
@@ -330,8 +330,8 @@
         `<p>A checkpoint is a power-gating state save: context goes to retention flops before a domain is gated. Synchronous checkpointing is an all-bank DRAM refresh that blocks every bank for tRFC; asynchronous checkpointing is per-bank refresh, hiding the burst behind useful work.</p>`,
         `<p>检查点相当于电源门控前的状态保存：电源域关断前，上下文被存入保持触发器。同步检查点类似 DRAM 全 bank 刷新，在 tRFC 期间阻塞所有 bank；异步检查点则类似按 bank 刷新，把突发隐藏在有效工作之后。</p>`) +
       UI.callout('why',
-        `<p>In its first MLPerf Storage entry (v3.0, September 2026), FlashBlade//EXA posted the top checkpoint write among submitters — ≈877.5 GiB/s, with 588.3 GiB/s reading back. Results are peer-reviewed, but the field was thin: VAST, WEKA and DDN did not enter. The tension: async saves and node-local tiers keep shrinking the burst storage must absorb, so durable value moves from peak write to sustained drain, restore speed and retention. Everpure’s own claim of at least 10× lower overhead with PyTorch async checkpointing ${UI.claim('company')} is mostly a software gain that works on any storage.</p>`,
-        `<p>在首次参加的 MLPerf Storage（v3.0，2026 年 9 月）中，FlashBlade//EXA 取得了提交者中最高的检查点写入成绩——约 877.5 GiB/s，读回为 588.3 GiB/s。结果经同行评审，但参赛者寥寥：VAST、WEKA 和 DDN 均未参加。矛盾在于：异步保存和节点本地层级不断压缩存储必须吸收的突发，因此持久的价值从峰值写入转向持续排空、恢复速度和检查点保留。Everpure 自己宣称搭配 PyTorch 异步检查点可使开销至少降低 10 倍 ${UI.claim('company')}，但这主要是软件带来的收益，适用于任何存储。</p>`);
+        `<p>In its first MLPerf Storage entry (v3.0, September 2026), FlashBlade//EXA posted the top checkpoint write among submitters — ≈877.5 GiB/s, with 588.3 GiB/s reading back, both averages of two runs on 30 data nodes. Results are peer-reviewed, but the field was thin: VAST, WEKA and DDN did not enter, and EXA itself submitted no training result. The tension: async saves and node-local tiers keep shrinking the burst storage must absorb, so durable value moves from peak write to sustained drain, restore speed and retention. Everpure’s own claim of at least 10× lower overhead with PyTorch async checkpointing ${UI.claim('company')} is mostly a software gain that works on any storage.</p>`,
+        `<p>在首次参加的 MLPerf Storage（v3.0，2026 年 9 月）中，FlashBlade//EXA 取得了提交者中最高的检查点写入成绩——约 877.5 GiB/s，读回为 588.3 GiB/s，两者均为 30 个数据节点上两次测试的平均值。结果经同行评审，但参赛者寥寥：VAST、WEKA 和 DDN 均未参加，EXA 自己也没有提交训练成绩。矛盾在于：异步保存和节点本地层级不断压缩存储必须吸收的突发，因此持久的价值从峰值写入转向持续排空、恢复速度和检查点保留。Everpure 自己宣称搭配 PyTorch 异步检查点可使开销至少降低 10 倍 ${UI.claim('company')}，但这主要是软件带来的收益，适用于任何存储。</p>`);
   }
 
   function mountCkptCalc(el) {
@@ -445,9 +445,9 @@
     [{ en: 'Vendor', zh: '厂商' }, { en: 'KV offering', zh: 'KV 产品' }, { en: 'Status / integration', zh: '状态 / 集成' }, { en: 'Headline claim', zh: '主要宣称' }, { en: 'Caveat', zh: '注意事项' }],
     [
       [T('<strong>Everpure</strong>', '<strong>Everpure</strong>'), { en: 'PureKVA on FlashBlade (S3 and NFS); EXA for scale', zh: '基于 FlashBlade 的 PureKVA（S3 与 NFS）；规模化用 EXA' },
-        { en: 'vLLM and Dynamo; RDMA pre-staging into GPU memory. Availability announced for October 2026; GA not confirmed', zh: 'vLLM 与 Dynamo；经 RDMA 预置到 GPU 内存。宣布于 2026 年 10 月上市，正式上市（GA）尚未确认' },
+        { en: 'vLLM and Dynamo; RDMA pre-staging into GPU memory. Version 1.0 GA June 2026; the “20×” release delivered in Q3 FY27', zh: 'vLLM 与 Dynamo；经 RDMA 预置到 GPU 内存。1.0 版于 2026 年 6 月 GA；“20 倍”版本已在 Q3 FY27 交付' },
         T('Up to 20× faster TTFT ' + UI.claim('vendor'), 'TTFT 最高加快 20 倍 ' + UI.claim('vendor')),
-        { en: 'Test details unpublished. MLPerf Storage v3.0: EXA read KV at 1,623.4 GiB/s on 51 hosts (vendor-submitted)', zh: '测试细节未公开。MLPerf Storage v3.0：EXA 在 51 台主机上以 1,623.4 GiB/s 读取 KV（厂商提交）' }],
+        { en: 'Own test (Nov 2026): 5.4–11.5× vs vLLM, only 1.7–2× vs LMCache. MLPerf v3.0: EXA read KV at 1,623.4 GiB/s, the better of two runs (other: 1,191)', zh: '自测（2026 年 11 月）：比 vLLM 快 5.4–11.5 倍，只比 LMCache 快 1.7–2 倍。MLPerf v3.0：EXA 以 1,623.4 GiB/s 读取 KV，为两次中较好的一次（另一次 1,191）' }],
       ['WEKA', { en: 'Augmented Memory Grid on NeuralMesh', zh: '基于 NeuralMesh 的 Augmented Memory Grid' },
         { en: 'GA 2025-11-18; RDMA + GDS; open-sourced a NIXL plugin; OCI launch partner', zh: '2025-11-18 正式上市（GA）；RDMA + GDS；开源 NIXL 插件；OCI 为首发合作伙伴' },
         T('“1000×” GPU memory extension; up to 20× lower TTFT ' + UI.claim('vendor'), '“1000×” GPU 内存扩展；TTFT 最高降低 20 倍 ' + UI.claim('vendor')),
@@ -467,7 +467,7 @@
       ['NVIDIA', { en: 'BlueField-4 STX / CMX “G3.5” tier', zh: 'BlueField-4 STX / CMX “G3.5”层' },
         { en: 'Native to Dynamo, Spectrum-X, BlueField-4', zh: '原生集成于 Dynamo、Spectrum-X、BlueField-4' },
         T('5× tokens/s and 5× power efficiency vs traditional storage ' + UI.claim('vendor'), '相较传统存储 5 倍 tokens/s、5 倍能效 ' + UI.claim('vendor')),
-        { en: 'Defines the socket; partners supply software and flash', zh: '定义插槽；合作伙伴提供软件和闪存' }],
+        { en: 'Defines the socket; partners supply software and flash. No partner shipment found by Dec 2026', zh: '定义插槽；合作伙伴提供软件和闪存。截至 2026 年 12 月未发现合作伙伴出货' }],
     ]);
 
   function kvHTML() {
@@ -488,11 +488,11 @@
         `<p><strong>谁在销售 KV 层。</strong>如今每家存储厂商都推出了相关产品；所有主要数字都来自厂商自己：</p>`) +
       vendorTable +
       UI.callout('caution',
-        `<p>Discount the multipliers: most “20× faster TTFT” claims are against <em>no cache at all</em>. Ask for the baseline, context length and hit rate; the only comparable numbers are MLPerf Storage v3.0’s new KV-cache test (September 2026), which WEKA, VAST and DDN did not enter. And never say “storage extends GPU memory”: decode cannot run from flash.</p>`,
-        `<p>对倍数打折看待：大多数“TTFT 快 20 倍”的宣称都以<em>完全没有缓存</em>为基线。要问清基线、上下文长度和命中率；唯一可比的数字来自 MLPerf Storage v3.0 新增的 KV 缓存测试（2026 年 9 月），而 WEKA、VAST 和 DDN 都没有参加。另外，绝不要说“存储扩展了 GPU 内存”：解码无法从闪存上运行。</p>`) +
+        `<p>Discount the multipliers: most “20× faster TTFT” claims are against <em>no cache at all</em>. Everpure’s own published PureKVA test shows how much the baseline matters: 5.4–11.5× faster than plain vLLM, but 1.7–2× faster than LMCache, the open-source cache a buyer could run instead. Ask for the baseline, context length and hit rate; the only comparable numbers are MLPerf Storage v3.0’s new KV-cache test (September 2026), which WEKA, VAST and DDN did not enter. And never say “storage extends GPU memory”: decode cannot run from flash.</p>`,
+        `<p>对倍数打折看待：大多数“TTFT 快 20 倍”的宣称都以<em>完全没有缓存</em>为基线。Everpure 自己公布的 PureKVA 测试说明了基线有多重要：比普通 vLLM 快 5.4–11.5 倍，但只比 LMCache（买家也可自行运行的开源缓存）快 1.7–2 倍。要问清基线、上下文长度和命中率；唯一可比的数字来自 MLPerf Storage v3.0 新增的 KV 缓存测试（2026 年 9 月），而 WEKA、VAST 和 DDN 都没有参加。另外，绝不要说“存储扩展了 GPU 内存”：解码无法从闪存上运行。</p>`) +
       UI.callout('why',
-        `<p>Training storage is a one-time sale per cluster; inference spend recurs, and KV caching is the first inference workload that needs shared-storage capacity and bandwidth <em>on every request</em>. The defensible position is the <strong>shared pod-to-cluster tier</strong> — too big for DRAM, too shared for local NVMe — where any GPU can hit any session’s prefix. The risks: NVIDIA defines the tier (KVBM, ${G('ai1_nixl', 'NIXL')}, the CMX rack) and could reduce storage to a flash shelf behind its DPUs; a DGX ships ~31 TB of “free” local NVMe; and model architects keep shrinking KV (MLA and fp8/fp4 KV cut bytes per token 4–10×).</p>`,
-        `<p>训练存储是每个集群一次性的销售；推理支出则是经常性的，而 KV 缓存是第一个在<em>每次请求</em>时都需要共享存储容量和带宽的推理负载。可守住的位置是<strong>从 pod 到集群的共享层</strong>——DRAM 装不下、本地 NVMe 又无法共享——任何 GPU 都能在这里命中任何会话的前缀。风险在于：NVIDIA 正在定义这一层（KVBM、${G('ai1_nixl', 'NIXL')}、CMX 机柜），可能把存储变成其 DPU 背后的闪存货架；一台 DGX 本身就带有约 31 TB“免费”的本地 NVMe；而模型架构师还在不断压缩 KV（MLA 和 fp8/fp4 KV 使每 token 字节数减少 4–10 倍）。</p>`);
+        `<p>Training storage is a one-time sale per cluster; inference spend recurs, and KV caching is the first inference workload that needs shared-storage capacity and bandwidth <em>on every request</em>. The defensible position is the <strong>shared pod-to-cluster tier</strong> — too big for DRAM, too shared for local NVMe — where any GPU can hit any session’s prefix. The risks: NVIDIA defines the tier (KVBM, ${G('ai1_nixl', 'NIXL')}, the CMX rack) and could reduce storage to a flash shelf behind its DPUs; a DGX ships ~31 TB of “free” local NVMe; shared CXL memory is a rival tier (Micron and Liqid report 2.9× faster TTFT than same-size DRAM caches ${UI.claim('vendor')}); and model architects keep shrinking KV (MLA and fp8/fp4 KV cut bytes per token 4–10×).</p>`,
+        `<p>训练存储是每个集群一次性的销售；推理支出则是经常性的，而 KV 缓存是第一个在<em>每次请求</em>时都需要共享存储容量和带宽的推理负载。可守住的位置是<strong>从 pod 到集群的共享层</strong>——DRAM 装不下、本地 NVMe 又无法共享——任何 GPU 都能在这里命中任何会话的前缀。风险在于：NVIDIA 正在定义这一层（KVBM、${G('ai1_nixl', 'NIXL')}、CMX 机柜），可能把存储变成其 DPU 背后的闪存货架；一台 DGX 本身就带有约 31 TB“免费”的本地 NVMe；共享 CXL 内存是与之竞争的一层（Micron 与 Liqid 称其 TTFT 比同等容量的 DRAM 缓存快 2.9 倍 ${UI.claim('vendor')}）；而模型架构师还在不断压缩 KV（MLA 和 fp8/fp4 KV 使每 token 字节数减少 4–10 倍）。</p>`);
   }
 
   function mountKvCalc(el) {

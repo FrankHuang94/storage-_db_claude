@@ -46,7 +46,9 @@
     { date: { en: '7 May 2026', zh: '2026 年 5 月 7 日' }, title: { en: '1touch acquisition closes', zh: '1touch 收购完成交割' },
       text: { en: '$125.0M cash; relaunched as Everpure Data Intelligence, GA June 2026.', zh: '现金 $125.0M；更名为 Everpure Data Intelligence 重新推出，2026 年 6 月 GA。' } },
     { date: { en: '10 Aug 2026', zh: '2026 年 8 月 10 日' }, title: { en: 'Second hyperscaler signs', zh: '第二家超大规模厂商签约' },
-      text: { en: 'An unnamed top-five hyperscaler signs a DirectFlash design-win and supply agreement; meaningful revenue expected from FY2028.', zh: '一家未具名的前五大超大规模云厂商签署 DirectFlash 设计导入与供货协议；预计自 FY2028 起产生有意义的收入。' } },
+      text: { en: 'An unnamed top-five hyperscaler signs a DirectFlash design-win and supply agreement; shipments expected around mid-2027.', zh: '一家未具名的前五大超大规模云厂商签署 DirectFlash 设计导入与供货协议；预计 2027 年年中前后开始出货。' } },
+    { date: { en: 'Sep 2026', zh: '2026 年 9 月' }, title: { en: 'Joins the S&amp;P 500', zh: '加入 S&amp;P 500 指数' },
+      text: { en: 'Two months later it raised FY2027 revenue guidance for the third time, to $5.20–5.21B.', zh: '两个月后第三次上调 FY2027 收入指引，至 $5.20–5.21B。' } },
   ]);
 
   // Strategy-arc figure (redrawn from atlas Fig 25.2)
@@ -87,15 +89,15 @@
       `<p>Everpure 就是更名后的 Pure Storage——是更名，不是新公司：法律实体、CUSIP 和产品都原样延续。公司 2009 年创立时立足于一个洞见（消费级闪存加上激进的数据缩减，可以在每可用 TB 成本上追平磁盘），此后 17 年一直在同一个核心之上叠加新层：运行在自有闪存模块上的 Purity 操作系统。</p>`) +
       timeline +
       TB(
-        `<p><strong>The strategy arc in one paragraph.</strong> Each era added a layer to the same core: an array (2012), a business model (${G('eptech_evergreen', 'Evergreen')}, 2014–15), file and object (FlashBlade), cloud-native software (Portworx), IP licensing to hyperscalers (2024–26) and data intelligence (1touch, 2026). The durable moat so far is the business model: subscription services were $1,691M, 46% of FY2026 revenue. Deals have been small — about $594M of disclosed consideration across four acquisitions, less than FY2026 free cash flow of $616M. The newest leg sells IP rather than arrays (a hyperscaler ${G('eptech_dwin', 'design win')} licenses the technology and buys its own NAND, closer to Arm than to a box vendor), but hyperscale is still a small slice of FY2027 guidance of $5.03–5.07B (about +38%). The rebrand is a claim, not yet a result: a bid for a data-platform valuation while revenue is still mostly arrays and attached subscriptions.</p>`,
-        `<p><strong>一段话看懂战略主线。</strong>每个阶段都在同一个核心之上叠加一层：阵列（2012）、商业模式（${G('eptech_evergreen', 'Evergreen')}，2014–15）、文件与对象（FlashBlade）、云原生软件（Portworx）、面向超大规模厂商的 IP 授权（2024–26），以及数据智能（1touch，2026）。迄今最持久的护城河是商业模式：订阅服务收入 $1,691M，占 FY2026 收入的 46%。收购规模都很小——四笔收购的已披露对价合计约 $594M，低于 FY2026 $616M 的自由现金流。最新的增长引擎出售的是 IP 而非阵列（超大规模厂商的${G('eptech_dwin', '设计导入')}是授权技术、自行采购 NAND，更接近 Arm 而非硬件厂商），但超大规模业务在 FY2027 指引 $5.03–5.07B（约 +38%）中仍只占一小部分。更名是一种主张，尚未成为结果：它在争取数据平台式的估值，而收入仍主要来自阵列及其附带订阅。</p>`) +
+        `<p><strong>The strategy arc in one paragraph.</strong> Each era added a layer to the same core: an array (2012), a business model (${G('eptech_evergreen', 'Evergreen')}, 2014–15), file and object (FlashBlade), cloud-native software (Portworx), IP licensing to hyperscalers (2024–26) and data intelligence (1touch, 2026). The durable moat so far is the business model: subscription services were $1,691M, 46% of FY2026 revenue. Deals have been small — about $594M of disclosed consideration across four acquisitions, less than FY2026 free cash flow of $616M. The newest leg sells IP rather than arrays (a hyperscaler ${G('eptech_dwin', 'design win')} licenses the technology and buys its own NAND, closer to Arm than to a box vendor), but hyperscale is still a small slice of FY2027 guidance of $5.20–5.21B (about +42%). The rebrand is a claim, not yet a result: a bid for a data-platform valuation while revenue is still mostly arrays and attached subscriptions.</p>`,
+        `<p><strong>一段话看懂战略主线。</strong>每个阶段都在同一个核心之上叠加一层：阵列（2012）、商业模式（${G('eptech_evergreen', 'Evergreen')}，2014–15）、文件与对象（FlashBlade）、云原生软件（Portworx）、面向超大规模厂商的 IP 授权（2024–26），以及数据智能（1touch，2026）。迄今最持久的护城河是商业模式：订阅服务收入 $1,691M，占 FY2026 收入的 46%。收购规模都很小——四笔收购的已披露对价合计约 $594M，低于 FY2026 $616M 的自由现金流。最新的增长引擎出售的是 IP 而非阵列（超大规模厂商的${G('eptech_dwin', '设计导入')}是授权技术、自行采购 NAND，更接近 Arm 而非硬件厂商），但超大规模业务在 FY2027 指引 $5.20–5.21B（约 +42%）中仍只占一小部分。更名是一种主张，尚未成为结果：它在争取数据平台式的估值，而收入仍主要来自阵列及其附带订阅。</p>`) +
       UI.figure(arcSvg, { en: 'Strategy arc, redrawn from atlas Fig 25.2: every era reuses the same core. Status colours are the atlas’s judgement — green paid off, orange paid off later or more narrowly than first framed, grey not yet proven.', zh: '战略主线（据图谱图 25.2 重绘）：每个阶段都复用同一个核心。状态颜色为本图谱的判断——绿色已明确见效，橙色见效较晚或范围比最初设想更窄，灰色尚未验证。' }) +
       UI.callout('example',
-        `<p>FY2016 revenue was $440.3M; FY2026 was $3,662.8M. (3,662.8 ÷ 440.3)<sup>1/10</sup> ≈ 1.236, so <strong>about 23.6% a year</strong> — but unevenly: FY2021 (+2%) and FY2024 (+3%) were near-flat transition years. FY2027 guidance would add about $1.39B at the midpoint, more than FY2021–FY2024 added in three years ($1.15B).</p>`,
-        `<p>FY2016 收入为 $440.3M，FY2026 为 $3,662.8M。(3,662.8 ÷ 440.3)<sup>1/10</sup> ≈ 1.236，即<strong>年均约 23.6%</strong>——但增长并不均匀：FY2021（+2%）和 FY2024（+3%）是几乎持平的转型年。按指引中值，FY2027 将新增约 $1.39B 收入，超过 FY2021–FY2024 三年的增量（$1.15B）。</p>`) +
+        `<p>FY2016 revenue was $440.3M; FY2026 was $3,662.8M. (3,662.8 ÷ 440.3)<sup>1/10</sup> ≈ 1.236, so <strong>about 23.6% a year</strong> — but unevenly: FY2021 (+2%) and FY2024 (+3%) were near-flat transition years. FY2027 guidance would add about $1.54B at the midpoint, more than FY2021–FY2024 added in three years ($1.15B).</p>`,
+        `<p>FY2016 收入为 $440.3M，FY2026 为 $3,662.8M。(3,662.8 ÷ 440.3)<sup>1/10</sup> ≈ 1.236，即<strong>年均约 23.6%</strong>——但增长并不均匀：FY2021（+2%）和 FY2024（+3%）是几乎持平的转型年。按指引中值，FY2027 将新增约 $1.54B 收入，超过 FY2021–FY2024 三年的增量（$1.15B）。</p>`) +
       UI.callout('why',
-        `<p>Corporate development inherits a pattern: small tuck-ins that bought capabilities, not revenue; the one clear miss (StorReduce, $20.5M) was also the cheapest. Past pivots were funded by array cash flows, and the newest still are — Q2 FY27 free cash flow was −$238M after strategic NAND and component purchases.</p>`,
-        `<p>企业发展团队继承的是一种模式：小规模补强收购，买的是能力而非收入；唯一一次明显失手（StorReduce，$20.5M）恰恰也是最便宜的一笔。过去的转型都由阵列现金流托底，最新的同样如此——受战略性 NAND 与元器件采购影响，Q2 FY27 自由现金流为 −$238M。</p>`);
+        `<p>Corporate development inherits a pattern: small tuck-ins that bought capabilities, not revenue; the one clear miss (StorReduce, $20.5M) was also the cheapest. Past pivots were funded by array cash flows, and the newest still are. That cash flow swings with component buying: −$238M in Q2 FY27, +$265M in Q3.</p>`,
+        `<p>企业发展团队继承的是一种模式：小规模补强收购，买的是能力而非收入；唯一一次明显失手（StorReduce，$20.5M）恰恰也是最便宜的一笔。过去的转型都由阵列现金流托底，最新的同样如此。而现金流会随零部件采购大幅波动：Q2 FY27 为 −$238M，Q3 为 +$265M。</p>`);
   }
 
   // =====================================================================================
@@ -193,7 +195,7 @@
 
   // DFM capacity roadmap chart (data/ch26_dfm_capacity.csv), hand-built for a true time axis.
   const dfmChart = (() => {
-    const W = 640, H = 300, L0 = 50, R0 = 14, T0 = 16, B0 = 40, x0 = 2019, x1 = 2028, yMax = 550;
+    const W = 640, H = 308, L0 = 50, R0 = 14, T0 = 24, B0 = 40, x0 = 2019, x1 = 2028, yMax = 550;
     const pw = W - L0 - R0, ph = H - T0 - B0;
     const X = v => +(L0 + pw * (v - x0) / (x1 - x0)).toFixed(1);
     const Y = v => +(T0 + ph * (1 - v / yMax)).toFixed(1);
@@ -202,7 +204,7 @@
     for (let t = 0; t <= 500; t += 100) s += `<line class="grid" x1="${L0}" y1="${Y(t)}" x2="${W - R0}" y2="${Y(t)}"/>` + Svg.text(L0 - 6, Y(t), String(t), '', 'end');
     for (let yr = 2019; yr <= 2027; yr++) s += Svg.text(X(yr + 0.5), H - B0 + 16, String(yr), '', 'middle');
     s += `<line class="axis" x1="${L0}" y1="${Y(0)}" x2="${W - R0}" y2="${Y(0)}"/>`;
-    s += Svg.text(8, 6, { en: 'TB per module / drive', zh: '每模块 / 每盘 TB' }, '', 'start');
+    s += Svg.text(8, 11, { en: 'TB per module / drive', zh: '每模块 / 每盘 TB' }, '', 'start');
     const pts = a => a.map(p => `${X(p[0])},${Y(p[1])}`).join(' ');
     // standard SSD shipped + roadmap
     const ssd = [[2023.5, 61.44], [2024.9, 122.88], [2026.35, 245.76]];
@@ -210,7 +212,7 @@
     s += `<polyline fill="none" style="stroke:${SS}" stroke-width="2" stroke-dasharray="5 4" points="${pts([[2026.35, 245.76], [2027.0, 512]])}"/>`;
     ssd.forEach(p => { s += `<rect x="${X(p[0]) - 4.5}" y="${Y(p[1]) - 4.5}" width="9" height="9" style="fill:${SS}"/>`; });
     s += `<rect x="${X(2027) - 4.5}" y="${Y(512) - 4.5}" width="9" height="9" style="fill:var(--panel);stroke:${SS}" stroke-width="2"/>`;
-    // DFM shipped (confirmed dates) + 300 TB (date unconfirmed)
+    // DFM shipped (confirmed dates) + 300 TB (released 2025 per FY2026 10-K; plotted date approximate)
     const dfm = [[2019.7, 18.3], [2020.6, 24.7], [2020.9, 49], [2023.45, 75], [2024.9, 150]];
     s += `<polyline fill="none" style="stroke:${EP}" stroke-width="2.6" points="${pts(dfm)}"/>`;
     s += `<polyline fill="none" style="stroke:${EP}" stroke-width="2.2" stroke-dasharray="5 4" points="${pts([[2024.9, 150], [2025.8, 300]])}"/>`;
@@ -224,7 +226,7 @@
     s += Svg.text(X(2023.45) - 6, Y(75) - 14, { en: '75 (//E)', zh: '75（//E）' }, 'vlabel', 'end');
     s += Svg.text(X(2024.9) - 8, Y(150) - 12, '150', 'vlabel', 'end');
     s += Svg.text(X(2024.0), Y(150) - 14, { en: 'target', zh: '目标' }, '', 'middle');
-    s += Svg.text(X(2025.8) - 14, Y(300) - 4, { en: '300 (date unconfirmed)', zh: '300（日期未确认）' }, 'vlabel', 'end');
+    s += Svg.text(X(2025.8) - 14, Y(300) - 4, { en: '300 (2025, per 10-K)', zh: '300（10-K：2025 年）' }, 'vlabel', 'end');
     s += Svg.text(X(2026.0) + 2, Y(300) - 20, { en: 'target', zh: '目标' }, '', 'middle');
     s += Svg.text(X(2023.5) + 4, Y(61.44) + 15, '61.44', '', 'start');
     s += Svg.text(X(2024.9) + 4, Y(122.88) + 15, '122.88', '', 'start');
@@ -235,7 +237,7 @@
     const legend = `<div class="legend">` +
       k('●', EP, 'DFM shipped', 'DFM 已出货') +
       k('○', EP, 'DFM target set in Mar 2023', '2023 年 3 月设定的 DFM 目标') +
-      k('◉', EP, '300 TB: in use by Aug 2026 per trade press; 2025 release date unconfirmed', '300 TB：据行业媒体，2026 年 8 月已在使用；2025 年发布的日期未确认') +
+      k('◉', EP, '300 TB: released in 2025 per the FY26 10-K; supported arrays not listed', '300 TB：FY26 10-K 称 2025 年发布；支持的阵列未列出') +
       k('■', SS, 'Largest standard SSD shipping', '已出货的最大标准 SSD') +
       k('□', SS, 'Standard-SSD roadmap', '标准 SSD 路线图') + `</div>`;
     return `<div class="figure"><div class="chart">${Svg.wrap(W, H, s)}${legend}</div><div class="caption">${T(
@@ -272,14 +274,14 @@
       `</div></div>` +
       dfmChart +
       TB(
-        `<p>The 75 TB DFM launched with FlashArray//E in 2023; in March 2023 Pure set targets of 150 TB for 2024 and 300 TB for 2026, and the 150 TB module was announced in September 2024 for year-end availability. For 300 TB, Everpure’s FY2026 10-K reportedly says it was released in 2025 — the atlas saw that only in a search summary, so treat the date as unconfirmed — and trade press described modules “up to 300 TB” in August 2026. Standard SSDs are closing in: Micron’s 245.76 TB drive shipped in May 2026, and Sandisk shows 512 TB on its 2027 roadmap.</p>`,
-        `<p>75 TB DFM 于 2023 年随 FlashArray//E 推出；2023 年 3 月 Pure 设定了 2024 年 150 TB、2026 年 300 TB 的目标，150 TB 模块于 2024 年 9 月发布、年底前供货。关于 300 TB：据称 Everpure 的 FY2026 10-K 表示其已于 2025 年发布——但图谱仅在搜索摘要中看到这一说法，因此该日期应视为未确认；行业媒体在 2026 年 8 月称模块“最高 300 TB”。标准 SSD 正在逼近：Micron 的 245.76 TB 硬盘于 2026 年 5 月出货，Sandisk 在其 2027 年路线图上列出了 512 TB。</p>`) +
+        `<p>The 75 TB DFM launched with FlashArray//E in 2023; in March 2023 Pure set targets of 150 TB for 2024 and 300 TB for 2026, and the 150 TB module was announced in September 2024 for year-end availability. For 300 TB, Everpure’s FY2026 10-K says it was released in 2025, though the atlas found no list of supported arrays; trade press described modules “up to 300 TB” in August 2026. Standard SSDs are closing in: Micron’s 245.76 TB drive shipped in May 2026, and Sandisk shows 512 TB on its 2027 roadmap.</p>`,
+        `<p>75 TB DFM 于 2023 年随 FlashArray//E 推出；2023 年 3 月 Pure 设定了 2024 年 150 TB、2026 年 300 TB 的目标，150 TB 模块于 2024 年 9 月发布、年底前供货。关于 300 TB：Everpure 的 FY2026 10-K 表示其已于 2025 年发布，但图谱没有找到所支持阵列的清单；行业媒体在 2026 年 8 月称模块“最高 300 TB”。标准 SSD 正在逼近：Micron 的 245.76 TB 硬盘于 2026 年 5 月出货，Sandisk 在其 2027 年路线图上列出了 512 TB。</p>`) +
       UI.callout('caution',
         `<p>Don’t say “DFMs are just big SSDs” — they have no drive FTL; that is the entire point. Don’t say “Everpure makes its own flash” — it designs modules and software; Micron and Kioxia make the NAND. And don’t quote “up to 75% less power than disk” as a fact: it is a vendor claim, sensitive to the baseline.</p>`,
         `<p>不要说“DFM 不过是大容量 SSD”——它们没有盘级 FTL，这正是关键所在。不要说“Everpure 自己造闪存”——它设计模块和软件，NAND 由 Micron 和 Kioxia 制造。也不要把“比磁盘最多节省 75% 功耗”当作事实引用：那是厂商说法，对比较基线很敏感。</p>`) +
       UI.callout('why',
-        `<p>DirectFlash underpins three things investors pay Everpure for: product gross margin (supported, not protected, by a leaner bill of materials — non-GAAP product gross margin fell to 66.2% in Q2 FY27 from a royalty-flattered 72.9% in Q3 FY26 as NAND costs rose), hyperscaler licensing, and the power-and-density pitch against disk in power-constrained AI datacentres. If FDP gives commodity SSDs most of the benefit, or a hyperscaler builds its own, all three weaken together.</p>`,
-        `<p>DirectFlash 支撑着投资者为 Everpure 买单的三件事：产品毛利率（更精简的物料成本对其有支撑，但并不能保护它——随着 NAND 成本上升，非 GAAP 产品毛利率从 Q3 FY26 受特许权使用费抬高的 72.9% 降至 Q2 FY27 的 66.2%）、超大规模厂商授权，以及在电力受限的 AI 数据中心中以功耗和密度对抗磁盘的卖点。如果 FDP 让通用 SSD 获得大部分同等收益，或某家超大规模厂商自建同类方案，这三者会一起被削弱。</p>`);
+        `<p>DirectFlash underpins three things investors pay Everpure for: product gross margin (supported, not protected, by a leaner bill of materials — non-GAAP product gross margin was 67.3% in Q3 FY27 against a royalty-flattered 72.9% a year earlier, as NAND costs rose), hyperscaler licensing, and the power-and-density pitch against disk in power-constrained AI datacentres. If FDP gives commodity SSDs most of the benefit, or a hyperscaler builds its own, all three weaken together.</p>`,
+        `<p>DirectFlash 支撑着投资者为 Everpure 买单的三件事：产品毛利率（更精简的物料成本对其有支撑，但并不能保护它——随着 NAND 成本上升，非 GAAP 产品毛利率从 Q3 FY26 受特许权使用费抬高的 72.9% 降至 Q3 FY27 的 67.3%）、超大规模厂商授权，以及在电力受限的 AI 数据中心中以功耗和密度对抗磁盘的卖点。如果 FDP 让通用 SSD 获得大部分同等收益，或某家超大规模厂商自建同类方案，这三者会一起被削弱。</p>`);
   }
 
   const fmtW = w => (w >= 1000 ? Fmt.sig(w / 1000, 3) + ' kW' : Fmt.num(w, 0) + ' W');
@@ -406,7 +408,7 @@ ${ivZh}
         media: F('QLC DFMs; per-blade compute separated from DFM capacity in a 5U chassis', 'QLC DFM；5U 机箱内每块刀片的计算与 DFM 容量分离'),
         tier: F('Scale-out file and object, performance tier', '横向扩展文件与对象的性能层'),
         meets: F('Dell PowerScale, NetApp ONTAP NAS, VAST', 'Dell PowerScale、NetApp ONTAP NAS、VAST'),
-        know: F('It holds the NVIDIA badges: DGX SuperPOD certification for //S500 over Ethernet (November 2024), plus NVIDIA-Certified Storage and NCP high-performance-storage certification (March 2025). It is <em>not</em> shared-everything: Everpure calls Purity//FB “partitioned-writer” — each blade owns a slice of the namespace while Purity manages flash globally.', '它持有 NVIDIA 认证：//S500 基于以太网的 DGX SuperPOD 认证（2024 年 11 月），以及 NVIDIA-Certified Storage 和 NCP 高性能存储认证（2025 年 3 月）。它<em>不是</em>全共享架构：Everpure 称 Purity//FB 为“分区写入者”（partitioned-writer）——每块刀片拥有命名空间的一部分，由 Purity 全局管理闪存。') },
+        know: F('It holds the higher NVIDIA badges: DGX SuperPOD certification for //S500 over Ethernet (November 2024), plus NVIDIA-Certified Storage and NCP high-performance-storage certification (March 2025). NVIDIA’s December 2026 lists show //S500 at Foundation, Enterprise and NCP level. It is <em>not</em> shared-everything: Everpure calls Purity//FB “partitioned-writer” — each blade owns a slice of the namespace while Purity manages flash globally.', '它持有较高级别的 NVIDIA 认证：//S500 基于以太网的 DGX SuperPOD 认证（2024 年 11 月），以及 NVIDIA-Certified Storage 和 NCP 高性能存储认证（2025 年 3 月）。在 NVIDIA 2026 年 12 月的名录中，//S500 同时列在 Foundation、Enterprise 和 NCP 级别。它<em>不是</em>全共享架构：Everpure 称 Purity//FB 为“分区写入者”（partitioned-writer）——每块刀片拥有命名空间的一部分，由 Purity 全局管理闪存。') },
       { key: 'e', name: 'FlashBlade//E', tag: F('March 2023 · the capacity tier', '2023 年 3 月 · 容量层'),
         work: F('Data lakes, archives, backup repositories', '数据湖、归档、备份存储库'),
         media: F('QLC DFMs; storage-only chassis behind a control chassis', 'QLC DFM；控制机箱后挂纯存储机箱'),
@@ -453,8 +455,8 @@ ${ivZh}
         `<p>Read ${G('eptech_rgen', 'R-numbers')} as new steppings on a stable instruction set. Purity is the ISA; a new controller generation (newer Intel Xeon, more PCIe lanes) is a new stepping. Because Evergreen swaps controllers in place without moving data, a 2019 //X customer can be running R5 controllers today.</p>`,
         `<p>可以把 ${G('eptech_rgen', 'R 编号')}理解为稳定指令集上的新步进（stepping）。Purity 是指令集架构（ISA）；新一代控制器（更新的 Intel Xeon、更多 PCIe 通道）就是新的步进。由于 Evergreen 可以原地更换控制器而无需迁移数据，2019 年购买 //X 的客户如今可能已在运行 R5 控制器。</p>`) +
       UI.callout('why',
-        `<p>The portfolio is the revenue engine: product revenue grew 54% year on year in Q2 FY27, to US$687M. Each FlashArray tier meets a different incumbent and each FlashBlade tier a different challenger, so “Everpure versus X” always needs a model name. Options a strategy team might evaluate, based on public information: whether //ST and //E justify their SKU complexity or should fold into //X and //C over time.</p>`,
-        `<p>产品组合是收入引擎：Q2 FY27 产品收入同比增长 54%，达 US$687M。FlashArray 的每个层级面对不同的传统厂商，FlashBlade 的每个层级面对不同的挑战者，所以谈“Everpure 对比某某”时一定要说清型号。基于公开信息，战略团队可评估的选项包括：//ST 和 //E 是否值得其带来的 SKU 复杂度，还是应随时间并入 //X 和 //C。</p>`);
+        `<p>The portfolio is the revenue engine: product revenue grew 77% year on year in Q3 FY27, to US$948M. Each FlashArray tier meets a different incumbent and each FlashBlade tier a different challenger, so “Everpure versus X” always needs a model name. Options a strategy team might evaluate, based on public information: whether //ST and //E justify their SKU complexity or should fold into //X and //C over time.</p>`,
+        `<p>产品组合是收入引擎：Q3 FY27 产品收入同比增长 77%，达 US$948M。FlashArray 的每个层级面对不同的传统厂商，FlashBlade 的每个层级面对不同的挑战者，所以谈“Everpure 对比某某”时一定要说清型号。基于公开信息，战略团队可评估的选项包括：//ST 和 //E 是否值得其带来的 SKU 复杂度，还是应随时间并入 //X 和 //C。</p>`);
   }
 
   // =====================================================================================
@@ -522,19 +524,19 @@ ${ivZh}
       { title: { en: 'Need metadata? Add blades', zh: '要元数据能力？加刀片' }, token: X('meta'), hl: [X('meta')],
         text: { en: 'The metadata core scales separately: launch materials described one to ten chassis of ten blades each. File-heavy work (many clients, mass creates) buys blades; bandwidth-heavy work buys data nodes.', zh: '元数据核心独立扩展：发布材料描述为一到十个机箱、每箱十块刀片。文件密集型负载（大量客户端、批量创建）加刀片；带宽密集型负载加数据节点。' } },
       { title: { en: 'Still planned: DirectFlash data nodes', zh: '仍在规划：DirectFlash 数据节点' }, hl: [X('dn5'), X('dn6')],
-        text: { en: 'DFM-based data nodes (75 TB and 150 TB modules, up to 24 per server) were planned for 2H 2025. No public source confirms they are GA as of November 2026; the MLPerf runs used Linux/NVMe data nodes. Shipping them would bring DirectFlash economics to the data tier.', zh: '基于 DFM 的数据节点（75 TB 和 150 TB 模块，每台服务器最多 24 个）原计划于 2025 年下半年推出。截至 2026 年 11 月，没有公开来源确认其已 GA；MLPerf 测试使用的是 Linux/NVMe 数据节点。一旦推出，DirectFlash 的经济性将延伸到数据层。' } },
+        text: { en: 'DFM-based data nodes (75 TB and 150 TB modules, up to 24 per server) were planned for 2H 2025. No evidence that they had shipped was found by December 2026: Everpure still describes third-party NVMe servers as the exception to its DirectFlash systems, and the MLPerf runs used Linux/NVMe data nodes. Shipping them would bring DirectFlash economics to the data tier.', zh: '基于 DFM 的数据节点（75 TB 和 150 TB 模块，每台服务器最多 24 个）原计划于 2025 年下半年推出。截至 2026 年 12 月，未发现其已出货的证据：Everpure 仍称第三方 NVMe 服务器是其 DirectFlash 系统中的“例外”，MLPerf 测试使用的是 Linux/NVMe 数据节点。一旦推出，DirectFlash 的经济性将延伸到数据层。' } },
     ] },
   ];
 
   const benchTable = UI.table(
     [F('Claim', '声明'), F('Benchmark and date', '基准测试与日期'), F('Configuration', '配置'), F('Caveat', '注意事项')],
     [
-      [F('<strong>877.5 GiB/s checkpoint write</strong> (≈942 GB/s), top of round', '<strong>877.5 GiB/s 检查点写入</strong>（≈942 GB/s），本轮第一'), F('MLPerf Storage v3.0, peer-reviewed; 2026-09-01', 'MLPerf Storage v3.0，经同行评审；2026-09-01'), F('30 EXA blades (120 DFMs, metadata) + 30 Linux/NVMe data nodes, ~866 TB usable', '30 块 EXA 刀片（120 个 DFM，元数据）+ 30 个 Linux/NVMe 数据节点，约 866 TB 可用'), F('VAST, WEKA and DDN absent (VAST has never submitted; WEKA last entered v1.0, DDN v2.0). Data nodes are not DFMs. Reported read figure conflicts (588.3 vs 833.0 GiB/s).', 'VAST、WEKA、DDN 均未参加（VAST 从未提交；WEKA 最后参加的是 v1.0，DDN 是 v2.0）。数据节点不是 DFM。公布的读取数据存在矛盾（588.3 vs 833.0 GiB/s）。')],
-      [F('<strong>1,623.4 GiB/s KV-cache read</strong>', '<strong>1,623.4 GiB/s KV 缓存读取</strong>'), F('MLPerf Storage v3.0, KV cache; 2026-09-01', 'MLPerf Storage v3.0，KV 缓存；2026-09-01'), F('51-host EXA configuration', '51 台主机的 EXA 配置'), F('First round of a new workload; next results ~443 GiB/s (UBIX, FarmGPU).', '新工作负载的首轮测试；次优成绩约 443 GiB/s（UBIX、FarmGPU）。')],
+      [F('<strong>877.5 GiB/s checkpoint write</strong> (≈942 GB/s), top of round', '<strong>877.5 GiB/s 检查点写入</strong>（≈942 GB/s），本轮第一'), F('MLPerf Storage v3.0, peer-reviewed; 2026-09-01', 'MLPerf Storage v3.0，经同行评审；2026-09-01'), F('30 EXA blades (120 DFMs, metadata) + 30 Linux/NVMe data nodes, ~866 TB usable', '30 块 EXA 刀片（120 个 DFM，元数据）+ 30 个 Linux/NVMe 数据节点，约 866 TB 可用'), F('VAST, WEKA and DDN absent (VAST has never submitted; WEKA last entered v1.0, DDN v2.0). Data nodes are not DFMs. The matching read result was 588.3 GiB/s; both are averages of two runs. EXA submitted no training result.', 'VAST、WEKA、DDN 均未参加（VAST 从未提交；WEKA 最后参加的是 v1.0，DDN 是 v2.0）。数据节点不是 DFM。对应的读取成绩为 588.3 GiB/s；两者均为两次测试的平均值。EXA 未提交训练成绩。')],
+      [F('<strong>1,623.4 GiB/s KV-cache read</strong>', '<strong>1,623.4 GiB/s KV 缓存读取</strong>'), F('MLPerf Storage v3.0, KV cache; 2026-09-01', 'MLPerf Storage v3.0，KV 缓存；2026-09-01'), F('20 data nodes, 51 hosts', '20 个数据节点，51 台主机'), F('First round of a new workload; next results ~443 GiB/s (UBIX, FarmGPU). This is the better of two runs: the other was 1,191 GiB/s.', '新工作负载的首轮测试；次优成绩约 443 GiB/s（UBIX、FarmGPU）。这是两次测试中较好的一次，另一次为 1,191 GiB/s。')],
       [F('<strong>6,300 AI_Jobs at 0.97 ms</strong>, #1', '<strong>6,300 AI_Jobs，0.97 ms</strong>，第一'), F('SPECstorage Solution 2020 AI_IMAGE; published 2026-02-17', 'SPECstorage Solution 2020 AI_IMAGE；2026-02-17 发布'), F('30 S500R1-EXA blades, 60 data nodes, 80 hosts', '30 块 S500R1-EXA 刀片、60 个数据节点、80 台主机'), F('Displaced HPE/WEKA (5,000). Image-training proxy with few submitters.', '取代 HPE/WEKA（5,000）。图像训练代理测试，提交者很少。')],
       [F(`<strong>&gt;5 TB/s read</strong> ${UI.claim('company')}`, `<strong>&gt;5 TB/s 读取</strong> ${UI.claim('company')}`), F('Everpure technical brief; 2025', 'Everpure 技术简报；2025'), F('60 data nodes', '60 个数据节点'), F('Vendor test; ≥83 GB/s per node.', '厂商测试；每节点 ≥83 GB/s。')],
       [F(`<strong>&gt;10 TB/s read</strong>, single namespace ${UI.claim('vendor')}`, `<strong>&gt;10 TB/s 读取</strong>，单一命名空间 ${UI.claim('vendor')}`), F('Everpure preliminary testing; 2025-03-11', 'Everpure 初步测试；2025-03-11'), F('Not disclosed', '未披露'), F('Launch-time claim, unaudited; not a published configuration.', '发布时的说法，未经审计；并非公开配置。')],
-      [F(`<strong>Up to 20× faster time to first token</strong> (PureKVA) ${UI.claim('vendor')}`, `<strong>首 token 延迟（TTFT）最高快 20 倍</strong>（PureKVA）${UI.claim('vendor')}`), F('Everpure internal; announced 2026-09-30', 'Everpure 内部测试；2026-09-30 宣布'), F('Not published', '未公布'), F('“Up to”; baseline presumably recompute. PureKVA availability was announced for October 2026; GA not confirmed.', '“最高”；基线推测为重新计算。PureKVA 宣布于 2026 年 10 月供货；GA 尚未确认。')],
+      [F(`<strong>Up to 20× faster time to first token</strong> (PureKVA) ${UI.claim('vendor')}`, `<strong>首 token 延迟（TTFT）最高快 20 倍</strong>（PureKVA）${UI.claim('vendor')}`), F('Everpure internal; announced 2026-09-30', 'Everpure 内部测试；2026-09-30 宣布'), F('Headline: not published. Own test (Nov 2026): Kimi-K3 on B300 GPUs, NFS, one request at a time', '宣传口径：未公布。自测（2026 年 11 月）：Kimi-K3，B300 GPU，NFS，单请求'), F('PureKVA 1.0 reached GA in June 2026; Everpure says this release was delivered in Q3 FY27. Its own published test is lower: 5.4–11.5× faster than vLLM, but only 1.7–2× faster than LMCache.', 'PureKVA 1.0 于 2026 年 6 月 GA；Everpure 称该版本已在 Q3 FY27 交付。其自行公布的测试结果较低：比 vLLM 快 5.4–11.5 倍，但只比 LMCache 快 1.7–2 倍。')],
     ]);
 
   const scaleChart = Charts.bar({
@@ -565,11 +567,11 @@ ${ivZh}
         `<p><strong>Two checks before you repeat a headline.</strong> 877 GiB/s is not 877 GB/s: a GiB is about 7% larger, so 877.52 × 1.074 ≈ <strong>942 GB/s</strong>. And absence is data both ways — rivals skipping v3.0 means first place came against a thin field, while a buyer running a 10,000-GPU proof of concept may trust a reference call over a leaderboard.</p>`,
         `<p><strong>转述头条数字前先做两项核对。</strong>877 GiB/s 不等于 877 GB/s：GiB 约大 7%，所以 877.52 × 1.074 ≈ <strong>942 GB/s</strong>。缺席本身也是信息，且双向适用——对手跳过 v3.0，意味着这个第一是在稀薄的对手阵容中取得的；而一个正在做 10,000 GPU 概念验证的买方，可能更相信参考客户的电话而不是排行榜。</p>`) +
       TB(
-        `<p><strong>Certification: narrowed, not closed.</strong> FlashBlade//S holds the NVIDIA badges (DGX SuperPOD for //S500 in November 2024; NVIDIA-Certified Storage and NCP high-performance storage in March 2025). For EXA, Everpure announced in March 2026 that it was extending NVIDIA-Certified Storage validation to the platform as a step toward NCP; no completed EXA listing or NCP certification had been published by November 2026.</p>`,
-        `<p><strong>认证：差距缩小，但尚未弥合。</strong>NVIDIA 认证由 FlashBlade//S 持有（//S500 于 2024 年 11 月获得 DGX SuperPOD 认证；2025 年 3 月获得 NVIDIA-Certified Storage 和 NCP 高性能存储认证）。对于 EXA，Everpure 于 2026 年 3 月宣布正将 NVIDIA-Certified Storage 验证扩展到该平台，作为迈向 NCP 级别的一步；截至 2026 年 11 月，尚未公布任何已完成的 EXA 认证条目或 NCP 认证。</p>`) +
+        `<p><strong>Certification: the first step is done, two remain.</strong> As of December 2026 NVIDIA’s certified-storage list shows EXA at <strong>Foundation</strong> level, for deployments of up to 256 GPUs. The levels must be earned in order: next is Enterprise (up to 4,000 GPUs), then NCP (on the order of 100,000). DGX SuperPOD is a separate list. FlashBlade//S500 is on all of them; EXA, the product built for the largest clusters, is so far listed only for the smallest.</p>`,
+        `<p><strong>认证：第一步已完成，还差两步。</strong>截至 2026 年 12 月，NVIDIA 认证存储名录将 EXA 列在 <strong>Foundation</strong> 级别，适用于最多 256 个 GPU 的部署。各级别须依次取得：下一级是 Enterprise（最多 4,000 个 GPU），再下一级是 NCP（约 100,000 个量级）。DGX SuperPOD 是另一份单独的名录。FlashBlade//S500 在所有名录上；而 EXA 这款面向最大规模集群的产品，目前只列在最小规模的级别。</p>`) +
       UI.callout('why',
-        `<p>EXA is Everpure’s entry ticket to the GPU-cluster deals VAST, WEKA and DDN have been winning. Its edges are real: Purity’s metadata engine, a stock pNFS client (no kernel module to qualify — a fair point against WEKA and Lustre), customer-sourced data nodes, top v3.0 results. Its gaps are references and badges (at this scale, “who runs this on 10,000 GPUs?” comes before speed) and unpublished data-node protection figures. Options a strategy team might evaluate, based on public information: whether DFM data nodes (closing the media-cost gap) or NCP/SuperPOD certification for EXA (closing the badge gap) matters more to neocloud win rates.</p>`,
-        `<p>EXA 是 Everpure 进入 VAST、WEKA 和 DDN 一直在赢的 GPU 集群交易的入场券。它的优势是真实的：Purity 元数据引擎、标准 pNFS 客户端（无需认证内核模块——这是针对 WEKA 和 Lustre 的合理论点）、客户自购数据节点、v3.0 的领先成绩。它的短板在于参考案例和认证（在这个规模上，“谁在 10,000 块 GPU 上跑过它？”比速度更先被问到），以及尚未公开的数据节点保护数据。基于公开信息，战略团队可评估的选项包括：对 neocloud 赢单率而言，DFM 数据节点（弥合介质成本差距）与 EXA 的 NCP/SuperPOD 认证（弥合认证差距）哪个更重要。</p>`);
+        `<p>EXA is Everpure’s entry ticket to the GPU-cluster deals VAST, WEKA and DDN have been winning. Its edges are real: Purity’s metadata engine, a stock pNFS client (no kernel module to qualify — a fair point against WEKA and Lustre), customer-sourced data nodes, top v3.0 results. Its gaps are references and higher-level badges (at this scale, “who runs this on 10,000 GPUs?” comes before speed) and unpublished data-node protection figures. Options a strategy team might evaluate, based on public information: whether DFM data nodes (closing the media-cost gap) or Enterprise, NCP and SuperPOD certification for EXA (closing the badge gap) matters more to neocloud win rates.</p>`,
+        `<p>EXA 是 Everpure 进入 VAST、WEKA 和 DDN 一直在赢的 GPU 集群交易的入场券。它的优势是真实的：Purity 元数据引擎、标准 pNFS 客户端（无需认证内核模块——这是针对 WEKA 和 Lustre 的合理论点）、客户自购数据节点、v3.0 的领先成绩。它的短板在于参考案例和更高级别的认证（在这个规模上，“谁在 10,000 块 GPU 上跑过它？”比速度更先被问到），以及尚未公开的数据节点保护数据。基于公开信息，战略团队可评估的选项包括：对 neocloud 赢单率而言，DFM 数据节点（弥合介质成本差距）与 EXA 的 Enterprise、NCP 和 SuperPOD 认证（弥合认证差距）哪个更重要。</p>`);
   }
 
   const fiveThings = UI.keypoints([
@@ -581,8 +583,8 @@ ${ivZh}
       '<strong>DirectFlash 拿掉了 SSD 自己的“大脑”：</strong>在原始 NAND 之上运行一个全局 FTL——由 fabless 式厂商完成的“片上内存控制器”之举。它换来密度和耐久度，代价是自己认证每一代 NAND；FDP、IDM 的规模和单一设计风险是反方论点。'],
     ['<strong>Two families:</strong> FlashArray (dual-controller, block-first; //XL, //X, //C, //E, plus //ST on commercial SSDs) and FlashBlade (scale-out file and object; //S, //E, //EXA). Each tier meets a different rival — always name the model.',
       '<strong>两个产品家族：</strong>FlashArray（双控制器、块存储优先；//XL、//X、//C、//E，以及使用商用 SSD 的 //ST）与 FlashBlade（横向扩展文件与对象；//S、//E、//EXA）。每个层级面对不同的对手——一定要说清型号。'],
-    ['<strong>FlashBlade//EXA is a metadata/data split over standard pNFS, not DASE.</strong> Its top MLPerf v3.0 checkpoint write (≈877.5 GiB/s) came in a round VAST, WEKA and DDN skipped; its NVIDIA certification is announced, not complete — FlashBlade//S holds the badges.',
-      '<strong>FlashBlade//EXA 是基于标准 pNFS 的元数据/数据分离架构，不是 DASE。</strong>它在 MLPerf v3.0 的检查点写入第一（约 877.5 GiB/s）是在 VAST、WEKA、DDN 缺席的轮次取得的；其 NVIDIA 认证只是已宣布、尚未完成——认证由 FlashBlade//S 持有。'],
+    ['<strong>FlashBlade//EXA is a metadata/data split over standard pNFS, not DASE.</strong> Its top MLPerf v3.0 checkpoint write (≈877.5 GiB/s) came in a round VAST, WEKA and DDN skipped; NVIDIA lists it at Foundation level only (December 2026), while FlashBlade//S500 holds the Enterprise, NCP and SuperPOD badges.',
+      '<strong>FlashBlade//EXA 是基于标准 pNFS 的元数据/数据分离架构，不是 DASE。</strong>它在 MLPerf v3.0 的检查点写入第一（约 877.5 GiB/s）是在 VAST、WEKA、DDN 缺席的轮次取得的；NVIDIA 仅将其列在 Foundation 级别（2026 年 12 月），Enterprise、NCP 和 SuperPOD 认证由 FlashBlade//S500 持有。'],
   ]);
 
   Atlas.addSection({

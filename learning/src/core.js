@@ -321,7 +321,7 @@
         });
         return `<div class="chart">${cfg.title ? `<div class="small" style="font-weight:650">${TX(cfg.title)}</div>` : ''}${Svg.wrap(W, H, s)}${k > 1 ? Charts.legend(series) : ''}</div>`;
       }
-      const W = 640, H = cfg.height || 260, padL = 52, padB = 46, padT = cfg.unit ? 30 : 16, plotW = W - padL - 12, plotH = H - padT - padB;
+      const W = 640, H = cfg.height || 260, padL = Charts._padL([0, 1, 2, 3, 4].map(i => fmt(maxV * i / 4))), padB = 46, padT = cfg.unit ? 30 : 16, plotW = W - padL - 12, plotH = H - padT - padB;
       const gw = plotW / n, bw = Math.min(46, (gw - 14) / k);
       let s = '';
       for (let t = 0; t <= 4; t++) { const y = padT + plotH - plotH * t / 4; s += `<line class="grid" x1="${padL}" y1="${y}" x2="${W - 8}" y2="${y}"/>` + Svg.text(padL - 6, y, fmt(maxV * t / 4), '', 'end'); }
@@ -356,11 +356,13 @@
       });
       return `<div class="chart">${Svg.wrap(W, H, s)}${Charts.legend(cfg.series)}</div>`;
     },
+    /** Left margin wide enough for the longest y-axis label. */
+    _padL(labels) { return Math.max(52, 14 + 9 * Math.max(...labels.map(l => String(l).length))); },
     /** Line chart. cfg: {x:[label], series:[{name,values,color,dashed}], fmt, unit, height, min, max} */
     line(cfg) {
       const fmt = cfg.fmt || (v => Fmt.sig(v, 3));
-      const W = 640, H = cfg.height || 260, padL = 52, padB = 40, padT = cfg.unit ? 30 : 16, plotW = W - padL - 20, plotH = H - padT - padB;
       const all = cfg.series.flatMap(s => s.values.filter(isFinite)); const lo = cfg.min != null ? cfg.min : 0; const hi = cfg.max || Charts._niceMax(Math.max(...all) * 1.05);
+      const W = 640, H = cfg.height || 260, padL = Charts._padL([0, 1, 2, 3, 4].map(i => fmt(lo + (hi - lo) * i / 4))), padB = 40, padT = cfg.unit ? 30 : 16, plotW = W - padL - 20, plotH = H - padT - padB;
       const X = i => padL + plotW * (cfg.x.length === 1 ? 0.5 : i / (cfg.x.length - 1)), Y = v => padT + plotH - plotH * (v - lo) / (hi - lo);
       let s = '';
       for (let t = 0; t <= 4; t++) { const v = lo + (hi - lo) * t / 4, y = Y(v); s += `<line class="grid" x1="${padL}" y1="${y}" x2="${W - 10}" y2="${y}"/>` + Svg.text(padL - 6, y, fmt(v), '', 'end'); }

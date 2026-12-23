@@ -20,15 +20,15 @@
   );
 
   const numbers = [
-    [T('FY27 revenue guidance', 'FY27 收入指引'), T('US$5.03–5.07B (~+38%)', 'US$5.03–5.07B（约 +38%）'), T('Raised twice from US$4.3–4.4B (Feb 2026)', '自 2026 年 2 月的 US$4.3–4.4B 两次上调')],
-    [T('Subscription ARR / RPO', '订阅 ARR / RPO'), 'US$2.13B / US$4.1B', T('Q2 FY27 — the recurring base and backlog', 'Q2 FY27——经常性收入基础与在手订单')],
-    [T('External storage share', '外置存储份额'), T('8.1%, #4 (Dell 23.8%)', '8.1%，第 4（Dell 23.8%）'), T('IDC, 2Q26, branded arrays only', 'IDC，2026 年第二季度，仅品牌阵列')],
-    [T('Non-GAAP gross margin', '非 GAAP 毛利率'), T('product 66.2% vs subscription 74.9%', '产品 66.2%，订阅 74.9%'), T('Q2 FY27 — NAND costs squeeze product margin', 'Q2 FY27——NAND 成本挤压产品毛利')],
-    [T('Largest DirectFlash module vs largest shipping SSD', '最大 DirectFlash 模块 vs 最大在售 SSD'), '300 TB vs 245.76 TB', T('DFM size company-stated; ship status unconfirmed', 'DFM 容量为公司自述；出货情况未确认')],
-    [T('Hyperscale volume', '超大规模出货量'), T('> 2 EB in FY26', 'FY26 超过 2 EB'), T('First customer Meta; second (unnamed) win Aug 2026, revenue from FY28', '首家客户 Meta；第二家（未具名）2026 年 8 月签约，FY28 起贡献收入')],
+    [T('FY27 revenue guidance', 'FY27 收入指引'), T('US$5.20–5.21B (~+42%)', 'US$5.20–5.21B（约 +42%）'), T('Raised three times from US$4.3–4.4B (Feb 2026); latest 18 Nov 2026', '自 2026 年 2 月的 US$4.3–4.4B 三次上调；最近一次为 2026-11-18')],
+    [T('Subscription ARR / RPO', '订阅 ARR / RPO'), 'US$2.2B / US$4.2B', T('Q3 FY27 — the recurring base and backlog', 'Q3 FY27——经常性收入基础与在手订单')],
+    [T('External storage share', '外置存储份额'), T('8.8%, #4 (Dell 23.9%)', '8.8%，第 4（Dell 23.9%）'), T('IDC, 3Q26, branded arrays only; 7.9% a year earlier', 'IDC，2026 年第三季度，仅品牌阵列；一年前为 7.9%')],
+    [T('Non-GAAP gross margin', '非 GAAP 毛利率'), T('product 67.3% vs subscription 72.6%', '产品 67.3%，订阅 72.6%'), T('Q3 FY27 — core product margin is run near the bottom of a 65–70% range', 'Q3 FY27——核心产品毛利率有意维持在 65–70% 区间低端')],
+    [T('Largest DirectFlash module vs largest shipping SSD', '最大 DirectFlash 模块 vs 最大在售 SSD'), '300 TB vs 245.76 TB', T('FY26 10-K says the 300 TB DFM was released in 2025; supported arrays not listed', 'FY26 10-K 称 300 TB DFM 已于 2025 年发布；支持的阵列未列出')],
+    [T('Hyperscale volume', '超大规模出货量'), T('> 2 EB in FY26', 'FY26 超过 2 EB'), T('First customer Meta; second (unnamed) win Aug 2026, shipments from about mid-2027', '首家客户 Meta；第二家（未具名）2026 年 8 月签约，预计 2027 年年中前后开始出货')],
     [T('FlashBlade//EXA checkpoint write (MLPerf Storage v3.0)', 'FlashBlade//EXA 检查点写入（MLPerf Storage v3.0）'), '877.5 GiB/s', T('Peer-reviewed; VAST, WEKA, DDN did not enter', '经同行评审；VAST、WEKA、DDN 未参加')],
-    [T('Enterprise SSD ÷ nearline HDD, $/TB', '企业级 SSD ÷ 近线 HDD，每 TB 价格'), '~18.6×', T('Aug 2026, one vendor index; other readings up to ~23×', '2026 年 8 月，单一厂商指数；其他口径高至约 23×')],
-    [T('VAST valuation vs committed ARR', 'VAST 估值 vs 承诺 ARR'), T('US$30B vs > US$500M', 'US$30B vs 超过 US$500M'), T('Valuation reported by press; ARR company-stated', '估值为媒体报道；ARR 为公司自述')],
+    [T('Enterprise SSD ÷ nearline HDD, $/TB', '企业级 SSD ÷ 近线 HDD，每 TB 价格'), '~18.6×', T('Aug 2026, one vendor index; other readings up to ~23×. SSD prices have since started to ease', '2026 年 8 月，单一厂商指数；其他口径高至约 23×。此后 SSD 价格开始回落')],
+    [T('VAST valuation vs committed ARR', 'VAST 估值 vs 承诺 ARR'), T('US$30B vs > US$500M', 'US$30B vs 超过 US$500M'), T('Both company-stated. The “>US$10B” of 2026 customer commitments includes partner hardware: not ARR', '均为公司自述。2026 年“超过 US$10B”的客户承诺包含合作伙伴硬件，不是 ARR')],
     [T('Storage share of AI infrastructure spend', '存储占 AI 基础设施支出的比例'), '2.4%', T('IDC, 1Q26 — small, but it gates the GPUs', 'IDC，2026 年第一季度——占比小，但决定 GPU 能否吃饱')],
   ];
 
@@ -37,7 +37,7 @@
     kicker: { en: 'Start here', zh: '从这里开始' },
     title: { en: 'Storage, Everpure and its competitors — an interactive executive guide', zh: '存储、Everpure 与竞争对手——互动式高管指南' },
     navTitle: { en: 'Start here', zh: '从这里开始' },
-    lede: { en: 'About two hours end to end — including time with the interactive tools — from “what is a storage array?” to “who wins which AI deal and why.” A 45-minute fast track is below. Everything is drawn from the Everpure Tech Atlas (public information as of 2026-11-01).', zh: '全程约两小时（含互动工具的使用时间），从“什么是存储阵列？”讲到“谁会赢下哪类 AI 订单、为什么”。下方另有 45 分钟快速路线。所有内容均取自《Everpure 技术图谱》（截至 2026-11-01 的公开信息）。' },
+    lede: { en: 'About two hours end to end — including time with the interactive tools — from “what is a storage array?” to “who wins which AI deal and why.” A 45-minute fast track is below. Everything is drawn from the Everpure Tech Atlas (public information as of 2026-12-23).', zh: '全程约两小时（含互动工具的使用时间），从“什么是存储阵列？”讲到“谁会赢下哪类 AI 订单、为什么”。下方另有 45 分钟快速路线。所有内容均取自《Everpure 技术图谱》（截至 2026-12-23 的公开信息）。' },
     minutes: 5, chapters: [0.2, 58],
     subs: [
       { id: 'how', title: { en: 'How to use this guide', zh: '如何使用本指南' } },
@@ -64,11 +64,11 @@
           TB(`<p>Storage is the layer that keeps data safe and serves it to applications and GPUs. A storage company like Everpure buys flash chips (NAND), builds them into systems with its own software, and sells to enterprises, GPU clouds and — increasingly — hyperscalers. NVIDIA, which does not sell storage, shapes AI storage deals through its reference designs and certifications.</p>`,
             `<p>存储这一层负责保护数据，并把数据供给应用和 GPU。像 Everpure 这样的存储公司采购闪存芯片（NAND），用自研软件做成系统，卖给企业、GPU 云，以及越来越多的超大规模云厂商。NVIDIA 本身不卖存储，却通过参考设计和认证左右 AI 存储订单。</p>`) +
           UI.figure(chainSvg, { en: 'Figure 0.1 — The storage value chain. Everpure is unusual in reaching down into flash-module design (DirectFlash) while also selling software and subscriptions.', zh: '图 0.1 — 存储价值链。Everpure 的特别之处在于：既向下深入闪存模块设计（DirectFlash），又向上销售软件与订阅。' }) +
-          UI.callout('takeaway', `<p>Three forces shape the market in 2026: <strong>AI</strong> (GPUs must be fed and their state saved), <strong>NAND inflation</strong> (flash prices up sharply in 2025–26) and <strong>consumption models</strong> (storage bought as a subscription). Everything in this guide connects back to one of them.</p>`,
-            `<p>2026 年塑造市场的三股力量：<strong>AI</strong>（GPU 必须“吃饱”，其状态必须保存）、<strong>NAND 涨价</strong>（2025–26 年闪存价格大涨）和<strong>消费模式</strong>（以订阅方式购买存储）。本指南的每一部分都与其中之一相关。</p>`)) +
+          UI.callout('takeaway', `<p>Three forces shape the market in 2026: <strong>AI</strong> (GPUs must be fed and their state saved), <strong>the NAND cycle</strong> (flash prices rose sharply in 2025–26; whether they fall in 2027 is now contested) and <strong>consumption models</strong> (storage bought as a subscription). Everything in this guide connects back to one of them.</p>`,
+            `<p>2026 年塑造市场的三股力量：<strong>AI</strong>（GPU 必须“吃饱”，其状态必须保存）、<strong>NAND 周期</strong>（2025–26 年闪存价格大涨；2027 年是否回落，各方看法不一）和<strong>消费模式</strong>（以订阅方式购买存储）。本指南的每一部分都与其中之一相关。</p>`)) +
         UI.sub(SID, 'numbers', { en: 'Ten numbers to remember', zh: '值得记住的十个数字' },
           UI.table([{ en: 'Metric', zh: '指标' }, { en: 'Value', zh: '数值' }, { en: 'Context', zh: '背景' }], numbers) +
-          UI.src({ en: 'Sources: atlas Ch 0.2 “If you only remember 10 numbers” (Everpure filings/releases, IDC via StorageReview, HPCwire, Blocks & Files, CNBC, Futurum). Say each number with its date.', zh: '来源：图谱第 0.2 章“如果只记 10 个数字”（Everpure 财报/公告、IDC（经 StorageReview）、HPCwire、Blocks & Files、CNBC、Futurum）。引用每个数字时请带上日期。' })) +
+          UI.src({ en: 'Sources: atlas Ch 0.2 “If you only remember 10 numbers” (Everpure filings/releases, IDC via StorageReview and IT-Online, HPCwire, Blocks & Files, CNBC, Futurum). Say each number with its date.', zh: '来源：图谱第 0.2 章“如果只记 10 个数字”（Everpure 财报/公告、IDC（经 StorageReview 与 IT-Online）、HPCwire、Blocks & Files、CNBC、Futurum）。引用每个数字时请带上日期。' })) +
         UI.sub(SID, 'path', { en: 'Your learning path', zh: '学习路径' },
           TB('<p>About two hours in total. Parts 1–3 build the vocabulary; 4–5 apply it to Everpure; 6–7 add the AI context; 8–9 cover competitors; Part 10 is the one-page summary you can review before meetings.</p><p><strong>45-minute fast track:</strong> Part 2 (dual-controller and DASE walkthroughs) → Part 4 (DirectFlash and FlashBlade//EXA) → Part 8 (VAST, WEKA, DDN) → Part 9 (the head-to-head explorer) → Part 10.</p>',
             '<p>总计约两小时。第 1–3 部分建立基本概念；第 4–5 部分应用于 Everpure；第 6–7 部分补充 AI 背景；第 8–9 部分讲竞争对手；第 10 部分是会前可快速回顾的一页纸总结。</p><p><strong>45 分钟快速路线：</strong>第 2 部分（双控制器与 DASE 分步演示）→ 第 4 部分（DirectFlash 与 FlashBlade//EXA）→ 第 8 部分（VAST、WEKA、DDN）→ 第 9 部分（正面对比探索器）→ 第 10 部分。</p>') +

@@ -17,7 +17,7 @@
     epbiz_preset: { name: { en: 'Fusion preset', zh: 'Fusion 预设（preset）' }, def: { en: 'A fleet-wide template of performance limits, snapshot and replication policy, and tags — much like a Kubernetes storage class. Automation built on presets outlives any hardware refresh.', zh: '覆盖整个设备群的模板，包含性能上限、快照与复制策略以及标签——很像 Kubernetes 的存储类（storage class）。基于预设构建的自动化比任何一次硬件更新都更持久。' } },
     epbiz_dfm: { name: { en: 'DirectFlash Module (DFM)', zh: 'DirectFlash 模块（DFM）' }, def: { en: 'Everpure’s own flash module: raw NAND without a per-drive SSD controller ASIC or FTL DRAM. Purity manages the flash globally across all modules.', zh: 'Everpure 自研的闪存模块：裸 NAND，不含每块盘的 SSD 控制器 ASIC 和 FTL DRAM；由 Purity 在所有模块之间全局管理闪存。' } },
     epbiz_designwin: { name: { en: 'Design win', zh: '设计导入（design win）' }, def: { en: 'A customer selecting a supplier’s technology for its platform. Revenue follows only as the customer actually deploys volume.', zh: '客户选定某供应商的技术用于其平台。只有当客户实际部署出货量后，收入才会随之产生。' } },
-    epbiz_nongaap: { name: { en: 'Non-GAAP gross margin', zh: '非 GAAP 毛利率' }, def: { en: 'Gross margin as adjusted by the company, excluding some items GAAP includes. Margins in this section are non-GAAP unless marked GAAP (e.g., Q2 FY27: 69.9% non-GAAP vs 68.4% GAAP).', zh: '公司调整后的毛利率，剔除了 GAAP 口径包含的部分项目。本节毛利率除标明 GAAP 者外均为非 GAAP（例如 Q2 FY27：非 GAAP 69.9%，GAAP 68.4%）。' } },
+    epbiz_nongaap: { name: { en: 'Non-GAAP gross margin', zh: '非 GAAP 毛利率' }, def: { en: 'Gross margin as adjusted by the company, excluding some items GAAP includes. Margins in this section are non-GAAP unless marked GAAP (e.g., Q3 FY27: 69.2% non-GAAP vs 68.0% GAAP).', zh: '公司调整后的毛利率，剔除了 GAAP 口径包含的部分项目。本节毛利率除标明 GAAP 者外均为非 GAAP（例如 Q3 FY27：非 GAAP 69.2%，GAAP 68.0%）。' } },
   });
 
   // ================================================================ 1. Evergreen & consumption models
@@ -175,13 +175,13 @@
       revTimingChart +
       TB(
         `<ul><li><strong>Reported growth versus backlog.</strong> A mix shift toward Evergreen//One depresses reported growth while lifting ${G('epbiz_arr', 'ARR')}, ${G('epbiz_rpo', 'RPO')} and ${G('epbiz_tcv', 'TCV')} — which is why Everpure leads with those metrics. In FY24 product revenue fell 9% while subscription rose 26%; the 10-K partly blamed Evergreen//One.</li>` +
-        `<li><strong>Momentum.</strong> STaaS TCV, mainly Evergreen//One, was $277M in Q2 FY27 (+121%) according to earnings-call summaries; the CEO said growth adjusted for the Evergreen//One shift exceeded 40% ${UI.claim('company')}.</li>` +
-        `<li><strong>Margin optics.</strong> Subscription gross margin (74.9% in Q2 FY27, non-GAAP) exceeds product (66.2%), but Evergreen//One’s hardware costs sit inside the subscription line.</li>` +
+        `<li><strong>Momentum.</strong> STaaS TCV, mainly Evergreen//One, was $277M in Q2 FY27 (+121%) and $188M in Q3 (+57%), on a run-rate towards more than $1B for FY27; in Q2 the CEO said growth adjusted for the Evergreen//One shift exceeded 40% ${UI.claim('company')}.</li>` +
+        `<li><strong>Margin optics.</strong> Subscription gross margin (72.6% in Q3 FY27, non-GAAP) exceeds product (67.3%), but Evergreen//One’s hardware costs sit inside the subscription line.</li>` +
         `<li><strong>The customer’s books.</strong> STaaS is usually opex and off balance sheet — but only if the vendor’s right to substitute hardware is substantive under ASC 842; otherwise there is an embedded lease. STaaS fees sit above EBITDA; depreciation of purchased hardware sits below it.</li></ul>` +
         `<p>Try it below. The calculator rebuilds atlas Ch 23’s illustrative five-year model; it shows <em>timing</em> — when the cash goes out — not which option is cheaper.</p>`,
         `<ul><li><strong>报告增长与积压订单。</strong>收入结构向 Evergreen//One 倾斜会压低报告的增长率，同时抬升 ${G('epbiz_arr', 'ARR')}、${G('epbiz_rpo', 'RPO')} 和 ${G('epbiz_tcv', 'TCV')}——这正是 Everpure 优先披露这些指标的原因。FY24 产品收入下降 9%，订阅收入增长 26%；10-K 将部分原因归于 Evergreen//One。</li>` +
-        `<li><strong>增长势头。</strong>据业绩电话会摘要，Q2 FY27 以 Evergreen//One 为主的 STaaS TCV 为 $277M（+121%）；CEO 表示，剔除向 Evergreen//One 转移的影响后，增长率超过 40% ${UI.claim('company')}。</li>` +
-        `<li><strong>利润率的观感。</strong>订阅毛利率（Q2 FY27 为 74.9%，非 GAAP）高于产品毛利率（66.2%），但 Evergreen//One 的硬件成本计入订阅这一行。</li>` +
+        `<li><strong>增长势头。</strong>以 Evergreen//One 为主的 STaaS TCV 在 Q2 FY27 为 $277M（+121%），Q3 为 $188M（+57%），按目前节奏 FY27 全年将超过 $1B；CEO 在 Q2 表示，剔除向 Evergreen//One 转移的影响后，增长率超过 40% ${UI.claim('company')}。</li>` +
+        `<li><strong>利润率的观感。</strong>订阅毛利率（Q3 FY27 为 72.6%，非 GAAP）高于产品毛利率（67.3%），但 Evergreen//One 的硬件成本计入订阅这一行。</li>` +
         `<li><strong>客户的账本。</strong>STaaS 通常计入运营支出且不入表——但前提是厂商替换硬件的权利在 ASC 842 下具有实质性，否则合同中就嵌有租赁。STaaS 费用位于 EBITDA 之上，而所购硬件的折旧位于其下。</li></ul>` +
         `<p>下面动手试试。该计算器复现了图谱第 23 章的五年示意模型；它展示的是<em>时点</em>——现金何时流出——而不是哪种方式更便宜。</p>`) +
       `<div id="${P('calc')}"></div>` +
@@ -223,13 +223,13 @@
     ] },
     { key: 'money', label: { en: 'How it is meant to make money', zh: '商业逻辑' }, steps: [
       { title: { en: 'Lever 1 — attach', zh: '杠杆一：附加销售' }, token: P('base'), hl: [P('base'), P('di'), P('px')],
-        text: { en: '<p>Each layer sells into ~15,000 customers who already trust the vendor and run Pure1. <em>Illustrative:</em> 5% attaching Data Intelligence at an assumed $150k ARR is 750 × $150k ≈ <strong>$113M of ARR</strong> — about 5% on top of the $2.13B base.</p>', zh: '<p>每一层都可以卖给约 15,000 家已经信任该厂商并在使用 Pure1 的客户。<em>示意：</em>若 5% 的客户按假设的 $150k ARR 附加购买 Data Intelligence，即 750 × $150k ≈ <strong>$113M ARR</strong>——约为 $2.13B 基数之上再增加 5%。</p>' } },
+        text: { en: '<p>Each layer sells into ~15,000 customers who already trust the vendor and run Pure1. <em>Illustrative:</em> 5% attaching Data Intelligence at an assumed $150k ARR is 750 × $150k ≈ <strong>$113M of ARR</strong> — about 5% on top of the $2.2B base.</p>', zh: '<p>每一层都可以卖给约 15,000 家已经信任该厂商并在使用 Pure1 的客户。<em>示意：</em>若 5% 的客户按假设的 $150k ARR 附加购买 Data Intelligence，即 750 × $150k ≈ <strong>$113M ARR</strong>——约为 $2.2B 基数之上再增加 5%。</p>' } },
       { title: { en: 'Lever 2 — ARR quality', zh: '杠杆二：ARR 质量' }, token: P('cp'), hl: [P('cp'), P('ever'), P('px'), P('di')],
-        text: { en: `<p>Software raises subscription mix, margin and retention. Subscription gross margin was 74.9% in Q2 FY27 against 66.2% for product (non-GAAP). Subscription ${G('epbiz_ndr', 'net dollar retention')} was 113% in FY26: a cohort paying $100 one year paid $113 the next.</p>`, zh: `<p>软件可以提升订阅占比、利润率和留存率。Q2 FY27 订阅毛利率为 74.9%，产品毛利率为 66.2%（均为非 GAAP）。FY26 订阅${G('epbiz_ndr', '净美元留存率')}为 113%：某客户群第一年支付 $100，第二年支付 $113。</p>` } },
+        text: { en: `<p>Software raises subscription mix, margin and retention. Subscription gross margin was 72.6% in Q3 FY27 against 67.3% for product (non-GAAP). Subscription ${G('epbiz_ndr', 'net dollar retention')} was 113% in FY26: a cohort paying $100 one year paid $113 the next.</p>`, zh: `<p>软件可以提升订阅占比、利润率和留存率。Q3 FY27 订阅毛利率为 72.6%，产品毛利率为 67.3%（均为非 GAAP）。FY26 订阅${G('epbiz_ndr', '净美元留存率')}为 113%：某客户群第一年支付 $100，第二年支付 $113。</p>` } },
       { title: { en: 'Lever 3 — switching costs move up', zh: '杠杆三：转换成本上移' }, token: P('cp'), hl: [P('cp')], dim: [P('arr'), P('os'), P('dfm')],
         text: { en: '<p>Evergreen makes the box easy to refresh, so lock-in must live higher up: presets, automation and, eventually, the knowledge graph are costly to rebuild elsewhere.</p><p><strong>Semiconductor bridge:</strong> a simulator is easy to swap; a sign-off flow with years of scripts and qualified recipes is not. Fusion presets are Everpure’s “flow”; the arrays are the tools.</p>', zh: '<p>Evergreen 让设备本身易于更新，因此锁定效应必须存在于更高层：预设、自动化，以及最终的知识图谱，在别处重建的成本都很高。</p><p><strong>半导体类比：</strong>仿真器很容易替换；而积累了多年脚本和已认证配方的签核流程则不然。Fusion 预设是 Everpure 的“流程”，阵列只是工具。</p>' } },
       { title: { en: 'Either way, the array stays Everpure', zh: '无论哪条路，阵列仍是 Everpure 的' }, token: P('arr'), hl: [P('px'), P('arr')],
-        text: { en: '<p>Everpure hedges the VMware exit both ways: Portworx for Kubernetes and KubeVirt, and the May 2025 Nutanix partnership (FlashArray as external AHV storage) for another hypervisor. Either way the array can stay Everpure.</p>', zh: '<p>Everpure 从两个方向对冲客户离开 VMware 的趋势：Portworx 面向 Kubernetes 和 KubeVirt，2025 年 5 月与 Nutanix 的合作（FlashArray 作为 AHV 外部存储）面向另一种虚拟化平台。无论哪条路，阵列都可以继续是 Everpure 的。</p>' } },
+        text: { en: '<p>Everpure hedges the VMware exit both ways: Portworx for Kubernetes and KubeVirt, and the May 2025 Nutanix partnership (FlashArray as external AHV storage; more than 100 joint deployments in production by Q3 FY27) for another hypervisor. Either way the array can stay Everpure.</p>', zh: '<p>Everpure 从两个方向对冲客户离开 VMware 的趋势：Portworx 面向 Kubernetes 和 KubeVirt，2025 年 5 月与 Nutanix 的合作（FlashArray 作为 AHV 外部存储；到 Q3 FY27，联合部署已有 100 多个投入生产）面向另一种虚拟化平台。无论哪条路，阵列都可以继续是 Everpure 的。</p>' } },
     ] },
     { key: 'risk', label: { en: 'Where it may not work', zh: '可能行不通的地方' }, fail: true, steps: [
       { title: { en: 'A crowded top layer', zh: '拥挤的顶层' }, token: P('rival'), hl: [P('rival')], fail: [P('di')],
@@ -239,7 +239,7 @@
       { title: { en: 'Sales incentives', zh: '销售激励' }, token: P('arr'), hl: [P('arr')], fail: [P('px'), P('di')],
         text: { en: '<p>Storage sellers are paid on arrays. Software that covers rival storage needs separate incentives — and separate budgets on the customer side.</p>', zh: '<p>存储销售人员按阵列拿提成。覆盖竞争对手存储的软件需要单独的激励机制——客户那边也需要单独的预算。</p>' } },
       { title: { en: 'Adoption is still small', zh: '采用率仍然很低' }, token: P('base'), hl: [P('base')], fail: [P('cp')],
-        text: { en: '<p>Over 1,200 customers used Fusion by Q1 FY27, double the prior quarter — but that is only about 8% of a base of roughly 14,500–15,000 (the atlas notes two different base figures). Control-plane lock-in is real only for them.</p>', zh: '<p>截至 Q1 FY27，使用 Fusion 的客户超过 1,200 家，较上一季度翻倍——但这只占约 14,500–15,000 家客户总数的约 8%（图谱指出存在两个不同的客户总数数据）。控制平面锁定效应只对这部分客户真正成立。</p>' } },
+        text: { en: '<p>Over 1,200 customers used Fusion by Q1 FY27, double the prior quarter — but that is only about 8% of a base of over 14,500 at the end of FY26 (10-K), about 15,000 by the CEO’s September 2026 count. Control-plane lock-in is real only for them.</p>', zh: '<p>截至 Q1 FY27，使用 Fusion 的客户超过 1,200 家，较上一季度翻倍——但这只占客户总数的约 8%（10-K 称 FY26 年末超过 14,500 家；CEO 在 2026 年 9 月称约 15,000 家）。控制平面锁定效应只对这部分客户真正成立。</p>' } },
       { title: { en: 'The rebrand risk', zh: '换招牌的风险' }, fail: [P('cp'), P('px'), P('cloud'), P('di')], hl: [P('arr')],
         text: { en: '<p>If Fusion, Portworx and Data Intelligence mostly ship inside array deals rather than winning standalone budgets, “data management company” is a rebrand on a storage P&amp;L.</p>', zh: '<p>如果 Fusion、Portworx 和 Data Intelligence 主要是随阵列交易一起出货，而不是赢得独立预算，那么“数据管理公司”只不过是在存储业务损益表上换了块招牌。</p>' } },
     ] },
@@ -251,8 +251,8 @@
       `<p>Everpure 的主张是<strong>一套软件栈，多种硬件</strong>：Purity 运行在每一台阵列上，Fusion 和 Pure1 管理设备群，Portworx 和 Everpure Cloud 延伸到 Kubernetes 和公有云，Data Intelligence（原 1touch）则识别数据<em>是什么</em>。统称品牌不断变化——先是 Enterprise Data Cloud（2025 年 6 月），再到 Accelerate 2026 上的“Data Primacy”；监管文件中称为“Everpure Platform”。下面逐步看这套软件栈、它的商业逻辑和薄弱环节。</p>`) +
       `<div id="${P('wt-plat')}"></div>` +
       UI.callout('example',
-        `<p><strong>Attach math (illustrative, atlas Ch 28).</strong> 5% of ~15,000 customers × an assumed $150k ARR = 750 × $150k ≈ <strong>$113M ARR</strong>, about 5% on top of the $2.13B subscription ARR base — roughly one year of that revenue to recover the $125.0M paid for 1touch. For scale, Portworx cost $352.9M (plus $32.2M of retention) in 2020, almost three times as much.</p>`,
-        `<p><strong>附加销售算术（示意，图谱第 28 章）。</strong>约 15,000 家客户的 5% × 假设的 $150k ARR = 750 × $150k ≈ <strong>$113M ARR</strong>，约为 $2.13B 订阅 ARR 基数之上再增加 5%——大致相当于用一年的这部分收入收回 1touch 的 $125.0M 收购价。作为参照，Portworx 在 2020 年花费 $352.9M（另加 $32.2M 留任安排），几乎是它的三倍。</p>`) +
+        `<p><strong>Attach math (illustrative, atlas Ch 28).</strong> 5% of ~15,000 customers × an assumed $150k ARR = 750 × $150k ≈ <strong>$113M ARR</strong>, about 5% on top of the $2.2B subscription ARR base — roughly one year of that revenue to recover the $125.0M paid for 1touch. For scale, Portworx cost $352.9M (plus $32.2M of retention) in 2020, almost three times as much.</p>`,
+        `<p><strong>附加销售算术（示意，图谱第 28 章）。</strong>约 15,000 家客户的 5% × 假设的 $150k ARR = 750 × $150k ≈ <strong>$113M ARR</strong>，约为 $2.2B 订阅 ARR 基数之上再增加 5%——大致相当于用一年的这部分收入收回 1touch 的 $125.0M 收购价。作为参照，Portworx 在 2020 年花费 $352.9M（另加 $32.2M 留任安排），几乎是它的三倍。</p>`) +
       `<h3>${T('Every incumbent makes the same pitch', '每家厂商都在讲同一个故事')}</h3>` +
       UI.table(
         [{ en: 'Vendor', zh: '厂商' }, { en: 'What sits underneath', zh: '底层是什么' }, { en: 'Steelman', zh: '最强辩护' }, { en: 'Weak spot', zh: '薄弱点' }],
@@ -300,37 +300,39 @@
       `<div class="row"><div><div class="lbl">Bull case</div><div class="big">DirectFlash becomes a repeatable hyperscale model</div></div></div>` +
       `<ul><li><strong>Two of the top five.</strong> The second hyperscaler signed on the same licence-plus-parts model; management said it mirrors the first.</li>` +
       `<li><strong>Scale already shown.</strong> The first customer passed 2 EB in FY26 against a 1–2 EB plan — roughly 26,700 modules at 75 TB or 13,300 at 150 TB (deployed sizes undisclosed).</li>` +
-      `<li><strong>Accretive and NAND-light.</strong> Royalty-like revenue with no NAND on Everpure’s books; in Q3 FY26 royalties helped lift non-GAAP product GM to 72.9% (from 67.4%) and GAAP GM to 72.3%.</li>` +
+      `<li><strong>Accretive and NAND-light.</strong> Royalty-like revenue with no NAND on Everpure’s books; Everpure puts the segment’s gross margin at 75–85% ${UI.claim('company')}. In Q3 FY26 royalties helped lift non-GAAP product GM to 72.9% (from 67.4%) and GAAP GM to 72.3%.</li>` +
       `<li><strong>Unique position.</strong> Everpure is the only array vendor publicly known to monetise its flash design inside hyperscalers.</li></ul>`,
       `<div class="row"><div><div class="lbl">乐观情形</div><div class="big">DirectFlash 成为可复制的超大规模模式</div></div></div>` +
       `<ul><li><strong>前五大中已有两家。</strong>第二家超大规模云厂商按同样的“许可 + 零部件”模式签约；管理层表示其与第一家如出一辙。</li>` +
       `<li><strong>规模已得到验证。</strong>首家客户在 FY26 部署量突破 2 EB，而计划为 1–2 EB——约相当于 26,700 个 75 TB 模块或 13,300 个 150 TB 模块（实际部署规格未披露）。</li>` +
-      `<li><strong>拉高利润率，且不占用 NAND。</strong>类似特许权使用费的收入，NAND 不进入 Everpure 账目；Q3 FY26 特许权使用费帮助非 GAAP 产品毛利率升至 72.9%（此前为 67.4%），GAAP 毛利率达到 72.3%。</li>` +
+      `<li><strong>拉高利润率，且不占用 NAND。</strong>类似特许权使用费的收入，NAND 不进入 Everpure 账目；Everpure 称该业务毛利率为 75–85% ${UI.claim('company')}。Q3 FY26 特许权使用费帮助非 GAAP 产品毛利率升至 72.9%（此前为 67.4%），GAAP 毛利率达到 72.3%。</li>` +
       `<li><strong>独特地位。</strong>Everpure 是公开已知唯一在超大规模云厂商内部将自家闪存设计变现的阵列厂商。</li></ul>`) },
     { key: 'bear', label: { en: '▼ Bear case', zh: '▼ 悲观情形' }, card: scnCard(
       `<div class="row"><div><div class="lbl">Bear case</div><div class="big">Lumpy, concentrated and margin-converging</div></div></div>` +
       `<ul><li><strong>Two customers, their timetable.</strong> Revenue follows the customers’ data-centre build-outs, and the 2026-08-10 release itself warns the second may not order or deploy the volumes contemplated.</li>` +
-      `<li><strong>Margins converge.</strong> Management said newer models, with Everpure supplying components, bring hyperscale margins closer to the company average.</li>` +
+      `<li><strong>Margins could drift down.</strong> Management said newer models, with Everpure supplying components, bring hyperscale margins closer to the company average. The stated 75–85% range is still above it, but no hyperscale dollar figure is disclosed, so the mix cannot be checked.</li>` +
       `<li><strong>A small lever for years.</strong> At 5% of revenue it lifts blended GM by under a point; Everpure expects its three new vectors (Modern Data Software, Scale AI, Hyperscale Solutions) together to reach only about 20% of revenue by FY2030.</li>` +
       `<li><strong>The default is commodity SSDs.</strong> Hyperscalers have deep firmware teams and buy SSDs at huge volume; DirectFlash must keep winning on power and density TCO, while NAND makers sell straight to the customer and bank the price cycle.</li></ul>`,
       `<div class="row"><div><div class="lbl">悲观情形</div><div class="big">收入起伏、客户集中、利润率趋同</div></div></div>` +
       `<ul><li><strong>两家客户，节奏由人。</strong>收入跟随客户的数据中心建设节奏；2026-08-10 的新闻稿本身也提示，第二家客户可能不会订购或部署所设想的数量。</li>` +
-      `<li><strong>利润率趋同。</strong>管理层表示，在新模式下 Everpure 供应零部件，超大规模业务的利润率会更接近公司平均水平。</li>` +
+      `<li><strong>利润率可能下移。</strong>管理层表示，在新模式下 Everpure 供应零部件，超大规模业务的利润率会更接近公司平均水平。公司给出的 75–85% 区间仍高于平均水平，但超大规模业务的收入金额未披露，因此无法核对其占比。</li>` +
       `<li><strong>多年内都是小杠杆。</strong>收入占比 5% 时，对综合毛利率的提升不到 1 个百分点；Everpure 预计其三个新增长方向（Modern Data Software、Scale AI、Hyperscale Solutions）合计到 FY2030 也只占收入约 20%。</li>` +
       `<li><strong>默认选项是通用 SSD。</strong>超大规模云厂商拥有强大的固件团队，并以巨量采购 SSD；DirectFlash 必须持续在功耗和密度 TCO 上胜出，而 NAND 厂商直接向客户供货，赚取价格周期的收益。</li></ul>`) },
     { key: 'watch', label: { en: '◎ What to watch', zh: '◎ 关注什么' }, card: scnCard(
       `<div class="row"><div><div class="lbl">What to watch</div><div class="big">Signals that separate the two cases</div></div></div>` +
-      `<ul><li><strong>Q3 FY27</strong> (quarter ending around 2026-11-01): guided at $1.325–1.335B and the first quarter with significant hyperscale revenue expected — not yet reported when the atlas was last verified.</li>` +
+      `<ul><li><strong>Disclosure at the fiscal year-end.</strong> Q3 FY27 revenue was $1.46B against guidance of $1.325–1.335B, and hyperscale sales “increased substantially” ${UI.claim('company')} — but without a dollar figure. New revenue streams will be reported in aggregate once a year.</li>` +
+      `<li><strong>The second hyperscaler</strong> — shipments expected around mid-2027; any FY27 contribution is de minimis.</li>` +
       `<li><strong>A third hyperscaler</strong> — whether the licence model reaches beyond two.</li>` +
       `<li><strong>Disk, not just SSD.</strong> Management says DirectFlash mostly replaces SSDs for now; the $/TB gap with disk delays displacing HDDs.</li>` +
       `<li><strong>Component content.</strong> More Everpure-supplied parts means more revenue per exabyte but a lower margin percentage.</li>` +
-      `<li><strong>NAND prices.</strong> Still rising into 4Q26 (TrendForce forecast): hyperscale is insulated because the customer buys the NAND; the enterprise array line is not.</li></ul>`,
+      `<li><strong>NAND prices.</strong> The outlook is now contested: TrendForce forecasts contract-price declines from 1Q27, while Micron, Kioxia and IDC still expect tight supply. Hyperscale is insulated either way because the customer buys the NAND; the enterprise array line is not.</li></ul>`,
       `<div class="row"><div><div class="lbl">关注什么</div><div class="big">区分两种情形的信号</div></div></div>` +
-      `<ul><li><strong>Q3 FY27</strong>（约于 2026-11-01 结束的季度）：指引为 $1.325–1.335B，是预计首个有显著超大规模收入的季度——截至图谱最后核实时尚未公布。</li>` +
+      `<ul><li><strong>财年末的披露。</strong>Q3 FY27 收入为 $1.46B，高于 $1.325–1.335B 的指引；公司称超大规模业务销售额“大幅增长” ${UI.claim('company')}，但没有给出金额。新收入来源今后每年年末合并披露一次。</li>` +
+      `<li><strong>第二家超大规模云厂商</strong>——预计 2027 年年中前后开始出货；对 FY27 的贡献可以忽略不计。</li>` +
       `<li><strong>第三家超大规模云厂商</strong>——许可模式能否扩展到两家以上。</li>` +
       `<li><strong>磁盘，而不只是 SSD。</strong>管理层表示目前 DirectFlash 主要替代 SSD；与磁盘之间的每 TB 成本差距推迟了对 HDD 的替代。</li>` +
       `<li><strong>零部件含量。</strong>Everpure 供应的零部件越多，每 EB 收入越高，但毛利率百分比越低。</li>` +
-      `<li><strong>NAND 价格。</strong>进入 4Q26 仍在上涨（TrendForce 预测）：超大规模业务因客户自购 NAND 而不受影响；企业阵列业务则不然。</li></ul>`) },
+      `<li><strong>NAND 价格。</strong>前景如今存在分歧：TrendForce 预测合约价从 1Q27 起下跌，而 Micron、Kioxia 和 IDC 仍认为供应偏紧。无论哪种情形，超大规模业务都因客户自购 NAND 而不受影响；企业阵列业务则不然。</li></ul>`) },
   ];
 
   function hyperscaleHTML() {
@@ -345,16 +347,16 @@
         { date: { en: 'Dec 2024', zh: '2024 年 12 月' }, title: { en: `${G('epbiz_designwin', 'Design win')} with an unnamed top-four hyperscaler`, zh: `与一家未具名的前四大超大规模云厂商达成${G('epbiz_designwin', '设计导入')}` }, text: { en: 'Announced with Q3 FY25 results. Hardware excluded: the customer buys from its integrator.', zh: '随 Q3 FY25 业绩公布。硬件不在其中：客户从其集成商处采购。' } },
         { date: { en: 'FY25 10-K', zh: 'FY25 10-K' }, title: { en: 'Meta named', zh: 'Meta 被点名' }, text: { en: 'The annual report names Meta as the customer.', zh: '年报点名 Meta 为该客户。' } },
         { date: 'FY26', title: { en: 'First revenue (Q2), then more than 2 EB deployed', zh: '首笔收入（Q2），随后部署量超过 2 EB' }, text: { en: 'The FY26 plan assumed 1–2 EB; by Q3 FY26 Everpure said it had beaten 2 EB.', zh: 'FY26 计划假设部署 1–2 EB；到 Q3 FY26，Everpure 表示已超过 2 EB。' } },
-        { date: '2026-08-10', title: { en: 'Second unnamed top-five hyperscaler signs', zh: '第二家未具名的前五大超大规模云厂商签约' }, text: { en: 'Design win and supply agreement on DirectFlash; little FY27 contribution, expected to matter from FY28.', zh: '基于 DirectFlash 的设计导入和供货协议；对 FY27 贡献很小，预计从 FY28 起产生实质影响。' } },
-        { date: 'Q3 FY27', title: { en: 'First quarter with significant hyperscale revenue expected', zh: '预计首个有显著超大规模收入的季度' }, text: { en: 'Guided at $1.325–1.335B; not reported when the atlas was last verified (2026-11-01).', zh: '指引为 $1.325–1.335B；截至图谱最后核实日（2026-11-01）尚未公布。' } },
+        { date: '2026-08-10', title: { en: 'Second unnamed top-five hyperscaler signs', zh: '第二家未具名的前五大超大规模云厂商签约' }, text: { en: 'Design win and supply agreement on DirectFlash; shipments expected around mid-2027, so de minimis in FY27.', zh: '基于 DirectFlash 的设计导入和供货协议；预计 2027 年年中前后开始出货，对 FY27 的贡献可忽略不计。' } },
+        { date: 'Q3 FY27', title: { en: 'Hyperscale sales “increased substantially”', zh: '超大规模业务销售额“大幅增长”' }, text: { en: 'Company wording at the 2026-11-18 results; no dollar figure. Everpure put the segment’s gross margin at 75–85%.', zh: '2026-11-18 发布业绩时的公司表述，未给出金额。Everpure 称该业务毛利率为 75–85%。' } },
       ]) +
       UI.callout('example',
-        `<p><strong>Why hyperscale lifts margin only at scale (illustrative, non-GAAP).</strong> Everpure does not disclose hyperscale gross margin. Assume 85% as an upper case and blend it with Q2 FY27’s 69.9% company non-GAAP GM:</p>` +
-        `<div ${FORMULA}>5% hyperscale:  0.95 × 69.9% + 0.05 × 85% = 66.4% + 4.25% ≈ 70.7%   (+0.8 pt)\n10% hyperscale: 0.90 × 69.9% + 0.10 × 85% ≈ 71.4%   (+1.5 pt)</div>` +
-        `<p>Hyperscale moves the blend only at double-digit revenue share — and 85% is generous, since management says newer models with Everpure-supplied components sit closer to the company average.</p>`,
-        `<p><strong>为什么超大规模业务只有达到规模后才能拉高利润率（示意，非 GAAP）。</strong>Everpure 未披露超大规模业务毛利率。假设其为 85%（乐观上限），与 Q2 FY27 公司 69.9% 的非 GAAP 毛利率加权：</p>` +
-        `<div ${FORMULA}>超大规模占 5%：0.95 × 69.9% + 0.05 × 85% = 66.4% + 4.25% ≈ 70.7%   （+0.8 个百分点）\n超大规模占 10%：0.90 × 69.9% + 0.10 × 85% ≈ 71.4%   （+1.5 个百分点）</div>` +
-        `<p>只有当收入占比达到两位数时，超大规模业务才会明显拉动综合毛利率——而且 85% 已属宽松，因为管理层表示，在 Everpure 供应零部件的新模式下，利润率更接近公司平均水平。</p>`) +
+        `<p><strong>Why hyperscale lifts margin only at scale (illustrative, non-GAAP).</strong> Everpure states a 75–85% gross margin for hyperscale but not its revenue. Blend both ends of that range with Q3 FY27’s 69.2% company non-GAAP GM:</p>` +
+        `<div ${FORMULA}>5% hyperscale at 85%:  0.95 × 69.2% + 0.05 × 85% ≈ 70.0%   (+0.8 pt)\n10% hyperscale at 85%: 0.90 × 69.2% + 0.10 × 85% ≈ 70.8%   (+1.6 pt)\n10% hyperscale at 75%: 0.90 × 69.2% + 0.10 × 75% ≈ 69.8%   (+0.6 pt)</div>` +
+        `<p>Hyperscale moves the blend only at double-digit revenue share. The sum is a simplification: the 69.2% already contains some hyperscale revenue, and management says newer models with Everpure-supplied components sit closer to the company average.</p>`,
+        `<p><strong>为什么超大规模业务只有达到规模后才能拉高利润率（示意，非 GAAP）。</strong>Everpure 称超大规模业务毛利率为 75–85%，但没有披露其收入。把区间两端分别与 Q3 FY27 公司 69.2% 的非 GAAP 毛利率加权：</p>` +
+        `<div ${FORMULA}>占比 5%、毛利率 85%：0.95 × 69.2% + 0.05 × 85% ≈ 70.0%   （+0.8 个百分点）\n占比 10%、毛利率 85%：0.90 × 69.2% + 0.10 × 85% ≈ 70.8%   （+1.6 个百分点）\n占比 10%、毛利率 75%：0.90 × 69.2% + 0.10 × 75% ≈ 69.8%   （+0.6 个百分点）</div>` +
+        `<p>只有当收入占比达到两位数时，超大规模业务才会明显拉动综合毛利率。这是简化算法：69.2% 中已包含一部分超大规模收入；管理层还表示，在 Everpure 供应零部件的新模式下，利润率更接近公司平均水平。</p>`) +
       `<div id="${P('scn-hs')}"></div>` +
       UI.callout('caution',
         `<ul><li>“Everpure sells Meta storage arrays.” It licenses technology and supplies some parts; Meta buys the NAND.</li><li>“Everpure has named the second hyperscaler.” It has not; only Meta is named.</li><li>“Hyperscale will lift margins immediately.” Not until it reaches double-digit revenue share.</li></ul>`,
@@ -366,12 +368,12 @@
   }
 
   // ================================================================ 4. Numbers
-  // data/ch25_revenue.csv (revenue_musd; FY2027E = guidance midpoint of 5,030–5,070)
-  const REV = [['FY16', 440.3], ['FY17', 728.0], ['FY18', 1023.0], ['FY19', 1359.8], ['FY20', 1643.4], ['FY21', 1684.2], ['FY22', 2180.8], ['FY23', 2753.4], ['FY24', 2830.6], ['FY25', 3168.2], ['FY26', 3662.8], ['FY27E', 5050.0]];
+  // data/ch25_revenue.csv (revenue_musd; FY2027E = guidance midpoint of 5,200–5,210)
+  const REV = [['FY16', 440.3], ['FY17', 728.0], ['FY18', 1023.0], ['FY19', 1359.8], ['FY20', 1643.4], ['FY21', 1684.2], ['FY22', 2180.8], ['FY23', 2753.4], ['FY24', 2830.6], ['FY25', 3168.2], ['FY26', 3662.8], ['FY27E', 5205.0]];
   // data/ch29_revenue_mix.csv (product_musd, subscription_musd)
-  const MIX = [['FY23', 1792.2, 961.3], ['FY24', 1622.9, 1207.8], ['FY25', 1699.5, 1468.7], ['FY26', 1971.7, 1691.2], ['H1 FY27', 1264.0, 975.0]];
+  const MIX = [['FY23', 1792.2, 961.3], ['FY24', 1622.9, 1207.8], ['FY25', 1699.5, 1468.7], ['FY26', 1971.7, 1691.2], ['9M FY27', 2211.1, 1487.4]];
   // data/ch29_arr.csv (subscription_arr_musd, rpo_busd)
-  const ARR = [['FY23', 1101.3, NaN], ['FY24', 1373.5, 2.3], ['FY25', 1657.8, 2.6], ['FY26', 1924.3, 3.7], ['Q1 FY27', 2036.0, 3.8], ['Q2 FY27', 2130.0, 4.1]];
+  const ARR = [['FY23', 1101.3, NaN], ['FY24', 1373.5, 2.3], ['FY25', 1657.8, 2.6], ['FY26', 1924.3, 3.7], ['Q1 FY27', 2036.0, 3.8], ['Q2 FY27', 2130.0, 4.1], ['Q3 FY27', 2200.0, 4.2]];
 
   function revenueChart() {
     let html = Charts.bar({
@@ -389,7 +391,7 @@
   const shareLbl = r => Math.round(100 * r[2] / (r[1] + r[2]));
   const mixChart = () => Charts.bar({
     title: { en: 'Product vs subscription services revenue, $M (category label shows subscription share)', zh: '产品与订阅服务收入，$M（类别标签显示订阅占比）' },
-    categories: MIX.map(r => ({ en: (r[0] === 'H1 FY27' ? 'H1 FY27*' : r[0]) + '\n' + shareLbl(r) + '% sub', zh: (r[0] === 'H1 FY27' ? 'H1 FY27*' : r[0]) + '\n订阅 ' + shareLbl(r) + '%' })),
+    categories: MIX.map(r => ({ en: (r[0] === '9M FY27' ? '9M FY27*' : r[0]) + '\n' + shareLbl(r) + '% sub', zh: (r[0] === '9M FY27' ? '9M FY27*' : r[0]) + '\n订阅 ' + shareLbl(r) + '%' })),
     series: [
       { name: { en: 'Product', zh: '产品' }, values: MIX.map(r => r[1]), color: 'var(--c-everpure)' },
       { name: { en: 'Subscription services', zh: '订阅服务' }, values: MIX.map(r => r[2]), color: 'var(--accent-2)' },
@@ -414,65 +416,67 @@
     return TB(
       `<p>Three revenue engines feed two reported lines. <strong>Arrays sold outright</strong> → product revenue at shipment, with the NAND cost on Everpure’s books. <strong>Evergreen subscriptions</strong> (support and upgrades, //Flex fees, //One STaaS) → subscription services, recognised ratably. <strong>Hyperscale licences</strong> → product, with no NAND. Each has a different margin and cash profile, so <em>where</em> growth comes from matters as much as how fast it is.</p>`,
       `<p>三台收入引擎为两条报告收入线供血。<strong>直接销售的阵列</strong> → 发货时确认的产品收入，NAND 成本计入 Everpure 账目。<strong>Evergreen 订阅</strong>（支持与升级、//Flex 费用、//One STaaS）→ 按期确认的订阅服务收入。<strong>超大规模许可</strong> → 产品收入，不含 NAND。三者的利润率和现金流特征各不相同，因此增长<em>来自哪里</em>与增长有多快同样重要。</p>`) +
-      `<h3>${T('Q2 FY27 at a glance (quarter ended 2026-08-02)', 'Q2 FY27 速览（2026-08-02 结束的季度）')}</h3>` +
+      `<h3>${T('Q3 FY27 at a glance (quarter ended 2026-11-01)', 'Q3 FY27 速览（2026-11-01 结束的季度）')}</h3>` +
       `<div class="outs">` +
-      tile({ en: 'Revenue', zh: '收入' }, '$1.19B', { en: '+38% YoY; product $687M (+54%)', zh: '同比 +38%；产品 $687M（+54%）' }) +
-      tile({ en: 'Subscription ARR', zh: '订阅 ARR' }, '$2.13B', { en: '+20% YoY', zh: '同比 +20%' }) +
-      tile('RPO', '$4.1B', { en: '+44% YoY', zh: '同比 +44%' }) +
-      tile({ en: 'Gross margin (non-GAAP)', zh: '毛利率（非 GAAP）' }, '69.9%', { en: '68.4% GAAP; product 66.2%, subscription 74.9%', zh: 'GAAP 为 68.4%；产品 66.2%，订阅 74.9%' }) +
-      tile({ en: 'Free cash flow', zh: '自由现金流' }, '−$238M', { en: 'strategic NAND and component buying', zh: '战略性采购 NAND 和零部件' }, 'bad') +
+      tile({ en: 'Revenue', zh: '收入' }, '$1.46B', { en: '+51% YoY; product $948M (+77%)', zh: '同比 +51%；产品 $948M（+77%）' }) +
+      tile({ en: 'Subscription ARR', zh: '订阅 ARR' }, '$2.2B', { en: '+20% YoY', zh: '同比 +20%' }) +
+      tile('RPO', '$4.2B', { en: '+44% YoY', zh: '同比 +44%' }) +
+      tile({ en: 'Gross margin (non-GAAP)', zh: '毛利率（非 GAAP）' }, '69.2%', { en: '68.0% GAAP; product 67.3%, subscription 72.6%', zh: 'GAAP 为 68.0%；产品 67.3%，订阅 72.6%' }) +
+      tile({ en: 'Free cash flow', zh: '自由现金流' }, '+$265M', { en: 'after −$238M in Q2; about +$139M over nine months', zh: 'Q2 为 −$238M；前三季度合计约 +$139M' }, 'good') +
       `</div>` +
-      TB(`<p>FY27 revenue guidance went from $4.3–4.4B (February 2026) to $5.03–5.07B (August 2026), about 38% above FY26’s $3.66B at the midpoint. At the 2026-09-23 Financial Analyst Meeting Everpure reaffirmed it and gave a preliminary FY28 outlook of $7.0–7.3B (+39–45%).</p>`,
-        `<p>FY27 收入指引从 $4.3–4.4B（2026 年 2 月）上调至 $5.03–5.07B（2026 年 8 月），中值比 FY26 的 $3.66B 高出约 38%。在 2026-09-23 的分析师大会上，Everpure 重申了这一指引，并给出 FY28 初步展望：收入 $7.0–7.3B（+39–45%）。</p>`) +
+      TB(`<p>FY27 revenue guidance has been raised three times, from $4.3–4.4B (February 2026) to <strong>$5.20–5.21B</strong> (2026-11-18), about 42% above FY26’s $3.66B. Q4 is guided at $1.505–1.515B and full-year free cash flow at $600–800M, so most of the year’s cash is still to come. The preliminary FY28 outlook of $7.0–7.3B, given on 2026-09-23, was repeated; against the higher FY27 base it now implies growth of about 34–40% (derived), not the 39–45% first implied.</p>`,
+        `<p>FY27 收入指引已三次上调，从 $4.3–4.4B（2026 年 2 月）升至 <strong>$5.20–5.21B</strong>（2026-11-18），比 FY26 的 $3.66B 高出约 42%。Q4 收入指引为 $1.505–1.515B，全年自由现金流指引为 $600–800M，也就是说全年大部分现金流仍有待第四季度兑现。2026-09-23 给出的 FY28 初步展望（收入 $7.0–7.3B）得到重申；以上调后的 FY27 为基数，对应增速约为 34–40%（推算），而不是最初的 39–45%。</p>`) +
       `<div id="${P('tabs-fin')}"></div>` +
       `<h3>${T('Gross-margin drivers, traced to technology', '毛利率驱动因素：追溯到技术')}</h3>` +
       UI.table(
         [{ en: 'Driver', zh: '驱动因素' }, { en: 'Technology mechanism', zh: '技术机制' }, { en: 'Margin effect', zh: '利润率影响' }, { en: 'Public evidence (non-GAAP unless marked)', zh: '公开证据（除标明外均为非 GAAP）' }],
         [
           [{ en: 'DirectFlash bill of materials', zh: 'DirectFlash 物料清单' }, { en: 'No per-drive controller ASIC or FTL DRAM (an SSD needs ~1 GB of DRAM per TB: a 4-byte map entry per 4 KiB page); Purity manages NAND globally with less hidden over-provisioning', zh: '无需每块盘配备控制器 ASIC 或 FTL DRAM（SSD 每 TB 约需 1 GB DRAM：每个 4 KiB 页一条 4 字节映射条目）；Purity 全局管理 NAND，隐藏的预留空间更少' }, { en: 'Lower $/TB than buying finished SSDs; supports product GM while pricing aggressively', zh: '每 TB 成本低于采购成品 SSD；在激进定价的同时支撑产品毛利率' }, { en: 'Q4 FY26 product GM 67.3%, up more than 400 bp on mix', zh: 'Q4 FY26 产品毛利率 67.3%，受产品组合推动提升超过 400 bp' }],
-          [{ en: 'NAND pass-through lag', zh: 'NAND 价格传导滞后' }, { en: 'Everpure buys NAND for enterprise arrays; contract prices rose steeply through 2026, with TrendForce forecasting another +15–20% QoQ for 4Q26', zh: 'Everpure 为企业阵列采购 NAND；合约价格在 2026 年大幅上涨，TrendForce 预测 4Q26 环比再涨 +15–20%' }, { en: 'Costs rise before list prices do; margin lags, then recovers; securing supply uses cash', zh: '成本先于价目表上涨；利润率先滞后、后恢复；保障供应会占用现金' }, { en: 'List prices raised 2026-02-09; product GM 65.5% (Q1) and 66.2% (Q2 FY27); Q2 FCF −$238M', zh: '2026-02-09 提价；产品毛利率 65.5%（Q1）和 66.2%（Q2 FY27）；Q2 自由现金流 −$238M' }],
-          [{ en: 'Evergreen//One service margin', zh: 'Evergreen//One 服务利润率' }, { en: 'Software-heavy support plus non-disruptive upgrades; under //One Everpure also carries the hardware', zh: '以软件为主的支持服务加不停机升级；在 //One 中 Everpure 还承担硬件' }, { en: 'Subscription GM about 75%; a hardware-heavy //One mix may dilute it versus pure support (cost split undisclosed)', zh: '订阅毛利率约 75%；硬件占比高的 //One 组合相对纯支持服务可能稀释利润率（成本构成未披露）' }, { en: 'Subscription GM 75.6% (Q1) and 74.9% (Q2 FY27)', zh: '订阅毛利率 75.6%（Q1）和 74.9%（Q2 FY27）' }],
-          [{ en: 'Hyperscale licensing', zh: '超大规模许可' }, { en: 'Customer buys the NAND; Everpure supplies IP, software, support and some non-NAND parts', zh: '客户采购 NAND；Everpure 提供 IP、软件、支持和部分非 NAND 零部件' }, { en: 'Royalty-like and accretive, but lumpy and tied to customers’ build-outs', zh: '类似特许权使用费，能拉高利润率，但收入起伏且与客户建设节奏挂钩' }, { en: 'Q3 FY26 GAAP GM 72.3%, helped by royalties', zh: 'Q3 FY26 GAAP 毛利率 72.3%，得益于特许权使用费' }],
-          [{ en: 'Deal and product mix', zh: '交易与产品组合' }, { en: 'Large AI and enterprise deals; QLC capacity tiers (//C, //E) priced against disk', zh: '大型 AI 和企业交易；以磁盘为定价参照的 QLC 容量层（//C、//E）' }, { en: 'Management deliberately runs near the bottom of the range to win share', zh: '管理层有意将毛利率维持在区间底部附近以争取份额' }, { en: 'Long-term product GM range 65–70%', zh: '长期产品毛利率区间 65–70%' }],
+          [{ en: 'NAND pass-through lag', zh: 'NAND 价格传导滞后' }, { en: 'Everpure buys NAND for enterprise arrays; contract prices rose steeply through 2026. TrendForce has cut its 4Q26 forecast to +8–13% QoQ and sees declines from 1Q27; Micron and IDC expect supply to stay tight', zh: 'Everpure 为企业阵列采购 NAND；合约价格在 2026 年大幅上涨。TrendForce 已把 4Q26 预测下调至环比 +8–13%，并预计从 1Q27 起下跌；Micron 和 IDC 则认为供应仍将偏紧' }, { en: 'Costs rise before list prices do; margin lags, then recovers; securing supply uses cash', zh: '成本先于价目表上涨；利润率先滞后、后恢复；保障供应会占用现金' }, { en: 'List prices raised 2026-02-09; product GM 65.5%, 66.2% and 67.3% in Q1–Q3 FY27; FCF −$238M in Q2, +$265M in Q3. Average prices cut on most models from the start of Q4', zh: '2026-02-09 提价；FY27 前三季度产品毛利率为 65.5%、66.2%、67.3%；自由现金流 Q2 为 −$238M，Q3 为 +$265M。从 Q4 初起下调多数型号的平均售价' }],
+          [{ en: 'Evergreen//One service margin', zh: 'Evergreen//One 服务利润率' }, { en: 'Software-heavy support plus non-disruptive upgrades; under //One Everpure also carries the hardware', zh: '以软件为主的支持服务加不停机升级；在 //One 中 Everpure 还承担硬件' }, { en: 'Subscription GM of about 73–76%; a hardware-heavy //One mix may dilute it versus pure support (cost split undisclosed)', zh: '订阅毛利率约 73–76%；硬件占比高的 //One 组合相对纯支持服务可能稀释利润率（成本构成未披露）' }, { en: 'Subscription GM 75.6%, 74.9% and 72.6% in Q1–Q3 FY27', zh: 'FY27 前三季度订阅毛利率为 75.6%、74.9%、72.6%' }],
+          [{ en: 'Hyperscale licensing', zh: '超大规模许可' }, { en: 'Customer buys the NAND; Everpure supplies IP, software, support and some non-NAND parts', zh: '客户采购 NAND；Everpure 提供 IP、软件、支持和部分非 NAND 零部件' }, { en: 'Royalty-like and accretive, but lumpy and tied to customers’ build-outs', zh: '类似特许权使用费，能拉高利润率，但收入起伏且与客户建设节奏挂钩' }, { en: 'Hyperscale GM of 75–85% (company-stated); Q3 FY26 GAAP GM 72.3%, helped by royalties', zh: '超大规模业务毛利率 75–85%（公司自述）；Q3 FY26 GAAP 毛利率 72.3%，得益于特许权使用费' }],
+          [{ en: 'Deal and product mix', zh: '交易与产品组合' }, { en: 'Large AI and enterprise deals; QLC capacity tiers (//C, //E) priced against disk', zh: '大型 AI 和企业交易；以磁盘为定价参照的 QLC 容量层（//C、//E）' }, { en: 'Management deliberately runs near the bottom of the range to win share', zh: '管理层有意将毛利率维持在区间底部附近以争取份额' }, { en: 'Core product GM, excluding hyperscale, run at the low end of 65–70% (company-stated)', zh: '不含超大规模业务的核心产品毛利率维持在 65–70% 区间低端（公司自述）' }],
           [{ en: 'Software attach', zh: '软件附加销售' }, { en: 'Portworx, Fusion, Data Intelligence', zh: 'Portworx、Fusion、Data Intelligence' }, { en: 'Close to pure software, but too small today to move the blend', zh: '接近纯软件，但目前规模太小，不足以影响综合毛利率' }, { en: 'Not separately disclosed', zh: '未单独披露' }],
         ]) +
       UI.src({ en: `All margins ${G('epbiz_nongaap', 'non-GAAP')} unless marked GAAP. Source: atlas Ch 29, Table 29.1.`, zh: `除标明 GAAP 者外，毛利率均为${G('epbiz_nongaap', '非 GAAP')}口径。来源：图谱第 29 章表 29.1。` }) +
       UI.callout('caution',
-        `<ul><li>“Subscription share fell, so recurring revenue is weakening.” Subscription services still grew 17% in Q1 and 20% in Q2 FY27; product grew faster (55% and 54%) on post-NAND price rises, larger deals and, from H2 FY27, hyperscale.</li><li>“RPO is all subscription.” It includes undelivered product.</li></ul>`,
-        `<ul><li>“订阅占比下降，说明经常性收入在走弱。”订阅服务在 FY27 的 Q1 和 Q2 仍分别增长 17% 和 20%；产品收入增长更快（55% 和 54%），驱动因素是 NAND 涨价后的提价、更大规模的交易，以及自 H2 FY27 起的超大规模业务。</li><li>“RPO 全是订阅。”它也包含尚未交付的产品。</li></ul>`,
+        `<ul><li>“Subscription share fell, so recurring revenue is weakening.” Subscription services still grew 17%, 20% and 19% in Q1–Q3 FY27; product grew faster (55%, 54% and 77%) on post-NAND price rises, larger deals and, from Q3, hyperscale.</li><li>“RPO is all subscription.” It includes undelivered product.</li><li>“Everpure prepaid for its NAND.” True prepaid expenses barely moved ($81.4M against $80.3M at FY26 year-end). The build is in “other receivables”, $784.1M against $250.0M: mainly money owed by contract manufacturers for components Everpure bought and sold on to them, plus tax receivables. Inventory rose too, to $379.5M from $75.9M. Component buying, yes; prepayment, no.</li></ul>`,
+        `<ul><li>“订阅占比下降，说明经常性收入在走弱。”订阅服务在 FY27 前三季度仍分别增长 17%、20% 和 19%；产品收入增长更快（55%、54% 和 77%），驱动因素是 NAND 涨价后的提价、更大规模的交易，以及自 Q3 起的超大规模业务。</li><li>“RPO 全是订阅。”它也包含尚未交付的产品。</li><li>“Everpure 预付了 NAND 货款。”真正的预付费用几乎没变（$81.4M，FY26 年末为 $80.3M）。增加的是“其他应收款”：从 $250.0M 升至 $784.1M，主要是 Everpure 买入零部件后转售给代工厂形成的应收款，另有应收退税款。库存也从 $75.9M 升至 $379.5M。是在提前采购零部件，但不是预付货款。</li></ul>`,
         { en: 'Don’t say this', zh: '不要这样说', icon: '!' }) +
       UI.callout('why',
-        `<p>Every margin line traces back to a technology choice: who owns the NAND, how much of the drive Everpure designs, and who owns the hardware after the sale. In a NAND upcycle the enterprise array line absorbs the cost — product GM near the 65% floor and cash tied up in strategic buying — while hyperscale, where the customer buys the NAND, is insulated. That asymmetry is the tech lens on the P&amp;L.</p>`,
-        `<p>每一条利润率线都可以追溯到一项技术选择：谁拥有 NAND，Everpure 设计了硬盘的多少部分，以及售后硬件归谁所有。在 NAND 上行周期中，企业阵列业务吸收成本——产品毛利率逼近 65% 的下限，现金被战略性采购占用——而由客户自购 NAND 的超大规模业务则不受影响。这种不对称，就是从技术视角看损益表的关键。</p>`) +
+        `<p>Every margin line traces back to a technology choice: who owns the NAND, how much of the drive Everpure designs, and who owns the hardware after the sale. In a NAND upcycle the enterprise array line absorbs the cost — core product GM near the 65% floor and cash tied up in component buying — while hyperscale, where the customer buys the NAND, is insulated. That asymmetry is the tech lens on the P&amp;L.</p>` +
+        `<p><strong>The bet now runs to 2028.</strong> In Q3 FY27 Everpure signed an agreement requiring $5.8–6.7B of component purchases during calendar 2028, on top of about $1.1B through calendar 2027. It expects its contract manufacturers to buy substantially all of it, but must cover any shortfall. The atlas’s reading ${UI.claim('judgment')}: this secures supply if the shortage lasts, and adds volume risk if demand or NAND prices fall. The price terms were not in the text the atlas read, so ask about them.</p>`,
+        `<p>每一条利润率线都可以追溯到一项技术选择：谁拥有 NAND，Everpure 设计了硬盘的多少部分，以及售后硬件归谁所有。在 NAND 上行周期中，企业阵列业务吸收成本——核心产品毛利率逼近 65% 的下限，现金被零部件采购占用——而由客户自购 NAND 的超大规模业务则不受影响。这种不对称，就是从技术视角看损益表的关键。</p>` +
+        `<p><strong>这一押注如今延伸到 2028 年。</strong>Everpure 在 Q3 FY27 签署协议，须在 2028 日历年采购 $5.8–6.7B 的零部件；此外到 2027 日历年底还有约 $1.1B。公司预计几乎全部由其代工厂采购，但若有缺口，须由 Everpure 补足。图谱的解读 ${UI.claim('judgment')}：如果短缺持续，这锁定了供应；如果需求或 NAND 价格下跌，则增加了采购量风险。图谱读到的文本中没有价格条款，这一点值得追问。</p>`) +
       `<h3>${T('If you remember five things', '记住这五点')}</h3>` +
       UI.keypoints([
         ['<strong>Evergreen is a risk transfer that the architecture makes affordable.</strong> Stateless controllers and non-disruptive upgrades let Everpure promise “never migrate again”; the 25% in Evergreen//One is a capacity buffer Everpure carries on its own hardware.',
           '<strong>Evergreen 是一种由架构支撑的风险转移。</strong>无状态控制器和不停机升级让 Everpure 能够承诺“永不迁移”；Evergreen//One 中的 25% 是 Everpure 在自有硬件上承担的容量缓冲。'],
-        ['<strong>STaaS moves revenue from upfront to ratable.</strong> The same $1.2M deal books ~$1.0M or ~$0.4M in year one — so read ARR ($2.13B), RPO ($4.1B) and TCV alongside reported growth.',
-          '<strong>STaaS 把收入从一次性确认变为按期确认。</strong>同一笔 $1.2M 的交易，第一年确认约 $1.0M 或约 $0.4M——因此要把 ARR（$2.13B）、RPO（$4.1B）和 TCV 与报告增长一起看。'],
+        ['<strong>STaaS moves revenue from upfront to ratable.</strong> The same $1.2M deal books ~$1.0M or ~$0.4M in year one — so read ARR ($2.2B), RPO ($4.2B) and TCV alongside reported growth.',
+          '<strong>STaaS 把收入从一次性确认变为按期确认。</strong>同一笔 $1.2M 的交易，第一年确认约 $1.0M 或约 $0.4M——因此要把 ARR（$2.2B）、RPO（$4.2B）和 TCV 与报告增长一起看。'],
         ['<strong>The platform thesis moves switching costs from the box to policy and metadata.</strong> Fusion, Portworx, Everpure Cloud and Data Intelligence (1touch, $125.0M, closed 2026-05-07) — but Fusion reaches only ~8% of customers and the data layer collides with catalog and data-security vendors.',
           '<strong>平台论点把转换成本从设备转移到策略和元数据。</strong>Fusion、Portworx、Everpure Cloud 和 Data Intelligence（1touch，$125.0M，2026-05-07 完成交割）——但 Fusion 只覆盖约 8% 的客户，数据层还与数据目录和数据安全厂商正面相撞。'],
-        ['<strong>Hyperscale sells IP, not boxes.</strong> Meta (named in the FY25 10-K) and a second unnamed top-five hyperscaler (signed 2026-08-10, revenue from FY28) buy their own NAND; Everpure earns licence, royalty, support and some parts revenue — high margin, low revenue per exabyte, lumpy.',
-          '<strong>超大规模业务卖的是 IP，而不是设备。</strong>Meta（在 FY25 10-K 中被点名）和第二家未具名的前五大超大规模云厂商（2026-08-10 签约，FY28 起贡献收入）自行采购 NAND；Everpure 赚取许可费、特许权使用费、支持费和部分零部件收入——毛利率高、每 EB 收入低、起伏大。'],
-        ['<strong>Margins follow technology and the NAND cycle.</strong> Q2 FY27: revenue +38%, ARR $2.13B, RPO $4.1B, product GM 66.2% vs subscription 74.9% (non-GAAP) — and FCF −$238M because of strategic NAND buying.',
-          '<strong>利润率跟随技术选择和 NAND 周期。</strong>Q2 FY27：收入 +38%，ARR $2.13B，RPO $4.1B，产品毛利率 66.2%、订阅毛利率 74.9%（非 GAAP）——自由现金流为 −$238M，原因是战略性采购 NAND。'],
+        ['<strong>Hyperscale sells IP, not boxes.</strong> Meta (named in the FY25 10-K) and a second unnamed top-five hyperscaler (signed 2026-08-10, shipments from about mid-2027) buy their own NAND; Everpure earns licence, royalty, support and some parts revenue — gross margin of 75–85% (company-stated), low revenue per exabyte, lumpy.',
+          '<strong>超大规模业务卖的是 IP，而不是设备。</strong>Meta（在 FY25 10-K 中被点名）和第二家未具名的前五大超大规模云厂商（2026-08-10 签约，预计 2027 年年中前后出货）自行采购 NAND；Everpure 赚取许可费、特许权使用费、支持费和部分零部件收入——毛利率 75–85%（公司自述）、每 EB 收入低、起伏大。'],
+        ['<strong>Margins follow technology and the NAND cycle.</strong> Q3 FY27: revenue +51%, ARR $2.2B, RPO $4.2B, product GM 67.3% vs subscription 72.6% (non-GAAP). Free cash flow swung from −$238M in Q2 to +$265M in Q3, and $5.8–6.7B of component purchases is committed for calendar 2028.',
+          '<strong>利润率跟随技术选择和 NAND 周期。</strong>Q3 FY27：收入 +51%，ARR $2.2B，RPO $4.2B，产品毛利率 67.3%、订阅毛利率 72.6%（非 GAAP）。自由现金流从 Q2 的 −$238M 转为 Q3 的 +$265M；公司还承诺在 2028 日历年采购 $5.8–6.7B 的零部件。'],
       ]);
   }
 
   function finTabs() {
     return [
       { label: { en: 'Revenue by year', zh: '各年收入' }, html: revenueChart() + TB(
-        `<ul><li>FY16 $440.3M → FY26 $3,662.8M: (3,662.8 ÷ 440.3)^(1/10) ≈ <strong>23.6% CAGR</strong>, but uneven — FY21 (+2%) and FY24 (+3%) were near-flat transition years.</li><li>FY27 guidance of $5.03–5.07B would add about $1.39B at the midpoint; FY21–FY24 added only $1.15B in three years.</li></ul>`,
-        `<ul><li>FY16 $440.3M → FY26 $3,662.8M：(3,662.8 ÷ 440.3)^(1/10) ≈ <strong>23.6% 的年复合增长率</strong>，但并不均匀——FY21（+2%）和 FY24（+3%）是近乎持平的转型年份。</li><li>FY27 指引 $5.03–5.07B 按中值计将新增约 $1.39B 收入；而 FY21–FY24 三年合计只新增 $1.15B。</li></ul>`) +
-        UI.src({ en: 'Data: data/ch25_revenue.csv (10-K figures; FY ends late January / early February). FY16–FY18 are as originally reported under ASC 605 (FY17 and FY18 were restated to $739.2M and $1,024.8M under ASC 606), so not strictly comparable; FY22 was a 53-week year. FY27E (hollow bar) = midpoint of $5.03–5.07B guidance dated 2026-08-26 — guidance, not an actual.', zh: '数据：data/ch25_revenue.csv（10-K 数据；财年于 1 月末 / 2 月初结束）。FY16–FY18 为 ASC 605 下的原始报告数（FY17 和 FY18 按 ASC 606 重述后为 $739.2M 和 $1,024.8M），因此不完全可比；FY22 为 53 周财年。FY27E（空心柱）= 2026-08-26 发布的 $5.03–5.07B 指引中值——是指引，不是实际数。' }) },
+        `<ul><li>FY16 $440.3M → FY26 $3,662.8M: (3,662.8 ÷ 440.3)^(1/10) ≈ <strong>23.6% CAGR</strong>, but uneven — FY21 (+2%) and FY24 (+3%) were near-flat transition years.</li><li>FY27 guidance of $5.20–5.21B (+42%) would add about $1.54B at the midpoint; FY21–FY24 added only $1.15B in three years.</li></ul>`,
+        `<ul><li>FY16 $440.3M → FY26 $3,662.8M：(3,662.8 ÷ 440.3)^(1/10) ≈ <strong>23.6% 的年复合增长率</strong>，但并不均匀——FY21（+2%）和 FY24（+3%）是近乎持平的转型年份。</li><li>FY27 指引 $5.20–5.21B（+42%）按中值计将新增约 $1.54B 收入；而 FY21–FY24 三年合计只新增 $1.15B。</li></ul>`) +
+        UI.src({ en: 'Data: data/ch25_revenue.csv (10-K figures; FY ends late January / early February). FY16–FY18 are as originally reported under ASC 605 (FY17 and FY18 were restated to $739.2M and $1,024.8M under ASC 606), so not strictly comparable; FY22 was a 53-week year. FY27E (hollow bar) = midpoint of $5.20–5.21B guidance dated 2026-11-18 — guidance, not an actual.', zh: '数据：data/ch25_revenue.csv（10-K 数据；财年于 1 月末 / 2 月初结束）。FY16–FY18 为 ASC 605 下的原始报告数（FY17 和 FY18 按 ASC 606 重述后为 $739.2M 和 $1,024.8M），因此不完全可比；FY22 为 53 周财年。FY27E（空心柱）= 2026-11-18 发布的 $5.20–5.21B 指引中值——是指引，不是实际数。' }) },
       { label: { en: 'Product vs subscription', zh: '产品与订阅' }, html: mixChart() + TB(
-        `<ul><li>Subscription share rose from 35% (FY23) to 46% (FY25, FY26) as Evergreen//One pulled the mix toward ratable revenue — FY24 product revenue fell 9% while subscription rose 26%.</li><li>It slipped to 44% in H1 FY27 (42% in Q2 alone) because product grew faster, not because subscription shrank.</li></ul>`,
-        `<ul><li>随着 Evergreen//One 把收入结构拉向按期确认，订阅占比从 35%（FY23）升至 46%（FY25、FY26）——FY24 产品收入下降 9%，订阅收入增长 26%。</li><li>H1 FY27 回落至 44%（仅 Q2 单季为 42%），原因是产品收入增长更快，而不是订阅收入萎缩。</li></ul>`) +
-        UI.src({ en: 'Data: data/ch29_revenue_mix.csv. * H1 FY27 is half a year (Q1 + Q2, summed from rounded release figures) and not comparable with the full-year bars. FY25 subscription is derived as total revenue minus product. Shares are computed from these rows.', zh: '数据：data/ch29_revenue_mix.csv。* H1 FY27 仅为半年（Q1 + Q2，由取整后的新闻稿数据加总），不能与全年柱直接比较。FY25 订阅收入由总收入减去产品收入推算。占比由上述数据计算。' }) },
+        `<ul><li>Subscription share rose from 35% (FY23) to 46% (FY25, FY26) as Evergreen//One pulled the mix toward ratable revenue — FY24 product revenue fell 9% while subscription rose 26%.</li><li>It slipped to 40% in the first nine months of FY27 (35% in Q3 alone) because product grew faster, not because subscription shrank.</li></ul>`,
+        `<ul><li>随着 Evergreen//One 把收入结构拉向按期确认，订阅占比从 35%（FY23）升至 46%（FY25、FY26）——FY24 产品收入下降 9%，订阅收入增长 26%。</li><li>FY27 前三季度回落至 40%（仅 Q3 单季为 35%），原因是产品收入增长更快，而不是订阅收入萎缩。</li></ul>`) +
+        UI.src({ en: 'Data: data/ch29_revenue_mix.csv. * 9M FY27 covers three quarters (Q1–Q3) and is not comparable with the full-year bars. FY25 subscription is derived as total revenue minus product. Shares are computed from these rows.', zh: '数据：data/ch29_revenue_mix.csv。* 9M FY27 仅包含三个季度（Q1–Q3），不能与全年柱直接比较。FY25 订阅收入由总收入减去产品收入推算。占比由上述数据计算。' }) },
       { label: { en: 'ARR and RPO', zh: 'ARR 与 RPO' }, html: arrChart() + TB(
-        `<ul><li><strong>Growth.</strong> (2.13 ÷ 1.10)^(1/3.5 years) ≈ 1.21 — ARR has compounded about 21% a year.</li><li><strong>The RPO step.</strong> RPO grew 40% in FY26 (14% in FY25) on large deals and longer Evergreen terms. Some was borrowed: longer renewals slowed FY26 ARR growth to 16% and ${G('epbiz_ndr', 'NDR')} fell from 117% to 113%.</li><li><strong>Sanity check.</strong> Q2 subscription revenue of $499M × 4 ≈ $2.0B sits just below the $2.13B ARR, which also counts on-demand run-rate and late-quarter starts. RPO is about 1.9× ARR.</li></ul>`,
-        `<ul><li><strong>增长率。</strong>(2.13 ÷ 1.10)^(1/3.5 years) ≈ 1.21——ARR 以每年约 21% 的速度复利增长。</li><li><strong>RPO 的跃升。</strong>受大额交易和更长 Evergreen 合同推动，RPO 在 FY26 增长 40%（FY25 为 14%）。部分增长是“借来的”：更长的续约期使 FY26 ARR 增速放缓至 16%，${G('epbiz_ndr', '净美元留存率')}从 117% 降至 113%。</li><li><strong>合理性检查。</strong>Q2 订阅收入 $499M × 4 ≈ $2.0B，略低于 $2.13B 的 ARR；ARR 还包含按需收入的年化值和季末才开始的合同。RPO 约为 ARR 的 1.9 倍。</li></ul>`) +
-        UI.src({ en: 'Data: data/ch29_arr.csv. RPO is not in the dataset for FY23 end. Q2 FY27 ARR is the reported, rounded $2.13B. ARR = annualised active subscriptions plus quarterly on-demand revenue × 4 (Everpure definition).', zh: '数据：data/ch29_arr.csv。数据集中没有 FY23 年末的 RPO。Q2 FY27 ARR 为报告的取整值 $2.13B。ARR = 有效订阅年化值 + 季度按需收入 × 4（Everpure 定义）。' }) },
+        `<ul><li><strong>Growth.</strong> (2.2 ÷ 1.10)^(1/3.75 years) ≈ 1.20 — ARR has compounded about 20% a year.</li><li><strong>The RPO step.</strong> RPO grew 40% in FY26 (14% in FY25) on large deals and longer Evergreen terms. Some was borrowed: longer renewals slowed FY26 ARR growth to 16% and ${G('epbiz_ndr', 'NDR')} fell from 117% to 113%.</li><li><strong>Sanity check.</strong> Q3 subscription revenue of $512M × 4 ≈ $2.05B sits just below the $2.2B ARR, which also counts on-demand run-rate and late-quarter starts. RPO is about 1.9× ARR.</li></ul>`,
+        `<ul><li><strong>增长率。</strong>(2.2 ÷ 1.10)^(1/3.75 年) ≈ 1.20——ARR 以每年约 20% 的速度复利增长。</li><li><strong>RPO 的跃升。</strong>受大额交易和更长 Evergreen 合同推动，RPO 在 FY26 增长 40%（FY25 为 14%）。部分增长是“借来的”：更长的续约期使 FY26 ARR 增速放缓至 16%，${G('epbiz_ndr', '净美元留存率')}从 117% 降至 113%。</li><li><strong>合理性检查。</strong>Q3 订阅收入 $512M × 4 ≈ $2.05B，略低于 $2.2B 的 ARR；ARR 还包含按需收入的年化值和季末才开始的合同。RPO 约为 ARR 的 1.9 倍。</li></ul>`) +
+        UI.src({ en: 'Data: data/ch29_arr.csv. RPO is not in the dataset for FY23 end. Q2 and Q3 FY27 ARR are the reported, rounded $2.13B and $2.2B. ARR = annualised active subscriptions plus quarterly on-demand revenue × 4 (Everpure definition).', zh: '数据：data/ch29_arr.csv。数据集中没有 FY23 年末的 RPO。Q2 和 Q3 FY27 ARR 为报告的取整值 $2.13B 和 $2.2B。ARR = 有效订阅年化值 + 季度按需收入 × 4（Everpure 定义）。' }) },
     ];
   }
 
@@ -499,7 +503,7 @@
       UI.walkthrough(root.querySelector(`#${P('wt-plat')}`), {
         title: { en: 'Walk the Everpure platform stack', zh: '逐层走读 Everpure 平台' },
         svg: platSvg, modes: platModes,
-        note: { en: 'Layer diagram redrawn from atlas Ch 28 (Fig 28.1). Attach figures are the atlas’s illustrative assumptions, not company guidance; customer base ~14,500–15,000 per two differing company figures.', zh: '分层图据图谱第 28 章（图 28.1）重绘。附加销售数字是图谱的示意假设，并非公司指引；客户总数约 14,500–15,000，源自两个不同的公司数据。' },
+        note: { en: 'Layer diagram redrawn from atlas Ch 28 (Fig 28.1). Attach figures are the atlas’s illustrative assumptions, not company guidance; customer base: over 14,500 at FY26 year-end (10-K), about 15,000 per the CEO in September 2026.', zh: '分层图据图谱第 28 章（图 28.1）重绘。附加销售数字是图谱的示意假设，并非公司指引；客户总数：FY26 年末超过 14,500 家（10-K），CEO 在 2026 年 9 月称约 15,000 家。' },
       });
       UI.scenarios(root.querySelector(`#${P('scn-hs')}`), {
         prompt: { en: 'Pick a lens on the hyperscale business:', zh: '选择一个视角来看超大规模业务：' },

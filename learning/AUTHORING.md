@@ -11,18 +11,21 @@ You are writing ONE section file of a single-file, offline, bilingual (EN / 中�
 
 ## 2. Sources and accuracy (non-negotiable)
 - Content comes **only from the atlas**: English chapters in `docs/<part>/<file>.md` (authoritative; already independently fact-checked) and the matching Chinese translation in `Chinese translation/docs/<part>/<file>.md` (use its terminology for your Chinese text; see `Chinese translation/meta/translation-guide.md`). Do **not** web-search; do **not** add facts that are not in the atlas.
-- Never invent or "round into" numbers. Use figures exactly as the atlas states them, with their as-of date where it matters ("FY26", "Q2 FY27", "Apr 2026").
+- Never invent or "round into" numbers. Use figures exactly as the atlas states them, with their as-of date where it matters ("FY26", "Q3 FY27", "Apr 2026"). The guide is current to **2026-12-23**; facts from the December refresh come from `meta/research/update-2026-12-23.md`.
 - Label private-company and vendor figures inline with `UI.claim('company' | 'press' | 'estimate' | 'vendor' | 'judgment' | 'illustrative')`.
 - If the atlas marks something `[VERIFY: …]`, either leave it out or present it as unconfirmed ("reported", "announced, not confirmed").
 - Corrections from the independent reviews that you must respect (the chapters already reflect them):
   - FlashArray writes land in **NVRAM reachable by both controllers** (chassis modules / on DirectFlash modules on //XL), not "mirrored between controllers"; FlashArray is a "single-controller envelope": all ports active, one controller processes I/O.
   - **FlashBlade//S** = scale-out, Everpure calls Purity//FB "partitioned-writer" (one data sheet says shared-nothing) — **not** "shared-everything".
-  - **FlashBlade//EXA** = metadata/data split: Purity//FB metadata core on DirectFlash blades + **third-party Linux data nodes**, clients read/write data nodes directly via standard **pNFS** (no client module); GA **June 2025**. It is **not** DASE. NVIDIA-Certified Storage validation for EXA was *announced* in March 2026; no completed EXA listing/NCP as of Nov 2026. FlashBlade//S holds DGX SuperPOD and NCP certification.
-  - MLPerf Storage results are **peer-reviewed**, not "audited". VAST never submitted; WEKA submitted v0.5/v1.0; DDN v0.5–v2.0; none of the three entered v3.0 (Sep 2026), where Everpure posted top checkpoint write (≈877.5 GiB/s) — a thin field.
-  - PureKVA (Everpure KV-cache product): availability **announced** for Oct 2026, GA not confirmed.
+  - **FlashBlade//EXA** = metadata/data split: Purity//FB metadata core on DirectFlash blades + **third-party Linux data nodes**, clients read/write data nodes directly via standard **pNFS** (no client module); GA **June 2025**. It is **not** DASE. NVIDIA lists EXA at **Foundation level only** (up to 256 GPUs) as of Dec 2026; Enterprise (up to 4,000), NCP (order of 100,000) and DGX SuperPOD entries are FlashBlade//S500 only, and the three levels must be earned in sequence. So "EXA is NCP-certified" and "EXA is SuperPOD-certified" are both wrong. EXA data nodes are still third-party servers; no sign of DirectFlash data nodes shipping.
+  - MLPerf Storage results are **peer-reviewed**, not "audited". VAST never submitted; WEKA submitted v0.5/v1.0; DDN v0.5–v2.0; none of the three entered v3.0 (Sep 2026), where Everpure posted top checkpoint write (≈877.5 GiB/s, average of two runs) — a thin field. KV-cache read of 1,623.4 GiB/s is the better of two runs (the other was 1,191); Everpure entered no training result.
+  - PureKVA (Everpure KV-cache product): 1.0 **GA 2026-06-26**; the "up to 20x" release was delivered in Q3 FY27 (company claim). Everpure's own test: 5.4–11.5x vs vLLM, only 1.7–2x vs LMCache.
   - Everpure gross margins are **non-GAAP** unless stated. Meta is named as the first hyperscale design win in the FY25 10-K; the hyperscale model is licence + some non-NAND parts; a second unnamed top-five hyperscaler signed 2026-08-10 (revenue from FY28).
   - IBM also designs its own flash modules (FlashCore) — Everpure is not the only vendor that owns its flash module.
   - HBM latency ≈ 350 ns from the GPU; CXL 4.0 x16 ≈ 256 GB/s per direction.
+  - Everpure must buy **$5.8–6.7B of components in calendar 2028**; the price terms were not seen, so never say whether the price is fixed. The FY27 balance-sheet build is mainly receivables from contract manufacturers and inventory, **not prepayments**.
+  - VAST's ">$10B" is customer **commitments** (software + partner hardware, company-stated), not ARR, bookings or revenue.
+  - NAND outlook is **contested**: TrendForce forecasts declines from 1Q27; Micron, Kioxia, IDC and HPE see tight supply.
   - Ticker: **NYSE: P** since 2026-04-17 (PSTG before).
 
 ## 3. Files, build, test

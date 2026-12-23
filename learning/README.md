@@ -18,7 +18,7 @@ An executive-level, interactive companion to the Everpure Tech Atlas, focused on
 | 9 | Head-to-head & incumbents, market, NAND cycle | four-way comparison explorer, radar, "who wins which deal", incumbent profiles |
 | 10 | Executive takeaways | say-this/not-that, questions by audience, 30-second answers |
 
-All content comes from the reviewed atlas chapters (public information as of 2026-11-01); private-company and vendor figures are labelled, and "illustrative" marks simple models. The English atlas is authoritative.
+All content comes from the reviewed atlas chapters (public information as of 2026-12-23); private-company and vendor figures are labelled, and "illustrative" marks simple models. The English atlas is authoritative.
 
 ## Rebuild / edit
 - Sources: `src/shell.html`, `src/styles.css`, `src/core.js` (engine), `src/sections/*.js` (one file per part). Authoring rules: `AUTHORING.md`.
