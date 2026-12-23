@@ -2,7 +2,7 @@
 
 > 📄 英文原文：[docs/02-protocols-and-networking/11-gpu-data-path.md](../../../docs/02-protocols-and-networking/11-gpu-data-path.md) · 本文为简体中文参考译本，如有出入以英文原文为准。
 
-> **深度：** L2 · **阅读时间：** 约 10 分钟 · **最后核实：** 2026-11-01
+> **深度：** L2 · **阅读时间：** 约 10 分钟 · **最后核实：** 2026-12-23
 > **前置阅读：** [块协议与 NVMe-oF](07-block-protocols.md) · [文件协议](08-file-protocols.md) · [面向存储的数据中心网络](10-datacenter-networking.md) · [性能与经济性指标](../01-storage-fundamentals/04-performance-and-economics-metrics.md)
 
 ## 要点速览（TL;DR）
@@ -161,8 +161,8 @@ flowchart TB
 | IBM Storage Scale | GDS（5.1.2 及更新版本）[^14] | — | GPFS 客户端 |
 | NetApp ONTAP | 通过 NFS over RDMA 支持 GDS；八节点演示中达到 171 GiB/s（公司自述）[^17] | — | AFX 分解式产品线（2025） |
 | Dell PowerScale | 通过 NFS over RDMA 支持 GDS（OneFS 9.2 及更新版本）[^14] | — | pNFS "Lightning" 变体（2025） |
-| **Everpure FlashBlade//S** | 基于 NFS over RDMA 的 GDS，据报道自 Purity//FB 4.3.4（2023 年 10 月）起支持[^18][^19] [VERIFY: 仅见于搜索摘要；未见于 NVIDIA GDS 发行说明的合作伙伴表] | PureKVA：通过 NFS 和 S3 在 FlashBlade 上存放 KV 缓存，集成 Dynamo，RDMA 直接写入 GPU 显存[^20] | 已宣布为对象存储提供 S3 over RDMA[^21] |
-| **Everpure FlashBlade//EXA** | 到数据节点的 NFSv3 over RDMA 数据路径[^22]；Portworx 文档说明可在 EXA 文件系统上通过 RDMA NFS 使用 GDS[^23] [VERIFY: 仅见于搜索摘要] | 通过 PureKVA [VERIFY: EXA 支持情况] | 截至 2026 年 3 月，EXA 的 NVIDIA 认证仍在进行中（[第 34 章](../05-ai-storage/34-nvidia-ecosystem.md)） |
+| **Everpure FlashBlade//S** | 基于 NFS over RDMA 的 GDS，据报道自 Purity//FB 4.3.4（2023 年 10 月）起支持[^18][^19] [VERIFY: 仅见于搜索摘要；未见于 NVIDIA GDS 发行说明的合作伙伴表] | PureKVA：通过 NFS 和 S3 在 FlashBlade 上存放 KV 缓存，集成 Dynamo，RDMA 直接写入 GPU 显存[^20] | 已宣布为对象存储提供 S3 over RDMA[^21] [VERIFY: 支持的 //S 型号与 cuObject 兼容性] |
+| **Everpure FlashBlade//EXA** | 到数据节点的 NFSv3 over RDMA 数据路径[^22]；Portworx 文档说明可在 EXA 文件系统上通过 RDMA NFS 使用 GDS[^23] [VERIFY: 仅见于搜索摘要] | 通过 PureKVA [VERIFY: EXA 支持情况] | 自 Purity//FB 4.8.4 起支持 S3 over RDMA，但带有早期版本限制[^35]。已列入 NVIDIA 认证存储名单，处于最低的 Foundation 级别（2026 年 12 月）[^31][^34]（[第 34 章](../05-ai-storage/34-nvidia-ecosystem.md)） |
 | Hammerspace | GDS 验证（公司自述，2024）[^24] | — | 基于 NFS 的全局命名空间 |
 | AWS FSx for Lustre | 配合 EFA 支持 GDS（2024 年 11 月）[^25] | — | 首个支持 GDS 的主流云文件服务 |
 | Cloudian HyperStore | 面向对象存储的 GPUDirect，S3 over RDMA（2024 年 11 月）[^26] | — | 以对象存储为先 |
@@ -173,7 +173,7 @@ flowchart TB
 
 **为自研客户端构建最强论证（steelman）：** 在 2,000-GPU 的检查点恢复中，单节点吸收能力和客户端条带化决定了恢复训练所需的时间。**为标准客户端构建最强论证：** 运营数千台异构 GPU 服务器的团队，因无需验证客户端而节省大量实际工作；而受算力约束的训练很少触及单节点峰值。
 
-基于公开信息，战略团队可能评估的选项包括：向上游贡献一个 FlashBlade NIXL 后端（WEKA 已开源了一个）；把 S3 over RDMA 和 cuObject 兼容性引入 EXA；以及在 NVIDIA 的 BlueField-4 STX/CMX 上下文内存层上市后，从延迟与容量经济性的角度为 PureKVA 定位[^27]。
+基于公开信息，战略团队可能评估的选项包括：向上游贡献一个 FlashBlade NIXL 后端（WEKA 已开源了一个）；让 EXA 上的 S3 over RDMA 走出早期版本限制，并公布其 cuObject 兼容状态；以及在 NVIDIA 的 BlueField-4 STX/CMX 上下文内存层上市后，从延迟与容量经济性的角度为 PureKVA 定位[^27]。
 
 ## 历史与发展轨迹
 
@@ -191,7 +191,7 @@ timeline
 
 GPUDirect RDMA 可追溯到 Kepler 级 GPU 和 CUDA 5.0（2012）[^28]；GDS 将其延伸到存储领域。Pure Storage 在 2022 年表示 FlashBlade//S 将于次年支持 GDS[^29] [VERIFY: 仅见于搜索摘要]，行业媒体报道称该支持随 Purity//FB 4.3.4 于 2023 年 10 月到来[^19]。Dynamo 于 2025 年 3 月 18 日在 GTC 上发布[^30]，并于 2026 年 3 月达到 1.0[^13]。
 
-三个趋势指向未来。**基于 RDMA 的对象访问：** cuObject 将 S3 over RDMA 标准化[^10]，Cloudian[^26] 和 Everpure[^21] 均已宣布支持，正在瓦解"文件求性能、对象求容量"的分工（[第 9 章](09-object-storage-and-s3.md)）。**上下文内存层：** NVIDIA 的 BlueField-4 STX 和 CMX（GTC 2026）把 KV 缓存存储放进每个 pod 内部，合作伙伴包括 Everpure、DDN、VAST、WEKA、NetApp 等[^27]；谁提供软件，就决定了这会让硬件商品化，还是开辟一个新的插槽（socket）。**GPU 发起的 I/O：** 研究系统让 GPU 线程无需 CPU 即可发出 NVMe 命令，这将把存储客户端搬进 GPU。
+四个趋势指向未来。**基于 RDMA 的对象访问：** cuObject 将 S3 over RDMA 标准化[^10]，Cloudian 于 2024 年宣布支持[^26]。Everpure 先宣布在 FlashBlade 上支持[^21]，此后已在 EXA 上交付，但带有早期版本限制[^35]。这正在瓦解"文件求性能、对象求容量"的分工（[第 9 章](09-object-storage-and-s3.md)）。**上下文内存层：** NVIDIA 的 BlueField-4 STX 和 CMX（GTC 2026）把 KV 缓存存储放进每个 pod 内部，合作伙伴包括 Everpure、DDN、VAST、WEKA、NetApp 等[^27]；谁提供软件，就决定了这会让硬件商品化，还是开辟一个新的插槽（socket）。**绕开 DPU 的路径：** NVIDIA 2026 年 12 月的数据处理设计，把扫描密集型智能体与分析读取的存储移到东西向网络上，因为按其建模，每个 GPU 低于 35 GB/s 就会闲置，而八个 GPU 共享的 BlueField-4 只能为每个 GPU 提供 12.5 GB/s[^32]。与 LLM 的 token 输入不同，这类大批量读取确实会让 GPU 等待。Everpure 是点名的合作伙伴，但其配置仍处于计划阶段（[第 10 章](10-datacenter-networking.md)）。**GPU 发起的 I/O：** 研究系统让 GPU 线程无需 CPU 即可发出 NVMe 命令，这将把存储客户端搬进 GPU。
 
 ## 关键数字
 
@@ -203,6 +203,7 @@ GPUDirect RDMA 可追溯到 Kepler 级 GPU 和 CUDA 5.0（2012）[^28]；GDS 将
 | DGX-2 CPU 内存到 GPU 的上限 vs 直连聚合带宽 | ~50 GB/s vs ~200 GB/s | GDS 的最初论据 | NVIDIA 博客[^6]，2019 |
 | NetApp ONTAP GDS 读取吞吐量 | 171 GiB/s，八节点集群 | 公司自述，gdsio | NetApp[^17] |
 | 70B Adam 检查点 | ≤1.12 TB（≤16 B/参数；按 14 B 计约 0.98 TB） | 20 GB/s 下 56 秒；100 GB/s 下 11 秒 | 算例 |
+| 扫描密集型智能体与分析工作的每 GPU 存储读取 | ≥35 GB/s | 共享 BlueField-4 只能提供 12.5 GB/s | NVIDIA 建模，经 Blocks & Files，2026-12[^32] |
 | 1,024 块 H100 上 70B 模型的文本 token 输入 | 全集群约 4 MB/s | LLM 训练为何受算力约束 | 算例 |
 | Llama 3 70B KV 缓存 | 每 token 约 320 KiB；每个 32K 上下文约 10.7 GB | 驱动推理 KV 加载 | 基于 Meta 架构的算例[^4] |
 | 闲置成本，1,024 块 H100，按 US$3.99 计 | 每闲置 1% 每年约 US$358k | 利用率经济学 | 算例 |
@@ -212,7 +213,7 @@ GPUDirect RDMA 可追溯到 Kepler 级 GPU 和 CUDA 5.0（2012）[^28]；GDS 将
 **向产品经理提的问题**
 
 1. *"在我们最近丢掉的五笔 AI 交易中，起决定作用的是 GPU 数据路径功能，还是聚合吞吐量和价格？"* 高质量回答：区分勾选项（GDS、认证）与决定性因素，并举出具体案例。
-2. *"PureKVA 相对于重新计算、相对于本地 NVMe，实测的首 token 延迟改善是多少？基于哪个模型和上下文长度？"* 高质量回答：给出模型、上下文、并发和网络条件，区分厂商数据与客户数据，并说明收益在何处消失。
+2. *"PureKVA 相对于重新计算、相对于本地 NVMe，实测的首 token 延迟改善是多少？基于哪个模型和上下文长度？"* 高质量回答：给出模型、上下文、并发和网络条件，区分厂商数据与客户数据，并说明收益在何处消失：Everpure 自己的测试显示，相对原生 vLLM 为 5.4–11.5 倍，但相对 LMCache 只有 1.7–2 倍[^33]。
 3. *"FlashBlade 相对于 Dynamo 的 G3、G4 层以及 NVIDIA 的 CMX 层处于什么位置？"* 高质量回答：说明 Everpure 是与 CMX 竞争、为其供货，还是位于其后端，以及对每 GPU 收入的影响。
 
 **向工程师提的问题**
@@ -277,3 +278,8 @@ GPUDirect RDMA 可追溯到 Kepler 级 GPU 和 CUDA 5.0（2012）[^28]；GDS 将
 [^28]: NVIDIA, "GPUDirect RDMA" (CUDA 5.0 documentation, v0.2 draft), 2012. https://developer.download.nvidia.com/compute/cuda/5_0/rc/docs/GPUDirect_RDMA.pdf (retrieved 2026-11-01; search-summary only).
 [^29]: Blocks & Files, "Pure extends FlashBlade with more capacity and faster compute," 2022-06-08. https://www.blocksandfiles.com/file/2022/06/08/pure-extends-flashblade-with-more-capacity-and-faster-compute/1607994 (retrieved 2026-11-01).
 [^30]: NVIDIA Investor Relations, "NVIDIA Dynamo Open-Source Library Accelerates and Scales AI Reasoning Models," 2025-03-18. https://investor.nvidia.com/news/press-release-details/2025/NVIDIA-Dynamo-Open-Source-Library-Accelerates-and-Scales-AI-Reasoning-Models/default.aspx (retrieved 2026-11-01).
+[^31]: NVIDIA, "NVIDIA-Certified Storage: Certified Systems List," undated page. https://docs.nvidia.com/certification-technology/certified-storage/systems-list (retrieved 2026-12-23).
+[^32]: Blocks & Files, "Nvidia abandons BlueField-4 for heavy agentic AI storage read workloads," 2026-12-02. https://www.blocksandfiles.com/flash/2026/12/02/nvidia-abandons-bluefield-4-for-heavy-agentic-ai-storage-read-workloads/5313998 (retrieved 2026-12-23).
+[^33]: Everpure, "Squeezing inference from your GPUs with Pure KVA," blog, 2026-11-18. https://blog.everpuredata.com/solutions/squeezing-inference-from-your-gpus-with-pure-kva/ (retrieved 2026-12-23).
+[^34]: NVIDIA, "NVIDIA-Certified Storage" programme documentation, undated page. https://docs.nvidia.com/certification-technology/certified-storage/ (retrieved 2026-12-23).
+[^35]: Everpure, "What production AI demands from the data layer," blog, 2026-11-17. https://blog.everpuredata.com/solutions/what-production-ai-demands-from-the-data-layer/ (retrieved 2026-12-23).

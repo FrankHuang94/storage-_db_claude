@@ -1,6 +1,6 @@
 # 11. The GPU data path
 
-> **Depth:** L2 · **Reading time:** ~10 min · **Last verified:** 2026-11-01
+> **Depth:** L2 · **Reading time:** ~10 min · **Last verified:** 2026-12-23
 > **Prerequisites:** [Block protocols and NVMe-oF](07-block-protocols.md) · [File protocols](08-file-protocols.md) · [Datacenter networking for storage](10-datacenter-networking.md) · [Performance and economics metrics](../01-storage-fundamentals/04-performance-and-economics-metrics.md)
 
 ## TL;DR
@@ -159,8 +159,8 @@ Semiconductor bridge: Magnum IO is the DMA engine and bus fabric, cuFile and NIX
 | IBM Storage Scale | GDS (5.1.2 and newer)[^14] | — | GPFS client |
 | NetApp ONTAP | GDS via NFS over RDMA; 171 GiB/s in an eight-node demo (company-stated)[^17] | — | AFX disaggregated line (2025) |
 | Dell PowerScale | GDS via NFS over RDMA (OneFS 9.2 and newer)[^14] | — | pNFS "Lightning" variant (2025) |
-| **Everpure FlashBlade//S** | GDS over NFS over RDMA, reported from Purity//FB 4.3.4 (October 2023)[^18][^19] [VERIFY: search-summary only; not seen in NVIDIA GDS release-note partner tables] | PureKVA: KV cache on FlashBlade over NFS and S3, Dynamo integration, RDMA into GPU memory[^20] | S3 over RDMA announced for the object store[^21] |
-| **Everpure FlashBlade//EXA** | NFSv3 over RDMA data path to data nodes[^22]; Portworx documents GDS on EXA file systems over RDMA NFS[^23] [VERIFY: search-summary only] | Via PureKVA [VERIFY: EXA support] | NVIDIA certification of EXA still in progress as of March 2026 ([Chapter 34](../05-ai-storage/34-nvidia-ecosystem.md)) |
+| **Everpure FlashBlade//S** | GDS over NFS over RDMA, reported from Purity//FB 4.3.4 (October 2023)[^18][^19] [VERIFY: search-summary only; not seen in NVIDIA GDS release-note partner tables] | PureKVA: KV cache on FlashBlade over NFS and S3, Dynamo integration, RDMA into GPU memory[^20] | S3 over RDMA announced for the object store[^21] [VERIFY: supported //S models and cuObject compatibility] |
+| **Everpure FlashBlade//EXA** | NFSv3 over RDMA data path to data nodes[^22]; Portworx documents GDS on EXA file systems over RDMA NFS[^23] [VERIFY: search-summary only] | Via PureKVA [VERIFY: EXA support] | S3 over RDMA since Purity//FB 4.8.4, "with early-release constraints"[^35]. On NVIDIA's certified-storage list at Foundation, the lowest level (December 2026)[^31][^34] ([Chapter 34](../05-ai-storage/34-nvidia-ecosystem.md)) |
 | Hammerspace | GDS validation (company-stated, 2024)[^24] | — | NFS-based global namespace |
 | AWS FSx for Lustre | GDS with EFA (Nov 2024)[^25] | — | First major cloud file service with GDS |
 | Cloudian HyperStore | GPUDirect for object, S3 over RDMA (Nov 2024)[^26] | — | Object-first |
@@ -171,7 +171,7 @@ Semiconductor bridge: Magnum IO is the DMA engine and bus fabric, cuFile and NIX
 
 **Steelman the proprietary clients:** on a 2,000-GPU checkpoint restore, per-node absorption and client striping set time-to-resume. **Steelman the standard clients:** operators of thousands of heterogeneous GPU servers save real effort by not qualifying a client, and compute-bound training rarely hits per-node peak.
 
-Options a strategy team might evaluate, based on public information: upstreaming a FlashBlade NIXL backend (WEKA open-sourced one), bringing S3 over RDMA and cuObject compatibility to EXA, and positioning PureKVA on latency versus capacity economics once NVIDIA's BlueField-4 STX/CMX context-memory tier ships[^27].
+Options a strategy team might evaluate, based on public information: upstreaming a FlashBlade NIXL backend (WEKA open-sourced one), moving S3 over RDMA on EXA past its early-release constraints and publishing its cuObject status, and positioning PureKVA on latency versus capacity economics once NVIDIA's BlueField-4 STX/CMX context-memory tier ships[^27].
 
 ## History and trajectory
 
@@ -189,7 +189,7 @@ timeline
 
 GPUDirect RDMA dates from Kepler-class GPUs and CUDA 5.0 (2012)[^28]; GDS carried it into storage. Pure Storage said in 2022 that FlashBlade//S would support GDS the following year[^29] [VERIFY: search-summary only], and trade press reports support arriving with Purity//FB 4.3.4 in October 2023[^19]. Dynamo, announced at GTC on 18 March 2025[^30], reached 1.0 in March 2026[^13].
 
-Three trends point forward. **Object over RDMA:** cuObject standardizes S3 over RDMA[^10], and Cloudian[^26] and Everpure[^21] have announced it, eroding the "file for performance, object for capacity" split ([Chapter 9](09-object-storage-and-s3.md)). **A context-memory tier:** NVIDIA's BlueField-4 STX and CMX (GTC 2026) put KV-cache storage inside each pod, with Everpure, DDN, VAST, WEKA, NetApp and others as partners[^27]; whoever supplies the software decides whether that commoditizes hardware or opens a new socket. **GPU-initiated I/O:** research systems let GPU threads issue NVMe commands without the CPU, which would move the storage client into the GPU.
+Four trends point forward. **Object over RDMA:** cuObject standardizes S3 over RDMA[^10], and Cloudian announced support in 2024[^26]. Everpure announced it for FlashBlade[^21] and has since shipped it on EXA, with early-release constraints[^35]. This erodes the "file for performance, object for capacity" split ([Chapter 9](09-object-storage-and-s3.md)). **A context-memory tier:** NVIDIA's BlueField-4 STX and CMX (GTC 2026) put KV-cache storage inside each pod, with Everpure, DDN, VAST, WEKA, NetApp and others as partners[^27]; whoever supplies the software decides whether that commoditizes hardware or opens a new socket. **A path around the DPU:** NVIDIA's December 2026 data-processing design moves storage for scan-heavy agentic and analytics reads onto the east-west fabric, because it models each GPU as idling below 35 GB/s and a BlueField-4 shared by eight GPUs supplies only 12.5 GB/s each[^32]. These are bulk reads that do keep GPUs waiting, unlike LLM token input. Everpure is a named partner, but its configurations are still a plan ([Chapter 10](10-datacenter-networking.md)). **GPU-initiated I/O:** research systems let GPU threads issue NVMe commands without the CPU, which would move the storage client into the GPU.
 
 ## Numbers that matter
 
@@ -201,6 +201,7 @@ Three trends point forward. **Object over RDMA:** cuObject standardizes S3 over 
 | DGX-2 CPU-memory-to-GPU limit vs direct aggregate | ~50 GB/s vs ~200 GB/s | Original GDS case | NVIDIA blog[^6], 2019 |
 | NetApp ONTAP GDS read throughput | 171 GiB/s, eight-node cluster | Company-stated, gdsio | NetApp[^17] |
 | 70B Adam checkpoint | ≤1.12 TB (≤16 B/parameter; ~0.98 TB at 14 B) | 56 s at 20 GB/s; 11 s at 100 GB/s | Worked example |
+| Storage read per GPU, scan-heavy agentic and analytics work | ≥35 GB/s | A shared BlueField-4 gives 12.5 GB/s | NVIDIA modelling, via Blocks & Files, 2026-12[^32] |
 | Text-token input for 70B on 1,024 H100s | ~4 MB/s cluster-wide | Why LLM training is compute-bound | Worked example |
 | Llama 3 70B KV cache | ~320 KiB per token; ~10.7 GB per 32K context | Drives inference KV loads | Worked example from Meta architecture[^4] |
 | Idle cost, 1,024 H100s at US$3.99 | ~US$358k per 1% idle per year | Utilization economics | Worked example |
@@ -210,7 +211,7 @@ Three trends point forward. **Object over RDMA:** cuObject standardizes S3 over 
 **Questions for a PM**
 
 1. *"In our last five lost AI deals, did GPU data path features decide it, or aggregate throughput and price?"* Strong: separates checkbox items (GDS, certification) from deciding factors, with named cases.
-2. *"What is PureKVA's measured time-to-first-token gain versus recompute and versus local NVMe, and on which model and context length?"* Strong: gives model, context, concurrency and network, separates vendor from customer numbers, and says where the benefit vanishes.
+2. *"What is PureKVA's measured time-to-first-token gain versus recompute and versus local NVMe, and on which model and context length?"* Strong: gives model, context, concurrency and network, separates vendor from customer numbers, and says where the benefit vanishes: Everpure's own test shows 5.4–11.5x against plain vLLM but 1.7–2x against LMCache[^33].
 3. *"Where does FlashBlade sit relative to Dynamo's G3 and G4 tiers and NVIDIA's CMX tier?"* Strong: says whether Everpure competes with, supplies or sits behind CMX, and the revenue-per-GPU effect.
 
 **Questions for an engineer**
@@ -275,3 +276,8 @@ Three trends point forward. **Object over RDMA:** cuObject standardizes S3 over 
 [^28]: NVIDIA, "GPUDirect RDMA" (CUDA 5.0 documentation, v0.2 draft), 2012. https://developer.download.nvidia.com/compute/cuda/5_0/rc/docs/GPUDirect_RDMA.pdf (retrieved 2026-11-01; search-summary only).
 [^29]: Blocks & Files, "Pure extends FlashBlade with more capacity and faster compute," 2022-06-08. https://www.blocksandfiles.com/file/2022/06/08/pure-extends-flashblade-with-more-capacity-and-faster-compute/1607994 (retrieved 2026-11-01).
 [^30]: NVIDIA Investor Relations, "NVIDIA Dynamo Open-Source Library Accelerates and Scales AI Reasoning Models," 2025-03-18. https://investor.nvidia.com/news/press-release-details/2025/NVIDIA-Dynamo-Open-Source-Library-Accelerates-and-Scales-AI-Reasoning-Models/default.aspx (retrieved 2026-11-01).
+[^31]: NVIDIA, "NVIDIA-Certified Storage: Certified Systems List," undated page. https://docs.nvidia.com/certification-technology/certified-storage/systems-list (retrieved 2026-12-23).
+[^32]: Blocks & Files, "Nvidia abandons BlueField-4 for heavy agentic AI storage read workloads," 2026-12-02. https://www.blocksandfiles.com/flash/2026/12/02/nvidia-abandons-bluefield-4-for-heavy-agentic-ai-storage-read-workloads/5313998 (retrieved 2026-12-23).
+[^33]: Everpure, "Squeezing inference from your GPUs with Pure KVA," blog, 2026-11-18. https://blog.everpuredata.com/solutions/squeezing-inference-from-your-gpus-with-pure-kva/ (retrieved 2026-12-23).
+[^34]: NVIDIA, "NVIDIA-Certified Storage" programme documentation, undated page. https://docs.nvidia.com/certification-technology/certified-storage/ (retrieved 2026-12-23).
+[^35]: Everpure, "What production AI demands from the data layer," blog, 2026-11-17. https://blog.everpuredata.com/solutions/what-production-ai-demands-from-the-data-layer/ (retrieved 2026-12-23).
