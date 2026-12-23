@@ -1,0 +1,383 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="757.67pt" height="427.81154pt" viewBox="0 0 757.67 427.81154" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 427.81154 
+L 757.67 427.81154 
+L 757.67 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 40.871669 320.493509 
+L 743.76 320.493509 
+L 743.76 37.922578 
+L 40.871669 37.922578 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 72.821139 320.493509 
+L 134.658822 320.493509 
+L 134.658822 126.493949 
+L 72.821139 126.493949 
+z
+" clip-path="url(#pb70267788f)" style="fill: #dddddd; stroke: #888888; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 134.658822 320.493509 
+L 196.496505 320.493509 
+L 196.496505 80.308218 
+L 134.658822 80.308218 
+z
+" clip-path="url(#pb70267788f)" style="fill: #56b4e9; stroke: #56b4e9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 244.592481 320.493509 
+L 306.430164 320.493509 
+L 306.430164 237.427399 
+L 244.592481 237.427399 
+z
+" clip-path="url(#pb70267788f)" style="fill: #dddddd; stroke: #888888; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 306.430164 320.493509 
+L 368.267847 320.493509 
+L 368.267847 208.439519 
+L 306.430164 208.439519 
+z
+" clip-path="url(#pb70267788f)" style="fill: #d55e00; stroke: #d55e00; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 416.363822 320.493509 
+L 478.201505 320.493509 
+L 478.201505 265.928087 
+L 416.363822 265.928087 
+z
+" clip-path="url(#pb70267788f)" style="fill: url(#ha4993ed097); stroke: #888888; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 478.201505 320.493509 
+L 540.039189 320.493509 
+L 540.039189 247.41482 
+L 478.201505 247.41482 
+z
+" clip-path="url(#pb70267788f)" style="fill: #999999; stroke: #555555; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 588.135164 320.493509 
+L 649.972847 320.493509 
+L 649.972847 273.528271 
+L 588.135164 273.528271 
+z
+" clip-path="url(#pb70267788f)" style="fill: #dddddd; stroke: #888888; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 649.972847 320.493509 
+L 711.81053 320.493509 
+L 711.81053 249.363585 
+L 649.972847 249.363585 
+z
+" clip-path="url(#pb70267788f)" style="fill: #0072b2; stroke: #0072b2; stroke-linejoin: miter"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="m8d54b8cd62" d="M 0 0 
+L 0 3.5 
+" style="stroke: #222222; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m8d54b8cd62" x="134.658822" y="320.493509" style="fill: #222222; stroke: #222222; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #222222" transform="translate(125.924603 335.232981)">Dell</text>
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #222222" transform="translate(98.911244 346.035442)">ISG storage line</text>
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #222222" transform="translate(79.118275 356.8372)">Q3 FY27 (Aug–Oct 2026)</text>
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #222222" transform="translate(82.017259 367.639661)">IDC 3Q26 share: 23.9%</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#m8d54b8cd62" x="306.430164" y="320.493509" style="fill: #222222; stroke: #222222; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #222222" transform="translate(289.738679 335.232278)">NetApp</text>
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #222222" transform="translate(253.894773 346.034739)">Total company revenue</text>
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #222222" transform="translate(250.889617 356.836497)">Q2 FY27 (Aug–Oct 2026)</text>
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #222222" transform="translate(253.788601 367.638958)">IDC 3Q26 share: 10.5%</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#m8d54b8cd62" x="478.201505" y="320.493509" style="fill: #222222; stroke: #222222; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #222222" transform="translate(469.260568 335.232278)">HPE</text>
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #222222" transform="translate(424.552365 346.034739)">Storage line, Cloud &amp; AI</text>
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #222222" transform="translate(422.660959 356.836497)">Q4 FY26 (Aug–Oct 2026)</text>
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #222222" transform="translate(428.423068 367.638958)">IDC 3Q26 share: 6.3%</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m8d54b8cd62" x="649.972847" y="320.493509" style="fill: #222222; stroke: #222222; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #222222" transform="translate(629.618785 335.232278)">Everpure</text>
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #222222" transform="translate(597.437457 346.034739)">Total company revenue</text>
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #222222" transform="translate(592.795425 356.836497)">Q3 FY27 (to Nov 1, 2026)</text>
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #222222" transform="translate(600.19441 367.638958)">IDC 3Q26 share: 8.8%</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_5">
+      <path d="M 40.871669 320.493509 
+L 743.76 320.493509 
+" clip-path="url(#pb70267788f)" style="fill: none; stroke: #dddddd; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6">
+      <defs>
+       <path id="m56ee62da1f" d="M 0 0 
+L -3.5 0 
+" style="stroke: #222222; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m56ee62da1f" x="40.871669" y="320.493509" style="fill: #222222; stroke: #222222; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #222222" x="33.871669" y="324.672219" transform="rotate(-0 33.871669 324.672219)">0</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_7">
+      <path d="M 40.871669 271.774383 
+L 743.76 271.774383 
+" clip-path="url(#pb70267788f)" style="fill: none; stroke: #dddddd; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m56ee62da1f" x="40.871669" y="271.774383" style="fill: #222222; stroke: #222222; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #222222" x="33.871669" y="275.953094" transform="rotate(-0 33.871669 275.953094)">1</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_9">
+      <path d="M 40.871669 223.055257 
+L 743.76 223.055257 
+" clip-path="url(#pb70267788f)" style="fill: none; stroke: #dddddd; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#m56ee62da1f" x="40.871669" y="223.055257" style="fill: #222222; stroke: #222222; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #222222" x="33.871669" y="227.233968" transform="rotate(-0 33.871669 227.233968)">2</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_11">
+      <path d="M 40.871669 174.336131 
+L 743.76 174.336131 
+" clip-path="url(#pb70267788f)" style="fill: none; stroke: #dddddd; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#m56ee62da1f" x="40.871669" y="174.336131" style="fill: #222222; stroke: #222222; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #222222" x="33.871669" y="178.514842" transform="rotate(-0 33.871669 178.514842)">3</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_13">
+      <path d="M 40.871669 125.617005 
+L 743.76 125.617005 
+" clip-path="url(#pb70267788f)" style="fill: none; stroke: #dddddd; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#m56ee62da1f" x="40.871669" y="125.617005" style="fill: #222222; stroke: #222222; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #222222" x="33.871669" y="129.795716" transform="rotate(-0 33.871669 129.795716)">4</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_15">
+      <path d="M 40.871669 76.897879 
+L 743.76 76.897879 
+" clip-path="url(#pb70267788f)" style="fill: none; stroke: #dddddd; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_16">
+      <g>
+       <use xlink:href="#m56ee62da1f" x="40.871669" y="76.897879" style="fill: #222222; stroke: #222222; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #222222" x="33.871669" y="81.07659" transform="rotate(-0 33.871669 81.07659)">5</text>
+     </g>
+    </g>
+    <g id="text_11">
+     <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #222222" x="20.230341" y="179.208043" transform="rotate(-90 20.230341 179.208043)">Revenue in the quarter (US$ billions)</text>
+    </g>
+   </g>
+   <g id="patch_11">
+    <path d="M 40.871669 320.493509 
+L 40.871669 37.922578 
+" style="fill: none; stroke: #888888; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 40.871669 320.493509 
+L 743.76 320.493509 
+" style="fill: none; stroke: #888888; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #555555" x="103.73998" y="121.408692" transform="rotate(-0 103.73998 121.408692)">3.98</text>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'; fill: #222222" transform="translate(153.858523 62.75006)">4.93</text>
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'; fill: #222222" transform="translate(150.227741 74.151916)">+24%</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #555555" x="275.511322" y="232.342142" transform="rotate(-0 275.511322 232.342142)">1.71</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'; fill: #222222" transform="translate(325.629864 190.881362)">2.30</text>
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'; fill: #222222" transform="translate(321.999083 202.283217)">+35%</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #555555" x="447.282664" y="260.842831" transform="rotate(-0 447.282664 260.842831)">1.12</text>
+   </g>
+   <g id="text_17">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'; fill: #222222" transform="translate(497.401206 229.856662)">1.50</text>
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'; fill: #222222" transform="translate(493.770425 241.258518)">+34%</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #555555" x="619.054006" y="268.443014" transform="rotate(-0 619.054006 268.443014)">0.96</text>
+   </g>
+   <g id="text_19">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'; fill: #222222" transform="translate(669.172548 231.805427)">1.46</text>
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'; fill: #222222" transform="translate(665.541767 243.207283)">+51%</text>
+   </g>
+   <g id="text_20">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'" transform="translate(40.871669 17.519297)">Storage-relevant revenue, fiscal quarter ending October–November 2026 vs a year earlier</text>
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'" transform="translate(40.871669 31.922578)">(definitions differ: not a like-for-like market-share comparison)</text>
+   </g>
+   <g id="legend_1">
+    <g id="patch_13">
+     <path d="M 474.688125 52.861172 
+L 492.688125 52.861172 
+L 492.688125 46.561172 
+L 474.688125 46.561172 
+z
+" style="fill: #dddddd; stroke: #888888; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_21">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="499.888125" y="52.861172" transform="rotate(-0 499.888125 52.861172)">Same quarter a year earlier</text>
+    </g>
+    <g id="patch_14">
+     <path d="M 474.688125 66.361875 
+L 492.688125 66.361875 
+L 492.688125 60.061875 
+L 474.688125 60.061875 
+z
+" style="fill: url(#ha4993ed097); stroke: #888888; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_22">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="499.888125" y="66.361875" transform="rotate(-0 499.888125 66.361875)">Year-earlier value derived from reported growth rate</text>
+    </g>
+    <g id="patch_15">
+     <path d="M 474.688125 79.862578 
+L 492.688125 79.862578 
+L 492.688125 73.562578 
+L 474.688125 73.562578 
+z
+" style="fill: #555555"/>
+    </g>
+    <g id="text_23">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="499.888125" y="79.862578" transform="rotate(-0 499.888125 79.862578)">Quarter ending Oct/Nov 2026 (bar in vendor colour)</text>
+    </g>
+   </g>
+  </g>
+  <g id="text_24">
+   <text style="font-size: 8px; font-family: 'DejaVu Sans'; fill: #555555" transform="translate(7.2 398.684509)">Sources: Dell Q3 FY27 results (2026-11-24); NetApp Q2 FY27 results (2026-12-01); Everpure Q3 FY27 results (2026-11-18); HPE Q4 FY26 results (2026-11-23; storage rounded to $1.5B).</text>
+   <text style="font-size: 8px; font-family: 'DejaVu Sans'; fill: #555555" transform="translate(7.2 408.286696)">IDC shares: Worldwide Quarterly Enterprise Storage Systems Tracker, 3Q26 (calendar Jul–Sep 2026), external storage only. IBM, Hitachi Vantara and Huawei do not disclose storage</text>
+   <text style="font-size: 8px; font-family: 'DejaVu Sans'; fill: #555555" transform="translate(7.2 417.888884)">revenue. Data: data/ch46_storage_revenue.csv</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pb70267788f">
+   <rect x="40.871669" y="37.922578" width="702.888331" height="282.57093"/>
+  </clipPath>
+ </defs>
+ <defs>
+  <pattern id="ha4993ed097" patternUnits="userSpaceOnUse" x="0" y="0" width="72" height="72">
+   <rect x="0" y="0" width="73" height="73" fill="#dddddd"/>
+   <path d="M -36 36 
+L 36 -36 
+M -30 42 
+L 42 -30 
+M -24 48 
+L 48 -24 
+M -18 54 
+L 54 -18 
+M -12 60 
+L 60 -12 
+M -6 66 
+L 66 -6 
+M 0 72 
+L 72 0 
+M 6 78 
+L 78 6 
+M 12 84 
+L 84 12 
+M 18 90 
+L 90 18 
+M 24 96 
+L 96 24 
+M 30 102 
+L 102 30 
+M 36 108 
+L 108 36 
+" style="fill: #888888; stroke: #888888; stroke-width: 1.0; stroke-linecap: butt; stroke-linejoin: miter"/>
+  </pattern>
+ </defs>
+</svg>
