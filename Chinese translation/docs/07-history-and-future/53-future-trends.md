@@ -2,14 +2,14 @@
 
 > 📄 英文原文：[docs/07-history-and-future/53-future-trends.md](../../../docs/07-history-and-future/53-future-trends.md) · 本文为简体中文参考译本，如有出入以英文原文为准。
 
-> **深度：** L2 · **阅读时间：** 约 14 分钟 · **最后核实：** 2026-11-01
+> **深度：** L2 · **阅读时间：** 约 14 分钟 · **最后核实：** 2026-12-23
 > **前置阅读：** [介质物理](../01-storage-fundamentals/02-media-physics.md) · [接口与新兴技术](../02-protocols-and-networking/12-interfaces-and-emerging-tech.md) · [推理与 KV 缓存](../05-ai-storage/32-inference-and-kv-cache.md) · [功耗与密度](../05-ai-storage/38-power-and-density.md) · [闪存发展史](52-history-of-flash.md)
 
 ## 要点速览（TL;DR）
 
 - **单设备容量是最确定的趋势，也是 Everpure 的主要杠杆。** DirectFlash 模块（DFM）已达 300 TB，标准 SSD 达 245.76 TB，512 TB 驱动器已出现在 2027 年的路线图上。稀缺资源是重建时间、NAND 供应和瓦数，而不是插槽。
 - **磁盘在本十年内不会消亡。** 厂商的 HAMR 路线图将近线（nearline）硬盘从 44 TB 推向约 2029 年的 100 TB，Seagate 称其产能到 2028 年基本已售罄。闪存拿下性能型和受电力约束的 AI 容量；磁盘保留冷数据的大宗容量。
-- **AI 推理在 HBM 与共享存储之间创造了一个新层级。** NVIDIA 的 KV 缓存层级体系（Dynamo KVBM、BlueField-4 STX/CMX）使上下文内存从 2H 2026 起成为一个可采购的品类。包括 Everpure 在内的每家存储厂商都在争夺成为其后端。
+- **AI 推理在 HBM 与共享存储之间创造了一个新层级。** NVIDIA 的 KV 缓存层级体系（Dynamo KVBM、BlueField-4 STX/CMX）使上下文内存成为一个产品品类，不过截至 2026 年 12 月，我们尚未发现已出货的 BlueField-4 存储产品。包括 Everpure 在内的每家存储厂商都在争夺成为其后端。
 - **价值正在向上移入数据服务，向下移入网络结构（fabric）。** 数据目录、治理和向量检索正在与存储融合。DPU、Ultra Ethernet 和 S3 over RDMA 正在使数据路径商品化。
 - **保持校准。** CXL 内存池化、存储中的共封装光学和 PLC 闪存都是真实存在的，但比厂商材料所暗示的来得更晚、规模更小。DNA 与玻璃归档仍处于商业化之前。今天的若干"确定性"其实是以往曾经延期过的厂商路线图。
 
@@ -23,7 +23,7 @@ Everpure（NYSE: P，原 PSTG）的战略建立在贯穿这一时间窗口的三
 
 ### 如何解读这些判断
 
-每项趋势有三个判断。**可能性**是该趋势*到 2032 年变得实质性*的概率，即它改变了相当比例的存储采购决策。高表示 70% 或以上，中表示 40–70%，低表示低于 40%。**时间**是它变得实质性的时间点，通常在首款产品发货后两到四年。**证据**标注为厂商路线图或独立信号。厂商路线图会延期，但程度不一。Seagate 的 50 TB HAMR 硬盘一度计划于 2026 年推出，现在要到 2027 年末才进入认证[^1]；LTO 磁带联盟在 2025 年下调了其未来容量规划[^2]。厂商控制程度更高的路线图可能表现更好：Pure Storage 在 2023 年 3 月设定了 2026 年推出 300 TB DFM 的目标[^3]并已兑现，但这只是一个数据点，而非规律。
+每项趋势有三个判断。**可能性**是该趋势*到 2032 年变得实质性*的概率，即它改变了相当比例的存储采购决策。高表示 70% 或以上，中表示 40–70%，低表示低于 40%。**时间**是它变得实质性的时间点，通常在首款产品发货后两到四年。**证据**标注为厂商路线图或独立信号。厂商路线图会延期，但程度不一。Seagate 的 50 TB HAMR 硬盘一度计划于 2026 年推出，现在要到 2027 年末才进入认证[^1]；LTO 磁带联盟在 2025 年下调了其未来容量规划[^2]。厂商控制程度更高的路线图可能表现更好：Pure Storage 在 2023 年 3 月设定了 2026 年推出 300 TB DFM 的目标[^3]，而其 10-K 称该模块已于 2025 年发布[^54]，但这只是一个数据点，而非规律。
 
 ![雷达图，含四个同心环（立即采用、2027–28、2029–32、观察）和四个象限（介质、互连与架构、数据服务、部署与运营模式）。十二个编号圆点按可能性着色：HDD 持续存在、分解式架构和主权 AI 位于最内环；更大的闪存模块、KV 缓存层级、数据管理融合、对象存储 over RDMA 和 AI 驱动的运维位于第二环；PLC 与高层数 NAND、CXL 池化和共封装光学位于第三环；DNA、玻璃和陶瓷归档位于观察环。](../assets/diagrams/ch53-trends-radar.svg)
 
@@ -31,25 +31,25 @@ Everpure（NYSE: P，原 PSTG）的战略建立在贯穿这一时间窗口的三
 
 ### 介质
 
-**1. 更大的闪存模块：300 TB，然后 600 TB，然后 1 PB。** Everpure 的 DFM 已达每模块 300 TB[^4]。最大的标准 SSD——Micron 6600 ION——于 2026 年 5 月以 245.76 TB 发货[^5]。一位联合创始人曾描述过 600 TB 以及随后 1 PB 以上的模块，但没有给出日期[^6] [VERIFY: 仅见于搜索摘要]。商品化一侧正在逼近：Sandisk 的路线图显示 2027 年推出 512 TB[^7]，Meta 表示计划采用最高 512 TB 的 QLC 驱动器[^8] [VERIFY: 来源沿用自第 26 章；需确认 Meta 的表态]。两边都属于*厂商路线图*。*独立*信号是 TrendForce 报告称超大规模云厂商在 4Q26 为 AI 工作负载采购 QLC[^9]。
+**1. 更大的闪存模块：300 TB，然后 600 TB，然后 1 PB。** Everpure 的 DFM 已达每模块 300 TB[^4]。最大的标准 SSD——Micron 6600 ION——于 2026 年 5 月以 245.76 TB 发货[^5]。一位联合创始人曾描述过 600 TB 以及随后 1 PB 以上的模块，但没有给出日期[^6] [VERIFY: 仅见于搜索摘要]。商品化一侧正在逼近：Sandisk 的路线图显示 2027 年推出 512 TB[^7]，Meta 表示计划采用最高 512 TB 的 QLC 驱动器[^8] [VERIFY: 来源沿用自第 26 章；需确认 Meta 的表态]。两边都属于*厂商路线图*。*独立*信号来自 TrendForce，而且如今好坏参半。它先是报告称超大规模云厂商在 4Q26 为 AI 工作负载采购 QLC[^9]，11 月又表示，中国云厂商削减的 2027 年企业级 SSD 订单超过了美国云厂商增加的订单[^55]。
 
 约束从插槽转向故障物理。假设每个机箱 24 个模块。300 TB 时原始容量为 7.2 PB；1 PB 时为 24 PB。以 1 GB/s 重建一个故障模块，300 TB 需要 300,000 s（约 83 小时），1 PB 需要 1,000,000 s（约 11.6 天）。若分散到多个模块、以 20 GB/s 的聚合速率进行，同样的重建分别约需 4.2 小时和 13.9 小时。因此更大的模块有利于掌握 FTL 和重建路径的厂商，这正是 DirectFlash 的论点（[第 26 章](../04-everpure/26-purity-and-directflash.md)）。**判断：可能性高；600 TB 级在 2027–28 年；1 PB 级在 2029–30 年。** 该时间是对 2023–26 年翻倍节奏（75 → 150 → 300 TB）的外推，而非 Everpure 有日期的路线图；600 TB 或 1 PB 尚无任何已公布的路线图。
 
-**2. PLC 与 400–1,000 层 NAND。** Samsung 的 V10 借助混合键合（hybrid bonding）突破 400 层[^10]，而 Kioxia/Sandisk 的 332 层 BiCS10 声称每 mm² 的密度更高[^11]。衡量标准是位密度，而不是层数。Kioxia 描述了到 2027 年实现 1,000 层的技术路径[^12]，据报道 Samsung 的目标是到 2030 年实现 1,000 层[^13]。这些是*厂商路线图*，而且相互矛盾。PLC（每单元 5 bit）仅比 QLC 多 25% 的比特，而 TLC 到 QLC 是 33%；同时电压裕量再减半（32 个状态对 16 个）。SK hynix 的分裂单元（split-cell）PLC 是 2025 年 12 月在 IEDM 上发表的研究[^14]。尚无产品发布。**判断：层数扩展可能性高且持续；PLC 至多为中，2029–32 年，且很可能首先用于以读为主的归档闪存。** 半导体类比：层数就是新的工艺节点名称。一旦串堆叠和键合增加了工艺步骤，它就成为一个与每比特成本脱钩的营销数字。
+**2. PLC 与 400–1,000 层 NAND。** Samsung 的 V10 借助混合键合（hybrid bonding）突破 400 层[^10]，而 Kioxia/Sandisk 的 332 层 BiCS10 声称每 mm² 的密度更高[^11]。衡量标准是位密度，而不是层数。Samsung 将于 2027 年 2 月发表约 500 层的产品[^57]，Micron 则跳过一代，将在 2027 年下半年突破 400 层[^58]。Kioxia 描述了到 2027 年实现 1,000 层的技术路径[^12]，据报道 Samsung 的目标是到 2030 年实现 1,000 层[^13]。这些是*厂商路线图*，而且相互矛盾。PLC（每单元 5 bit）仅比 QLC 多 25% 的比特，而 TLC 到 QLC 是 33%；同时电压裕量再减半（32 个状态对 16 个）。SK hynix 的分裂单元（split-cell）PLC 是 2025 年 12 月的 IEDM 研究[^14]；Solidigm 将在 ISSCC 2027 上发表一款 2.5 Tb 的 PLC 裸片[^56]。目前没有供应商出货 PLC。**判断：层数扩展可能性高且持续；PLC 至多为中，2029–32 年，且很可能首先用于以读为主的归档闪存。** 半导体类比：层数就是新的工艺节点名称。一旦串堆叠和键合增加了工艺步骤，它就成为一个与每比特成本脱钩的营销数字。
 
-**3. HDD 的未来：HAMR、近线与归档。** Seagate 表示，其 Mozaic 5 平台（每盘片超过 5 TB，即 50 TB 以上的硬盘）将于 2027 年末进入客户认证，近线产能到 2028 年基本已被预订[^1]。Western Digital 的目标是 2027 年 HAMR 爬坡，2029 年推出 60 TB ePMR 和 100 TB HAMR[^15]。这些是*厂商路线图*，但售罄的订单簿是一个*近乎独立*的需求信号。2026 年企业级 SSD 每 TB 成本约为 HDD 的 18.6 倍[^16]，远高于 2020 年的约 10 倍。磁盘的弱点在于访问密度。一块 50 TB 硬盘以约 250–300 MB/s 的速度从头读到尾需要约 50 小时，因此每 TB 的 IOPS 和带宽每一代都在下降。**判断：磁盘在 2032 年前保留近线大宗容量层的可能性高；闪存拿下性能型和受电力约束的份额。** 赢家是两家 HAMR 供应商，以及将磁盘与闪存混合使用的对象存储和分层厂商。输家是任何论点建立在采购价格、而非瓦数、密度和运维之上的闪存厂商（[第 38 章](../05-ai-storage/38-power-and-density.md)）。
+**3. HDD 的未来：HAMR、近线与归档。** Seagate 表示，其 Mozaic 5 平台（每盘片超过 5 TB，即 50 TB 以上的硬盘）将于 2027 年末进入客户认证，近线产能到 2028 年基本已被预订[^1]。Western Digital 的目标是 2027 年 HAMR 爬坡，2029 年推出 60 TB ePMR 和 100 TB HAMR[^15]。这些是*厂商路线图*，但售罄的订单簿是一个*近乎独立*的需求信号。2026 年企业级 SSD 每 TB 成本约为 HDD 的 18.6 倍[^16]，远高于 2020 年的约 10 倍；TrendForce 预测的 2027 年初跌幅（第一季度 0–5%）[^55]几乎不会改变这一差距。Seagate 称尚未触及磁盘的价格上限[^59]。就连 Meta 的 Prometheus AI 集群也以磁盘作为事实来源，前面再加闪存缓存[^60]。磁盘的弱点在于访问密度。一块 50 TB 硬盘以约 250–300 MB/s 的速度从头读到尾需要约 50 小时，因此每 TB 的 IOPS 和带宽每一代都在下降。**判断：磁盘在 2032 年前保留近线大宗容量层的可能性高；闪存拿下性能型和受电力约束的份额。** 赢家是两家 HAMR 供应商，以及将磁盘与闪存混合使用的对象存储和分层厂商。输家是任何论点建立在采购价格、而非瓦数、密度和运维之上的闪存厂商（[第 38 章](../05-ai-storage/38-power-and-density.md)）。
 
 **11. DNA、玻璃与陶瓷归档。** Microsoft 表示 Project Silica 的研究阶段已于 2025 年结束，声称寿命超过 10,000 年，但尚未发布产品[^17]。Cerabyte 的目标是到 2030 年推出 100 PB 以上的陶瓷归档机架。其战略投资者包括 Western Digital（2025 年）以及 Pure Storage 本身（2024 年 7 月，联合创始人 John Colgrove 加入 Cerabyte 董事会），因此 Everpure 并非这一趋势的中立观察者[^18]。Atlas Data Storage 于 2025 年 5 月从 Twist Bioscience 分拆，获得 US$155 million 用于 DNA 存储商业化[^19]。写入吞吐量是关键瓶颈：DNA 合成需要数量级的提升。**判断：到 2032 年产生实质性影响的可能性低。应关注超大规模云厂商的生产使用，而非实验室容量纪录。**
 
 ### 互连与架构
 
-**4. CXL 内存池化与层级。** CXL 4.0（2025 年 11 月）在 PCIe 7.0 PHY 上以 128 GT/s 运行[^20]，PCIe 8.0 的目标是 2028 年发布最终规范[^21]。直连式 CXL 内存扩展器已在发货，而交换式池化才刚刚起步（[第 12 章](../02-protocols-and-networking/12-interfaces-and-emerging-tech.md)）。独立证据令人冷静。Microsoft 的 Pond 研究发现，跨 16 个插槽的池化仅使 DRAM 需求减少约 7%[^22]。对 2028 年 CXL 市场的预测从约 US$3.5 billion 到超过 US$15 billion 不等[^23]。新的用例是 KV 缓存：Samsung 和 AMD 在 OCP 2026 上展示了 CXL 池化将首 token 延迟降低 38%（厂商演示）[^24]。CXL 内存本质上仍是按 DRAM 定价的 DRAM，因此它是更快的层级，而不是更便宜的层级。**判断：中；对存储产生影响在 2029–32 年；它仅在最热的边缘与闪存争夺 KV 缓存。**
+**4. CXL 内存池化与层级。** CXL 4.0（2025 年 11 月）在 PCIe 7.0 PHY 上以 128 GT/s 运行[^20]，PCIe 8.0 的目标是 2028 年发布最终规范[^21]。直连式 CXL 内存扩展器已在发货，而交换式池化才刚刚起步（[第 12 章](../02-protocols-and-networking/12-interfaces-and-emerging-tech.md)）。独立证据令人冷静。Microsoft 的 Pond 研究发现，跨 16 个插槽的池化仅使 DRAM 需求减少约 7%[^22]。对 2028 年 CXL 市场的预测从约 US$3.5 billion 到超过 US$15 billion 不等[^23]。新的用例是 KV 缓存：Samsung 和 AMD 在 OCP 2026 上展示了 CXL 池化将首 token 延迟降低 38%（厂商演示）[^24]；Micron 和 Liqid 则报告，在 90% 前缀共享的条件下，首 token 速度比同等容量的 DRAM 缓存快 2.9 倍（厂商测试）[^61]。CXL 内存本质上仍是按 DRAM 定价的 DRAM，因此它是更快的层级，而不是更便宜的层级。**判断：中；对存储产生影响在 2029–32 年；它仅在最热的边缘与闪存争夺 KV 缓存。**
 
-**5. 分解式架构无处不在，包括 DPU。** 分解式设计如今已是主流。VAST 开创了这一品类，NetApp 的 AFX 可独立扩展控制器和容量[^25]，Everpure 的 FlashBlade//EXA 将元数据与数据分离（[第 16 章](../03-system-architecture/16-disaggregated-shared-everything.md)）。下一步是把存储软件迁移到 DPU 上。NVIDIA 的 BlueField-4 STX 参考架构于 2026 年 3 月发布，有十二家存储协同设计伙伴，Everpure 是其中之一[^26][^27]。VAST 在 GPU 服务器内的 BlueField-4 上运行其控制器软件，硬件预计于 2H 2026 推出[^28]。半导体类比是 chiplet 的 I/O die。控制权移入一个标准部件，而其路线图由平台所有者 NVIDIA 制定。**判断：高；立即采用。分解式架构本身将成为入场门槛。悬而未决的问题是谁拥有 DPU 上的软件位置。**
+**5. 分解式架构无处不在，包括 DPU。** 分解式设计如今已是主流。VAST 开创了这一品类，NetApp 的 AFX 可独立扩展控制器和容量[^25]，Everpure 的 FlashBlade//EXA 将元数据与数据分离（[第 16 章](../03-system-architecture/16-disaggregated-shared-everything.md)）。下一步是把存储软件迁移到 DPU 上。NVIDIA 的 BlueField-4 STX 参考架构于 2026 年 3 月发布，有十二家存储协同设计伙伴，Everpure 是其中之一[^26][^27]。VAST 在 GPU 服务器内的 BlueField-4 上运行其控制器软件，硬件预计于 2H 2026 推出[^28]。但 NVIDIA 12 月发布的数据处理参考设计把扫描密集型读取从 BlueField-4 移到 ConnectX SuperNIC 上，因此这一位置尚无定论[^62]。半导体类比是 chiplet 的 I/O die。控制权移入一个标准部件，而其路线图由平台所有者 NVIDIA 制定。**判断：高；立即采用。分解式架构本身将成为入场门槛。悬而未决的问题是谁拥有 DPU 上的软件位置。**
 
 **6. 光子互连与共封装光学（CPO）。** CPO 将光引擎放在交换机 ASIC 旁边，减少可插拔模块的功耗和激光器数量。NVIDIA 在 2026 年 5 月表示，Spectrum-X Ethernet Photonics 交换机已投产，激光器数量"减少 4 倍"（"4x fewer lasers"，厂商声明）[^29]。TrendForce 报告称到 2026 年 7 月已向部分合作伙伴发货；全面供货尚未确认。其面向 Rubin Ultra（2027 年）的 Kyber 机架将通过铜缆和 CPO 进行纵向扩展（scale-up）[^30]。Broadcom 已出货 102.4 Tb/s 的 Tomahawk 6 芯片[^31]。*通篇均为厂商路线图。* 存储跑在同样的交换机上，但很少成为其驱动因素；出于可维护性考虑，存储网卡和阵列仍将保持可插拔。**判断：中；CPO 在 2027–28 年进入 AI 横向扩展交换机；存储侧光学变化在 2029–32 年。除机架功耗预算外，对阵列厂商的直接影响很少。**
 
-**7. KV 缓存作为新层级（"上下文内存"）。** 推理需要保存每个会话的注意力键和值。一个 Llama 3.1 70B 级模型每个 token 需要 320 KiB，因此一个 128K token 的会话约为 43 GB（[第 32 章](../05-ai-storage/32-inference-and-kv-cache.md)）。保持 10,000 个这样的会话处于热状态约需 430 TB，即一到两个 300 TB 模块。NVIDIA 的 Dynamo KV Block Manager 定义了从 G1（HBM）到 G4（网络存储）的层级[^32]，BlueField-4 上下文内存存储（CMX）增加了一个机柜组（pod）级层级，于 2H 2026 供货[^33]。*独立*信号是 MLPerf Storage v3.0 于 2026 年 9 月增加了 KV 缓存工作负载[^34]，以及 TrendForce 将 QLC 需求与 KV 缓存挂钩[^9]。Everpure（PureKVA）[^35]、WEKA（Augmented Memory Grid）[^36]、DDN、VAST 和 HPE 都有相应产品出货。半导体类比是牺牲缓存（victim cache）。从 HBM 驱逐的块落入主机 DRAM，然后进入 pod 闪存，再进入共享存储，任一层级命中都可省去重新计算预填充（prefill）。与 L3 缓存一样，其价值取决于命中率和填充带宽，而不仅仅是容量。**判断：高；2027–28 年变得实质性。风险在于 NVIDIA 的参考设计把这一层级变成商品化的闪存盒子。**
+**7. KV 缓存作为新层级（"上下文内存"）。** 推理需要保存每个会话的注意力键和值。一个 Llama 3.1 70B 级模型每个 token 需要 320 KiB，因此一个 128K token 的会话约为 43 GB（[第 32 章](../05-ai-storage/32-inference-and-kv-cache.md)）。保持 10,000 个这样的会话处于热状态约需 430 TB，即一到两个 300 TB 模块。NVIDIA 的 Dynamo KV Block Manager 定义了从 G1（HBM）到 G4（网络存储）的层级[^32]，BlueField-4 上下文内存存储（CMX）增加了一个机柜组（pod）级层级，宣布于 2H 2026 供货[^33]。截至 12 月，我们未发现有厂商出货，NVIDIA 11 月的财报新闻稿也未提及它[^63]。*独立*信号是 MLPerf Storage v3.0 于 2026 年 9 月增加了 KV 缓存工作负载[^34]，以及 TrendForce 将 QLC 需求与 KV 缓存挂钩[^9]。Everpure（PureKVA）[^35]、WEKA（Augmented Memory Grid）[^36]、DDN、VAST 和 HPE 都有相应产品出货。Sandisk 预测，到本十年末 KV 缓存将占 AI 数据中心闪存的约三分之一[^65]。半导体类比是牺牲缓存（victim cache）。从 HBM 驱逐的块落入主机 DRAM，然后进入 pod 闪存，再进入共享存储，任一层级命中都可省去重新计算预填充（prefill）。与 L3 缓存一样，其价值取决于命中率和填充带宽，而不仅仅是容量。**判断：高；2027–28 年变得实质性。风险在于 NVIDIA 的参考设计把这一层级变成商品化的闪存盒子。**
 
 ### 数据服务
 
@@ -98,7 +98,7 @@ quadrantChart
 timeline
     title 有日期的路线图里程碑，2026-2030
     2026 : Micron 245 TB SSD 于 5 月发货 : BlueField-4 STX 与 CMX 硬件于下半年推出 : WD 40 TB UltraSMR 于下半年量产
-    2027 : Sandisk 512 TB SSD 列入路线图 : WD HAMR 爬坡 : Rubin Ultra Kyber 机架采用铜缆与 CPO 纵向扩展 : Seagate 50 TB HAMR 于年末进入认证 : Everpure FY2028 超大规模云厂商收入开始
+    2027 : Sandisk 512 TB SSD 列入路线图 : WD HAMR 爬坡 : Rubin Ultra Kyber 机架采用铜缆与 CPO 纵向扩展 : Micron 400 层以上 NAND 于下半年爬坡 : Seagate 50 TB HAMR 于年末进入认证 : Everpure 第二家超大规模云厂商于年中前后出货
     2028 : PCIe 8.0 最终规范目标 : NVIDIA Feynman 一代 : Seagate 50 TB 更广泛供货
     2029 : WD 目标 60 TB ePMR 与 100 TB HAMR
     2030 : 据报道的 Samsung 1000 层 NAND 目标 : Cerabyte 100 PB 归档机架目标
@@ -106,13 +106,13 @@ timeline
 
 *图 53.3 — 有日期的里程碑集中在 2026–28 年；2029 年以后唯一有日期的项目是那些曾经延期过的介质目标。*
 
-时间线的来源：Micron[^5]、NVIDIA[^33]、Western Digital[^15]、Sandisk[^7]、NVIDIA GTC 2026[^30]、Seagate[^1]、Everpure[^51]、经 The Register 报道的 PCI-SIG[^21]、TrendForce[^13] 和 Cerabyte[^18]。
+时间线的来源：Micron[^5]、NVIDIA[^33]、Western Digital[^15]、Sandisk[^7]、NVIDIA GTC 2026[^30]、Seagate[^1]、Micron 下一代节点[^58]、Everpure Q3 电话会[^66]、经 The Register 报道的 PCI-SIG[^21]、TrendForce[^13] 和 Cerabyte[^18]。
 
 ### 什么会改变我对前四项趋势的判断
 
 | 趋势 | 基准情形 | 会上调判断的信号 | 会下调判断的信号 |
 |---|---|---|---|
-| 更大的闪存模块 | 600 TB 级 DFM 于 2027–28 年推出；商品化 512 TB SSD 在一年内跟进 | 有日期的 600 TB DFM 发布；2027 年 NAND 合约价格下跌 | 商品化 512 TB SSD 率先发货；超大规模云厂商以 FDP SSD 而非授权模块为标准 |
+| 更大的闪存模块 | 600 TB 级 DFM 于 2027–28 年推出；商品化 512 TB SSD 在一年内跟进 | 有日期的 600 TB DFM 发布；2027 年 NAND 合约价格下跌（TrendForce 如此预测[^55]；Micron 和 IDC 不认同[^67][^68]） | 商品化 512 TB SSD 率先发货；超大规模云厂商以 FDP SSD 而非授权模块为标准 |
 | KV 缓存层级 | 共享闪存在 2027–28 年大规模承载 G3.5/G4 | MLPerf KV 结果与生产环境的每 token 成本挂钩；Dynamo 默认将卸载指向网络存储 | 长上下文模型大幅缩小缓存；CXL 或 HBM 降价使 KV 留在内存中 |
 | 数据融合 | 存储厂商推出目录、治理和向量功能 | 客户为其他厂商阵列上的数据购买 Data Intelligence | Databricks、Snowflake 或超大规模云厂商免费捆绑这些功能 |
 | 分解式架构与 DPU | 成为入场门槛；AI pod 中出现 DPU 承载的存储软件 | 超过少数几家新兴 GPU 云（neocloud）进行 STX/CMX 生产部署 | 客户拒绝被 NVIDIA 锁定的存储节点；DPU 软件位置被单一厂商占据 |
@@ -138,7 +138,7 @@ timeline
 
 *表 53.2 — 趋势记分卡：Everpure 在模块容量上处于有利位置，在融合方面起步早但尚未验证，而在 NVIDIA 参考设计设定规则的领域暴露最大。*
 
-对竞争对手的最强版本论证（steelman）涉及多个方向。**VAST** 与分解式架构、DPU 和融合最为契合。它已在 BlueField-4 上运行并销售数据库层，因此趋势 5、7 和 8 都发挥其优势。**WEKA 和 DDN** 拥有最强的 KV 缓存和 HPC 地位。**Dell、NetApp 和 HPE** 拥有拿下主权大单和全栈捆绑的覆盖面。**超大规模云厂商**则把融合直接拉进 S3 本身。Everpure 的独特资产是趋势 1。没有竞争对手出货 300 TB 的专有闪存模块（IBM 的 FlashCore Module 是最接近的类比），而超大规模云厂商的设计导入在不承担 NAND 风险敞口的情况下将其变现[^51]。反方最强论证：商品化 512 TB SSD 和 FDP 可能在一个产品周期内缩小这一领先优势。其主要风险敞口在于 NVIDIA 的 STX 把趋势 5 和 7 变成参考设计，在其中存储软件只是别人硬件上的一个功能。
+对竞争对手的最强版本论证（steelman）涉及多个方向。**VAST** 与分解式架构、DPU 和融合最为契合。它已在 BlueField-4 上运行并销售数据库层，因此趋势 5、7 和 8 都发挥其优势。**WEKA 和 DDN** 拥有最强的 KV 缓存和 HPC 地位。**Dell、NetApp 和 HPE** 拥有拿下主权大单和全栈捆绑的覆盖面。**超大规模云厂商**则把融合直接拉进 S3 本身。Everpure 的独特资产是趋势 1。没有竞争对手出货 300 TB 的专有闪存模块（IBM 的 FlashCore Module 是最接近的类比），而超大规模云厂商的设计导入在不承担 NAND 风险敞口的情况下将其变现[^51]。反方最强论证：商品化 512 TB SSD 和 FDP 可能在一个产品周期内缩小这一领先优势。其主要风险敞口在于 NVIDIA 的设计（STX，以及如今的数据处理设计）把趋势 5 和 7 变成参考架构，在其中存储软件只是别人硬件上的一个功能。
 
 这些选项可分为两组。**无悔举措**在几乎任何情景下都有回报：有日期的模块路线图、与 Dynamo 和 NIXL 的默认集成、处处支持 RDMA 的 S3，以及公布每 token 成本而非 TTFT 倍数。**实物期权**现在持有成本低，只有在趋势向有利方向突破时才有价值：尽早为归档闪存认证 PLC、在 DPU 上运行 Purity 服务，以及与本地合作伙伴打造主权参考设计。CXL、共封装光学以及 DNA 或玻璃归档需要的是监测，而非投资。战略团队可以在[第 54 章](54-strategic-option-map.md)中为每组选项排列自建、收购或合作的优先次序。
 
@@ -148,13 +148,13 @@ timeline
 
 需求背景本身不成问题。IDC 将其 2026 年 AI 基础设施预测上调至 US$497 billion，并预计支出将在 2029 年超过 US$1 trillion[^46]。存储只占其中一小部分，因此问题不在于存储需求是否增长，而在于哪些层级和哪些商业模式能够获取这部分需求。
 
-这段历史决定了本章的校准方式。容量趋势给"高"。新层级只有在一个主导平台所有者（拥有 Dynamo 和 STX 的 NVIDIA）正在将其标准化的情况下才给"高"。需要整个生态系统共同推动的层级（CXL 池化、PLC、DNA）给"中"或"低"。2026 年的 NAND 短缺提醒我们，周期可以一次压过路线图长达两年（[第 48 章](../06-industry-and-competition/48-media-suppliers-and-nand-cycle.md)）。
+这段历史决定了本章的校准方式。容量趋势给"高"。新层级只有在一个主导平台所有者（拥有 Dynamo 和 STX 的 NVIDIA）正在将其标准化的情况下才给"高"。需要整个生态系统共同推动的层级（CXL 池化、PLC、DNA）给"中"或"低"。NAND 周期也可以一次压过路线图长达两年，而且两个方向都有可能。价格在 2026 年全年上涨；TrendForce 如今预测 2027 年下跌，而 Micron 和 IDC 预计供应紧张将延续到 2028 年[^55][^67][^68]。价格下跌有利于闪存对阵磁盘，但也会挤压阵列售价（[第 48 章](../06-industry-and-competition/48-media-suppliers-and-nand-cycle.md)）。
 
 ## 关键数字
 
 | 指标 | 数值 | 背景 | 来源 / 日期 |
 |---|---|---|---|
-| 最大 DFM | 300 TB | Everpure 专有模块 | Blocks & Files, 2026-08-11[^4] |
+| 最大 DFM | 300 TB | Everpure 专有模块，据其 10-K 于 2025 年发布 | Blocks & Files, 2026-08-11[^4]；Everpure 10-K[^54] |
 | 已发货的最大标准 SSD | 245.76 TB | Micron 6600 ION，PCIe 5.0 QLC | Micron, 2026-05-05[^5] |
 | 商品化 SSD 的下一步 | 512 TB | Sandisk 路线图，2027 年 | Blocks & Files, 2025-08-05[^7] |
 | HAMR 50 TB 级 | 2027 年末认证 | Seagate Mozaic 5 | Tom's Hardware, 2026-07[^1] |
@@ -186,7 +186,7 @@ timeline
 - "CXL 将取代存储层级。"CXL 内存就是按 DRAM 价格出售的 DRAM；它是一个内存层级。
 - "DNA 存储很快就会到来。"目前不存在任何生产系统，写入吞吐量还需要数量级的提升。
 - "1,000 层 NAND 意味着闪存便宜 3 倍。"每比特成本取决于键合和工艺步骤，而非层数。
-- "我们的 KV 缓存让 TTFT 快 20 倍。"没有基线和每 token 成本，这个数字说服不了任何人。
+- "我们的 KV 缓存让 TTFT 快 20 倍。"基线决定了这个数字：Everpure 自己的测试显示，相比另一种缓存层 LMCache 仅快 1.7–2 倍[^64]。
 
 ## 深入阅读（可选，L3 指引）
 
@@ -261,3 +261,18 @@ timeline
 [^51]: Everpure, "Everpure Lands New Design Win with Second Top-Five Hyperscaler," 2026-08-10. https://www.everpuredata.com/company/newsroom/press-releases/everpure-lands-new-design-win-with-second-top-five-hyperscaler.html (retrieved 2026-11-01).
 [^52]: AnandTech, "Intel To Wind Down Optane Memory Business – 3D XPoint Storage Tech Reaches Its End," 2022-07-28. https://www.anandtech.com/show/17515 (retrieved 2026-11-01).
 [^53]: NVM Express, "Overcoming the Write Amplification Problem with NVM Express Flexible Data Placement," n.d. https://nvmexpress.org/nvmeflexible-data-placement-fdp-blog/ (retrieved 2026-11-01).
+[^54]: Everpure, Form 10-K for fiscal 2026, 2026-03. https://www.everpuredata.com/content/dam/pdf/en/legal/2026-form-10-k.pdf (retrieved 2026-12-23).
+[^55]: TrendForce, "NAND Flash Prices Set to Decline in 2027 as Chinese CSP Order Cuts Outweigh North American Demand Growth," 2026-11-19. https://www.trendforce.com/presscenter/news/20261119-13314.html (retrieved 2026-12-23).
+[^56]: Blocks & Files, "Solidigm presenting penta-level cell flash at 2027 ISSCC conference," 2026-12-15. https://www.blocksandfiles.com/flash/2026/12/15/solidigm-presenting-penta-level-cell-flash-at-2027-isscc-conference/5316635 (retrieved 2026-12-23).
+[^57]: Blocks & Files, "Samsung 500-layer 3D-NAND coming next year," 2026-11-30. https://www.blocksandfiles.com/flash/2026/11/30/samsung-500-layer-3d-nand-coming-next-year/5313408 (retrieved 2026-12-23).
+[^58]: Blocks & Files, "Micron skipping planned NAND generation," 2026-10-22. https://www.blocksandfiles.com/flash/2026/10/22/micron-skipping-planned-nand-generation/5304729 (retrieved 2026-12-23).
+[^59]: Blocks & Files, "Seagate seeing no disk drive price ceiling," 2026-12-14. https://www.blocksandfiles.com/disk/2026/12/14/seagate-seeing-no-disk-drive-price-ceiling/5316345 (retrieved 2026-12-23).
+[^60]: Blocks & Files, "Meta's Prometheus using object storage for massive AI training jobs," 2026-10-20. https://www.blocksandfiles.com/ai-ml/2026/10/20/metas-prometheus-using-object-storage-for-massive-ai-training-jobs/5304117 (retrieved 2026-12-23).
+[^61]: Blocks & Files, "Breaking the KV cache memory wall using Dynamo and Liqid CXL shared memory," 2026-10-26. https://www.blocksandfiles.com/architecture/2026/10/26/breaking-the-kv-cache-memory-wall-using-dynamo-and-liqid-cxl-shared-memory/5305130 (retrieved 2026-12-23).
+[^62]: Blocks & Files, "Nvidia abandons BlueField-4 for heavy agentic AI storage read workloads," 2026-12-02. https://www.blocksandfiles.com/flash/2026/12/02/nvidia-abandons-bluefield-4-for-heavy-agentic-ai-storage-read-workloads/5313998 (retrieved 2026-12-23).
+[^63]: NVIDIA, "NVIDIA Announces Financial Results for Third Quarter Fiscal 2027," 2026-11-17. https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027 (retrieved 2026-12-23).
+[^64]: Everpure, "Squeezing inference from your GPUs with Pure KVA," blog, 2026-11-18. https://blog.everpuredata.com/solutions/squeezing-inference-from-your-gpus-with-pure-kva/ (retrieved 2026-12-23).
+[^65]: Blocks & Files, "Sandisk's flash revenue rocket accelerates some more," 2026-10-30. https://www.blocksandfiles.com/flash/2026/10/30/sandisks-flash-revenue-rocket-accelerates-some-more/5306734 (retrieved 2026-12-23).
+[^66]: The Motley Fool, "Everpure (P) Q3 2027 Earnings Call Transcript," 2026-11-19. https://www.fool.com/earnings/call-transcripts/2026/11/19/everpure-p-q3-2027-earnings-call-transcript/ (retrieved 2026-12-23).
+[^67]: Blocks & Files, "Tight DRAM and NAND supply powers strong Micron Q1," 2026-12-18. https://www.blocksandfiles.com/flash/2026/12/18/tight-dram-and-nand-supply-powers-strong-micron-q1/5317680 (retrieved 2026-12-23).
+[^68]: Blocks & Files, "IDC says enterprise storage is booming atop an AI surge," 2026-12-11. https://www.blocksandfiles.com/flash/2026/12/11/idc-says-enterprise-storage-is-booming-atop-an-ai-surge/5316121 (retrieved 2026-12-23).
