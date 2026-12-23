@@ -2,7 +2,7 @@
 
 > 📄 英文原文：[docs/02-protocols-and-networking/09-object-storage-and-s3.md](../../../docs/02-protocols-and-networking/09-object-storage-and-s3.md) · 本文为简体中文参考译本，如有出入以英文原文为准。
 
-> **深度：** L2 · **阅读时间：** 约 9 分钟 · **最后核实：** 2026-11-01
+> **深度：** L2 · **阅读时间：** 约 9 分钟 · **最后核实：** 2026-12-23
 > **前置阅读：** [存储的作用](../01-storage-fundamentals/01-what-storage-does.md) · [文件协议](08-file-protocols.md) · [面向存储的数据中心网络](10-datacenter-networking.md)
 
 ## 要点速览（TL;DR）
@@ -169,7 +169,7 @@ sequenceDiagram
 
 | 系统 | 对象角色 | S3 over RDMA（公开状态） | 与 AI 相关的说明 |
 |---|---|---|---|
-| Everpure FlashBlade | 统一的高速文件与对象，单一平台 | Pure Storage 于 2025 年 3 月 GTC 宣布面向 FlashBlade//S 推出，"今年晚些时候"上市，五机箱初步性能约 250 GB/s（公司自述）[^32][^33] [VERIFY: 正式发布日期及 cuObject 兼容性；截至 2026-11 未找到正式发布公告] | 基于 S3 和 NFS 的 KV 缓存加速器[^34]；NVIDIA 认证存储 |
+| Everpure FlashBlade | 统一的高速文件与对象，单一平台 | Pure Storage 于 2025 年 3 月 GTC 宣布面向 FlashBlade//S 推出，"今年晚些时候"上市，五机箱初步性能约 250 GB/s（公司自述）[^32][^33]。Purity//FB 4.8.4 已将其加入 //EXA，但带有早期版本限制[^40] [VERIFY: 支持的 //S 型号及 cuObject 兼容性] | 基于 S3 和 NFS 的 KV 缓存加速器[^34]；NVIDIA 认证存储 |
 | Everpure FlashArray | 以块为主；2025 年 6 月新增 S3[^2] | 未宣布 | 把 S3 带入企业块存储环境 |
 | VAST Data | NFS、SMB 和 S3 共用一个命名空间[^35] | 我们的调研中未能确认 | 多协议全共享架构（[第 16 章](../03-system-architecture/16-disaggregated-shared-everything.md)） |
 | HPE Alletra MP X10000 | 对象原生，现已具备原生文件能力 | 是（RDMA for S3）[^25] | 首个获得 NVIDIA 认证（Foundation）的对象平台，2026 年 3 月[^36] |
@@ -286,3 +286,4 @@ S3 于 2006 年 3 月发布，到 2021 年已存储超过 100 万亿个对象[^3
 [^37]: Everpure, "AWS re:Invent 2025: Five S3 Updates That Signal the Future of Enterprise AI Storage," 2025-12. https://blog.everpuredata.com/news-events/aws-reinvent-2025-future-of-enterprise-ai-storage/ (retrieved 2026-11-01).
 [^38]: AWS News Blog, "Amazon S3's 15th Birthday – It is Still Day 1 after 5,475 Days & 100 Trillion Objects," 2021-03. https://aws.amazon.com/blogs/aws/amazon-s3s-15th-birthday-it-is-still-day-1-after-5475-days-100-trillion-objects/ (retrieved 2026-11-01).
 [^39]: Google Cloud Blog, "How the Colossus stateful protocol benefits Rapid Storage," 2025-04. https://cloud.google.com/blog/products/storage-data-transfer/how-the-colossus-stateful-protocol-benefits-rapid-storage (retrieved 2026-11-01).
+[^40]: Everpure, "What production AI demands from the data layer," blog, 2026-11-17. https://blog.everpuredata.com/solutions/what-production-ai-demands-from-the-data-layer/ (retrieved 2026-12-23).

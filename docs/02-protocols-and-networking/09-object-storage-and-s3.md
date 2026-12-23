@@ -1,6 +1,6 @@
 # 9. Object storage and S3
 
-> **Depth:** L2 · **Reading time:** ~9 min · **Last verified:** 2026-11-01
+> **Depth:** L2 · **Reading time:** ~9 min · **Last verified:** 2026-12-23
 > **Prerequisites:** [What storage does](../01-storage-fundamentals/01-what-storage-does.md) · [File protocols](08-file-protocols.md) · [Datacenter networking for storage](10-datacenter-networking.md)
 
 ## TL;DR
@@ -167,7 +167,7 @@ The caveat is fragmentation: these headers are ecosystem conventions, not AWS's 
 
 | System | Object role | S3 over RDMA (public status) | AI-relevant notes |
 |---|---|---|---|
-| Everpure FlashBlade | Unified fast file and object, one platform | Announced by Pure Storage at GTC March 2025 for FlashBlade//S, "later this year", with ~250 GB/s preliminary on five chassis (company-stated)[^32][^33] [VERIFY: GA date and cuObject compatibility; no GA notice found by 2026-11] | KV cache accelerator over S3 and NFS[^34]; NVIDIA-certified storage |
+| Everpure FlashBlade | Unified fast file and object, one platform | Announced by Pure Storage at GTC March 2025 for FlashBlade//S, "later this year", with ~250 GB/s preliminary on five chassis (company-stated)[^32][^33]. Added to //EXA in Purity//FB 4.8.4, with early-release constraints[^40] [VERIFY: supported //S models and cuObject compatibility] | KV cache accelerator over S3 and NFS[^34]; NVIDIA-certified storage |
 | Everpure FlashArray | Block-first; S3 added June 2025[^2] | Not announced | Brings S3 to enterprise block estates |
 | VAST Data | NFS, SMB and S3 on one namespace[^35] | Not confirmed in our research | Multiprotocol shared-everything ([Ch 16](../03-system-architecture/16-disaggregated-shared-everything.md)) |
 | HPE Alletra MP X10000 | Object-native, now with native file | Yes (RDMA for S3)[^25] | First object platform NVIDIA-Certified (Foundation), March 2026[^36] |
@@ -284,3 +284,4 @@ S3 launched in March 2006 and held over 100 trillion objects by 2021[^38]. Its A
 [^37]: Everpure, "AWS re:Invent 2025: Five S3 Updates That Signal the Future of Enterprise AI Storage," 2025-12. https://blog.everpuredata.com/news-events/aws-reinvent-2025-future-of-enterprise-ai-storage/ (retrieved 2026-11-01).
 [^38]: AWS News Blog, "Amazon S3's 15th Birthday – It is Still Day 1 after 5,475 Days & 100 Trillion Objects," 2021-03. https://aws.amazon.com/blogs/aws/amazon-s3s-15th-birthday-it-is-still-day-1-after-5475-days-100-trillion-objects/ (retrieved 2026-11-01).
 [^39]: Google Cloud Blog, "How the Colossus stateful protocol benefits Rapid Storage," 2025-04. https://cloud.google.com/blog/products/storage-data-transfer/how-the-colossus-stateful-protocol-benefits-rapid-storage (retrieved 2026-11-01).
+[^40]: Everpure, "What production AI demands from the data layer," blog, 2026-11-17. https://blog.everpuredata.com/solutions/what-production-ai-demands-from-the-data-layer/ (retrieved 2026-12-23).
