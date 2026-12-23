@@ -2,7 +2,7 @@
 
 > 📄 英文原文：[docs/03-system-architecture/23-consumption-models.md](../../../docs/03-system-architecture/23-consumption-models.md) · 本文为简体中文参考译本，如有出入以英文原文为准。
 
-> **深度：** L2 · **阅读时间：** 约 6 分钟 · **最后核实：** 2026-11-01
+> **深度：** L2 · **阅读时间：** 约 6 分钟 · **最后核实：** 2026-12-23
 > **前置阅读：** [性能与经济性指标](../01-storage-fundamentals/04-performance-and-economics-metrics.md) · [纵向扩展双控制器阵列](14-scale-up-dual-controller.md) · [控制平面与集群管理](22-control-planes.md)
 
 ## 要点速览（TL;DR）
@@ -15,7 +15,7 @@
 
 ## 对 Everpure 战略的意义
 
-订阅服务占 Everpure FY2026 收入的 46%，订阅 ARR 达到 $1,924.3M，净美元留存率为 113%[^1]。到 Q2 FY2027，ARR 为 $2.13B（+20%），RPO 为 $4.1B（+44%）[^2]。以 Evergreen//One 为主的存储即服务 TCV 在该季度增长 121%，达到 $277M，年化运行率超过 $1B[^3]。管理层表示，这种加速"会稀释近期报告的收入增长"[^3]。要读懂 Everpure 的财务报表，或在与 Dell APEX 竞争时为交易定价，就必须了解每种模式对现金、收入和架构的影响。
+订阅服务占 Everpure FY2026 收入的 46%，订阅 ARR 达到 $1,924.3M，净美元留存率为 113%[^1]。到 Q3 FY2027，ARR 为 $2.2B（+20%），RPO 为 $4.2B（+44%）[^21]。以 Evergreen//One 为主的存储即服务 TCV 在 Q2 增长 121%，达到 $277M[^3]，在 Q3 增长 57%，达到 $188M，全年有望超过 $1B[^22]。管理层表示，这种转变"会稀释近期报告的收入增长"[^3]。收入结构也可能反向摆动：Q3 产品收入增长 77%，订阅占比降至 35%[^21]。要读懂 Everpure 的财务报表，或在与 Dell APEX 竞争时为交易定价，就必须了解每种模式对现金、收入和架构的影响。
 
 ## 核心概念
 
@@ -43,7 +43,9 @@
 
 ### 厂商损益表看到的是什么
 
-以一笔三年期、$1.2M 的交易为例。若以资本支出方式出售，可能有 $0.9M 在发货当季确认为产品收入，$0.3M 的支持服务按每季度 $25K 确认，因此第一年收入约 $1.0M。若以 STaaS 方式出售，则约为每季度 $100K，第一年 $0.4M。经济实质相同，第一年收入却少 60%，而厂商还要预先支付硬件成本。因此 Everpure 强调 ARR、RPO 和 TCV，其 CEO 也声称，剔除向 Evergreen//One 转移的影响后，增长率超过 40%[^3]。其订阅毛利率（Q2 FY2027 为 74.9%，非 GAAP）高于产品毛利率（66.2%）[^10]，但 STaaS 的硬件成本计入订阅这一行。
+以一笔三年期、$1.2M 的交易为例。若以资本支出方式出售，可能有 $0.9M 在发货当季确认为产品收入，$0.3M 的支持服务按每季度 $25K 确认，因此第一年收入约 $1.0M。若以 STaaS 方式出售，则约为每季度 $100K，第一年 $0.4M。经济实质相同，第一年收入却少 60%，而厂商还要预先支付硬件成本。因此 Everpure 强调 ARR、RPO 和 TCV，其 CEO 也声称，剔除向 Evergreen//One 转移的影响后，增长率超过 40%[^3]。其订阅毛利率（Q3 FY2027 为 72.6%，非 GAAP）高于产品毛利率（67.3%）[^21]，但 STaaS 的硬件成本计入订阅这一行，而且两者差距已较 Q2（74.9% 对 66.2%）收窄[^10]。
+
+STaaS 还把 NAND 价格风险转移给厂商。Everpure 已承诺在 2028 日历年采购 $5.8–6.7B 的零部件[^23]；TrendForce 预计 NAND 合约价格自 2Q27 起下跌[^24]，Micron 则认为供应紧张将持续到 2028 年[^25]。价格下跌会降低服务成本，但届时客户也会期待更低的费率。
 
 ### 商业模式为何塑造架构
 
@@ -83,7 +85,7 @@ timeline
     2021 : Dell APEX 存储服务
     2022 : Evergreen 系列正式划分为 Forever、Flex 和 One
     2023 : Evergreen One 能效 SLA
-    2026 : Evergreen One TCV 年化运行率超过 10 亿美元
+    2026 : 存储即服务 TCV 有望在 FY27 达到 10 亿美元
 ```
 
 *图 23.3 — 订阅从 Pure Storage 的差异化优势（2015）演变为行业常态（2021）；竞争焦点转向 SLA 和架构。*
@@ -94,9 +96,9 @@ timeline
 
 | 指标 | 数值 | 背景 | 来源 / 日期 |
 |---|---|---|---|
-| 订阅 ARR | $2.13B（+20%） | Q2 FY2027 | Everpure，2026-08-26[^2] |
-| RPO | $4.1B（+44%） | Q2 FY2027 | Everpure，2026-08-26[^2] |
-| STaaS TCV（主要为 Evergreen//One） | $277M（+121%） | Q2 FY2027；年化运行率 >$1B | 财报电话会，2026-08[^3] |
+| 订阅 ARR | $2.2B（+20%） | Q3 FY2027 | Everpure，2026-11-18[^21] |
+| RPO | $4.2B（+44%） | Q3 FY2027 | Everpure，2026-11-18[^21] |
+| STaaS TCV（主要为 Evergreen//One） | $188M（+57%） | Q3 FY2027；Q2 为 $277M（+121%）[^3]；FY2027 全年有望 >$1B | 业绩发言稿，2026-11-18[^22] |
 | STaaS TCV，FY2026 | $520M（+32%） | 仅 Q4 FY2026：$179M（+28%） | 财报电话会，2026-02[^20] |
 | 订阅净美元留存率 | 113% | FY2026（FY2025：117%） | 10-K[^1] |
 | 不停机控制器升级 | 为 >3,000 家客户完成 >10,000 次 | 截至 2022 年累计 | Blocks & Files[^11] |
@@ -137,7 +139,6 @@ timeline
 ## 资料来源
 
 [^1]: Everpure, "Form 10-K for fiscal year ended February 1, 2026," 2026-03-24. https://www.sec.gov/Archives/edgar/data/1474432/000147443226000027/pstg-20260201.htm (retrieved 2026-11-01).
-[^2]: Everpure, "Everpure Announces Second Quarter Fiscal 2027 Financial Results," 2026-08-26. https://investor.everpuredata.com/news-and-events/press-releases/press-release-details/2026/Everpure-Announces-Second-Quarter-Fiscal-2027-Financial-Results/default.aspx (retrieved 2026-11-01).
 [^3]: Quartr, "Everpure (P) Q2 2027 earnings summary," 2026-08. https://quartr.com/events/everpure-inc-p-q2-2027_3girLLYP (retrieved 2026-11-01); corroborated by Statementdog, "Everpure Inc (P) 2027 Q2 earnings call transcript," 2026-08. https://statementdog.com/analysis/P/earnings_calls/318913 (retrieved 2026-11-01); Nasdaq, "Everpure Q2 Earnings Call Highlights," 2026-08. https://www.nasdaq.com/articles/everpure-q2-earnings-call-highlights (retrieved 2026-11-01; seen via search summary).
 [^4]: Pure Storage, "Form 10-K for fiscal year ended February 6, 2022," 2022-04. https://www.sec.gov/Archives/edgar/data/1474432/000162828022008643/pstg-20220206.htm (retrieved 2026-11-01).
 [^5]: Blocks & Files, "Pure Storage Evergreen rework," 2022-06-08. https://blocksandfiles.com/2022/06/08/pure-storage-evergreen-rework/ (retrieved 2026-11-01).
@@ -156,3 +157,8 @@ timeline
 [^18]: TechTarget, "Dell Apex launches data storage, cloud as-a-service options," 2021-05. https://www.techtarget.com/searchstorage/news/252500268/Dell-Apex-launches-data-storage-cloud-as-a-service-options (retrieved 2026-11-01).
 [^19]: Coolspirit, "Pure Accelerate 2026: What the latest announcements mean for enterprise storage," 2026-06. https://www.coolspirit.co.uk/blogs/pure-accelerate-2026-what-the-latest-announcements-mean-for-enterprise-storage (retrieved 2026-11-01).
 [^20]: ROIC.ai, "Everpure Q4 FY2026 earnings call transcript," 2026-02-25. https://www.roic.ai/quote/P/transcripts/2026-year/4-quarter (retrieved 2026-11-01); corroborated by Quartr, "Everpure (PSTG) Q4 2026 earnings summary," 2026-02. https://quartr.com/events/everpure-pstg-q4-2026_3gir9PxI (retrieved 2026-11-01; seen via search summary).
+[^21]: Everpure, "Everpure Announces Third Quarter Fiscal 2027 Financial Results," 2026-11-18. https://www.everpuredata.com/content/dam/pdf/en/quarter-report/q3-2027.pdf (retrieved 2026-12-23).
+[^22]: Everpure, "Q3 FY27 Earnings: Prepared Remarks," 2026-11-18. https://s21.q4cdn.com/687136699/files/content_files/Everpure-Q3FY27-Prepared-Remarks.pdf (retrieved 2026-12-23).
+[^23]: Everpure, Form 10-Q for the quarter ended 2026-11-01, filed 2026-12-09, Note 8. https://www.sec.gov/Archives/edgar/data/0001474432/000147443226000114/pstg-20261101.htm (retrieved 2026-12-23).
+[^24]: TrendForce, "NAND Flash Prices Set to Decline in 2027 as Chinese CSP Order Cuts Outweigh North American Demand Growth," 2026-11-19. https://www.trendforce.com/presscenter/news/20261119-13314.html (retrieved 2026-12-23).
+[^25]: Blocks & Files, "Tight DRAM and NAND supply powers strong Micron Q1," 2026-12-18. https://www.blocksandfiles.com/flash/2026/12/18/tight-dram-and-nand-supply-powers-strong-micron-q1/5317680 (retrieved 2026-12-23).
