@@ -1,13 +1,13 @@
 # 43. WEKA deep dive
 
-> **Depth:** L2 · **Reading time:** ~17 min · **Last verified:** 2026-11-01
+> **Depth:** L2 · **Reading time:** ~17 min · **Last verified:** 2026-12-23
 > **Prerequisites:** [Scale-out shared-nothing clusters](../03-system-architecture/15-scale-out-shared-nothing.md) · [Parallel and distributed file systems](../03-system-architecture/17-parallel-file-systems.md) · [The GPU data path](../02-protocols-and-networking/11-gpu-data-path.md) · [Inference and KV cache](../05-ai-storage/32-inference-and-kv-cache.md)
 
 ## TL;DR
 
 - **WEKA sells software, not boxes.** Its product is a parallel, shared-nothing file system for NVMe flash. It was called WekaFS, became NeuralMesh in June 2025, and NeuralMesh 6 was announced in July 2026. It runs on commodity servers, inside GPU servers, or in AWS, Azure, Google Cloud and OCI. Its technical signature is a kernel-bypass data path with metadata sharded across every node.
 - **It was among the first vendors to make KV-cache offload a commercial product.** Augmented Memory Grid (AMG) became commercially available on 2025-11-18, with OCI as launch partner. WEKA claims up to 20x faster time to first token (TTFT). That is physically plausible but has not been independently verified.
-- **The business is smaller than the noise around it.** WEKA passed US$100M ARR in 2024 *(company-stated)* and has raised about US$415M in total. Its last priced round valued it at US$1.6B in May 2024, and it has not raised since. VAST has repriced to US$30B in the meantime.
+- **The business is smaller than the noise around it.** WEKA passed US$100M ARR in 2024 *(company-stated)* and has raised about US$415M in total. Its last priced round valued it at US$1.6B in May 2024, and no newer round was found by 2026-12-23. VAST has repriced to US$30B in the meantime.
 - **The risks are scale, channel and proof.** WEKA turned over its executive team in 2024–25, and HPE stopped reselling its software in March 2026 (announced November 2025). It has no MLPerf Storage results since 2024. Demand is concentrated in NVIDIA-driven neocloud spending.
 - **For Everpure, WEKA is the cleanest "software-anywhere" foil to FlashBlade//EXA.** The contrasts are a proprietary client versus pNFS, any hardware versus DirectFlash, and a KV-cache head start versus PureKVA.
 
@@ -142,7 +142,7 @@ NeuralMesh 6 reads as a catch-up list for neoclouds and enterprises[^6]:
 
 In October 2025 WEKA said its next NeuralMesh would run *directly on* NVIDIA BlueField-4 DPUs, which offer 800 Gb/s networking and ~6x BlueField-3's compute. It projected over 100x better tokens per watt than CPU-attached storage, an expectation rather than a measurement[^24]. In March 2026 NVIDIA launched **BlueField-4 STX**, a storage reference architecture whose first rack-scale implementation is the CMX context-memory platform. WEKA, Everpure, VAST and DDN were among the named storage partners[^25]. WEKA positioned AMG as STX's shared KV layer and claimed 4–10x higher context-memory throughput[^26] [VERIFY: whether validation used BlueField-3 or BlueField-4; sources conflict].
 
-This cuts both ways for WEKA. Its poll-mode, user-space design already resembles DPU firmware, so porting is natural. But STX makes the KV tier a *standard NVIDIA slot* that every partner can fill, which erodes AMG's 2025 head start.
+This cuts both ways for WEKA. Its poll-mode, user-space design already resembles DPU firmware, so porting is natural. But STX makes the KV tier a *standard NVIDIA slot* that every partner can fill, which erodes AMG's 2025 head start. The slot is not yet filled in public: no vendor's STX or CMX storage shipment had been found by 2026-12-23, and NVIDIA's November 2026 results release mentions neither[^60].
 
 ## Business model & financials
 
@@ -160,16 +160,16 @@ timeline
     2026 : HPE resale ends in March : STX integration at GTC : NeuralMesh 6 and WEKApod 3 in July
 ```
 
-*Figure 43.4 — WEKA's product cadence accelerated in 2025–26, but it has raised no new money since May 2024.*
+*Figure 43.4 — WEKA's product cadence accelerated in 2025–26, but no new funding has been found since May 2024.*
 
-**Funding.** WEKA said it had raised US$66.7M in total after a US$31.7M Series C in May 2019, a round that included NVIDIA, Mellanox, HPE, Seagate, Western Digital Capital and Qualcomm[^28]. A US$73M round led by Hitachi Ventures followed in January 2022. Outlets disagree on whether it was a C extension or a Series D[^29]. In November 2022 came a US$135M Series D led by Generation Investment Management, at ~US$750M *(reported by Calcalist, not disclosed by WEKA)*[^30]. The May 2024 Series E raised US$140M at US$1.6B post-money, combining primary and secondary transactions[^31]; the split often cited is US$100M primary and US$40M in secondary sales by long-serving employees [VERIFY: primary/secondary split not in WEKA's release]. Valor Equity Partners led, joined by NVIDIA, Atreides, Generation, Qualcomm Ventures and Hitachi Ventures[^16]. The rounds sum to ≈ US$415M, which matches PitchBook's estimate[^32]. No later priced round was found, and a 2026 Globes interview still treated the Series E as the latest[^33].
+**Funding.** WEKA said it had raised US$66.7M in total after a US$31.7M Series C in May 2019, a round that included NVIDIA, Mellanox, HPE, Seagate, Western Digital Capital and Qualcomm[^28]. A US$73M round led by Hitachi Ventures followed in January 2022. Outlets disagree on whether it was a C extension or a Series D[^29]. In November 2022 came a US$135M Series D led by Generation Investment Management, at ~US$750M *(reported by Calcalist, not disclosed by WEKA)*[^30]. The May 2024 Series E raised US$140M at US$1.6B post-money, combining primary and secondary transactions[^31]; the split often cited is US$100M primary and US$40M in secondary sales by long-serving employees [VERIFY: primary/secondary split not in WEKA's release]. Valor Equity Partners led, joined by NVIDIA, Atreides, Generation, Qualcomm Ventures and Hitachi Ventures[^16]. The rounds sum to ≈ US$415M, which matches PitchBook's estimate[^32]. No later priced round was found by 2026-12-23, and a 2026 Globes interview still treated the Series E as the latest[^33].
 
 ![Two-panel chart. Left: WEKA capital raised by round — implied pre-Series C rounds about $35M (2013–2018), Series C $32M (May 2019), a $73M later-stage round (Jan 2022), Series D $135M at $0.75B (Nov 2022), Series E $140M at $1.6B of which $40M secondary (May 2024), with cumulative raised rising to about $415M. Right: latest private valuations — WEKA $1.6B (May 2024), DDN $5B (Jan 2025), VAST Data $30B (Apr 2026).](../assets/charts/ch43-funding.svg)
 
 *Figure 43.5 — WEKA has raised about US$415M, but its US$1.6B mark is now a third of DDN's and about 5% of VAST's.*
 Data: `data/ch43_funding.csv`
 
-**Revenue and burn.** In February 2025 Zvibel wrote that WEKA passed US$100M ARR in 2024, after more than doubling revenue for three straight years *(company-stated)*[^34]. The same month, WEKA cut about 50 go-to-market roles while still planning about 120 hires[^35]. Calcalist reported Zvibel expecting revenue to triple in 2025, with burn of about US$0.5M a month *(reported by press)*[^36] [VERIFY: date and context of tripling and burn figures]. Globes later cited estimates of US$100–150M ARR *(estimated)*[^33]. No company-stated figure for 2025 or 2026 was found.
+**Revenue and burn.** In February 2025 Zvibel wrote that WEKA passed US$100M ARR in 2024, after more than doubling revenue for three straight years *(company-stated)*[^34]. The same month, WEKA cut about 50 go-to-market roles while still planning about 120 hires[^35]. Calcalist reported Zvibel expecting revenue to triple in 2025, with burn of about US$0.5M a month *(reported by press)*[^36] [VERIFY: date and context of tripling and burn figures]. Globes later cited estimates of US$100–150M ARR *(estimated)*[^33]. No company-stated figure for 2025 or 2026 was found by 2026-12-23.
 
 **Valuation arithmetic.** At the Series E, US$1.6B on about US$100M ARR was ≈ **16x ARR**. VAST's April 2026 round priced it at US$30B on more than US$500M of committed ARR *(company-stated)*, ≈ **60x**[^37]. If WEKA did triple in 2025, its 2024 mark would now be a single-digit multiple.
 
@@ -177,7 +177,7 @@ Data: `data/ch43_funding.csv`
 
 ## Customers & go-to-market
 
-WEKA sells direct and through partners. Hardware partners include Supermicro, Dell, Lenovo and Hitachi[^10], and Hitachi Vantara OEM'd WekaFS from 2020[^41]. The biggest channel change went against WEKA. HPE told partners in November 2025 that it would stop selling WEKA, Qumulo and Scality software, with quoting ending on 31 January and orders no longer accepted from 2026-03-03, in favour of its own Alletra MP[^42]. HPE resellers can still sell WEKA on standard HPE servers, and WEKA said only the transaction route changed[^42]. That came months after WEKA on HPE Alletra 4110 servers had topped all five SPECstorage Solution 2020 workloads[^43].
+WEKA sells direct and through partners. Hardware partners include Supermicro, Dell, Lenovo and Hitachi[^10], and Hitachi Vantara OEM'd WekaFS from 2020[^41]. That tie now has company: Hitachi Vantara expanded its Hammerspace partnership in December 2026[^62]. The biggest channel change went against WEKA. HPE told partners in November 2025 that it would stop selling WEKA, Qumulo and Scality software, with quoting ending on 31 January and orders no longer accepted from 2026-03-03, in favour of its own Alletra MP[^42]. HPE resellers can still sell WEKA on standard HPE servers, and WEKA said only the transaction route changed[^42]. That came months after WEKA on HPE Alletra 4110 servers had topped all five SPECstorage Solution 2020 workloads[^43].
 
 | Customer or partner | Relationship (as publicly described) | Evidence label |
 |---|---|---|
@@ -188,12 +188,13 @@ WEKA sells direct and through partners. Hardware partners include Supermicro, De
 | Stability AI | Converged mode on AWS reference[^12] | Company-stated |
 | Midjourney, Yotta (Shakti Cloud) | Listed on WEKA customer page[^46] | Company-stated, no detail |
 | Memorial Sloan Kettering | IO500 submission on WEKA[^47] | Company-stated [VERIFY: against io500.org list] |
+| Samsung | SSC-24 system on WEKA scored 827 on the IO500 SC26 Production list[^61] | Public benchmark list |
 | Tesla | Named as a customer in Globes coverage[^33] | Reported by press |
 | "30% of the Fortune 50" | WEKA marketing claim[^46] | Company-stated, unverifiable |
 
 *Table 43.2 — WEKA's visible references skew to AI labs, neoclouds and one hyperscaler partner (OCI); few are independently corroborated.*
 
-Since 2023, WEKA's growth has come from AI-native buyers: model builders, GPU clouds and OCI. Its older HPC, EDA and media base is stickier but slower-growing. Two things are missing: anything like VAST's reported US$1.17B CoreWeave deal[^48], and a flagship NVIDIA-internal reference like DDN's.
+Since 2023, WEKA's growth has come from AI-native buyers: model builders, GPU clouds and OCI. Its older HPC, EDA and media base is stickier but slower-growing. Two things are missing: anything like VAST's reported US$1.17B CoreWeave deal[^48] or the more than US$10B of customer commitments VAST now cites[^58], and a flagship NVIDIA-internal reference like DDN's.
 
 ## Why it gained traction
 
@@ -205,11 +206,11 @@ Since 2023, WEKA's growth has come from AI-native buyers: model builders, GPU cl
 
 ## Risks & open questions
 
-- **Scale and capital asymmetry.** VAST's company-stated committed ARR is several times WEKA's, and its valuation is ~19x[^37]. That lets VAST outspend WEKA on R&D, field engineering and neocloud terms. A flat mark also complicates retention and any IPO.
+- **Scale and capital asymmetry.** VAST's company-stated committed ARR is several times WEKA's, and its valuation is ~19x[^37]. VAST also cites more than US$10B of nine-month customer commitments *(company-stated; includes partner hardware, not revenue)*[^58]. That lets VAST outspend WEKA on R&D, field engineering and neocloud terms. A flat mark also complicates retention and any IPO.
 - **One demand cycle.** WEKA's customers cluster in GPU clouds and AI labs whose spend follows NVIDIA cycles and their own financing.
-- **NVIDIA gives and takes.** NVIDIA is an investor and certifier. But STX/CMX turns the KV tier into a slot any partner can fill, and Dynamo decides which tiers matter[^18][^25].
+- **NVIDIA gives and takes.** NVIDIA is an investor and certifier, and WEKA configurations sit on its certified-storage list at every level up to NCP and SuperPOD[^59]. But STX/CMX turns the KV tier into a slot any partner can fill, and Dynamo decides which tiers matter[^18][^25].
 - **Hardware-agnostic support burden.** Supporting many servers, NICs, kernels and four clouds is costly, and partners can defect, as HPE showed[^42]. WEKApod 3 eases the burden by moving WEKA toward appliances.
-- **Benchmark posture.** WEKA entered MLPerf Storage v0.5 (2023)[^49] and v1.0 (2024)[^50], then skipped v2.0 (per StorageReview's submitter history[^51]) and v3.0, including v3.0's KV-cache test[^21]. FlashBlade//EXA displaced the HPE–WEKA configuration at the top of SPECstorage AI_IMAGE in 2026[^52]. Skipping rounds proves nothing about performance, but WEKA's inference claims now rest on vendor-run tests.
+- **Benchmark posture.** WEKA entered MLPerf Storage v0.5 (2023)[^49] and v1.0 (2024)[^50], then skipped v2.0 (per StorageReview's submitter history[^51]) and v3.0, including v3.0's KV-cache test[^21]. FlashBlade//EXA displaced the HPE–WEKA configuration at the top of SPECstorage AI_IMAGE in 2026[^52]. Skipping rounds proves nothing about performance, but WEKA's inference claims now rest on vendor-run tests. It has not left public benchmarking altogether: a Samsung system on WEKA appears on the IO500 SC26 Production list[^61].
 - **Open questions.** Did NeuralMesh 6 reach GA on time? What share of revenue is now WEKApod hardware? Did revenue triple? Is there an unannounced financing or strategic process?
 
 ## Strategic relevance to Everpure
@@ -217,7 +218,7 @@ Since 2023, WEKA's growth has come from AI-native buyers: model builders, GPU cl
 These are options a strategy team might evaluate, based on public information:
 
 1. **WEKA as an EXA competitor.** WEKA's portability and converged mode attack where EXA is weakest: storage on hardware buyers already own, in a cloud, or inside GPU servers. EXA's counters are a standard pNFS client, Purity's metadata engine, DirectFlash on the metadata tier, appliance-grade support and peer-reviewed MLPerf v3.0 results in a round WEKA skipped[^21].
-2. **WEKA as a signal about software-only storage.** Pure software can win AI share but struggles to capture value at scale. WEKA has had to build appliances, add data reduction and absorb a partner exit. That is consistent with Everpure's integrated thesis, but VAST's company-stated cash generation on a software-only model points the other way, so it is a signal, not proof.
+2. **WEKA as a signal about software-only storage.** The evidence points both ways. WEKA has had to build appliances, add data reduction and absorb a partner exit, which fits Everpure's integrated thesis. But VAST reports cash generation on a software-only model *(company-stated)*, and DDN, long the appliance vendor, plans to offer EXAScaler 7 on third-party servers in the first half of 2027[^67]. The market may be settling on vendors that offer both.
 3. **WEKA as a corporate-development reference.** WEKA brings a US$1.6B last mark, about US$415M raised, NVIDIA and Qualcomm Ventures on the cap table, a KV-cache product, cloud-native code and Israeli engineering. An acquirer would weigh overlap with its own stack, client-agent support liabilities, neocloud concentration and the preference stack at a flat valuation. For Everpure the overlap with Purity//FB and EXA is large. Lighter options include interoperability, such as Everpure object storage as a WEKA tier, or competing head-on with PureKVA.
 
 ## How Everpure approaches it vs. competitors
@@ -225,14 +226,14 @@ These are options a strategy team might evaluate, based on public information:
 | Dimension | WEKA NeuralMesh | VAST Data AI OS | Everpure FlashBlade//EXA |
 |---|---|---|---|
 | Architecture class | Shared-nothing parallel file system; metadata hashed into buckets on all nodes[^8] | Disaggregated shared-everything: stateless CNodes over shared SCM + QLC enclosures ([Ch 16](../03-system-architecture/16-disaggregated-shared-everything.md)) | Metadata/data split: Purity//FB metadata core on DFM blades plus Linux/NVMe data nodes[^53] |
-| Hardware model | Software on qualified servers, GPU servers, clouds, or WEKApod | Software on certified partner hardware and OEMs | Everpure metadata blades plus third-party data nodes at launch |
-| Client access | WEKA POSIX client with DPDK; NFS/SMB/S3 gateways | Standard NFS (including over RDMA), SMB, S3 | Standard pNFS (NFSv4.1); data over RDMA[^53] |
+| Hardware model | Software on qualified servers, GPU servers, clouds, or WEKApod | Software on certified partner hardware and OEMs | Everpure metadata blades plus third-party NVMe data nodes, still the case in December 2026[^65] |
+| Client access | WEKA POSIX client with DPDK; NFS/SMB/S3 gateways | Standard NFS (including over RDMA), SMB, S3 | Standard pNFS (NFSv4.1); data over RDMA[^53]; S3 over RDMA with early-release constraints[^68] |
 | Data reduction | New in NeuralMesh 6 (claimed up to 6x, guaranteed)[^6] | Core design feature (similarity-based, global) | Not a headline EXA claim; PureKVA compresses KV cache[^54] |
 | Public cloud | Native on AWS, Azure, GCP, OCI since 2022[^2] | Google Cloud managed service (2025); Azure offering announced Nov 2025 | No public-cloud EXA offering found |
-| KV-cache product | AMG, commercially available Nov 2025[^15] | VUA (open source, Apr 2025)[^55]; BlueField-4-hosted CNodes in GPU servers (announced CES 2026)[^56] | PureKVA on FlashBlade incl. EXA (availability announced for Oct 2026)[^54] |
-| MLPerf Storage | v0.5, v1.0; absent v2.0 and v3.0 | Never submitted | First entry v3.0; top checkpoint and KV results among entrants[^21] |
-| NVIDIA alignment | Investor; SuperPOD-certified WEKApod; STX partner | Investor; STX partner; CNode-X | STX partner; NVIDIA-Certified Storage validation for EXA announced Mar 2026, not yet listed by NVIDIA[^57] |
-| Scale signal | >US$100M ARR 2024 (company-stated); US$1.6B valuation | >US$500M CARR (company-stated); US$30B valuation[^37] | Part of a public company; first enterprise EXA customer in Q4 FY26 |
+| KV-cache product | AMG, commercially available Nov 2025[^15] | VUA (open source, Apr 2025)[^55]; BlueField-4-hosted CNodes in GPU servers (announced CES 2026)[^56] | PureKVA on FlashBlade incl. EXA, up-to-20x release delivered in Q3 FY27[^54][^63]; TTFT 1.7–2x faster than LMCache in Everpure's own test[^64] |
+| MLPerf Storage | v0.5, v1.0; absent v2.0 and v3.0 | Never submitted | First entry v3.0; top checkpoint and KV results among entrants[^21]; no training result[^66] |
+| NVIDIA alignment | Investor; STX partner; certified list at Foundation, Enterprise, NCP and SuperPOD[^59] | Investor; STX partner; same four lists[^59] | STX partner; EXA on the list at Foundation only (up to 256 GPUs) as of Dec 2026[^59] |
+| Scale signal | >US$100M ARR 2024 (company-stated); US$1.6B valuation | >US$500M CARR and >US$10B commitments (company-stated, not revenue)[^37][^58]; US$30B valuation | Part of a public company; first enterprise EXA customer in Q4 FY26 |
 
 *Table 43.3 — WEKA leads on deployment flexibility and KV-cache maturity; EXA leads on standard clients and 2026 public benchmark results; VAST leads on scale and data reduction.*
 
@@ -262,7 +263,7 @@ Signals to watch through 2027:
 |---|---|---|---|
 | Founded | 2013, Israel | HQ now Campbell, California | StorageNewsletter, 2016[^1] |
 | Total capital raised | ≈ US$415M | Includes US$40M secondary in Series E | Derived from rounds; PitchBook estimate[^32] |
-| Last priced valuation | US$1.6B post-money | Series E, May 2024; none since found | WEKA, 2024-05-15[^16] |
+| Last priced valuation | US$1.6B post-money | Series E, May 2024; none found since, as of 2026-12-23 | WEKA, 2024-05-15[^16] |
 | ARR | >US$100M in 2024 *(company-stated)*; US$100–150M *(estimated)* | Revenue more than doubled three years running | WEKA CEO letter, 2025-02[^34]; Globes, 2026[^33] |
 | Valuation / ARR at Series E | ≈ 16x | vs ≈ 60x for VAST in April 2026 | Worked example from cited figures[^16][^37] |
 | Erasure-code range | 3–16 data + 2 or 4 parity | 16+4 = 80% efficiency | WEKA docs[^9] |
@@ -279,7 +280,7 @@ Signals to watch through 2027:
 1. *"When we lose an EXA deal to WEKA, is it portability, converged mode or KV cache?"* A strong answer separates the three:
    - **Cloud losses** are structural, because EXA has no cloud SKU.
    - **Converged losses** come down to capex optics, and a TCO that includes the CPU tax and failure-domain coupling can counter them.
-   - **KV-cache losses** may narrow once PureKVA ships and buyers weigh MLPerf KV results, but WEKA has a year of production references that Everpure does not yet have.
+   - **KV-cache losses** may narrow now that PureKVA has shipped and buyers can weigh MLPerf KV results, but WEKA has a year of production references that Everpure does not yet have.
 2. *"How do we answer NeuralMesh 6's guaranteed data reduction?"* A strong answer treats the guarantee as a commercial instrument, since AI training data is often already compressed. It asks what the guarantee excludes and compares measured, workload-specific effective capacity.
 3. *"Does HPE's exit from reselling WEKA help us?"* A strong answer is cautious: HPE left to push Alletra MP, but resellers with WEKA practices may want another AI file platform.
 
@@ -374,4 +375,14 @@ See the [glossary](../glossary.md).
 [^54]: StorageReview, "Everpure Adds PureKVA to FlashBlade, Claims Up to 20x Faster Time to First Token, and Makes DeepReduce Always-On," 2026. https://www.storagereview.com/news/everpure-purekva-flashblade-20x-time-to-first-token-always-on-deepreduce (retrieved 2026-11-01).
 [^55]: Blocks & Files, "VAST's VUA flash caching virtually expands GPU server memory for AI token generation," 2025-04-25. https://blocksandfiles.com/2025/04/25/vasts-vua-flash-caching-virtually-expands-gpu-server-memory-for-ai-token-generation/ (retrieved 2026-11-01).
 [^56]: StorageNewsletter, "CES 2026: Vast Data Redesigns AI Inference Architecture for the Agentic Era with Nvidia," 2026-01-07. https://www.storagenewsletter.com/2026/01/07/ces-2026-vast-data-redesigns-ai-inference-architecture-for-the-agentic-era-with-nvidia/ (retrieved 2026-11-01).
-[^57]: Blocks & Files, "Everpure dives deeper into AI," 2026-03-16. https://www.blocksandfiles.com/ai-ml/2026/03/16/everpure-dives-deeper-into-ai/5209351 (retrieved 2026-11-01).
+[^58]: Blocks & Files, "VAST Data gets vast increase in orders for its all-flash storage," 2026-11-05. https://www.blocksandfiles.com/flash/2026/11/05/vast-data-gets-vast-increase-in-orders-for-its-all-flash-storage/5307771 (retrieved 2026-12-23).
+[^59]: NVIDIA, "NVIDIA-Certified Storage: Certified Systems List," undated page. https://docs.nvidia.com/certification-technology/certified-storage/systems-list (retrieved 2026-12-23).
+[^60]: NVIDIA, "NVIDIA Announces Financial Results for Third Quarter Fiscal 2027," 2026-11-17. https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027 (retrieved 2026-12-23).
+[^61]: IO500, "SC26 Production List," 2026-11. https://io500.org/ (retrieved 2026-12-23).
+[^62]: Blocks & Files, "Hitachi Vantara gets closer to Hammerspace to sell more capable AI infrastructure," 2026-12-15. https://www.blocksandfiles.com/data-management/2026/12/15/hitachi-vantara-gets-closer-to-hammerspace-to-sell-more-capable-ai-infrastructure/5316746 (retrieved 2026-12-23).
+[^63]: Everpure, "Q3 FY27 Earnings: Prepared Remarks," 2026-11-18. https://s21.q4cdn.com/687136699/files/content_files/Everpure-Q3FY27-Prepared-Remarks.pdf (retrieved 2026-12-23).
+[^64]: Everpure, "Squeezing inference from your GPUs with Pure KVA," blog, 2026-11-18. https://blog.everpuredata.com/solutions/squeezing-inference-from-your-gpus-with-pure-kva/ (retrieved 2026-12-23).
+[^65]: Everpure, "Operator's review of VAST DASE architecture," blog, 2026-12-15 (competitive content; vendor view). https://blog.everpuredata.com/purely-technical/operators-review-of-vast-dase-architecture/ (retrieved 2026-12-23).
+[^66]: MLCommons, "storage_results_v3.0" official results repository, 2026-09-01. https://github.com/mlcommons/storage_results_v3.0 (retrieved 2026-12-23).
+[^67]: Blocks & Files, "DDN frees EXAScaler from its own hardware lock-in," 2026-11-17. https://www.blocksandfiles.com/file/2026/11/17/ddn-frees-exascaler-from-its-own-hardware-lock-in/5310395 (retrieved 2026-12-23).
+[^68]: Everpure, "What production AI demands from the data layer," blog, 2026-11-17. https://blog.everpuredata.com/solutions/what-production-ai-demands-from-the-data-layer/ (retrieved 2026-12-23).

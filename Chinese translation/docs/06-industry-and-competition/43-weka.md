@@ -2,14 +2,14 @@
 
 > 📄 英文原文：[docs/06-industry-and-competition/43-weka.md](../../../docs/06-industry-and-competition/43-weka.md) · 本文为简体中文参考译本，如有出入以英文原文为准。
 
-> **深度：** L2 · **阅读时间：** 约 17 分钟 · **最后核实：** 2026-11-01
+> **深度：** L2 · **阅读时间：** 约 17 分钟 · **最后核实：** 2026-12-23
 > **前置阅读：** [横向扩展无共享集群](../03-system-architecture/15-scale-out-shared-nothing.md) · [并行与分布式文件系统](../03-system-architecture/17-parallel-file-systems.md) · [GPU 数据路径](../02-protocols-and-networking/11-gpu-data-path.md) · [推理与 KV 缓存](../05-ai-storage/32-inference-and-kv-cache.md)
 
 ## 要点速览（TL;DR）
 
 - **WEKA 卖的是软件，不是硬件盒子。** 其产品是面向 NVMe 闪存的并行、无共享（shared-nothing）文件系统。它原名 WekaFS，2025 年 6 月更名为 NeuralMesh，NeuralMesh 6 于 2026 年 7 月发布。它可运行在通用服务器上、GPU 服务器内部，或 AWS、Azure、Google Cloud 和 OCI 上。其技术标志是内核旁路（kernel-bypass）数据路径，元数据分片到每一个节点。
 - **它是最早把 KV 缓存卸载做成商业产品的厂商之一。** Augmented Memory Grid（AMG）于 2025-11-18 正式商用，OCI 为首发合作伙伴。WEKA 声称首 token 延迟（TTFT）最多可加快 20 倍。从物理原理看这是可信的，但尚未经过独立验证。
-- **业务规模小于围绕它的声量。** WEKA 在 2024 年突破 US$100M ARR *（公司自述）*，累计融资约 US$415M。其最近一次定价融资是在 2024 年 5 月，估值 US$1.6B，此后再未融资。同一时期，VAST 的估值已重新定价至 US$30B。
+- **业务规模小于围绕它的声量。** WEKA 在 2024 年突破 US$100M ARR *（公司自述）*，累计融资约 US$415M。其最近一次定价融资是在 2024 年 5 月，估值 US$1.6B，截至 2026-12-23 未发现新一轮融资。同一时期，VAST 的估值已重新定价至 US$30B。
 - **风险在于规模、渠道和实证。** WEKA 在 2024–25 年更换了高管团队，HPE 于 2026 年 3 月停止转售其软件（2025 年 11 月宣布）。自 2024 年以来它没有任何 MLPerf Storage 成绩。需求集中于由 NVIDIA 驱动的新兴 GPU 云（neocloud）支出。
 - **对 Everpure 而言，WEKA 是与 FlashBlade//EXA 对照最鲜明的"软件随处运行"型对手。** 对比点在于：专有客户端对 pNFS、任意硬件对 DirectFlash、KV 缓存先发优势对 PureKVA。
 
@@ -144,7 +144,7 @@ NeuralMesh 6 读起来像是一份面向新兴 GPU 云和企业的追赶清单[^
 
 2025 年 10 月，WEKA 表示其下一代 NeuralMesh 将*直接运行在* NVIDIA BlueField-4 DPU 上——后者提供 800 Gb/s 网络能力和约 6 倍于 BlueField-3 的算力。WEKA 预计每瓦 token 数将比 CPU 挂载式存储提升 100 倍以上，这是预期而非实测[^24]。2026 年 3 月，NVIDIA 推出 **BlueField-4 STX**，这是一套存储参考架构，其首个机架级实现是 CMX 上下文内存平台。WEKA、Everpure、VAST 和 DDN 都在点名的存储合作伙伴之列[^25]。WEKA 将 AMG 定位为 STX 的共享 KV 层，并声称上下文内存吞吐量提高 4–10 倍[^26] [VERIFY: 验证使用的是 BlueField-3 还是 BlueField-4；各来源说法不一]。
 
-这对 WEKA 来说是双刃剑。其轮询模式、用户态的设计本就类似 DPU 固件，因此移植顺理成章。但 STX 把 KV 层变成了一个*标准的 NVIDIA 插槽*，所有合作伙伴都可以填补，这削弱了 AMG 在 2025 年取得的先发优势。
+这对 WEKA 来说是双刃剑。其轮询模式、用户态的设计本就类似 DPU 固件，因此移植顺理成章。但 STX 把 KV 层变成了一个*标准的 NVIDIA 插槽*，所有合作伙伴都可以填补，这削弱了 AMG 在 2025 年取得的先发优势。从公开信息看，这个插槽尚未被填上：截至 2026-12-23，未发现任何厂商的 STX 或 CMX 存储出货，NVIDIA 2026 年 11 月的财报新闻稿也未提及两者[^60]。
 
 ## 商业模式与财务
 
@@ -162,16 +162,16 @@ timeline
     2026 : 3 月 HPE 转售终止 : GTC 上实现 STX 集成 : 7 月发布 NeuralMesh 6 和 WEKApod 3
 ```
 
-*图 43.4 — WEKA 的产品节奏在 2025–26 年明显加快，但自 2024 年 5 月以来未再融资。*
+*图 43.4 — WEKA 的产品节奏在 2025–26 年明显加快，但自 2024 年 5 月以来未发现新的融资。*
 
-**融资。** 2019 年 5 月完成 US$31.7M 的 C 轮后，WEKA 表示累计融资达 US$66.7M，该轮投资方包括 NVIDIA、Mellanox、HPE、Seagate、Western Digital Capital 和 Qualcomm[^28]。2022 年 1 月，由 Hitachi Ventures 领投的 US$73M 一轮随之而来。各媒体对其属于 C 轮扩展还是 D 轮说法不一[^29]。2022 年 11 月完成由 Generation Investment Management 领投的 US$135M D 轮，估值约 US$750M *（Calcalist 报道，WEKA 未披露）*[^30]。2024 年 5 月的 E 轮融资 US$140M，投后估值 US$1.6B，包含一级和二级交易[^31]；常被引用的拆分是 US$100M 一级融资加长期在职员工 US$40M 的二级出售 [VERIFY: WEKA 新闻稿中未给出一级/二级拆分]。该轮由 Valor Equity Partners 领投，NVIDIA、Atreides、Generation、Qualcomm Ventures 和 Hitachi Ventures 跟投[^16]。各轮合计 ≈ US$415M，与 PitchBook 的估算一致[^32]。未发现此后有定价融资，2026 年 Globes 的一篇访谈仍将 E 轮视为最新一轮[^33]。
+**融资。** 2019 年 5 月完成 US$31.7M 的 C 轮后，WEKA 表示累计融资达 US$66.7M，该轮投资方包括 NVIDIA、Mellanox、HPE、Seagate、Western Digital Capital 和 Qualcomm[^28]。2022 年 1 月，由 Hitachi Ventures 领投的 US$73M 一轮随之而来。各媒体对其属于 C 轮扩展还是 D 轮说法不一[^29]。2022 年 11 月完成由 Generation Investment Management 领投的 US$135M D 轮，估值约 US$750M *（Calcalist 报道，WEKA 未披露）*[^30]。2024 年 5 月的 E 轮融资 US$140M，投后估值 US$1.6B，包含一级和二级交易[^31]；常被引用的拆分是 US$100M 一级融资加长期在职员工 US$40M 的二级出售 [VERIFY: WEKA 新闻稿中未给出一级/二级拆分]。该轮由 Valor Equity Partners 领投，NVIDIA、Atreides、Generation、Qualcomm Ventures 和 Hitachi Ventures 跟投[^16]。各轮合计 ≈ US$415M，与 PitchBook 的估算一致[^32]。截至 2026-12-23 未发现此后有定价融资，2026 年 Globes 的一篇访谈仍将 E 轮视为最新一轮[^33]。
 
 ![双面板图表。左：WEKA 各轮融资额——推算的 C 轮前各轮约 $35M（2013–2018）、C 轮 $32M（2019 年 5 月）、一轮 $73M 的后期融资（2022 年 1 月）、D 轮 $135M、估值 $0.75B（2022 年 11 月）、E 轮 $140M、估值 $1.6B，其中 $40M 为二级交易（2024 年 5 月），累计融资升至约 $415M。右：最新私募估值——WEKA $1.6B（2024 年 5 月）、DDN $5B（2025 年 1 月）、VAST Data $30B（2026 年 4 月）。](../assets/charts/ch43-funding.svg)
 
 *图 43.5 — WEKA 累计融资约 US$415M，但其 US$1.6B 的估值如今仅为 DDN 的三分之一、VAST 的约 5%。*
 数据：`data/ch43_funding.csv`
 
-**收入与烧钱速度。** 2025 年 2 月，Zvibel 撰文称 WEKA 在 2024 年突破 US$100M ARR，此前已连续三年收入翻倍以上 *（公司自述）*[^34]。同月，WEKA 裁减了约 50 个市场进入（GTM）岗位，同时仍计划招聘约 120 人[^35]。Calcalist 报道称 Zvibel 预计 2025 年收入将增至三倍，每月烧钱约 US$0.5M *（媒体报道）*[^36] [VERIFY: 三倍增长与烧钱数据的日期和背景]。Globes 后来援引的估算为 US$100–150M ARR *（估算）*[^33]。未发现 2025 年或 2026 年的公司自述数据。
+**收入与烧钱速度。** 2025 年 2 月，Zvibel 撰文称 WEKA 在 2024 年突破 US$100M ARR，此前已连续三年收入翻倍以上 *（公司自述）*[^34]。同月，WEKA 裁减了约 50 个市场进入（GTM）岗位，同时仍计划招聘约 120 人[^35]。Calcalist 报道称 Zvibel 预计 2025 年收入将增至三倍，每月烧钱约 US$0.5M *（媒体报道）*[^36] [VERIFY: 三倍增长与烧钱数据的日期和背景]。Globes 后来援引的估算为 US$100–150M ARR *（估算）*[^33]。截至 2026-12-23，未发现 2025 年或 2026 年的公司自述数据。
 
 **估值算术。** E 轮时，US$1.6B 对应约 US$100M ARR，即 ≈ **16 倍 ARR**。VAST 2026 年 4 月的融资以超过 US$500M 的承诺 ARR *（公司自述）* 定价 US$30B，≈ **60 倍**[^37]。如果 WEKA 在 2025 年收入确实增至三倍，那么其 2024 年的估值如今只相当于个位数倍数。
 
@@ -179,7 +179,7 @@ timeline
 
 ## 客户与市场进入策略
 
-WEKA 通过直销和合作伙伴两条路径销售。硬件合作伙伴包括 Supermicro、Dell、Lenovo 和 Hitachi[^10]，Hitachi Vantara 自 2020 年起 OEM 了 WekaFS[^41]。最大的渠道变化对 WEKA 不利。HPE 于 2025 年 11 月通知合作伙伴，将停止销售 WEKA、Qumulo 和 Scality 软件，报价于 1 月 31 日截止，自 2026-03-03 起不再接受订单，转而主推自家的 Alletra MP[^42]。HPE 经销商仍可在标准 HPE 服务器上销售 WEKA，WEKA 表示变化的只是交易路径[^42]。而就在几个月前，运行在 HPE Alletra 4110 服务器上的 WEKA 刚刚在 SPECstorage Solution 2020 全部五项工作负载中夺魁[^43]。
+WEKA 通过直销和合作伙伴两条路径销售。硬件合作伙伴包括 Supermicro、Dell、Lenovo 和 Hitachi[^10]，Hitachi Vantara 自 2020 年起 OEM 了 WekaFS[^41]。这一关系如今不再是唯一：Hitachi Vantara 于 2026 年 12 月扩大了与 Hammerspace 的合作[^62]。最大的渠道变化对 WEKA 不利。HPE 于 2025 年 11 月通知合作伙伴，将停止销售 WEKA、Qumulo 和 Scality 软件，报价于 1 月 31 日截止，自 2026-03-03 起不再接受订单，转而主推自家的 Alletra MP[^42]。HPE 经销商仍可在标准 HPE 服务器上销售 WEKA，WEKA 表示变化的只是交易路径[^42]。而就在几个月前，运行在 HPE Alletra 4110 服务器上的 WEKA 刚刚在 SPECstorage Solution 2020 全部五项工作负载中夺魁[^43]。
 
 | 客户或合作伙伴 | 关系（按公开描述） | 证据标签 |
 |---|---|---|
@@ -190,12 +190,13 @@ WEKA 通过直销和合作伙伴两条路径销售。硬件合作伙伴包括 Su
 | Stability AI | AWS 上的融合模式参考客户[^12] | 公司自述 |
 | Midjourney、Yotta（Shakti Cloud） | 列于 WEKA 客户页面[^46] | 公司自述，无细节 |
 | Memorial Sloan Kettering | 基于 WEKA 的 IO500 提交[^47] | 公司自述 [VERIFY: 需对照 io500.org 榜单] |
+| Samsung | 基于 WEKA 的 SSC-24 系统在 IO500 SC26 Production 榜单上得分 827[^61] | 公开基准测试榜单 |
 | Tesla | Globes 报道中被点名为客户[^33] | 媒体报道 |
 | "30% of the Fortune 50"（财富 50 强中的 30%） | WEKA 营销宣称[^46] | 公司自述，无法核实 |
 
 *表 43.2 — WEKA 可见的参考客户偏向 AI 实验室、新兴 GPU 云和一家超大规模云厂商合作伙伴（OCI）；其中很少得到独立佐证。*
 
-自 2023 年以来，WEKA 的增长来自 AI 原生买方：模型开发商、GPU 云和 OCI。其较早的 HPC、EDA 和媒体客户群黏性更强，但增长较慢。有两样东西缺失：类似 VAST 据报道与 CoreWeave 签订的 US$1.17B 交易[^48]，以及类似 DDN 那样的 NVIDIA 内部旗舰参考部署。
+自 2023 年以来，WEKA 的增长来自 AI 原生买方：模型开发商、GPU 云和 OCI。其较早的 HPC、EDA 和媒体客户群黏性更强，但增长较慢。有两样东西缺失：类似 VAST 据报道与 CoreWeave 签订的 US$1.17B 交易[^48]，或 VAST 如今所称的超过 US$10B 的客户承诺额[^58]；以及类似 DDN 那样的 NVIDIA 内部旗舰参考部署。
 
 ## 为何获得市场牵引力
 
@@ -207,11 +208,11 @@ WEKA 通过直销和合作伙伴两条路径销售。硬件合作伙伴包括 Su
 
 ## 风险与待解问题
 
-- **规模与资本的不对称。** VAST 公司自述的承诺 ARR 是 WEKA 的数倍，估值约为其 19 倍[^37]。这使 VAST 能在研发、现场工程和新兴 GPU 云商务条款上超额投入。估值停滞也让人才保留和任何 IPO 变得更复杂。
+- **规模与资本的不对称。** VAST 公司自述的承诺 ARR 是 WEKA 的数倍，估值约为其 19 倍[^37]。VAST 还称九个月内获得超过 US$10B 的客户承诺额 *（公司自述；含合作伙伴硬件，并非收入）*[^58]。这使 VAST 能在研发、现场工程和新兴 GPU 云商务条款上超额投入。估值停滞也让人才保留和任何 IPO 变得更复杂。
 - **单一需求周期。** WEKA 的客户集中于 GPU 云和 AI 实验室，其支出跟随 NVIDIA 的周期和它们自身的融资状况。
-- **NVIDIA 既给予也拿走。** NVIDIA 是投资方和认证方。但 STX/CMX 把 KV 层变成任何合作伙伴都可以填补的插槽，而 Dynamo 决定哪些层级重要[^18][^25]。
+- **NVIDIA 既给予也拿走。** NVIDIA 是投资方和认证方，其认证存储名单从入门级到 NCP 和 SuperPOD 的每一级都有 WEKA 配置[^59]。但 STX/CMX 把 KV 层变成任何合作伙伴都可以填补的插槽，而 Dynamo 决定哪些层级重要[^18][^25]。
 - **硬件无关带来的支持负担。** 支持众多服务器、网卡、内核版本和四大云成本高昂，而且合作伙伴可能倒戈，HPE 就是例证[^42]。WEKApod 3 通过让 WEKA 向一体机靠拢来减轻这一负担。
-- **基准测试姿态。** WEKA 参加了 MLPerf Storage v0.5（2023）[^49] 和 v1.0（2024）[^50]，随后缺席 v2.0（据 StorageReview 的提交者历史[^51]）和 v3.0，包括 v3.0 的 KV 缓存测试[^21]。2026 年，FlashBlade//EXA 取代了 HPE–WEKA 配置，登顶 SPECstorage AI_IMAGE[^52]。缺席某些轮次并不能证明任何性能问题，但 WEKA 的推理声明如今依赖于厂商主导的测试。
+- **基准测试姿态。** WEKA 参加了 MLPerf Storage v0.5（2023）[^49] 和 v1.0（2024）[^50]，随后缺席 v2.0（据 StorageReview 的提交者历史[^51]）和 v3.0，包括 v3.0 的 KV 缓存测试[^21]。2026 年，FlashBlade//EXA 取代了 HPE–WEKA 配置，登顶 SPECstorage AI_IMAGE[^52]。缺席某些轮次并不能证明任何性能问题，但 WEKA 的推理声明如今依赖于厂商主导的测试。它也并未完全退出公开基准测试：Samsung 一套基于 WEKA 的系统出现在 IO500 SC26 Production 榜单上[^61]。
 - **待解问题。** NeuralMesh 6 是否如期 GA？WEKApod 硬件目前占收入多大比例？收入是否增至三倍？是否存在未公布的融资或战略程序？
 
 ## 对 Everpure 的战略意义
@@ -219,7 +220,7 @@ WEKA 通过直销和合作伙伴两条路径销售。硬件合作伙伴包括 Su
 以下是战略团队基于公开信息可能评估的选项：
 
 1. **WEKA 作为 EXA 的竞争对手。** WEKA 的可移植性和融合模式正好攻击 EXA 最薄弱之处：在买方已拥有的硬件上、在云中或在 GPU 服务器内部提供存储。EXA 的反制手段是标准 pNFS 客户端、Purity 的元数据引擎、元数据层上的 DirectFlash、一体机级别的支持，以及在 WEKA 缺席的那一轮中取得的经同行评审的 MLPerf v3.0 成绩[^21]。
-2. **WEKA 作为纯软件存储的一个信号。** 纯软件可以赢得 AI 市场份额，但难以在规模上捕获价值。WEKA 不得不打造一体机、补上数据缩减并承受合作伙伴退出。这与 Everpure 的一体化论点一致，但 VAST 在纯软件模式下公司自述的现金生成能力指向相反方向，因此这只是一个信号，而非证明。
+2. **WEKA 作为纯软件存储的一个信号。** 证据指向两个方向。WEKA 不得不打造一体机、补上数据缩减并承受合作伙伴退出，这与 Everpure 的一体化论点一致。但 VAST 称其纯软件模式能产生现金 *（公司自述）*，而长期以一体机为主的 DDN 也计划在 2027 年上半年让 EXAScaler 7 运行于第三方服务器[^67]。市场最终可能落在两种形态都提供的厂商上。
 3. **WEKA 作为企业发展参照。** WEKA 的要素包括：US$1.6B 的最近估值、约 US$415M 的累计融资、股东名册上的 NVIDIA 和 Qualcomm Ventures、一款 KV 缓存产品、云原生代码以及以色列工程团队。收购方需要权衡与自身技术栈的重叠、客户端代理的支持责任、新兴 GPU 云的客户集中度，以及估值停滞情况下的优先清算权结构。对 Everpure 而言，与 Purity//FB 和 EXA 的重叠很大。更轻量的选项包括互操作（例如把 Everpure 对象存储作为 WEKA 的一个分层），或以 PureKVA 正面竞争。
 
 ## Everpure 的做法与竞争对手对比
@@ -227,14 +228,14 @@ WEKA 通过直销和合作伙伴两条路径销售。硬件合作伙伴包括 Su
 | 维度 | WEKA NeuralMesh | VAST Data AI OS | Everpure FlashBlade//EXA |
 |---|---|---|---|
 | 架构类别 | 无共享并行文件系统；元数据经哈希分配到所有节点上的桶中[^8] | 分解式全共享架构：无状态 CNode 位于共享 SCM + QLC 机柜之上（[第 16 章](../03-system-architecture/16-disaggregated-shared-everything.md)） | 元数据/数据分离：位于 DFM 刀片上的 Purity//FB 元数据核心，加上 Linux/NVMe 数据节点[^53] |
-| 硬件模式 | 运行于认证服务器、GPU 服务器、云或 WEKApod 上的软件 | 运行于认证合作伙伴硬件和 OEM 上的软件 | 发布时为 Everpure 元数据刀片加第三方数据节点 |
-| 客户端访问 | 基于 DPDK 的 WEKA POSIX 客户端；NFS/SMB/S3 网关 | 标准 NFS（包括基于 RDMA）、SMB、S3 | 标准 pNFS（NFSv4.1）；数据经 RDMA 传输[^53] |
+| 硬件模式 | 运行于认证服务器、GPU 服务器、云或 WEKApod 上的软件 | 运行于认证合作伙伴硬件和 OEM 上的软件 | Everpure 元数据刀片加第三方 NVMe 数据节点，截至 2026 年 12 月仍是如此[^65] |
+| 客户端访问 | 基于 DPDK 的 WEKA POSIX 客户端；NFS/SMB/S3 网关 | 标准 NFS（包括基于 RDMA）、SMB、S3 | 标准 pNFS（NFSv4.1）；数据经 RDMA 传输[^53]；S3 over RDMA 有早期版本限制[^68] |
 | 数据缩减 | NeuralMesh 6 新增（声称最高 6 倍，并提供保证）[^6] | 核心设计特性（基于相似性、全局） | 非 EXA 的主打宣称；PureKVA 压缩 KV 缓存[^54] |
 | 公有云 | 自 2022 年起在 AWS、Azure、GCP、OCI 上原生运行[^2] | Google Cloud 托管服务（2025）；2025 年 11 月宣布 Azure 产品 | 未发现公有云 EXA 产品 |
-| KV 缓存产品 | AMG，2025 年 11 月正式商用[^15] | VUA（开源，2025 年 4 月）[^55]；GPU 服务器内由 BlueField-4 承载的 CNode（CES 2026 宣布）[^56] | FlashBlade（含 EXA）上的 PureKVA（宣布于 2026 年 10 月可用）[^54] |
-| MLPerf Storage | v0.5、v1.0；缺席 v2.0 和 v3.0 | 从未提交 | 首次参加 v3.0；检查点和 KV 成绩在参赛者中居首[^21] |
-| 与 NVIDIA 的绑定 | 投资方；SuperPOD 认证的 WEKApod；STX 合作伙伴 | 投资方；STX 合作伙伴；CNode-X | STX 合作伙伴；2026 年 3 月宣布 EXA 获得 NVIDIA-Certified Storage 验证，但 NVIDIA 尚未列出[^57] |
-| 规模信号 | 2024 年 ARR >US$100M（公司自述）；估值 US$1.6B | CARR >US$500M（公司自述）；估值 US$30B[^37] | 隶属一家上市公司；Q4 FY26 获得首个企业级 EXA 客户 |
+| KV 缓存产品 | AMG，2025 年 11 月正式商用[^15] | VUA（开源，2025 年 4 月）[^55]；GPU 服务器内由 BlueField-4 承载的 CNode（CES 2026 宣布）[^56] | FlashBlade（含 EXA）上的 PureKVA，"最高 20 倍"版本已于 Q3 FY27 交付[^54][^63]；在 Everpure 自己的测试中，TTFT 比 LMCache 快 1.7–2 倍[^64] |
+| MLPerf Storage | v0.5、v1.0；缺席 v2.0 和 v3.0 | 从未提交 | 首次参加 v3.0；检查点和 KV 成绩在参赛者中居首[^21]；无训练成绩[^66] |
+| 与 NVIDIA 的绑定 | 投资方；STX 合作伙伴；在认证名单中位列 Foundation、Enterprise、NCP 和 SuperPOD[^59] | 投资方；STX 合作伙伴；同样位列这四份名单[^59] | STX 合作伙伴；截至 2026 年 12 月，EXA 仅位列 Foundation 级（最多 256 块 GPU）[^59] |
+| 规模信号 | 2024 年 ARR >US$100M（公司自述）；估值 US$1.6B | CARR >US$500M、客户承诺额 >US$10B（公司自述，并非收入）[^37][^58]；估值 US$30B | 隶属一家上市公司；Q4 FY26 获得首个企业级 EXA 客户 |
 
 *表 43.3 — WEKA 在部署灵活性和 KV 缓存成熟度上领先；EXA 在标准客户端和 2026 年公开基准测试成绩上领先；VAST 在规模和数据缩减上领先。*
 
@@ -264,7 +265,7 @@ WEKA 的发展轨迹分为三个阶段：
 |---|---|---|---|
 | 创立 | 2013 年，以色列 | 总部现位于加州 Campbell | StorageNewsletter, 2016[^1] |
 | 累计融资 | ≈ US$415M | 含 E 轮中 US$40M 的二级交易 | 由各轮推算；PitchBook 估算[^32] |
-| 最近定价估值 | 投后 US$1.6B | E 轮，2024 年 5 月；此后未发现新估值 | WEKA, 2024-05-15[^16] |
+| 最近定价估值 | 投后 US$1.6B | E 轮，2024 年 5 月；截至 2026-12-23 未发现新估值 | WEKA, 2024-05-15[^16] |
 | ARR | 2024 年 >US$100M *（公司自述）*；US$100–150M *（估算）* | 收入连续三年翻倍以上 | WEKA CEO 公开信, 2025-02[^34]；Globes, 2026[^33] |
 | E 轮估值 / ARR | ≈ 16 倍 | 对比 VAST 2026 年 4 月的 ≈ 60 倍 | 基于所引数据的算例[^16][^37] |
 | 纠删码范围 | 3–16 个数据单元 + 2 或 4 个校验单元 | 16+4 = 80% 效率 | WEKA 文档[^9] |
@@ -281,7 +282,7 @@ WEKA 的发展轨迹分为三个阶段：
 1. *"当我们在 EXA 的交易中输给 WEKA 时，原因是可移植性、融合模式还是 KV 缓存？"* 高质量回答会把三者区分开：
    - **云场景的丢单**是结构性的，因为 EXA 没有云 SKU。
    - **融合模式的丢单**取决于资本开支的观感，而一个计入 CPU 开销（CPU tax）和故障域耦合的 TCO 可以反驳。
-   - **KV 缓存的丢单**在 PureKVA 推出、买方权衡 MLPerf KV 成绩后可能会收窄，但 WEKA 拥有一年的生产环境参考案例，而 Everpure 目前还没有。
+   - **KV 缓存的丢单**在 PureKVA 已交付、买方可以权衡 MLPerf KV 成绩后可能会收窄，但 WEKA 拥有一年的生产环境参考案例，而 Everpure 目前还没有。
 2. *"我们如何回应 NeuralMesh 6 的数据缩减保证？"* 高质量回答会把该保证视为一种商业工具，因为 AI 训练数据往往已经压缩过。它会追问保证排除了哪些情形，并比较实测的、针对具体工作负载的有效容量。
 3. *"HPE 停止转售 WEKA 对我们有帮助吗？"* 高质量回答是审慎的：HPE 退出是为了推广 Alletra MP，但拥有 WEKA 业务的经销商可能会想要另一个 AI 文件平台。
 
@@ -376,4 +377,14 @@ WEKA 的发展轨迹分为三个阶段：
 [^54]: StorageReview, "Everpure Adds PureKVA to FlashBlade, Claims Up to 20x Faster Time to First Token, and Makes DeepReduce Always-On," 2026. https://www.storagereview.com/news/everpure-purekva-flashblade-20x-time-to-first-token-always-on-deepreduce (retrieved 2026-11-01).
 [^55]: Blocks & Files, "VAST's VUA flash caching virtually expands GPU server memory for AI token generation," 2025-04-25. https://blocksandfiles.com/2025/04/25/vasts-vua-flash-caching-virtually-expands-gpu-server-memory-for-ai-token-generation/ (retrieved 2026-11-01).
 [^56]: StorageNewsletter, "CES 2026: Vast Data Redesigns AI Inference Architecture for the Agentic Era with Nvidia," 2026-01-07. https://www.storagenewsletter.com/2026/01/07/ces-2026-vast-data-redesigns-ai-inference-architecture-for-the-agentic-era-with-nvidia/ (retrieved 2026-11-01).
-[^57]: Blocks & Files, "Everpure dives deeper into AI," 2026-03-16. https://www.blocksandfiles.com/ai-ml/2026/03/16/everpure-dives-deeper-into-ai/5209351 (retrieved 2026-11-01).
+[^58]: Blocks & Files, "VAST Data gets vast increase in orders for its all-flash storage," 2026-11-05. https://www.blocksandfiles.com/flash/2026/11/05/vast-data-gets-vast-increase-in-orders-for-its-all-flash-storage/5307771 (retrieved 2026-12-23).
+[^59]: NVIDIA, "NVIDIA-Certified Storage: Certified Systems List," undated page. https://docs.nvidia.com/certification-technology/certified-storage/systems-list (retrieved 2026-12-23).
+[^60]: NVIDIA, "NVIDIA Announces Financial Results for Third Quarter Fiscal 2027," 2026-11-17. https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027 (retrieved 2026-12-23).
+[^61]: IO500, "SC26 Production List," 2026-11. https://io500.org/ (retrieved 2026-12-23).
+[^62]: Blocks & Files, "Hitachi Vantara gets closer to Hammerspace to sell more capable AI infrastructure," 2026-12-15. https://www.blocksandfiles.com/data-management/2026/12/15/hitachi-vantara-gets-closer-to-hammerspace-to-sell-more-capable-ai-infrastructure/5316746 (retrieved 2026-12-23).
+[^63]: Everpure, "Q3 FY27 Earnings: Prepared Remarks," 2026-11-18. https://s21.q4cdn.com/687136699/files/content_files/Everpure-Q3FY27-Prepared-Remarks.pdf (retrieved 2026-12-23).
+[^64]: Everpure, "Squeezing inference from your GPUs with Pure KVA," blog, 2026-11-18. https://blog.everpuredata.com/solutions/squeezing-inference-from-your-gpus-with-pure-kva/ (retrieved 2026-12-23).
+[^65]: Everpure, "Operator's review of VAST DASE architecture," blog, 2026-12-15 (competitive content; vendor view). https://blog.everpuredata.com/purely-technical/operators-review-of-vast-dase-architecture/ (retrieved 2026-12-23).
+[^66]: MLCommons, "storage_results_v3.0" official results repository, 2026-09-01. https://github.com/mlcommons/storage_results_v3.0 (retrieved 2026-12-23).
+[^67]: Blocks & Files, "DDN frees EXAScaler from its own hardware lock-in," 2026-11-17. https://www.blocksandfiles.com/file/2026/11/17/ddn-frees-exascaler-from-its-own-hardware-lock-in/5310395 (retrieved 2026-12-23).
+[^68]: Everpure, "What production AI demands from the data layer," blog, 2026-11-17. https://blog.everpuredata.com/solutions/what-production-ai-demands-from-the-data-layer/ (retrieved 2026-12-23).
