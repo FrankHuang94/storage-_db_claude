@@ -7,13 +7,13 @@
 
 - **Pure Storage was founded in 2009 on one insight:** consumer-grade flash plus aggressive data reduction could match disk's cost per usable terabyte. FlashArray reached GA in May 2012; the IPO followed in October 2015.
 - **Its durable moat was a business model, not a box.** Forever Flash (2014) and Evergreen (2015) turned controller upgrades into a subscription; subscription ARR was $1.92B at FY2026 and $2.2B by Q3 FY2027[^47].
-- **Acquisitions were small and capability-driven.** StorReduce, Compuverde, Portworx and 1touch together cost about $0.6B in disclosed consideration, less than one year of free cash flow. One (StorReduce) produced a product that was quietly withdrawn.
+- **Acquisitions were small and capability-driven.** StorReduce, Compuverde, Portworx and 1touch together cost about $0.6B in disclosed consideration.
 - **The newest growth leg is selling IP rather than arrays.** DirectFlash licensing wins with Meta (December 2024) and a second top-five hyperscaler (August 2026) are real, but no hyperscale dollar figure is disclosed, and the core business drove most Q3 dollar growth[^48]. FY2027 revenue guidance is $5.20–5.21B (about +42%)[^47].
 - **The February 2026 rebrand to Everpure (NYSE: P, formerly PSTG) is a claim, not yet a result.** It bids for a data-platform valuation while revenue is still mostly arrays and attached subscriptions.
 
 ## Why this matters for Everpure strategy
 
-Strategic conversations inside Everpure carry this history. PMs defend Evergreen because it built the installed base; engineers trust Purity because it has survived 14 years of NAND generations; corporate development inherits a pattern of small tuck-ins that bought capabilities, not revenue. Which bets paid off, ran late or died tells you how the organisation weighs a new one.
+Strategic conversations inside Everpure carry this history. PMs defend Evergreen because it built the installed base; engineers trust Purity because it has survived 14 years of NAND generations; corporate development inherits a pattern of small tuck-ins that bought capabilities, not revenue.
 
 The rebrand, the 1touch acquisition and hyperscaler licensing all move away from "we sell the best flash array". Is that the fifth pivot in a consistent line, or a break? The record suggests the first, with one caveat: past pivots were underwritten by array cash flows, and the newest ones still are.
 
@@ -65,13 +65,13 @@ Three acquisitions followed in 26 months (Table 25.1).
 
 *Table 25.1 — Everpure buys capabilities, not revenue; the one clear miss (StorReduce) was also the cheapest.*
 
-Disclosed consideration for the four acquisitions is 20.5 + 47.9 + 15.9 + 352.9 + 32.2 + 125.0 ≈ $594M over eight years, less than FY2026 free cash flow of $616M[^22]. No deal bought a large installed base; each had to fit Purity or sit beside it.
+Disclosed consideration for the four acquisitions is 20.5 + 47.9 + 15.9 + 352.9 + 32.2 + 125.0 ≈ $594M over eight years, less than FY2026 free cash flow of $616M[^22].
 
 ### Era 3, 2020–2023: subscription and the first Meta relationship
 
 FY2021 revenue grew only 2%, which the company attributed to COVID-19. FY2022 then rose 29% to $2.18B[^23]. Meta became the showcase AI customer: its AI Research SuperCluster, unveiled in January 2022, used 175 PB of FlashArray and 10 PB of FlashBlade[^24]. In June 2022 Pure reorganised Evergreen into //Forever, //Flex and //One (storage-as-a-service)[^25] ([Chapter 23](../03-system-architecture/23-consumption-models.md)).
 
-In May 2023 a Pure executive predicted that no new hard drives would be sold after 2028. Analysts such as Coughlin Associates disputed it[^26][^27]. It was a marketing line that pointed to the real strategy: QLC DirectFlash at hyperscale.
+In May 2023 a Pure executive predicted that no new hard drives would be sold after 2028. Analysts such as Coughlin Associates disputed it[^26][^27].
 
 ### Era 4, 2024–2025: from array vendor to IP licensor
 
@@ -98,7 +98,7 @@ flowchart LR
     class F,G open;
 ```
 
-*Figure 25.2 — Strategy evolution. Green bets have clearly paid off, yellow ones paid off later or more narrowly than first framed, and grey ones are not yet proven. All of them reuse the same core.*
+*Figure 25.2 — Strategy evolution. Green bets have clearly paid off, yellow ones paid off later or more narrowly than first framed, and grey ones are not yet proven.*
 
 ### Era 5, 2026: Everpure
 
@@ -139,7 +139,7 @@ The steelman for the alternatives: VAST's single-namespace, database-in-storage 
 
 ## History and trajectory
 
-Dated, public signals to watch through 2027:
+Public signals to watch through 2027:
 
 - **FY2027 year-end** results: Q4 guidance is $1.505–1.515B[^47], and management plans the first aggregate figure for new revenue streams[^48].
 - **Second hyperscaler** shipments are expected around mid-2027[^55]. A third win would prove a repeatable model.
@@ -179,9 +179,9 @@ Dated, public signals to watch through 2027:
 
 **Don't say this:**
 
-- "Pure invented all-flash storage." Other flash-system vendors were selling before FlashArray reached GA ([Chapter 52](../07-history-and-future/52-history-of-flash.md)). Pure's edge was flash-for-disk economics plus the business model.
+- "Pure invented all-flash storage." Other flash-system vendors were selling before FlashArray reached GA ([Chapter 52](../07-history-and-future/52-history-of-flash.md)).
 - "Everpure is a new company." It is a rename. The legal entity, CUSIP and products carried over.
-- "The Meta deal is a hardware sale." It is technology licensing plus support. Meta sources its own hardware and NAND.
+- "The Meta deal is a hardware sale." It is technology licensing plus support.
 - "Pure is an acquisitive company." It has done four small deals in 17 years.
 
 ## Going deeper (optional, L3 pointers)
@@ -192,11 +192,8 @@ Dated, public signals to watch through 2027:
 ## Key terms
 
 - **Evergreen** — Everpure's subscription family (//Forever, //Flex, //One) that replaces forklift upgrades.
-- **Forever Flash** — the 2014 predecessor programme bundling controller refreshes with maintenance.
 - **Design win (hyperscaler)** — a customer's commitment to build on a supplier's technology, here licensed DirectFlash and Purity.
 - **Enterprise Data Cloud (EDC)** — Everpure's 2025 architecture for managing a fleet as one policy-driven pool.
-- **Data Intelligence** — the ex-1touch discovery and classification product.
-- **ASC 606** — the revenue-recognition standard that restated pre-FY2019 figures.
 - See the [glossary](../glossary.md) for the rest.
 
 ## Sources
