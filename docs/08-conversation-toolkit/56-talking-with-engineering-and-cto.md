@@ -1,6 +1,6 @@
 # 56. Talking with engineering leaders and the CTO office
 
-> **Depth:** L2 · **Reading time:** ~8 min · **Last verified:** 2026-11-01
+> **Depth:** L2 · **Reading time:** ~8 min · **Last verified:** 2026-12-23
 > **Prerequisites:** [The storage stack, layer by layer](../03-system-architecture/13-storage-stack.md) · [Distributed-systems fundamentals](../03-system-architecture/20-distributed-systems-fundamentals.md) · [Metadata](../03-system-architecture/21-metadata.md) · [Purity and DirectFlash](../04-everpure/26-purity-and-directflash.md) · [Reading benchmarks critically](../05-ai-storage/37-reading-benchmarks.md)
 
 ## TL;DR
@@ -49,9 +49,9 @@ flowchart TD
 
 **5. Scale limits.** Separate the architectural maximum from the tested and supported one. NetApp's AFX is a clean example: a design maximum of 128 controllers[^5], with 32 supported in an early ONTAP release, per WWT[^6]. Neither number is wrong, but only the second belongs in a deal model.
 
-**6. Performance claims.** Ask for configuration, units and baseline. EXA's MLPerf Storage v3.0 checkpoint write of 877.52 GiB/s on 30 data nodes[^7] is about 942 GB/s, or roughly 31 GB/s per node. That is a vendor-submitted, peer-reviewed result with a published configuration. The ">10 TB/s" figure at launch came from preliminary testing, not a published configuration[^8]. Both came from the same vendor, but they carry very different weight ([Chapter 37](../05-ai-storage/37-reading-benchmarks.md)).
+**6. Performance claims.** Ask for configuration, units and baseline. EXA's MLPerf Storage v3.0 checkpoint write of 877.52 GiB/s on 30 data nodes[^7] is about 942 GB/s, or roughly 31 GB/s per node, and it is the average of two runs[^19]. The KV-cache read from the same round, 1,623 GiB/s, is the better of two runs; the other gave 1,191. That is a vendor-submitted, peer-reviewed result with a published configuration. The ">10 TB/s" figure at launch came from preliminary testing, not a published configuration[^8]. Both came from the same vendor, but they carry very different weight ([Chapter 37](../05-ai-storage/37-reading-benchmarks.md)).
 
-**7. Roadmap dependencies.** Which outside roadmaps does the plan assume? NAND density sets module capacity: DFMs reached 300 TB, released in 2025 according to the FY26 10-K as read via search summary[^9], while the steps to 600 TB and 1 PB are undated. PCIe 6.0 doubles drive-link bandwidth to about 29.5 GB/s per x4 direction (64 GT/s × 4 lanes ÷ 8, less flit overhead), but front-end networking usually binds first ([Chapter 12](../02-protocols-and-networking/12-interfaces-and-emerging-tech.md)). CXL matters for controller memory, not for flash. NVIDIA's BlueField-4 STX, launched in March 2026, could move storage services onto a DPU[^10]. The sharp question is which dependency is single-sourced, and what happens if it slips a year.
+**7. Roadmap dependencies.** Which outside roadmaps does the plan assume? NAND density sets module capacity: DFMs reached 300 TB, released in 2025 according to the FY26 10-K[^9][^20], while the steps to 600 TB and 1 PB are undated. PCIe 6.0 doubles drive-link bandwidth to about 29.5 GB/s per x4 direction (64 GT/s × 4 lanes ÷ 8, less flit overhead), but front-end networking usually binds first ([Chapter 12](../02-protocols-and-networking/12-interfaces-and-emerging-tech.md)). CXL matters for controller memory, not for flash. NVIDIA's BlueField-4 STX, launched in March 2026, could move storage services onto a DPU[^10]. Its December 2026 data-processing design routes scan-heavy reads around BlueField-4[^21]. The sharp question is which dependency is single-sourced, and what happens if it slips a year.
 
 **Semiconductor bridge.** This is a chip design review: dataflow, tag and directory structures, redundancy, field-upgradable firmware, characterised versus simulated corners, datasheet versus silicon, and process and IP dependencies.
 
@@ -70,7 +70,7 @@ flowchart TD
 
 *Table 56.1 — Good answers carry a number and a limit; the last column is the mistake you make, not the target.*
 
-The last column matters most in diligence, where self-inflicted errors are usually arithmetic. GiB is about 7% larger than GB. NVIDIA certification sets a throughput floor, roughly 0.5 GB/s of read per GPU at the SuperPOD B200 enhanced tier, not a ranking[^11].
+The last column matters most in diligence, where self-inflicted errors are usually arithmetic. GiB is about 7% larger than GB. NVIDIA certification sets a throughput floor, roughly 0.5 GB/s of read per GPU at the SuperPOD B200 enhanced tier, not a ranking[^11]. NVIDIA's December 2026 modelling asks for at least 35 GB/s per GPU on scan-heavy reads[^21]: same metric, different workload, about 70 times the number.
 
 ### The credibility ladder
 
@@ -114,9 +114,10 @@ The CTO office thinks in three-to-five-year bets, so bring theses, not questions
 
 Good bets to bring, all grounded in public signals:
 
-- **HDD displacement.** In 2023 a Pure executive predicted no new hard drives would be sold after 2028[^12]. Analysts disputed it[^13]. Ask what share of hyperscaler nearline capacity DirectFlash can realistically displace, and at what HDD capacity point the argument fails ([Chapter 53](../07-history-and-future/53-future-trends.md)).
-- **DPU-resident storage.** If BlueField-4 STX makes the controller a commodity, which Purity services move to the DPU, and which stay on x86?
+- **HDD displacement.** In 2023 a Pure executive predicted no new hard drives would be sold after 2028[^12]. Analysts disputed it[^13]. Ask what share of hyperscaler nearline capacity DirectFlash can realistically displace, and at what HDD capacity point the argument fails. Meta's Prometheus cluster is the counter-example: flash caches, but HDD stays the source of truth[^22] ([Chapter 53](../07-history-and-future/53-future-trends.md)).
+- **DPU-resident storage.** If BlueField-4 STX makes the controller a commodity, which Purity services move to the DPU, and which stay on x86? A BlueField-4 shared by eight GPUs gives each 12.5 GB/s against a 35 GB/s need[^21]: which workloads does the DPU path still serve?
 - **Memory tiers.** Does CXL-attached memory belong inside controllers for dedup and metadata, or as a KV-cache tier?
+- **Supply as strategy.** Everpure has committed to US$5.8–6.7B of component purchases in calendar 2028[^23]. If NAND gets cheaper first, which engineering choices (dies per module, a third NAND source, licensing) keep that volume useful?
 - **Benchmarks as strategy.** VAST, WEKA and DDN did not submit to MLPerf Storage v3.0[^14], although DDN and WEKA entered earlier rounds and VAST never has ([Chapter 37](../05-ai-storage/37-reading-benchmarks.md)). Does public, peer-reviewed benchmarking stay a differentiator, or do POCs decide?
 
 ## How Everpure approaches it vs. competitors
@@ -128,7 +129,7 @@ What an engineering organisation publishes determines what you can verify before
 | **Everpure** | Peer-reviewed design paper (Purity, SIGMOD 2015)[^15]; peer-reviewed MLPerf v3.0 submissions[^7] | Paper, MLPerf configurations, technical briefs | Data-node protection on EXA; FDP response |
 | **VAST Data** | Architecture white papers; independent HPC benchmarking (PDSW'21)[^16] | White papers, third-party lab studies | Fabric and enclosure blast radius |
 | **WEKA** | Microservices re-architecture as NeuralMesh (2025)[^17] | Cloud marketplace deployments | Operational burden on customer-owned hardware |
-| **DDN** | Lustre stewardship since acquiring it from Intel in 2018[^18] | Open-source Lustre code, HPC site reports | Code sharing between EXAScaler and Infinia |
+| **DDN** | Lustre stewardship since acquiring it from Intel in 2018[^18] | Open-source Lustre code, HPC site reports | Code sharing between EXAScaler and Infinia; EXAScaler 7 on third-party servers (planned 1H 2027)[^24] |
 
 *Table 56.3 — Public engineering evidence varies by vendor; in diligence, weight what you can verify above what you are told.*
 
@@ -143,11 +144,11 @@ Review questions have shifted with each media era: RAID rebuild windows and seek
 | Metric | Value | Context | Source / date |
 |---|---|---|---|
 | NVMe-oF RDMA added latency | ~5–15 µs per access | Fabric cost per hop vs local drive | SNIA, 2016[^3] |
-| EXA MLPerf v3.0 checkpoint write | 877.52 GiB/s (≈942 GB/s) | 30 data nodes, ≈31 GB/s per node | Everpure, 2026-09[^7] |
+| EXA MLPerf v3.0 checkpoint write | 877.52 GiB/s (≈942 GB/s) | 30 data nodes, ≈31 GB/s per node; average of two runs | Everpure, 2026-09[^7]; MLCommons[^19] |
 | Non-disruptive controller upgrades | >7,000 for >2,700 customers | 2015 to mid-2021, company-stated | Pure Storage, 2021[^4] |
 | NetApp AFX controllers | 128 design max; 32 supported early | Architectural vs supported limit | NetApp; WWT[^5][^6] |
-| Largest DFM | 300 TB | Released 2025 per FY26 10-K (search summary) | B&F 2026-08-11; Everpure 10-K[^9] |
-| SuperPOD B200 enhanced tier | ≈0.5 GB/s read per GPU | Certification floor | NVIDIA RA[^11] |
+| Largest DFM | 300 TB | Released 2025 per FY26 10-K | B&F 2026-08-11; Everpure 10-K[^9][^20] |
+| SuperPOD B200 enhanced tier | ≈0.5 GB/s read per GPU | Certification floor; scan-heavy reads need ≥35 GB/s[^21] | NVIDIA RA[^11] |
 | Rebuild, 240 TB at 2 vs 10 GB/s | ≈33 h vs ≈6.7 h | 300 TB DFM at 80% full | Worked example |
 | PCIe 6.0 x4 per direction | ≈29.5 GB/s | After flit overhead | Worked arithmetic |
 
@@ -208,3 +209,9 @@ Review questions have shifted with each media era: RAID rebuild windows and seek
 [^16]: G. K. Lockwood et al., "New Challenges of Benchmarking All-Flash Storage for HPC," PDSW'21, 2021. https://pdsw.org/pdsw21/papers/ws_pdsw_paper_S2_P1_paper-lockwood.pdf (retrieved 2026-11-01).
 [^17]: WEKA, "WEKA Introduces NeuralMesh," 2025-06-17. https://www.weka.io/company/weka-newsroom/press-releases/weka-introduces-neuralmesh/ (retrieved 2026-11-01).
 [^18]: TOP500.org, "DDN Acquires Lustre Business from Intel," 2018-06. https://www.top500.org/news/ddn-acquires-lustre-business-from-intel/ (retrieved 2026-11-01).
+[^19]: MLCommons, "storage_results_v3.0" official results repository, 2026-09-01. https://github.com/mlcommons/storage_results_v3.0 (retrieved 2026-12-23).
+[^20]: Everpure, Form 10-K for fiscal 2026, 2026-03. https://www.everpuredata.com/content/dam/pdf/en/legal/2026-form-10-k.pdf (retrieved 2026-12-23).
+[^21]: Blocks & Files, "Nvidia abandons BlueField-4 for heavy agentic AI storage read workloads," 2026-12-02. https://www.blocksandfiles.com/flash/2026/12/02/nvidia-abandons-bluefield-4-for-heavy-agentic-ai-storage-read-workloads/5313998 (retrieved 2026-12-23).
+[^22]: Blocks & Files, "Meta's Prometheus using object storage for massive AI training jobs," 2026-10-20. https://www.blocksandfiles.com/ai-ml/2026/10/20/metas-prometheus-using-object-storage-for-massive-ai-training-jobs/5304117 (retrieved 2026-12-23).
+[^23]: Everpure, Form 10-Q for the quarter ended 2026-11-01, filed 2026-12-09, Note 8. https://www.sec.gov/Archives/edgar/data/0001474432/000147443226000114/pstg-20261101.htm (retrieved 2026-12-23).
+[^24]: Blocks & Files, "DDN frees EXAScaler from its own hardware lock-in," 2026-11-17. https://www.blocksandfiles.com/file/2026/11/17/ddn-frees-exascaler-from-its-own-hardware-lock-in/5310395 (retrieved 2026-12-23).

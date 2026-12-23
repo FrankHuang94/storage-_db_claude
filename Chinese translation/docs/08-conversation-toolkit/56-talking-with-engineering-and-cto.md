@@ -2,7 +2,7 @@
 
 > 📄 英文原文：[docs/08-conversation-toolkit/56-talking-with-engineering-and-cto.md](../../../docs/08-conversation-toolkit/56-talking-with-engineering-and-cto.md) · 本文为简体中文参考译本，如有出入以英文原文为准。
 
-> **深度：** L2 · **阅读时间：** 约 8 分钟 · **最后核实：** 2026-11-01
+> **深度：** L2 · **阅读时间：** 约 8 分钟 · **最后核实：** 2026-12-23
 > **前置阅读：** [逐层解析存储栈](../03-system-architecture/13-storage-stack.md) · [分布式系统基础](../03-system-architecture/20-distributed-systems-fundamentals.md) · [元数据](../03-system-architecture/21-metadata.md) · [Purity 与 DirectFlash](../04-everpure/26-purity-and-directflash.md) · [批判性解读基准测试](../05-ai-storage/37-reading-benchmarks.md)
 
 ## 要点速览（TL;DR）
@@ -51,9 +51,9 @@ flowchart TD
 
 **5. 规模上限。** 把架构上的最大值与经过测试并获支持的最大值区分开。NetApp 的 AFX 是一个清晰的例子：设计上限为 128 个控制器[^5]，而据 WWT 称，早期 ONTAP 版本中支持 32 个[^6]。两个数字都没有错，但只有第二个应进入交易模型。
 
-**6. 性能宣称。** 要求提供配置、单位和基线。EXA 在 MLPerf Storage v3.0 中以 30 个数据节点取得 877.52 GiB/s 的检查点写入成绩[^7]，约合 942 GB/s，即每节点约 31 GB/s。这是厂商提交、经同行评审、附有公开配置的结果。而发布时的">10 TB/s"数字来自初步测试，并非公开配置[^8]。两者出自同一家厂商，但分量截然不同（[第 37 章](../05-ai-storage/37-reading-benchmarks.md)）。
+**6. 性能宣称。** 要求提供配置、单位和基线。EXA 在 MLPerf Storage v3.0 中以 30 个数据节点取得 877.52 GiB/s 的检查点写入成绩[^7]，约合 942 GB/s，即每节点约 31 GB/s，而且是两轮运行的平均值[^19]。同一轮测试中的 KV 缓存读取成绩 1,623 GiB/s 则是两轮中较好的一次；另一次为 1,191。这是厂商提交、经同行评审、附有公开配置的结果。而发布时的">10 TB/s"数字来自初步测试，并非公开配置[^8]。两者出自同一家厂商，但分量截然不同（[第 37 章](../05-ai-storage/37-reading-benchmarks.md)）。
 
-**7. 路线图依赖。** 该计划依赖哪些外部路线图？NAND 密度决定模块容量：据通过搜索摘要读到的 FY26 10-K，DFM 已达到 300 TB 并于 2025 年发布[^9]，而迈向 600 TB 和 1 PB 的步骤尚无日期。PCIe 6.0 把硬盘链路带宽翻倍至每个 x4 方向约 29.5 GB/s（64 GT/s × 4 通道 ÷ 8，再扣除 flit 开销），但前端网络通常会先成为瓶颈（[第 12 章](../02-protocols-and-networking/12-interfaces-and-emerging-tech.md)）。CXL 关乎控制器内存，而非闪存。NVIDIA 于 2026 年 3 月推出的 BlueField-4 STX 可能把存储服务迁移到 DPU 上[^10]。尖锐的问题是：哪项依赖是单一来源的，如果它推迟一年会怎样？
+**7. 路线图依赖。** 该计划依赖哪些外部路线图？NAND 密度决定模块容量：据 FY26 10-K，DFM 已达到 300 TB 并于 2025 年发布[^9][^20]，而迈向 600 TB 和 1 PB 的步骤尚无日期。PCIe 6.0 把硬盘链路带宽翻倍至每个 x4 方向约 29.5 GB/s（64 GT/s × 4 通道 ÷ 8，再扣除 flit 开销），但前端网络通常会先成为瓶颈（[第 12 章](../02-protocols-and-networking/12-interfaces-and-emerging-tech.md)）。CXL 关乎控制器内存，而非闪存。NVIDIA 于 2026 年 3 月推出的 BlueField-4 STX 可能把存储服务迁移到 DPU 上[^10]。它在 2026 年 12 月发布的数据处理设计则让扫描密集型读取绕开 BlueField-4[^21]。尖锐的问题是：哪项依赖是单一来源的，如果它推迟一年会怎样？
 
 **半导体类比。** 这就是一次芯片设计评审：数据流、tag 与目录结构、冗余、可现场升级的固件、实测表征与仿真的工艺角（corner）、数据手册与实际芯片，以及工艺和 IP 依赖。
 
@@ -72,7 +72,7 @@ flowchart TD
 
 *表 56.1 — 好的回答带着一个数字和一个局限；最后一列是你自己会犯的错误，而不是标的的错误。*
 
-在尽职调查中，最后一列最重要，因为自己造成的错误通常出在算术上。GiB 比 GB 大约 7%。NVIDIA 认证设定的是吞吐量底线——在 SuperPOD B200 增强型存储层约为每 GPU 0.5 GB/s 读取——而不是排名[^11]。
+在尽职调查中，最后一列最重要，因为自己造成的错误通常出在算术上。GiB 比 GB 大约 7%。NVIDIA 认证设定的是吞吐量底线——在 SuperPOD B200 增强型存储层约为每 GPU 0.5 GB/s 读取——而不是排名[^11]。NVIDIA 在 2026 年 12 月的建模则要求扫描密集型读取达到每 GPU 至少 35 GB/s[^21]：同一个指标，不同的工作负载，数字相差约 70 倍。
 
 ### 可信度阶梯
 
@@ -116,9 +116,10 @@ CTO 办公室以三到五年为周期思考押注，所以要带论点去，而�
 
 值得带去讨论的押注，均基于公开信号：
 
-- **HDD 替代。** 2023 年，一位 Pure 高管预测 2028 年之后将不再有新的硬盘售出[^12]。分析师对此提出异议[^13]。要问的是：DirectFlash 实际能替代超大规模云厂商近线容量中的多大份额，以及在 HDD 容量达到什么水平时这一论点会失效（[第 53 章](../07-history-and-future/53-future-trends.md)）。
-- **驻留在 DPU 上的存储。** 如果 BlueField-4 STX 让控制器商品化，哪些 Purity 服务会迁移到 DPU，哪些留在 x86 上？
+- **HDD 替代。** 2023 年，一位 Pure 高管预测 2028 年之后将不再有新的硬盘售出[^12]。分析师对此提出异议[^13]。要问的是：DirectFlash 实际能替代超大规模云厂商近线容量中的多大份额，以及在 HDD 容量达到什么水平时这一论点会失效。Meta 的 Prometheus 集群就是反例：闪存做缓存，但 HDD 仍是权威数据源[^22]（[第 53 章](../07-history-and-future/53-future-trends.md)）。
+- **驻留在 DPU 上的存储。** 如果 BlueField-4 STX 让控制器商品化，哪些 Purity 服务会迁移到 DPU，哪些留在 x86 上？一块 BlueField-4 由八个 GPU 共享时，每个只有 12.5 GB/s，而需求是 35 GB/s[^21]：DPU 路径还适合哪些工作负载？
 - **内存分层。** CXL 挂载的内存应该放在控制器内部用于去重和元数据，还是作为 KV 缓存层？
+- **供应即战略。** Everpure 已承诺在 2028 日历年采购 US$5.8–6.7B 的元器件[^23]。如果 NAND 先行降价，哪些工程选择（每模块裸片数、第三个 NAND 来源、授权）能让这批采购量仍然有用？
 - **作为战略的基准测试。** VAST、WEKA 和 DDN 没有向 MLPerf Storage v3.0 提交成绩[^14]，尽管 DDN 和 WEKA 参加过此前几轮，而 VAST 从未参加（[第 37 章](../05-ai-storage/37-reading-benchmarks.md)）。公开的、经同行评审的基准测试会继续是差异化因素，还是由 POC 决定胜负？
 
 ## Everpure 的做法与竞争对手对比
@@ -130,7 +131,7 @@ CTO 办公室以三到五年为周期思考押注，所以要带论点去，而�
 | **Everpure** | 经同行评审的设计论文（Purity，SIGMOD 2015）[^15]；经同行评审的 MLPerf v3.0 提交[^7] | 论文、MLPerf 配置、技术简介 | EXA 上的数据节点保护；对 FDP 的应对 |
 | **VAST Data** | 架构白皮书；独立的 HPC 基准测试（PDSW'21）[^16] | 白皮书、第三方实验室研究 | 网络与机箱的爆炸半径 |
 | **WEKA** | 以 NeuralMesh 进行微服务重构（2025 年）[^17] | 云市场部署 | 在客户自有硬件上的运维负担 |
-| **DDN** | 自 2018 年从 Intel 收购 Lustre 以来一直主导其发展[^18] | 开源 Lustre 代码、HPC 站点报告 | EXAScaler 与 Infinia 之间的代码共享 |
+| **DDN** | 自 2018 年从 Intel 收购 Lustre 以来一直主导其发展[^18] | 开源 Lustre 代码、HPC 站点报告 | EXAScaler 与 Infinia 之间的代码共享；运行在第三方服务器上的 EXAScaler 7（计划 2027 年上半年）[^24] |
 
 *表 56.3 — 各厂商公开的工程证据各不相同；在尽职调查中，你能验证的内容应比别人告诉你的内容权重更高。*
 
@@ -145,11 +146,11 @@ CTO 办公室以三到五年为周期思考押注，所以要带论点去，而�
 | 指标 | 数值 | 背景 | 来源 / 日期 |
 |---|---|---|---|
 | NVMe-oF RDMA 增加的延迟 | 每次访问约 5–15 µs | 相对本地硬盘的每跳网络成本 | SNIA，2016[^3] |
-| EXA MLPerf v3.0 检查点写入 | 877.52 GiB/s（≈942 GB/s） | 30 个数据节点，每节点 ≈31 GB/s | Everpure，2026-09[^7] |
+| EXA MLPerf v3.0 检查点写入 | 877.52 GiB/s（≈942 GB/s） | 30 个数据节点，每节点 ≈31 GB/s；两轮运行的平均值 | Everpure，2026-09[^7]；MLCommons[^19] |
 | 不停机控制器升级 | 为 >2,700 家客户完成 >7,000 次 | 2015 年至 2021 年年中，公司自述 | Pure Storage，2021[^4] |
 | NetApp AFX 控制器数 | 设计上限 128；早期支持 32 | 架构上限 vs 支持上限 | NetApp；WWT[^5][^6] |
-| 最大 DFM | 300 TB | 据 FY26 10-K 于 2025 年发布（搜索摘要） | B&F 2026-08-11；Everpure 10-K[^9] |
-| SuperPOD B200 增强型存储层 | ≈每 GPU 0.5 GB/s 读取 | 认证底线 | NVIDIA 参考架构[^11] |
+| 最大 DFM | 300 TB | 据 FY26 10-K 于 2025 年发布 | B&F 2026-08-11；Everpure 10-K[^9][^20] |
+| SuperPOD B200 增强型存储层 | ≈每 GPU 0.5 GB/s 读取 | 认证底线；扫描密集型读取需 ≥35 GB/s[^21] | NVIDIA 参考架构[^11] |
 | 重建 240 TB，2 vs 10 GB/s | ≈33 小时 vs ≈6.7 小时 | 300 TB DFM，80% 满 | 算例 |
 | PCIe 6.0 x4 每方向 | ≈29.5 GB/s | 扣除 flit 开销后 | 算例推算 |
 
@@ -210,3 +211,9 @@ CTO 办公室以三到五年为周期思考押注，所以要带论点去，而�
 [^16]: G. K. Lockwood et al., "New Challenges of Benchmarking All-Flash Storage for HPC," PDSW'21, 2021. https://pdsw.org/pdsw21/papers/ws_pdsw_paper_S2_P1_paper-lockwood.pdf (retrieved 2026-11-01).
 [^17]: WEKA, "WEKA Introduces NeuralMesh," 2025-06-17. https://www.weka.io/company/weka-newsroom/press-releases/weka-introduces-neuralmesh/ (retrieved 2026-11-01).
 [^18]: TOP500.org, "DDN Acquires Lustre Business from Intel," 2018-06. https://www.top500.org/news/ddn-acquires-lustre-business-from-intel/ (retrieved 2026-11-01).
+[^19]: MLCommons, "storage_results_v3.0" official results repository, 2026-09-01. https://github.com/mlcommons/storage_results_v3.0 (retrieved 2026-12-23).
+[^20]: Everpure, Form 10-K for fiscal 2026, 2026-03. https://www.everpuredata.com/content/dam/pdf/en/legal/2026-form-10-k.pdf (retrieved 2026-12-23).
+[^21]: Blocks & Files, "Nvidia abandons BlueField-4 for heavy agentic AI storage read workloads," 2026-12-02. https://www.blocksandfiles.com/flash/2026/12/02/nvidia-abandons-bluefield-4-for-heavy-agentic-ai-storage-read-workloads/5313998 (retrieved 2026-12-23).
+[^22]: Blocks & Files, "Meta's Prometheus using object storage for massive AI training jobs," 2026-10-20. https://www.blocksandfiles.com/ai-ml/2026/10/20/metas-prometheus-using-object-storage-for-massive-ai-training-jobs/5304117 (retrieved 2026-12-23).
+[^23]: Everpure, Form 10-Q for the quarter ended 2026-11-01, filed 2026-12-09, Note 8. https://www.sec.gov/Archives/edgar/data/0001474432/000147443226000114/pstg-20261101.htm (retrieved 2026-12-23).
+[^24]: Blocks & Files, "DDN frees EXAScaler from its own hardware lock-in," 2026-11-17. https://www.blocksandfiles.com/file/2026/11/17/ddn-frees-exascaler-from-its-own-hardware-lock-in/5310395 (retrieved 2026-12-23).
