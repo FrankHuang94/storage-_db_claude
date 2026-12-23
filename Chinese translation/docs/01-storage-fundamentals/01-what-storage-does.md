@@ -2,7 +2,7 @@
 
 > 📄 英文原文：[docs/01-storage-fundamentals/01-what-storage-does.md](../../../docs/01-storage-fundamentals/01-what-storage-does.md) · 本文为简体中文参考译本，如有出入以英文原文为准。
 
-> **深度：** L2 · **阅读时间：** 约 11 分钟 · **最后核实：** 2026-11-01
+> **深度：** L2 · **阅读时间：** 约 11 分钟 · **最后核实：** 2026-12-23
 > **前置阅读：** 无。这是第一个技术章节。[如何使用本图谱](../00-start-here/00a-how-to-use-this-atlas.md)解释了深度标签；[术语表](../glossary.md)定义了所有加粗术语。
 
 ## 要点速览（TL;DR）
@@ -15,7 +15,7 @@
 
 ## 对 Everpure 战略的意义
 
-IDC 测算，**2026 年第二季度全球外部企业存储系统市场规模为 US$10.3 billion，同比增长 33.6%**，其中全闪存阵列占 52.1%。Everpure（NYSE: P，原 PSTG）以 8.1% 的份额位列第四，是前五名中增长最快的厂商，增速约 +50%[^1][^2]。这些数字不包括超大规模云厂商的内部存储、云服务、备份软件和磁带，因此"我们身处哪个市场？"取决于你统计的是哪种抽象方式和哪个层级。
+IDC 测算，**2026 年第三季度全球外部企业存储系统市场规模为 US$11.3 billion，同比增长 39.8%**，部分原因是买家赶在涨价前提前采购；其中全闪存阵列占 53.7%。Everpure（NYSE: P，原 PSTG）以 8.8% 的份额位列第四，高于一年前的 7.9%。其收入增长 54.6%，但 IBM、HPE 和 NetApp 增长更快[^23]。这些数字不包括超大规模云厂商的内部存储、云服务、备份软件和磁带，因此"我们身处哪个市场？"取决于你统计的是哪种抽象方式和哪个层级。
 
 Everpure 的产品组合与本章词汇直接对应。**FlashArray** 于 2012 年作为面向数据库和虚拟机的块存储起家[^3]，此后增加了文件和 S3 对象访问[^4]。**FlashBlade** 自 2017 年正式发布（GA）以来一直提供文件和对象服务[^5]。**Portworx** 服务于容器平台[^6]。容量优化型 **//E** 系列瞄准曾由磁盘主导的二级存储[^7]。每一个增长论点（AI、超大规模云厂商、替代硬盘、2026 年 2 月更名后的数据管理[^8]）本质上都是进入新的层级、新的抽象方式或新的买家群体。本章提供的就是这张地图。
 
@@ -113,7 +113,7 @@ flowchart LR
 
 **Everpure 的做法。** FlashArray（以块为先）和 FlashBlade（文件和对象）共享 Purity 软件血统、DirectFlash 模块和 Evergreen 订阅。其押注在于：一套闪存架构可以同时服务主存储*和*二级存储层，借助 QLC 的经济性把工作负载从磁盘上拉过来（[第 26 章](../04-everpure/26-purity-and-directflash.md)、[第 27 章](../04-everpure/27-flasharray-and-flashblade.md)）。
 
-**替代方案的最强版本论证（steelman）。** Dell 的优势在于广度：为每种抽象方式提供一款专用、成熟的产品，外加服务器和备份栈，并通过规模最大的企业销售团队销售（据 IDC，2026 年第二季度以 23.8% 的份额位列第一[^1]）。NetApp 长期在单一操作系统 ONTAP 上运行块、文件和对象，"一个平台"是它的主场。VAST 主张，AI 时代需要的是一个在 EB 级规模上同时提供文件和对象服务的统一命名空间，而不是两个阵列产品系列。AWS 及其他云厂商天然掌握云原生买家，并为冷数据设定了价格锚点。基于公开信息，战略团队可能评估的选项包括：FlashBlade//EXA 和 FlashArray S3 能在多大程度上带领 Everpure 打入以对象为先的 AI 买家群体；以及面向超大规模云厂商的 DirectFlash 模式能否把闪存扩展到磁盘仍占据的、毗邻归档的层级。
+**替代方案的最强版本论证（steelman）。** Dell 的优势在于广度：为每种抽象方式提供一款专用、成熟的产品，外加服务器和备份栈，并通过规模最大的企业销售团队销售（据 IDC，2026 年第三季度以 23.9% 的份额位列第一[^23]）。NetApp 长期在单一操作系统 ONTAP 上运行块、文件和对象，"一个平台"是它的主场。VAST 主张，AI 时代需要的是一个在 EB 级规模上同时提供文件和对象服务的统一命名空间，而不是两个阵列产品系列。AWS 及其他云厂商天然掌握云原生买家，并为冷数据设定了价格锚点。基于公开信息，战略团队可能评估的选项包括：FlashBlade//EXA 和 FlashArray S3 能在多大程度上带领 Everpure 打入以对象为先的 AI 买家群体；以及面向超大规模云厂商的 DirectFlash 模式能否把闪存扩展到磁盘仍占据的、毗邻归档的层级。
 
 ## 历史与发展轨迹
 
@@ -143,9 +143,9 @@ IBM 350 磁盘单元于 1956 年交付，配备 50 张 24 英寸盘片，容量�
 
 | 指标 | 数值 | 背景 | 来源/日期 |
 |---|---|---|---|
-| 外部企业存储市场，2026 年第二季度 | US$10.3B，同比 +33.6% | 仅含阵列；不含超大规模云厂商内部存储和云服务 | IDC，2026-09-10[^1] |
-| 全闪存在该市场中的份额 | 52.1%（US$5.4B，+42.9%） | 闪存已占阵列收入的多数 | IDC，经 StorageReview 转引，2026-09[^2] |
-| Everpure 份额/排名，2026 年第二季度 | 8.1%，第 4 名，同比约 +50% | 前五名中增长最快 | IDC，2026-09-10[^1] |
+| 外部企业存储市场，2026 年第三季度 | US$11.3B，同比 +39.8% | 仅含阵列；不含超大规模云厂商内部存储和云服务。第二季度为 US$10.3B，+33.6%[^1] | IDC，经 IT-Online 转引，2026-12-14[^23] |
+| 全闪存在该市场中的份额 | 53.7%（US$6.1B，+55.4%） | 闪存已占阵列收入的多数；第二季度为 52.1%[^2] | IDC，经 IT-Online 转引，2026-12-14[^23] |
+| Everpure 份额/排名，2026 年第三季度 | 8.8%，第 4 名，同比 +54.6% | 高于一年前的 7.9% | IDC，经 IT-Online 转引，2026-12-14[^23] |
 | 云存储最热与最冷层价格 | 每 GB-月 US$0.023 对 US$0.00099（约 23 倍） | S3 Standard 对 Glacier Deep Archive，US East | AWS 定价，检索于 2026-11[^10] |
 | 1 PB 存储一个月，热与冷对比 | 约 US$23,000 对约 US$990 | 1,000,000 GB × 目录价 | 算例 |
 | LTO 磁带出货量，2025 年 | 160.3 EB 压缩容量（原生约 64 EB） | 较 2024 年下降 9%；2026 年第一季度同比 +57% | LTO Program，经 Blocks & Files 转引，2026-09-04[^11] |
@@ -217,3 +217,4 @@ IBM 350 磁盘单元于 1956 年交付，配备 50 张 24 英寸盘片，容量�
 [^20]: Computer History Museum, "1956: First commercial hard disk drive shipped," n.d. https://www.computerhistory.org/storageengine/first-commercial-hard-disk-drive-shipped/ (retrieved 2026-11-01).
 [^21]: A. Warfield, "Building and operating a pretty big storage system called S3," All Things Distributed, 2023-07. https://www.allthingsdistributed.com/2023/07/building-and-operating-a-pretty-big-storage-system.html (retrieved 2026-11-01).
 [^22]: AWS News Blog, "Twenty years of Amazon S3 and building what's next," 2026-03. https://aws.amazon.com/blogs/aws/twenty-years-of-amazon-s3-and-building-whats-next/ (retrieved 2026-11-01).
+[^23]: IDC, Worldwide Quarterly Enterprise Storage Systems Tracker, 3Q26, 2026-12-10, as reprinted in IT-Online, "Massive growth for external enterprise storage," 2026-12-14. https://it-online.co.za/2026/12/14/massive-growth-for-external-enterprise-storage/ (retrieved 2026-12-23).

@@ -1,6 +1,6 @@
 # 1. What storage does
 
-> **Depth:** L2 · **Reading time:** ~11 min · **Last verified:** 2026-11-01
+> **Depth:** L2 · **Reading time:** ~11 min · **Last verified:** 2026-12-23
 > **Prerequisites:** None. This is the first technical chapter. [How to use this atlas](../00-start-here/00a-how-to-use-this-atlas.md) explains depth labels; the [glossary](../glossary.md) defines every term in bold.
 
 ## TL;DR
@@ -13,7 +13,7 @@
 
 ## Why this matters for Everpure strategy
 
-IDC sized the worldwide external enterprise storage systems market at **US$10.3 billion in Q2 2026, up 33.6% year on year**. All-flash arrays were 52.1% of it. Everpure (NYSE: P, formerly PSTG) ranked fourth with an 8.1% share and was the fastest grower in the top five, at about +50%[^1][^2]. Those figures exclude hyperscaler internal storage, cloud services, backup software and tape, so "what market are we in?" depends on which abstraction and tier you count.
+IDC sized the worldwide external enterprise storage systems market at **US$11.3 billion in Q3 2026, up 39.8% year on year**, helped by purchases pulled forward ahead of price rises. All-flash arrays were 53.7% of it. Everpure (NYSE: P, formerly PSTG) ranked fourth with an 8.8% share, up from 7.9% a year earlier. Its revenue grew 54.6%; IBM, HPE and NetApp grew faster[^23]. Those figures exclude hyperscaler internal storage, cloud services, backup software and tape, so "what market are we in?" depends on which abstraction and tier you count.
 
 Everpure's portfolio maps directly onto this chapter's vocabulary. **FlashArray** began as block storage for databases and virtual machines in 2012[^3] and has since added file and S3 object access[^4]. **FlashBlade** has served file and object since its 2017 general availability[^5]. **Portworx** serves container platforms[^6]. Capacity-optimised **//E** models target secondary storage once dominated by disk[^7]. Every growth argument (AI, hyperscalers, replacing hard drives, data management after the February 2026 rebrand[^8]) is about entering a new tier, abstraction or buyer. This chapter supplies that map.
 
@@ -111,7 +111,7 @@ The strategic tension: Everpure built its franchise with conservative enterprise
 
 **Everpure's approach.** FlashArray (block-first) and FlashBlade (file and object) share the Purity software lineage, DirectFlash modules and Evergreen subscriptions. The bet is that one flash architecture can serve primary *and* secondary tiers, letting QLC economics pull workloads off disk ([Chapter 26](../04-everpure/26-purity-and-directflash.md), [Chapter 27](../04-everpure/27-flasharray-and-flashblade.md)).
 
-**Steelman the alternatives.** Dell offers breadth: a dedicated, mature product for every abstraction plus the servers and the backup stack, sold through the largest enterprise sales force (IDC's #1 at 23.8% share in Q2 2026[^1]). NetApp has long run block, file and object on one OS, ONTAP, which makes "one platform" its home turf. VAST argues that the AI era wants one namespace serving file and object at exabyte scale, not two array families. AWS and other clouds own the cloud-native buyer by default and set the price anchors for cold data. Options a strategy team might evaluate, based on public information: how far FlashBlade//EXA and FlashArray S3 carry Everpure into object-first AI buyers, and whether the hyperscaler DirectFlash model extends flash into archive-adjacent tiers that disk still owns.
+**Steelman the alternatives.** Dell offers breadth: a dedicated, mature product for every abstraction plus the servers and the backup stack, sold through the largest enterprise sales force (IDC's #1 at 23.9% share in Q3 2026[^23]). NetApp has long run block, file and object on one OS, ONTAP, which makes "one platform" its home turf. VAST argues that the AI era wants one namespace serving file and object at exabyte scale, not two array families. AWS and other clouds own the cloud-native buyer by default and set the price anchors for cold data. Options a strategy team might evaluate, based on public information: how far FlashBlade//EXA and FlashArray S3 carry Everpure into object-first AI buyers, and whether the hyperscaler DirectFlash model extends flash into archive-adjacent tiers that disk still owns.
 
 ## History and trajectory
 
@@ -141,9 +141,9 @@ Three trajectories matter for the rest of the atlas:
 
 | Metric | Value | Context | Source / date |
 |---|---|---|---|
-| External enterprise storage market, Q2 2026 | US$10.3B, +33.6% YoY | Arrays only; excludes hyperscaler internal and cloud services | IDC, 2026-09-10[^1] |
-| All-flash share of that market | 52.1% (US$5.4B, +42.9%) | Flash now the majority of array revenue | IDC via StorageReview, 2026-09[^2] |
-| Everpure share / rank, Q2 2026 | 8.1%, #4, ~+50% YoY | Fastest grower in top five | IDC, 2026-09-10[^1] |
+| External enterprise storage market, Q3 2026 | US$11.3B, +39.8% YoY | Arrays only; excludes hyperscaler internal and cloud services. Q2 was US$10.3B, +33.6%[^1] | IDC via IT-Online, 2026-12-14[^23] |
+| All-flash share of that market | 53.7% (US$6.1B, +55.4%) | Flash now the majority of array revenue; 52.1% in Q2[^2] | IDC via IT-Online, 2026-12-14[^23] |
+| Everpure share / rank, Q3 2026 | 8.8%, #4, +54.6% YoY | Up from 7.9% a year earlier | IDC via IT-Online, 2026-12-14[^23] |
 | Hot vs coldest cloud price | US$0.023 vs US$0.00099 per GB-month (~23x) | S3 Standard vs Glacier Deep Archive, US East | AWS pricing, retrieved 2026-11[^10] |
 | 1 PB for a month, hot vs cold | ~US$23,000 vs ~US$990 | 1,000,000 GB × list price | Worked example |
 | LTO tape shipped, 2025 | 160.3 EB compressed (~64 EB native) | Down 9% from 2024; Q1 2026 +57% YoY | LTO Program via Blocks & Files, 2026-09-04[^11] |
@@ -215,3 +215,4 @@ Three trajectories matter for the rest of the atlas:
 [^20]: Computer History Museum, "1956: First commercial hard disk drive shipped," n.d. https://www.computerhistory.org/storageengine/first-commercial-hard-disk-drive-shipped/ (retrieved 2026-11-01).
 [^21]: A. Warfield, "Building and operating a pretty big storage system called S3," All Things Distributed, 2023-07. https://www.allthingsdistributed.com/2023/07/building-and-operating-a-pretty-big-storage-system.html (retrieved 2026-11-01).
 [^22]: AWS News Blog, "Twenty years of Amazon S3 and building what's next," 2026-03. https://aws.amazon.com/blogs/aws/twenty-years-of-amazon-s3-and-building-whats-next/ (retrieved 2026-11-01).
+[^23]: IDC, Worldwide Quarterly Enterprise Storage Systems Tracker, 3Q26, 2026-12-10, as reprinted in IT-Online, "Massive growth for external enterprise storage," 2026-12-14. https://it-online.co.za/2026/12/14/massive-growth-for-external-enterprise-storage/ (retrieved 2026-12-23).
