@@ -2,13 +2,13 @@
 
 > 📄 英文原文：[docs/06-industry-and-competition/44-ddn.md](../../../docs/06-industry-and-competition/44-ddn.md) · 本文为简体中文参考译本，如有出入以英文原文为准。
 
-> **深度：** L2 · **阅读时间：** 约 17 分钟 · **最后核实：** 2026-11-01
+> **深度：** L2 · **阅读时间：** 约 17 分钟 · **最后核实：** 2026-12-23
 > **前置阅读：** [并行与分布式文件系统](../03-system-architecture/17-parallel-file-systems.md) · [对象存储架构](../03-system-architecture/18-object-storage-architecture.md) · [推理与 KV 缓存](../05-ai-storage/32-inference-and-kv-cache.md) · [NVIDIA 生态系统](../05-ai-storage/34-nvidia-ecosystem.md)
 
 ## 要点速览（TL;DR）
 
 - **DDN 是 AI 存储领域已有 28 年历史的传统厂商（在位者）**。公司成立于 1998 年，至今仍由两位创始人掌舵；它掌握着 Lustre 商业化的重心，并为 NVIDIA 自用的 Selene 与 Eos 超级计算机提供了存储[^1][^2]。
-- **如今它运营两套引擎**。EXAScaler（以一体机形态交付的 Lustre）服务于训练和 HPC 带宽需求；Infinia 是 2023 年发布、基于键值存储的平台，面向推理、KV 缓存和多租户对象数据[^3]。DDN CORE（2025 年 11 月）是覆盖两者的控制平面[^4]。
+- **如今它运营两套引擎**。EXAScaler（以一体机形态交付的 Lustre）服务于训练和 HPC 带宽需求；Infinia 是 2023 年发布、基于键值存储的平台，面向推理、KV 缓存和多租户对象数据[^3]。DDN CORE（2025 年 11 月）是覆盖两者的控制平面[^4]。EXAScaler 7 预计在 2027 年上半年登陆第三方服务器[^59]。
 - **收入真实，但不透明**。2025 年 1 月，Blackstone 以 $5B 估值出资 $300M 入股，这是 DDN 约二十年来首次引入机构资本[^5]。媒体报道称其 2025 年收入接近 $500M，2026 年目标约 $1B，但基数数据相互矛盾[^6][^7]。
 - **护城河在于亲密关系，而非代码**。Lustre 是开源的；DDN 的优势在于维护它的工程师、在 NVIDIA 内部的参考设计，以及盈利且受政府青睐的供应商履历。
 - **风险是结构性的**。每个 GPU 节点上都要装内核客户端、两个平台都需要投入资金、企业级功能起步较晚、硬件占比高拖累利润率，以及创始人接班问题。此前每一轮 MLPerf Storage 都参加的 DDN 缺席了 v3.0，VAST 和 WEKA 同样缺席[^8]。
@@ -37,7 +37,7 @@ DataDirect Networks 由 Alex Bouzari（CEO）和 Paul Bloch 于 1998 年创立�
 
 ### EXAScaler：产品化的 Lustre
 
-EXAScaler 是 DDN 的 Lustre 发行版，外加管理工具、监控和 DDN 自有硬件[^16]。其机制与[第 17 章](../03-system-architecture/17-parallel-file-systems.md)介绍的 Lustre 设计完全一致：元数据服务器（MDS）一次性下发文件布局，随后客户端通过 RDMA 直接、并行地与多台对象存储服务器（OSS）交换数据。
+EXAScaler 是 DDN 的 Lustre 发行版，外加管理工具、监控，以及迄今为止的 DDN 自有硬件[^16]。其机制与[第 17 章](../03-system-architecture/17-parallel-file-systems.md)介绍的 Lustre 设计完全一致：元数据服务器（MDS）一次性下发文件布局，随后客户端通过 RDMA 直接、并行地与多台对象存储服务器（OSS）交换数据。
 
 ```mermaid
 sequenceDiagram
@@ -66,7 +66,7 @@ DDN 在此之上增加的是封装和人。2018 年 6 月收购英特尔的 Lust
 
 ### 一体机：A³I 与 AI400X 产品线
 
-DDN 主要以 A³I（"Accelerated, Any-scale AI"）一体机形式销售 EXAScaler：2U 全 NVMe 构建模块，尺寸设计便于嵌入 NVIDIA 参考架构。
+DDN 主要以 A³I（"Accelerated, Any-scale AI"）一体机形式销售 EXAScaler：2U 全 NVMe 构建模块，尺寸设计便于嵌入 NVIDIA 参考架构。EXAScaler 7 将结束这一模式：它以软件定义形式运行于经认证的第三方服务器，预计 2027 年初开始有限 beta 测试[^59]。
 
 | 产品 | 定位 | 发布时间 | 主要指标（厂商自述） | 2026 年角色 |
 |---|---|---|---|---|
@@ -74,12 +74,13 @@ DDN 主要以 A³I（"Accelerated, Any-scale AI"）一体机形式销售 EXAScal
 | AI400X2 / X2 Turbo | 第二代；Turbo 为升级版 | 2022 / 2024-03 | 读 96 GB/s、写 65 GB/s；Turbo 最高 120 GB/s[^17][^18] | NVIDIA Eos（48 台）[^2] |
 | AI400X3 | 第三代 2U EXAScaler 一体机 | 2025-06 | 读性能较上一代 +55%、写 +70%[^19]；经销商标称读 140 GB/s、写 110 GB/s[^20] | 参加 MLPerf Storage v2.0[^21] |
 | AI400X3M | 支持 KV 缓存的升级版 | 2026-06 | 2U 内读 190 GB/s、写 110 GB/s、8M IOPS[^22] | 当前旗舰 |
+| EXAScaler 7 | 面向经认证第三方服务器的软件定义版 EXAScaler | 2026-11 宣布；2027 年上半年推出 | 未发现 | 结束仅售一体机的模式[^59] |
 | Infinia 2.0 → 2.4 | 软件定义的键值数据平台 | 2023；2.0 于 2025-02；2.4 于 2026-07 | 亚毫秒级元数据；数据缩减最高 10x（宣称）[^23][^24] | 推理、KV 缓存、多租户 |
 | DDN CORE | 覆盖两套引擎的控制平面与数据编织层 | 2025-11 | 本地部署、Google Cloud、OCI、新兴 GPU 云（neocloud）[^4] | 统一品牌 |
 | Google Cloud Managed Lustre | 基于 EXAScaler 的 Google 自营服务 | 2025-07 正式发布（GA） | 每命名空间最高 1 TB/s[^25] | 云渠道 |
 | Tintri VMstore / IntelliFlash | 企业虚拟化与主存储 | 分别于 2018 / 2019 收购 | VMstore T7290 于 2025-09 正式发布[^26] | 独立企业业务单元 |
 
-*表 44.1 — DDN 的产品组合由一条带宽一体机产品线、一个年轻的软件平台和一个企业级"副业"构成；AI400X 每代带宽大约每两到三年翻一番。*
+*表 44.1 — DDN 的产品组合由一条即将走向软件定义的带宽一体机产品线、一个年轻的软件平台和一个企业级"副业"构成；AI400X 每代带宽大约每两到三年翻一番。*
 
 用 Eos 做一次算例核验，就能看出 DDN 的销售方式。Eos 用 48 台 AI400X2 一体机支撑 576 台 DGX H100 系统，占用不到三个机柜、功耗约 100 kW，交付约 4 TB/s[^2]；一家行业媒体给出的数据是读 4.3 TB/s、写 3.1 TB/s[^18]。按数据手册 96 GB/s 计算，48 × 96 GB/s = 4.6 TB/s，因此实际交付（4.0 或 4.3 TB/s）约为数据手册之和的 87–93%：接近线性扩展。密度方面，4 TB/s ÷ 100 kW ≈ 每 kW 40 GB/s，或 4.3 TB/s ÷ 576 ≈ 每个 DGX 节点 7.5 GB/s。
 
@@ -122,13 +123,13 @@ DDN 还在向栈的下层延伸。2026 年 6 月，EXAScaler 和 Infinia 都通�
 
 ### 身处 NVIDIA 集群之中，以及 xAI 之谜
 
-DDN 最好的营销资产是：NVIDIA 为自己买了它的产品。Selene——NVIDIA 的 DGX A100 SuperPOD，2020 年全球排名第七——使用了约 7 PB 的 DDN AI400X 存储[^1]。Eos 使用了前文提到的 48 台 AI400X2[^2]。DDN 还宣称自己是首个在任意规模上通过 DGX SuperPOD 验证的存储（*公司自述*）[^9]。当 GPU 买家照搬 NVIDIA 自己的设计时，DDN 默认就在物料清单里。
+DDN 最好的营销资产是：NVIDIA 为自己买了它的产品。Selene——NVIDIA 的 DGX A100 SuperPOD，2020 年全球排名第七——使用了约 7 PB 的 DDN AI400X 存储[^1]。Eos 使用了前文提到的 48 台 AI400X2[^2]。DDN 还宣称自己是首个在任意规模上通过 DGX SuperPOD 验证的存储（*公司自述*）[^9]。在 NVIDIA 的认证存储名单上，AI400X3 出现在从 Foundation 到 NCP 和 SuperPOD 的每一级[^63]。当 GPU 买家照搬 NVIDIA 自己的设计时，DDN 默认就在物料清单里。
 
 xAI 的情况则更模糊。2024 年 11 月，DDN 宣布 EXAScaler 和 Infinia 为 xAI 位于孟菲斯的 100,000 GPU Colossus 提供支持[^30]。VAST Data 也宣称拿下了 Colossus，称 xAI 在 VAST 上进行训练、检查点保存和数据存储；2025 年 10 月，Blocks & Files 报道 VAST 参与了 xAI 的 Colossus 扩建，同时指出 DDN 仍在发挥作用[^31]。两者可能在不同层级或阶段同时成立；没有公开资料能厘清份额划分。诚实的表述是：xAI 同时是两家的参考客户，而 Forbes 将 xAI 合同视为 DDN 2026 年增长的驱动因素之一[^6]。
 
 ### 基准测试：v0.5 至 v2.0 均参加，v3.0 缺席
 
-DDN 一直是 MLPerf Storage 的常客：它是首轮 v0.5（2023 年 9 月）五家提交者之一[^32]。在 MLPerf Storage v2.0（2025 年 8 月）中，单台 AI400X3 持续读取超过 110 GiB/s，DDN 强调的是密度（每机架单元可喂饱的模拟 GPU 数量），而非集群绝对数值[^21] [VERIFY: DDN 资料与二手报道中各负载的加速器数量不一致]。在 v1.0 中，一台 AI400X2T 在 3D U-Net 上以 36 块模拟 H100 录得 99,018 MiB/s[^33]。DDN 跳过了 v3.0（2026 年 9 月），该轮改用模拟 B200 并新增 KV 缓存测试；VAST 和 WEKA 同样未参加，而 Everpure 参加了[^8]。在 IO500（2025 年 6 月）上，DDN 宣称登顶，但在 10 节点生产榜单上，阿贡国家实验室的 DAOS 系统占据前两名，Hudson River Trading 的 EXAScaler 系统位列第三[^34]。规律是：DDN 只在其密度故事最有说服力的地方露面（[第 37 章](../05-ai-storage/37-reading-benchmarks.md)）。
+DDN 一直是 MLPerf Storage 的常客：它是首轮 v0.5（2023 年 9 月）五家提交者之一[^32]。在 MLPerf Storage v2.0（2025 年 8 月）中，单台 AI400X3 持续读取超过 110 GiB/s，DDN 强调的是密度（每机架单元可喂饱的模拟 GPU 数量），而非集群绝对数值[^21] [VERIFY: DDN 资料与二手报道中各负载的加速器数量不一致]。在 v1.0 中，一台 AI400X2T 在 3D U-Net 上以 36 块模拟 H100 录得 99,018 MiB/s[^33]。DDN 跳过了 v3.0（2026 年 9 月），该轮改用模拟 B200 并新增 KV 缓存测试；VAST 和 WEKA 同样未参加，而 Everpure 参加了[^8]。在 IO500（2025 年 6 月）上，DDN 宣称登顶，但在 10 节点生产榜单上，阿贡国家实验室的 DAOS 系统占据前两名，Hudson River Trading 的 EXAScaler 系统位列第三[^34]。在 SC26 Production 榜单（2026 年 11 月）上，DDN 的条目最多（本图谱统计为 17 个），但最高排名仅为第十[^62]。规律是：DDN 只在其密度故事最有说服力的地方露面（[第 37 章](../05-ai-storage/37-reading-benchmarks.md)）。
 
 ### 企业级"副业"：Tintri、Nexenta、IntelliFlash
 
@@ -136,7 +137,7 @@ DDN 一直是 MLPerf Storage 的常客：它是首轮 v0.5（2023 年 9 月）�
 
 ## 商业模式与财务
 
-DDN 的模式是典型的系统厂商：按单笔交易销售集成一体机（硬件、软件、支持），并日益辅以软件许可（Infinia、CORE）和云分成（Google Cloud Managed Lustre）。由于是非上市公司，以下所有数字均为*公司自述*或*媒体报道*，且彼此无法对齐。
+DDN 的模式是典型的系统厂商：按单笔交易销售集成一体机（硬件、软件、支持），并日益辅以软件许可（Infinia、CORE，以及 2027 年起的 EXAScaler 7）和云分成（Google Cloud Managed Lustre）。由于是非上市公司，以下所有数字均为*公司自述*或*媒体报道*，且彼此无法对齐。
 
 ![DDN 历年收入的散点图（按报道口径）：公司自述 2003 年 US$25M、2005 年 US$45M、2010 年 US$188M、2020 年 US$400M；Blocks & Files 给出 2023 年 US$500M、2024 年估算 US$750M；Forbes 报道 2024 年 US$400M、2025 年 US$500M；以及 2026 年约 US$1B 的报道目标。图中以里程碑线标注 2002 年回购风投股份、2018 年 Lustre 与 Tintri 交易，以及 2025 年 1 月 Blackstone 投资。](../assets/charts/ch44-milestones.svg)
 
@@ -146,7 +147,7 @@ DDN 的模式是典型的系统厂商：按单笔交易销售集成一体机（�
 - **收入**。The Register 给出的数字为 $25M（2003）、$45M（2005）和 $188M（2010）[^13]；DDN 称其在 2020 年达到 $400M[^7]。2025 年 1 月，Blocks & Files 称 2023 年为 $500M，并估算 2024 年为 $750M[^7] [VERIFY: 仅见于搜索摘要]。Forbes 2026 年 8 月的人物报道（转载版本）给出约 $400M（2024）和 $500M（2025），并称 2026 年有望翻倍至约 $1B；而英文原版报道则称 DDN 历史上是一家年收入约 $300M 的企业[^6]。应把 ~$0.5B（2025）和 ~$1B 的 2026 年目标视为工作区间，而非事实。
 - **增长势头**。DDN 新任总裁在 2026 年 10 月的一次媒体巡访中表示，订单额同比增长约 3x（*公司自述*）[^38]。
 - **盈利能力**。Blackstone 的新闻稿提到其自筹资金、持续盈利的历史（*公司自述*）[^5]。利润率未公开；以一体机为主的收入结构，通常意味着毛利率低于纯软件竞争对手。
-- **资本与估值**。2025 年 1 月，Blackstone Tactical Opportunities 以 $5B 估值投资 $300M，并获得一个董事会席位[^5]。相关报道将其定性为财务投资，创始人保留控制权[^39]。以 $5B 对应 ~$400–500M 收入计算，隐含倍数约为 10–12x。VAST 以超过 $500M 的已承诺 ARR 获得 $30B 估值，约为 60x[^40]；WEKA 以 ~$100M ARR（2024）获得 $1.6B 估值，约为 16x[^41]。投资者是按盈利的硬件公司、而非 AI 软件平台来给 DDN 定价的。2026 年 6 月，Bouzari 对 Bloomberg 表示，DDN 希望在年底前再次融资并引入战略投资者。截至 2026-11-01，尚无关于融资规模、估值或交割的报道[^11]。
+- **资本与估值**。2025 年 1 月，Blackstone Tactical Opportunities 以 $5B 估值投资 $300M，并获得一个董事会席位[^5]。相关报道将其定性为财务投资，创始人保留控制权[^39]。以 $5B 对应 ~$400–500M 收入计算，隐含倍数约为 10–12x。VAST 以超过 $500M 的已承诺 ARR 获得 $30B 估值，约为 60x[^40]；WEKA 以 ~$100M ARR（2024）获得 $1.6B 估值，约为 16x[^41]。投资者是按盈利的硬件公司、而非 AI 软件平台来给 DDN 定价的。2026 年 6 月，Bouzari 对 Bloomberg 表示，DDN 希望在年底前再次融资并引入战略投资者。截至 2026-12-23，未发现融资规模、估值或交割的信息[^11]。
 - **规模**。一项外部估算称其 2025 年员工人数约为 1,334 人（*估算*）[^42]；按 ~$500M 收入计算，人均收入约 $375k。
 
 ## 客户与市场进入策略
@@ -156,7 +157,7 @@ DDN 的客户可分为五类：
 - **超算与政府**。国家实验室、国防机构和大学 HPC 中心。近期 IO500 榜单上的 DDN 系统包括 SoftBank 的 CHIE-4、佛罗里达大学的 HiPerGator 以及 Hudson River Trading[^43]。
 - **NVIDIA 本身**。Selene、Eos 和 Cambridge-1，以及由此衍生的 SuperPOD 参考设计[^1][^2][^9]。
 - **AI 实验室**。xAI，以及一家未具名的前沿实验室——DDN 称在该实验室约 200,000 块 GPU 上以托管服务形式运行 Infinia（*公司自述*）[^38]。
-- **主权与区域 AI 云**。DDN 提到印度 Yotta 的 Shakti Cloud、Singtel、Nebul 和 SCX.ai，并在 SC25 上发布了"Sovereign AI Blueprints"[^44][^28]。
+- **主权与区域 AI 云**。DDN 提到印度 Yotta 的 Shakti Cloud、Singtel、Nebul 和 SCX.ai，并在 SC25 上发布了"Sovereign AI Blueprints"[^44][^28]。这类买家会多源采购。Nebul 同时使用 NetApp 和 VAST[^60]；阿布扎比的 Aleria 是 DDN 公布过的客户，却在 2026 年 12 月与 VAST 签下九位数金额的协议[^61]。
 - **超大规模云厂商与新兴 GPU 云（neocloud）**。Google 通过 Managed Lustre（2025 年 7 月 GA，每命名空间最高 1 TB/s）[^25]；CoreWeave、Nebius 和 Scaleway 通过 CORE；Oracle 通过 OCI 上的 Infinia[^4]。
 
 DDN 称其平台支撑着超过 500,000 块 NVIDIA GPU（*公司自述*，2025 年 1 月）[^45]。DDN 资料中的客户数量从 5,000+ 到 11,000+ 不等 [VERIFY: 口径定义不同][^38][^12]。
@@ -176,20 +177,20 @@ DDN 称其平台支撑着超过 500,000 块 NVIDIA GPU（*公司自述*，2025 �
 - **Lustre 的复杂性与客户端**。内核客户端既是 DDN 的性能优势，也是其运维负担：每个内核版本和 GPU 服务器镜像都需要重新构建和认证。采用标准客户端的设计（FlashBlade//EXA 的 pNFS、VAST 的 NFS）恰恰针对这一痛点（[第 8 章](../02-protocols-and-networking/08-file-protocols.md)）。
 - **两个平台，一份研发预算**。EXAScaler 与 Infinia 共享控制平面，而非数据路径。VAST 和 WEKA 各自只需投入一套架构，而 DDN 要同时供养一个成熟的并行文件系统和一个年轻的 KV 平台，客户还必须选择由哪套引擎承载自己的数据。截至 2026 年年中，Infinia 的 POSIX GA、ACL 和 GPUDirect 支持仍在路线图上[^24]。
 - **企业级功能缺口**。企业买家期望具备常开数据缩减、快照、复制、不停机升级和简便的多租户能力。EXAScaler 是为暂存（scratch）带宽而生的；Infinia 补上了多租户和数据缩减，但还很年轻。
-- **一体机利润率与供应**。销售硬件意味着 DDN 要承担 NAND 和服务器成本的波动，而纯软件厂商可将其转嫁给 OEM（[第 48 章](48-media-suppliers-and-nand-cycle.md)）；收入翻倍也会给供应链带来压力，Torrini 的职责范围就包括供应链[^46]。
+- **一体机利润率与供应**。销售硬件意味着 DDN 要承担 NAND 和服务器成本的波动，而纯软件厂商可将其转嫁给 OEM（[第 48 章](48-media-suppliers-and-nand-cycle.md)）。EXAScaler 7 会把其中一部分风险转给客户的服务器供应商，代价是要承担兼容性认证矩阵，性能密度也更难预期。收入翻倍也会给供应带来压力，而供应链正属于 Torrini 的职责范围[^46]。
 - **创始人接班与公司治理**。Bouzari 和 Bloch 自 1998 年起掌管 DDN，合计控制约 80% 股权[^6]。2026 年的一系列任命看起来像是在 IPO 或战略融资前推动公司制度化[^46][^10]；尚无公开的接班计划。
 - **集中度与信息披露**。增长依赖少数几份超大型 AI 和主权合同，xAI 是其中之一；收入数据未经审计且前后不一；缺席 MLPerf v3.0，使其与 2026 年竞争对手之间缺少同口径比较证据。
 - **待解问题**。谁会参与战略融资，条件如何？Infinia 能否实现 POSIX GA 并赢得训练负载，还是始终只是推理"副业"？2026 年收入中，一次性集群建设与经常性收入各占多少？
 
 ## 对 Everpure 的战略意义
 
-DDN 对 Everpure 的意义体现在三个方面。第一，它是 **EXA 在有 Lustre 传统的客户中必须替换的在位者**：Everpure 提供同样的元数据/数据分离架构，但无需内核模块，还附带 Purity 的数据缩减、Evergreen 所有权模式和企业级运维能力（[第 27 章](../04-everpure/27-flasharray-and-flashblade.md)）；DDN 则以百亿亿次（exascale）级参考案例、一致的共享文件写入以及 NVIDIA 自有集群来反击。第二，DDN **正向 Everpure 的主场推进**：Infinia 的多租户能力瞄准的正是 EXA 2026 年多租户功能所针对的新兴 GPU 云买家，其 KV 缓存层与 PureKVA 竞争，而且一位前 Pure Storage 高管正执掌其营收组织。第三，它的**资本事件**是一个信号：若 NVIDIA、超大规模云厂商或主权基金这样的战略投资者入局，将进一步巩固 DDN 的渠道。
+DDN 对 Everpure 的意义体现在三个方面。第一，它是 **EXA 在有 Lustre 传统的客户中必须替换的在位者**：Everpure 提供同样的元数据/数据分离架构，但无需内核模块，还附带 Purity 的数据缩减、Evergreen 所有权模式和企业级运维能力（[第 27 章](../04-everpure/27-flasharray-and-flashblade.md)）；DDN 则以百亿亿次（exascale）级参考案例、一致的共享文件写入以及 NVIDIA 自有集群来反击。第二，DDN **正向 Everpure 的主场推进**：Infinia 的多租户能力瞄准的正是 EXA 2026 年多租户功能所针对的新兴 GPU 云买家，其 KV 缓存层与 PureKVA 竞争，而且一位前 Pure Storage 高管正执掌其营收组织。EXAScaler 7 还让"硬件选择"不再构成差异：EXA 的数据节点是第三方服务器[^66]，DDN 的从 2027 年起也可以是，而 EXA 的元数据核心仍需 Everpure 硬件。标准客户端、数据缩减和企业级运维仍是区别所在。第三，它的**资本事件**是一个信号：若 NVIDIA、超大规模云厂商或主权基金这样的战略投资者入局，将进一步巩固 DDN 的渠道。
 
 基于公开信息，战略团队可能评估的选项：
 
 - **在 Lustre 的痛点处竞争**。瞄准痛点在于客户端管理、元数据热点或容量成本、而非原始带宽的客户，并公布每机架、每 kW 和每 TB 的指标，与 DDN 的密度宣称并列对比。
 - **在非痛点处共存**。在实验室保留 EXAScaler 作为暂存层的场景中，将 FlashBlade 或 EXA 定位为其背后的受保护容量层和 AI 数据层。
-- **把这轮融资当作情报**。关注谁投资、估值多少，以及 CORE 或 Infinia 是否获得 OEM 合作。全面收购将面临创始人控制权、数十亿美元级别的价格以及与 EXA 高度重叠等障碍；范围更窄的举措（例如 Lustre 到 EXA 的迁移工具）看起来更可行。
+- **把这轮融资当作情报**。关注谁投资、估值多少，以及 CORE、Infinia 或软件定义版 EXAScaler 是否获得 OEM 合作；支持第三方服务器会让这条路更容易走。全面收购将面临创始人控制权、数十亿美元级别的价格以及与 EXA 高度重叠等障碍；范围更窄的举措（例如 Lustre 到 EXA 的迁移工具）看起来更可行。
 
 ## Everpure 的做法与竞争对手对比
 
@@ -198,11 +199,12 @@ DDN 对 Everpure 的意义体现在三个方面。第一，它是 **EXA 在有 L
 | 核心架构 | Lustre MDS/OSS 一体机；独立的 KV 存储平台 | Purity 元数据核心加独立数据节点[^48] | DASE：无状态 CNode，共享 SCM 与 QLC DBox[^49] | 无共享（shared-nothing）的 NeuralMesh 微服务[^50] |
 | 客户端 | Lustre 内核客户端；Infinia 支持 S3、SDK、NIXL | 标准 pNFS 客户端[^48] | 标准 NFS（含 RDMA）、S3、SMB[^49] | 专有用户态客户端（DPDK）；NFS、S3[^51] |
 | 数据缩减 | EXAScaler 上极少；Infinia 宣称最高 10x[^23] | 元数据核心上采用 Purity 数据缩减；数据节点方案尚在完善 | 基于相似性的全局缩减[^49] | NeuralMesh 6（2026）中新增[^50] |
-| 硬件模式 | DDN 一体机；Infinia 可运行于通用硬件或云上 | DFM 刀片加第三方数据节点[^48] | 运行于 OEM 硬件的软件（Supermicro、Cisco、HPE）[^49] | 软件；WEKApod 一体机 |
-| KV 缓存层 | Infinia 和 EXAScaler 经 Dynamo/NIXL[^22] | FlashBlade//EXA 上的 PureKVA（宣布于 2026 年 10 月可用）[^52] | VUA（开源，2025）[^53]；为 NVIDIA 上下文内存层提供托管于 BlueField-4 的 CNode（2026 年发布）；配备 GPU 的 CNode-X 用于向量检索[^54] | Augmented Memory Grid[^55] |
+| 硬件模式 | DDN 一体机；EXAScaler 7 计划于 2027 年上半年登陆经认证的第三方服务器[^59]；Infinia 可运行于通用硬件或云上 | DFM 刀片加第三方数据节点[^48][^66] | 运行于 OEM 硬件的软件（Supermicro、Cisco、HPE）[^49] | 软件；WEKApod 一体机 |
+| KV 缓存层 | Infinia 和 EXAScaler 经 Dynamo/NIXL[^22] | FlashBlade//EXA 上的 PureKVA；"最高 20 倍"版本已于 Q3 FY27 交付[^52][^64] | VUA（开源，2025）[^53]；为 NVIDIA 上下文内存层提供托管于 BlueField-4 的 CNode（2026 年发布）；配备 GPU 的 CNode-X 用于向量检索[^54] | Augmented Memory Grid[^55] |
 | 云 | Google Cloud Managed Lustre；OCI 上的 Infinia[^25][^4] | 公开资料中未见托管 EXA 服务 | Google Cloud 混合命名空间（2025）[^56] | 原生支持 AWS、GCP、Azure、OCI[^57] |
 | 资本 | 创始人持股；Blackstone 以 $5B 估值投资 $300M[^5] | 上市公司（NYSE: P） | $30B 估值，2026 年 F 轮[^40] | $1.6B 估值，2024 年 E 轮[^41] |
-| MLPerf Storage v3.0 | 未提交 | 已提交；检查点写入第一[^8] | 未提交 | 未提交 |
+| MLPerf Storage v3.0 | 未提交 | 已提交；检查点写入第一，无训练成绩[^8][^67] | 未提交 | 未提交 |
+| NVIDIA-Certified Storage 名单，2026 年 12 月[^63] | 每一级，直至 NCP 和 SuperPOD | 仅 Foundation（最多 256 块 GPU） | 每一级 | 每一级 |
 
 *表 44.2 — DDN 胜在带宽积淀和与 NVIDIA 的紧密关系；Everpure、VAST 和 WEKA 各从不同维度发起进攻：标准客户端、全共享架构的经济性，或纯软件网格。*
 
@@ -221,12 +223,12 @@ timeline
     2023 : 发布 Infinia 键值平台
     2024 : NVIDIA Eos 采用 48 台 AI400X2 : 宣布支持 xAI Colossus
     2025 : Blackstone 以 5B USD 估值投资 300M USD : Infinia 2.0 与 AI400X3 : Google Cloud Managed Lustre 正式发布 : DDN CORE
-    2026 : 新任首席财务运营官与总裁 : 支持 KV 缓存的 AI400X3M : Infinia 2.4 : 与 NVIDIA 合作 GPU 发起的访问
+    2026 : 新任首席财务运营官与总裁 : 支持 KV 缓存的 AI400X3M : Infinia 2.4 : 与 NVIDIA 合作 GPU 发起的访问 : 宣布 EXAScaler 7 支持第三方服务器
 ```
 
 *图 44.5 — DDN 用二十年时间做一家自筹资金的 HPC 专业厂商，2018–2019 年收购了 Lustre 与企业级资产，随后在 2025–2026 年引入外部资本、第二个平台和云渠道。*
 
-三个阶段：**1998–2017**，一家自力更生的带宽专业厂商，收入从 $25M（2003）增长到 $188M（2010）[^13]；**2018–2023**，围绕 Lustre、廉价企业级资产和 NVIDIA 自有集群进行整合[^14][^1]；**2024–2026**，随 xAI、Blackstone、Infinia、Google Cloud 以及报道中的收入翻倍迎来 AI 跃升[^6]。值得关注的信号：Infinia 的 POSIX GA 和 GPUDirect 支持（2.4 之后的路线图）[^24]；GPU 发起访问的产品化[^29]；计划于 2026 年底完成的战略融资[^11]；以及 DDN 是否重返 MLPerf Storage。
+三个阶段：**1998–2017**，一家自力更生的带宽专业厂商，收入从 $25M（2003）增长到 $188M（2010）[^13]；**2018–2023**，围绕 Lustre、廉价企业级资产和 NVIDIA 自有集群进行整合[^14][^1]；**2024–2026**，随 xAI、Blackstone、Infinia、Google Cloud 以及报道中的收入翻倍迎来 AI 跃升[^6]。值得关注的信号：Infinia 的 POSIX GA 和 GPUDirect 支持（2.4 之后的路线图）[^24]；GPU 发起访问的产品化[^29]；EXAScaler 7 在 2027 年上半年的 beta 测试与推出[^59]；计划于 2026 年底完成的战略融资[^11]；以及 DDN 是否重返 MLPerf Storage。
 
 ## 关键数字
 
@@ -248,7 +250,7 @@ timeline
 **向产品经理提的问题**
 
 1. *"在 DDN 交付了第一期 SuperPOD 的客户中，第二期靠什么赢？"* 高质量回答：指出触发点（容量层、推理扩建、痛苦的客户端升级），给出赢单/丢单规律，并承认全新建设的训练集群往往仍会留在 DDN。
-2. *"面对 DDN 的 27x 和 10x KV 缓存数据，我们如何用 PureKVA 回应？"* 高质量回答：统一比较基线（重新计算、CPU 内存缓存还是另一存储层）、上下文长度、缓存命中率和每 token 成本，然后引用 Everpure 自己的 MLPerf v3.0 KV 缓存结果及其配置。
+2. *"面对 DDN 的 27x 和 10x KV 缓存数据，我们如何用 PureKVA 回应？"* 高质量回答：统一比较基线（重新计算、CPU 内存缓存还是另一存储层）、上下文长度、缓存命中率和每 token 成本，然后引用 Everpure 的 MLPerf v3.0 KV 缓存结果及其配置，并承认其自己的 PureKVA 测试只比 LMCache 快 1.7–2 倍[^65]。
 3. *"Google Cloud Managed Lustre 是否出现在我们的销售管道中？"* 高质量回答：清楚哪些贴近云的 AI 买家在选择托管 Lustre 服务而非本地部署，以及 Everpure 能为他们提供什么（数据可移动性、出口流量经济性、订阅）。
 
 **向工程师提的问题**
@@ -260,6 +262,7 @@ timeline
 **不要这样说：**
 
 - "DDN 就是 Lustre。"Infinia 是一个从零构建的独立平台，CORE 横跨两者。
+- "DDN 只卖一体机。"Infinia 是软件定义的，EXAScaler 7 也预计于 2027 年登陆第三方服务器。
 - "DDN 是 xAI 背后的存储。"DDN 和 VAST 都宣称拿下了 Colossus；应说 xAI 是两家共同的参考客户。
 - "DDN 从未接受外部资金。"它在 2002 年前后有过风投投资者，2025 年又引入了 Blackstone。
 - "DDN 在 MLPerf Storage 中登顶。"它参加了 v0.5 至 v2.0，并在 v2.0 中强调密度，但未参加 v3.0。
@@ -274,7 +277,7 @@ timeline
 
 ## 关键术语
 
-- **EXAScaler** — DDN 的 Lustre 发行版加管理工具，主要以一体机形式销售。
+- **EXAScaler** — DDN 的 Lustre 发行版加管理工具，迄今主要以一体机形式销售。
 - **A³I / AI400X 系列** — DDN 面向 GPU 集群的 2U 全 NVMe EXAScaler 一体机。
 - **Infinia** — DDN 基于分布式键值存储构建的软件定义数据平台。
 - **Bε 树（Bε-tree）** — 一种在内部节点缓冲更新的写优化 B 树。
@@ -344,3 +347,12 @@ timeline
 [^56]: SDxCentral, "Google Cloud enlists VAST Data to support AI multi-environment deployments," 2025-11. https://www.sdxcentral.com/news/google-cloud-enlists-vast-data-to-support-ai-multi-environment-deployments/ (retrieved 2026-11-01).
 [^57]: HPCwire, "WEKA Unveils Multicloud Data Platform for AI and Next-Gen Workloads," 2022-06. https://www.hpcwire.com/off-the-wire/weka-unveils-multicloud-data-platform-for-ai-and-next-gen-workloads/ (retrieved 2026-11-01).
 [^58]: M. A. Bender, M. Farach-Colton, W. Jannen, R. Johnson, B. C. Kuszmaul, D. E. Porter, J. Yuan, Y. Zhan, "An Introduction to Bε-trees and Write-Optimization," USENIX *;login:* 40(5), 2015-10. https://www.usenix.org/publications/login/oct15/bender (retrieved 2026-11-01).
+[^59]: Blocks & Files, "DDN frees EXAScaler from its own hardware lock-in," 2026-11-17. https://www.blocksandfiles.com/file/2026/11/17/ddn-frees-exascaler-from-its-own-hardware-lock-in/5310395 (retrieved 2026-12-23).
+[^60]: Blocks & Files, "DDN joins NetApp and VAST Data at Dutch neocloud Nebul," 2026-10-22. https://www.blocksandfiles.com/object/2026/10/22/ddn-joins-netapp-and-vast-data-at-dutch-neocloud-nebul/5304767 (retrieved 2026-12-23).
+[^61]: Blocks & Files, "VAST Data inks mega infrastructure deal with Aleria," 2026-12-08. https://www.blocksandfiles.com/ai-ml/2026/12/08/vast-data-inks-mega-infrastructure-deal-with-aleria/5315310 (retrieved 2026-12-23).
+[^62]: IO500, "SC26 Production List," 2026-11. https://io500.org/ (retrieved 2026-12-23).
+[^63]: NVIDIA, "NVIDIA-Certified Storage: Certified Systems List," undated page. https://docs.nvidia.com/certification-technology/certified-storage/systems-list (retrieved 2026-12-23).
+[^64]: Everpure, "Q3 FY27 Earnings: Prepared Remarks," 2026-11-18. https://s21.q4cdn.com/687136699/files/content_files/Everpure-Q3FY27-Prepared-Remarks.pdf (retrieved 2026-12-23).
+[^65]: Everpure, "Squeezing inference from your GPUs with Pure KVA," blog, 2026-11-18. https://blog.everpuredata.com/solutions/squeezing-inference-from-your-gpus-with-pure-kva/ (retrieved 2026-12-23).
+[^66]: Everpure, "Operator's review of VAST DASE architecture," blog, 2026-12-15 (competitive content; vendor view). https://blog.everpuredata.com/purely-technical/operators-review-of-vast-dase-architecture/ (retrieved 2026-12-23).
+[^67]: MLCommons, "storage_results_v3.0" official results repository, 2026-09-01. https://github.com/mlcommons/storage_results_v3.0 (retrieved 2026-12-23).
