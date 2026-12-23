@@ -2,7 +2,7 @@
 
 > 📄 英文原文：[docs/08-conversation-toolkit/60-cheat-sheets.md](../../../docs/08-conversation-toolkit/60-cheat-sheets.md) · 本文为简体中文参考译本，如有出入以英文原文为准。
 
-> **深度：** L1 · **阅读时间：** 约 5 分钟 · **最后核实：** 2026-11-01
+> **深度：** L1 · **阅读时间：** 约 5 分钟 · **最后核实：** 2026-12-23
 > **前置阅读：** [块存储协议](../02-protocols-and-networking/07-block-protocols.md) · [文件协议](../02-protocols-and-networking/08-file-protocols.md) · [对象存储与 S3](../02-protocols-and-networking/09-object-storage-and-s3.md) · [架构决策矩阵](../03-system-architecture/24-architecture-decision-matrix.md) · [FlashArray 与 FlashBlade](../04-everpure/27-flasharray-and-flashblade.md) · [平台与软件](../04-everpure/28-platform-and-software.md) · [术语表](../glossary.md)
 
 ## 要点速览（TL;DR）
@@ -88,7 +88,7 @@
 | **NFS** | Network File System（网络文件系统） | Linux/Unix 文件共享协议 | [第 8 章](../02-protocols-and-networking/08-file-protocols.md) |
 | **NIXL** | NVIDIA Inference Xfer Library（NVIDIA 推理传输库） | 在 GPU、主机和存储之间搬运 KV 缓存块 | [第 11 章](../02-protocols-and-networking/11-gpu-data-path.md) |
 | **NQN** | NVMe Qualified Name（NVMe 限定名称） | NVMe 主机或子系统的唯一名称 | [第 7 章](../02-protocols-and-networking/07-block-protocols.md) |
-| **NVCS** | NVIDIA-Certified Storage（NVIDIA 认证存储） | NVIDIA 的分级存储认证（Foundation、Enterprise、NCP） | [第 34 章](../05-ai-storage/34-nvidia-ecosystem.md) |
+| **NVCS** | NVIDIA-Certified Storage（NVIDIA 认证存储） | NVIDIA 的分级存储认证，须依次取得：Foundation（最多 256 个 GPU）、Enterprise（4,000 个）、NCP（约 100,000 个量级）[^39] | [第 34 章](../05-ai-storage/34-nvidia-ecosystem.md) |
 | **NVMe** | Non-Volatile Memory Express（非易失性内存高速接口） | 闪存原生命令集，最多支持 65,535 个队列 | [第 7 章](../02-protocols-and-networking/07-block-protocols.md) |
 | **NVMe-oF** | NVMe over Fabrics（基于网络架构的 NVMe） | 跨网络运行的 NVMe：FC、RDMA 或 TCP | [第 7 章](../02-protocols-and-networking/07-block-protocols.md) |
 | **NVRAM** | Non-volatile RAM（非易失性内存） | 存放阵列写日志的持久性内存 | [第 13 章](../03-system-architecture/13-storage-stack.md) |
@@ -160,7 +160,7 @@
 | 文件 | SMB3 | 有状态；Multichannel、SMB Direct | 与 NFS 类似；仍是每个共享对应一台服务器 | Windows 共享、VDI、媒体 | FlashBlade；FlashArray 文件服务 |
 | 文件 | 并行文件系统客户端 | 内核模块或代理；IB/RoCE | 客户端直接向服务器条带化读写 | 最大规模的 HPC 和 AI 集群 | 无；EXA 改用 pNFS |
 | 对象 | S3 | HTTPS REST，签名请求 | AWS S3 Standard 首字节约 ~100–200 ms[^11]；Express One Zone 为个位数毫秒[^12] | 数据湖、备份、AI 流水线 | FlashBlade S3；FlashArray S3（2025 年）[^6] |
-| 对象 | S3 over RDMA | HTTP 控制通路，RDMA 数据通路 | 加载 16 GiB 用时 0.65 s，而 HTTP 为 12.16 s（MinIO，厂商数据）[^13] | GPU 数据加载、检查点、KV 层级 | FlashBlade//S，2025 年 3 月发布[^14] [VERIFY: 正式发布（GA）日期] |
+| 对象 | S3 over RDMA | HTTP 控制通路，RDMA 数据通路 | 加载 16 GiB 用时 0.65 s，而 HTTP 为 12.16 s（MinIO，厂商数据）[^13] | GPU 数据加载、检查点、KV 层级 | FlashBlade//S，2025 年 3 月宣布[^14]；现已包含在出货的 Purity//FB 中 [VERIFY: 首个支持版本的发布日期] |
 
 *表 60.2 — 图 60.1 的无障碍文本版本，来源标注在单元格中。*
 
@@ -191,7 +191,7 @@
 
 *图 60.3 — 两大阵列产品族之下是同一套介质策略和同一个操作系统家族；软件层的覆盖范围超出 Everpure 硬件。*
 
-自下而上阅读。DFM 容量已达 300 TB[^17]，高于已确认出货的最大标准 SSD（245.76 TB）[^18]。FlashArray 各型号的差别主要在于介质和控制器规格；FlashBlade 分为性能型（//S）、容量型（//E）和 AI 规模型（//EXA），后者的数据节点是第三方服务器[^19]。控制平面与延伸类产品位于其上，最顶层是来自 US$125.0M 1touch 交易的数据智能层[^4]。Evergreen 是商业包装；Q2 FY27 订阅 ARR 达到 US$2.13B[^20]。
+自下而上阅读。DFM 容量已达 300 TB[^17]，高于已确认出货的最大标准 SSD（245.76 TB）[^18]。FlashArray 各型号的差别主要在于介质和控制器规格；FlashBlade 分为性能型（//S）、容量型（//E）和 AI 规模型（//EXA），后者的数据节点仍是第三方服务器[^19][^38]。控制平面与延伸类产品位于其上，最顶层是来自 US$125.0M 1touch 交易的数据智能层[^4]。Evergreen 是商业包装；Q3 FY27 订阅 ARR 达到 US$2.2B[^35]。
 
 | 层级 | 产品 | 一句话定位 |
 |---|---|---|
@@ -202,13 +202,13 @@
 | FlashArray | //ST | 基于商用 SSD 的延迟专用型号，无数据缩减，每 5RU >10M IOPS（公司自述）[^23] |
 | FlashArray | //C（R5） | 基于 //X 控制器的 QLC 容量层 |
 | FlashArray | //E | 磁盘替代型号，入门容量约 1 PB[^24] |
-| FlashBlade | //S（R2） | 性能型文件与对象存储；S500 已获 DGX SuperPOD 认证[^25]；FlashBlade 还获得了 NCP 高性能存储认证（第 27 章） |
+| FlashBlade | //S（R2） | 性能型文件与对象存储；S500 已获 DGX SuperPOD 认证[^25]，并列在 NVIDIA 清单的 Foundation、Enterprise 和 NCP 级别[^36] |
 | FlashBlade | //E | 容量型文件与对象存储，配有纯存储机箱[^26] |
-| FlashBlade | //EXA | Purity//FB 元数据核心加通过 pNFS 访问的第三方数据节点；MLPerf v3.0 检查点写入 877.5 GiB/s[^27] |
+| FlashBlade | //EXA | Purity//FB 元数据核心加通过 pNFS 访问的第三方数据节点；MLPerf v3.0 检查点写入 877.5 GiB/s[^27]；在 NVIDIA 清单上仅处于 Foundation 级别[^36] |
 | 控制平面 | Fusion、Pure1 | 设备群策略与数据放置；遥测与 AIOps；两者均提供 MCP 服务器 |
 | 延伸 | Portworx | 可运行于任何基础设施的 Kubernetes 与 KubeVirt 虚拟机数据服务[^28] |
 | 延伸 | Everpure Cloud Dedicated / Azure Native | 在客户自己的 AWS 或 Azure 账户中运行 Purity；完全托管的 Azure 服务[^29][^30] |
-| 服务 | Everpure Data Intelligence、Data Stream、PureKVA | 数据分类与治理（2026 年 6 月正式发布）[^3]；AI 数据摄取与向量化[^31]；KV 缓存卸载[^32] |
+| 服务 | Everpure Data Intelligence、Data Stream、PureKVA | 数据分类与治理（2026 年 6 月正式发布）[^3]；AI 数据摄取与向量化[^31]；KV 缓存卸载（1.0 版于 2026 年 6 月 GA[^37]；更快的版本于同年 9 月发布[^32]） |
 | 商业模式 | Evergreen//Forever、//Flex、//One | 买断并享受原地更新；买断、按用量付费；带 SLA 的 STaaS，包括 99.9999% 可用性[^33] |
 
 *表 60.4 — 图 60.3 的无障碍文本版本，使用第 26–28 章中的现行名称。*
@@ -217,7 +217,7 @@
 
 | 海报 | Everpure 覆盖范围 | 对手更强之处 |
 |---|---|---|
-| 协议 | 所有块传输方式；NFS、SMB、pNFS；两大产品族均支持 S3 | 专有客户端（WEKA、Lustre）提供更精细的客户端控制；对象存储专业厂商目前已在交付 S3 over RDMA |
+| 协议 | 所有块传输方式；NFS、SMB、pNFS；两大产品族均支持 S3 | 专有客户端（WEKA、Lustre）提供更精细的客户端控制；MinIO 等对象存储专业厂商已公布 S3 over RDMA 的测试结果 |
 | 架构 | 六行中的五行，阵列共用一个操作系统家族 | VAST、NetApp AFX 和 HPE X10000 占据 DASE 一行；Dell PowerScale 拥有横向扩展 NAS 的装机基础 |
 | 产品线 | 自有介质、一个操作系统、一个控制平面 | Dell 和 HPE 可在一张采购订单上同时销售服务器和网络；NetApp 在三家超大规模云厂商上以第一方服务形式运行 |
 
@@ -227,7 +227,7 @@
 
 ## 历史与发展轨迹
 
-这些海报是 2026 年 11 月的快照。变化最快的有三类单元格：GPU 数据通路（NVIDIA 面向 S3 的 RDMA 服务器库于 2026 年 1 月发布 1.0 版[^34]）；EXA 硬件（基于 DFM 的数据节点已在规划中，GA 尚未确认；[第 27 章](../04-everpure/27-flasharray-and-flashblade.md)）；以及命名（2025 年的 Enterprise Data Cloud，2026 年的 Data Primacy[^3]）。再次使用海报前，请重新核实这些内容。
+这些海报是 2026 年 12 月的快照。变化最快的有三类单元格：GPU 数据通路（NVIDIA 面向 S3 的 RDMA 服务器库于 2026 年 1 月发布 1.0 版[^34]）；EXA 硬件（基于 DFM 的数据节点已在规划中，尚未见到出货[^38]；[第 27 章](../04-everpure/27-flasharray-and-flashblade.md)）；以及命名（2025 年的 Enterprise Data Cloud，2026 年的 Data Primacy[^3]）。再次使用海报前，请重新核实这些内容。
 
 ## 关键数字
 
@@ -239,8 +239,8 @@
 | 单个 NFS/TCP 挂载，100 GbE | ~2–2.5 GB/s（RDMA 约 ~8 GB/s） | 厂商实测 | VAST KB[^5] |
 | 喂饱 100 GB/s 所需 TCP 流数 | ~44 | 100 ÷ 2.25 | 算例 |
 | 最大 DFM 对最大 SSD | 300 TB 对 245.76 TB | 介质密度领先 | B&F 2026-08[^17]; Micron 2026-05[^18] |
-| FlashBlade//EXA 检查点写入 | 877.5 GiB/s | MLPerf Storage v3.0，30 个数据节点 | 2026-09[^27] |
-| 订阅 ARR | US$2.13B（+20%） | Q2 FY27 | Everpure, 2026-08-26[^20] |
+| FlashBlade//EXA 检查点写入 | 877.5 GiB/s | MLPerf Storage v3.0，30 个数据节点，两轮运行的平均值[^40] | 2026-09[^27] |
+| 订阅 ARR | US$2.2B（+20%） | Q3 FY27 | Everpure, 2026-11-18[^35] |
 | 速查表 1 中的缩略语数量 | 104 | 表 60.1 计数 | 算例 |
 
 ## 对话手册
@@ -248,14 +248,14 @@
 **向产品经理提的问题**
 
 1. *"新的 FlashArray 交易主要落在哪种块传输方式上，结构如何变化？"* 高质量回答：按细分市场拆分，NVMe/TCP 与 VMware 和 Nutanix 的更新换代相关，并坦承 FC 依然顽强。
-2. *"新兴 GPU 云交易从产品线海报的哪个位置切入，又靠什么扩展？"* 高质量回答：训练用 EXA，推理用 PureKVA，消费模式用 Evergreen//One，并说明门槛事项（NCP 认证、数据节点供应来源）。
+2. *"新兴 GPU 云交易从产品线海报的哪个位置切入，又靠什么扩展？"* 高质量回答：训练用 EXA，推理用 PureKVA，消费模式用 Evergreen//One，并说明门槛事项（高于 Foundation 级别的认证、数据节点供应来源）。
 3. *"哪个软件层能在不搭配阵列的情况下拿到预算？"* 高质量回答：给出 Portworx 或 Data Intelligence 独立销售的数字，或坦率地说"大多仍随阵列销售"。
 
 **向工程师提的问题**
 
 1. *"在 EXA 上，布局被召回或元数据核心变慢时会发生什么？"* 高质量回答：LAYOUTGET 走 TCP，数据直接走 RDMA，召回与回退行为，元数据随刀片数量扩展。
 2. *"为什么不做专有并行客户端？"* 高质量回答：无需管理内核模块生命周期，代价是客户端控制较少，并将其作为一种权衡来表述。
-3. *"在 FlashBlade 上支持 S3 over RDMA，服务器端有什么变化？"* 高质量回答：GA 状态、cuObject 兼容性、令牌处理、HTTP 回退。
+3. *"在 FlashBlade 上支持 S3 over RDMA，服务器端有什么变化？"* 高质量回答：生产环境使用情况、cuObject 兼容性、令牌处理、HTTP 回退。
 
 **不要这样说：**
 
@@ -299,7 +299,6 @@
 [^17]: Blocks & Files, "Second hyperscaler plumps for Everpure's flash technology," 2026-08-11. https://www.blocksandfiles.com/flash/2026/08/11/second-hyperscaler-plumps-for-everpures-flash-technology/5285903 (retrieved 2026-11-01).
 [^18]: Micron Technology, "Industry-Leading 245TB Micron 6600 ION Data Center SSD Now Shipping," 2026-05-05. https://investors.micron.com/news/press-release/2026/Industry-Leading-245TB-Micron-6600-ION-Data-Center-SSD-Now-Shipping/default.aspx (retrieved 2026-11-01).
 [^19]: Everpure, "FlashBlade//EXA Terms of Use," n.d. https://www.everpuredata.com/legal/flashblade-exa-terms-of-use.html (retrieved 2026-11-01).
-[^20]: Everpure, "Everpure Announces Second Quarter Fiscal 2027 Financial Results," 2026-08-26. https://investor.everpuredata.com/news-and-events/press-releases/press-release-details/2026/Everpure-Announces-Second-Quarter-Fiscal-2027-Financial-Results/default.aspx (retrieved 2026-11-01).
 [^21]: Pure Storage, "FlashArray//XL datasheet," n.d. (R5 edition). https://www.purestorage.com/content/dam/pdf/en/datasheets/ds-flasharray-xl.pdf (retrieved 2026-11-01).
 [^22]: Everpure, "Pure Launch Blog: January 2026 Edition," 2026-01. https://blog.everpuredata.com/products/pure-launch-blog-january-2026-edition/ (retrieved 2026-11-01).
 [^23]: Pure Storage, "FlashArray//ST" product page and datasheet, 2025. https://www.purestorage.com/products/unified-block-file-storage/flasharray-st.html (retrieved 2026-11-01).
@@ -314,3 +313,9 @@
 [^32]: Blocks & Files, "Everpure bulks up AI offer," 2026-09-30. https://blocksandfiles.com/flash/2026/09/30/everpure-bulks-up-ai-offer/5300162 (retrieved 2026-11-01).
 [^33]: Everpure, "Evergreen//One Advanced SLAs" (solution brief), n.d. https://www.everpuredata.com/content/dam/pdf/en/solution-briefs/sb-evergreen-one-advanced-slas.pdf (retrieved 2026-11-01).
 [^34]: NVIDIA, "NVIDIA cuObject server v1.0.0 Release Notes," 2026-01-12. https://docs.nvidia.com/gpudirect-storage/cuobject/cuobject-server-release-notes/index.html (retrieved 2026-11-01).
+[^35]: Everpure, "Everpure Announces Third Quarter Fiscal 2027 Financial Results," 2026-11-18. https://www.everpuredata.com/content/dam/pdf/en/quarter-report/q3-2027.pdf (retrieved 2026-12-23).
+[^36]: NVIDIA, "NVIDIA-Certified Storage: Certified Systems List," undated page. https://docs.nvidia.com/certification-technology/certified-storage/systems-list (retrieved 2026-12-23).
+[^37]: Everpure, "Pure KVA 1.0," blog, 2026-06-26. https://blog.everpuredata.com/perspectives/pure-kva-1-solution/ (retrieved 2026-12-23).
+[^38]: Everpure, "Operator's review of VAST DASE architecture," blog, 2026-12-15 (competitive content; vendor view). https://blog.everpuredata.com/purely-technical/operators-review-of-vast-dase-architecture/ (retrieved 2026-12-23).
+[^39]: NVIDIA, "NVIDIA-Certified Storage" programme documentation, undated page. https://docs.nvidia.com/certification-technology/certified-storage/ (retrieved 2026-12-23).
+[^40]: MLCommons, "storage_results_v3.0" official results repository, 2026-09-01. https://github.com/mlcommons/storage_results_v3.0 (retrieved 2026-12-23).

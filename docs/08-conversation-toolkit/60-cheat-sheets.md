@@ -1,6 +1,6 @@
 # 60. Cheat sheets
 
-> **Depth:** L1 · **Reading time:** ~5 min · **Last verified:** 2026-11-01
+> **Depth:** L1 · **Reading time:** ~5 min · **Last verified:** 2026-12-23
 > **Prerequisites:** [Block protocols](../02-protocols-and-networking/07-block-protocols.md) · [File protocols](../02-protocols-and-networking/08-file-protocols.md) · [Object storage and S3](../02-protocols-and-networking/09-object-storage-and-s3.md) · [Architecture decision matrix](../03-system-architecture/24-architecture-decision-matrix.md) · [FlashArray and FlashBlade](../04-everpure/27-flasharray-and-flashblade.md) · [Platform and software](../04-everpure/28-platform-and-software.md) · [Glossary](../glossary.md)
 
 ## TL;DR
@@ -86,7 +86,7 @@ Two traps: RPO means *recovery point objective* to an engineer but *remaining pe
 | **NFS** | Network File System | Linux/Unix file-sharing protocol | [Ch 8](../02-protocols-and-networking/08-file-protocols.md) |
 | **NIXL** | NVIDIA Inference Xfer Library | Moves KV-cache blocks between GPU, host and storage | [Ch 11](../02-protocols-and-networking/11-gpu-data-path.md) |
 | **NQN** | NVMe Qualified Name | Unique name of an NVMe host or subsystem | [Ch 7](../02-protocols-and-networking/07-block-protocols.md) |
-| **NVCS** | NVIDIA-Certified Storage | NVIDIA's tiered storage certification (Foundation, Enterprise, NCP) | [Ch 34](../05-ai-storage/34-nvidia-ecosystem.md) |
+| **NVCS** | NVIDIA-Certified Storage | NVIDIA's tiered storage certification, earned in sequence: Foundation (up to 256 GPUs), Enterprise (4,000), NCP (order of 100,000)[^39] | [Ch 34](../05-ai-storage/34-nvidia-ecosystem.md) |
 | **NVMe** | Non-Volatile Memory Express | Flash-native command set with up to 65,535 queues | [Ch 7](../02-protocols-and-networking/07-block-protocols.md) |
 | **NVMe-oF** | NVMe over Fabrics | NVMe across a network: FC, RDMA or TCP | [Ch 7](../02-protocols-and-networking/07-block-protocols.md) |
 | **NVRAM** | Non-volatile RAM | Persistent memory holding an array's write log | [Ch 13](../03-system-architecture/13-storage-stack.md) |
@@ -158,7 +158,7 @@ Third, coverage depends on the array family. FlashArray offers every block trans
 | File | SMB3 | Stateful; Multichannel, SMB Direct | NFS-like; still one server per share | Windows shares, VDI, media | FlashBlade; FlashArray file services |
 | File | Parallel FS clients | Kernel module or agent; IB/RoCE | Client stripes straight to servers | Largest HPC and AI clusters | None; EXA uses pNFS instead |
 | Object | S3 | HTTPS REST, signed requests | AWS S3 Standard ~100–200 ms first byte[^11]; Express One Zone single-digit ms[^12] | Data lakes, backup, AI pipelines | FlashBlade S3; FlashArray S3 (2025)[^6] |
-| Object | S3 over RDMA | HTTP control, RDMA data | 16 GiB load 0.65 s vs 12.16 s over HTTP (MinIO, vendor)[^13] | GPU loading, checkpoints, KV tiers | FlashBlade//S, announced March 2025[^14] [VERIFY: GA date] |
+| Object | S3 over RDMA | HTTP control, RDMA data | 16 GiB load 0.65 s vs 12.16 s over HTTP (MinIO, vendor)[^13] | GPU loading, checkpoints, KV tiers | FlashBlade//S, announced March 2025[^14]; now in shipping Purity//FB [VERIFY: first release date] |
 
 *Table 60.2 — Accessible version of Figure 60.1, with sources in the cells.*
 
@@ -189,7 +189,7 @@ The poster follows [Chapter 24](../03-system-architecture/24-architecture-decisi
 
 *Figure 60.3 — One media strategy and one OS family under two array families; the software layers reach beyond Everpure hardware.*
 
-Read it bottom-up. DFMs reached 300 TB[^17], above the largest standard SSD confirmed shipping, 245.76 TB[^18]. FlashArray models differ mainly in media and controller size; FlashBlade splits into performance (//S), capacity (//E) and AI scale (//EXA), whose data nodes are third-party servers[^19]. The control plane and reach products sit above, topped by the data-intelligence layer from the US$125.0M 1touch deal[^4]. Evergreen is the commercial wrapper; subscription ARR reached US$2.13B in Q2 FY27[^20].
+Read it bottom-up. DFMs reached 300 TB[^17], above the largest standard SSD confirmed shipping, 245.76 TB[^18]. FlashArray models differ mainly in media and controller size; FlashBlade splits into performance (//S), capacity (//E) and AI scale (//EXA), whose data nodes are still third-party servers[^19][^38]. The control plane and reach products sit above, topped by the data-intelligence layer from the US$125.0M 1touch deal[^4]. Evergreen is the commercial wrapper; subscription ARR reached US$2.2B in Q3 FY27[^35].
 
 | Layer | Product | One-line positioning |
 |---|---|---|
@@ -200,13 +200,13 @@ Read it bottom-up. DFMs reached 300 TB[^17], above the largest standard SSD conf
 | FlashArray | //ST | Latency specialist on commercial SSDs, no data reduction, >10M IOPS per 5RU (company-stated)[^23] |
 | FlashArray | //C (R5) | QLC capacity tier on the //X controllers |
 | FlashArray | //E | Disk replacement, about 1 PB entry[^24] |
-| FlashBlade | //S (R2) | Performance file and object; S500 DGX SuperPOD-certified[^25]; FlashBlade also NCP high-performance-storage certified (Ch 27) |
+| FlashBlade | //S (R2) | Performance file and object; S500 DGX SuperPOD-certified[^25] and on NVIDIA's list at Foundation, Enterprise and NCP[^36] |
 | FlashBlade | //E | Capacity file and object with storage-only chassis[^26] |
-| FlashBlade | //EXA | Purity//FB metadata core plus third-party data nodes over pNFS; 877.5 GiB/s MLPerf v3.0 checkpoint write[^27] |
+| FlashBlade | //EXA | Purity//FB metadata core plus third-party data nodes over pNFS; 877.5 GiB/s MLPerf v3.0 checkpoint write[^27]; on NVIDIA's list at Foundation only[^36] |
 | Control plane | Fusion, Pure1 | Fleet policy and placement; telemetry and AIOps; both expose MCP servers |
 | Reach | Portworx | Kubernetes and KubeVirt VM data services on any infrastructure[^28] |
 | Reach | Everpure Cloud Dedicated / Azure Native | Purity in the customer's AWS or Azure account; fully managed Azure service[^29][^30] |
-| Services | Everpure Data Intelligence, Data Stream, PureKVA | Classify and govern data (GA June 2026)[^3]; AI ingest and vectorisation[^31]; KV-cache offload[^32] |
+| Services | Everpure Data Intelligence, Data Stream, PureKVA | Classify and govern data (GA June 2026)[^3]; AI ingest and vectorisation[^31]; KV-cache offload (1.0 GA June 2026[^37]; faster release that September[^32]) |
 | Commercial | Evergreen//Forever, //Flex, //One | Owned with in-place refresh; owned, pay per use; STaaS with SLAs including 99.9999% availability[^33] |
 
 *Table 60.4 — Accessible version of Figure 60.3, using the current names from Chapters 26–28.*
@@ -215,7 +215,7 @@ Read it bottom-up. DFMs reached 300 TB[^17], above the largest standard SSD conf
 
 | Poster | Everpure coverage | Where a rival is stronger |
 |---|---|---|
-| Protocols | All block transports; NFS, SMB, pNFS; S3 on both families | Proprietary clients (WEKA, Lustre) give finer client-side control; object specialists ship S3 over RDMA today |
+| Protocols | All block transports; NFS, SMB, pNFS; S3 on both families | Proprietary clients (WEKA, Lustre) give finer client-side control; object specialists such as MinIO publish S3-over-RDMA results |
 | Architectures | Five of six rows, one OS family across the arrays | VAST, NetApp AFX and HPE X10000 own the DASE row; Dell PowerScale has the scale-out NAS base |
 | Lineup | Own media, one OS, one control plane | Dell and HPE sell servers and networking on one purchase order; NetApp runs first-party in three hyperscalers |
 
@@ -225,7 +225,7 @@ Steelman: breadth suits a one-stop AI-factory buyer; coherence suits a lean stor
 
 ## History and trajectory
 
-The posters are November 2026 snapshots. Three cells move fastest: GPU data paths (NVIDIA's RDMA-for-S3 server library reached 1.0 in January 2026[^34]); EXA hardware (DFM-based data nodes planned, GA unconfirmed; [Chapter 27](../04-everpure/27-flasharray-and-flashblade.md)); and naming (Enterprise Data Cloud in 2025, Data Primacy in 2026[^3]). Re-verify them before reusing a poster.
+The posters are December 2026 snapshots. Three cells move fastest: GPU data paths (NVIDIA's RDMA-for-S3 server library reached 1.0 in January 2026[^34]); EXA hardware (DFM-based data nodes planned, none seen shipping[^38]; [Chapter 27](../04-everpure/27-flasharray-and-flashblade.md)); and naming (Enterprise Data Cloud in 2025, Data Primacy in 2026[^3]). Re-verify them before reusing a poster.
 
 ## Numbers that matter
 
@@ -237,8 +237,8 @@ The posters are November 2026 snapshots. Three cells move fastest: GPU data path
 | Single NFS/TCP mount, 100 GbE | ~2–2.5 GB/s (~8 GB/s RDMA) | Vendor-measured | VAST KB[^5] |
 | TCP flows to feed 100 GB/s | ~44 | 100 ÷ 2.25 | Worked example |
 | Largest DFM vs largest SSD | 300 TB vs 245.76 TB | Media density lead | B&F 2026-08[^17]; Micron 2026-05[^18] |
-| FlashBlade//EXA checkpoint write | 877.5 GiB/s | MLPerf Storage v3.0, 30 data nodes | 2026-09[^27] |
-| Subscription ARR | US$2.13B (+20%) | Q2 FY27 | Everpure, 2026-08-26[^20] |
+| FlashBlade//EXA checkpoint write | 877.5 GiB/s | MLPerf Storage v3.0, 30 data nodes, average of two runs[^40] | 2026-09[^27] |
+| Subscription ARR | US$2.2B (+20%) | Q3 FY27 | Everpure, 2026-11-18[^35] |
 | Acronyms on Sheet 1 | 104 | Table 60.1 count | Worked example |
 
 ## Conversation playbook
@@ -246,14 +246,14 @@ The posters are November 2026 snapshots. Three cells move fastest: GPU data path
 **Questions for a PM**
 
 1. *"Which block transport do new FlashArray deals land on, and how is the mix shifting?"* Strong: a split by segment, NVMe/TCP tied to VMware and Nutanix refreshes, FC's persistence admitted.
-2. *"Where on the lineup poster does a neocloud deal start, and what makes it expand?"* Strong: EXA for training, PureKVA for inference, Evergreen//One for consumption, with gating items (NCP certification, data-node sourcing).
+2. *"Where on the lineup poster does a neocloud deal start, and what makes it expand?"* Strong: EXA for training, PureKVA for inference, Evergreen//One for consumption, with gating items (certification above Foundation, data-node sourcing).
 3. *"Which software layer wins budget without an array attached?"* Strong: standalone Portworx or Data Intelligence numbers, or a candid "mostly attached".
 
 **Questions for an engineer**
 
 1. *"On EXA, what happens when a layout is recalled or the metadata core is slow?"* Strong: LAYOUTGET over TCP, direct RDMA data, recall and fallback behaviour, metadata scaling by blade count.
 2. *"Why no proprietary parallel client?"* Strong: no kernel-module lifecycle versus less client-side control, stated as a trade-off.
-3. *"What changes server-side for S3 over RDMA on FlashBlade?"* Strong: GA status, cuObject compatibility, token handling, HTTP fallback.
+3. *"What changes server-side for S3 over RDMA on FlashBlade?"* Strong: production use, cuObject compatibility, token handling, HTTP fallback.
 
 **Don't say this:**
 
@@ -297,7 +297,6 @@ The posters are November 2026 snapshots. Three cells move fastest: GPU data path
 [^17]: Blocks & Files, "Second hyperscaler plumps for Everpure's flash technology," 2026-08-11. https://www.blocksandfiles.com/flash/2026/08/11/second-hyperscaler-plumps-for-everpures-flash-technology/5285903 (retrieved 2026-11-01).
 [^18]: Micron Technology, "Industry-Leading 245TB Micron 6600 ION Data Center SSD Now Shipping," 2026-05-05. https://investors.micron.com/news/press-release/2026/Industry-Leading-245TB-Micron-6600-ION-Data-Center-SSD-Now-Shipping/default.aspx (retrieved 2026-11-01).
 [^19]: Everpure, "FlashBlade//EXA Terms of Use," n.d. https://www.everpuredata.com/legal/flashblade-exa-terms-of-use.html (retrieved 2026-11-01).
-[^20]: Everpure, "Everpure Announces Second Quarter Fiscal 2027 Financial Results," 2026-08-26. https://investor.everpuredata.com/news-and-events/press-releases/press-release-details/2026/Everpure-Announces-Second-Quarter-Fiscal-2027-Financial-Results/default.aspx (retrieved 2026-11-01).
 [^21]: Pure Storage, "FlashArray//XL datasheet," n.d. (R5 edition). https://www.purestorage.com/content/dam/pdf/en/datasheets/ds-flasharray-xl.pdf (retrieved 2026-11-01).
 [^22]: Everpure, "Pure Launch Blog: January 2026 Edition," 2026-01. https://blog.everpuredata.com/products/pure-launch-blog-january-2026-edition/ (retrieved 2026-11-01).
 [^23]: Pure Storage, "FlashArray//ST" product page and datasheet, 2025. https://www.purestorage.com/products/unified-block-file-storage/flasharray-st.html (retrieved 2026-11-01).
@@ -312,3 +311,9 @@ The posters are November 2026 snapshots. Three cells move fastest: GPU data path
 [^32]: Blocks & Files, "Everpure bulks up AI offer," 2026-09-30. https://blocksandfiles.com/flash/2026/09/30/everpure-bulks-up-ai-offer/5300162 (retrieved 2026-11-01).
 [^33]: Everpure, "Evergreen//One Advanced SLAs" (solution brief), n.d. https://www.everpuredata.com/content/dam/pdf/en/solution-briefs/sb-evergreen-one-advanced-slas.pdf (retrieved 2026-11-01).
 [^34]: NVIDIA, "NVIDIA cuObject server v1.0.0 Release Notes," 2026-01-12. https://docs.nvidia.com/gpudirect-storage/cuobject/cuobject-server-release-notes/index.html (retrieved 2026-11-01).
+[^35]: Everpure, "Everpure Announces Third Quarter Fiscal 2027 Financial Results," 2026-11-18. https://www.everpuredata.com/content/dam/pdf/en/quarter-report/q3-2027.pdf (retrieved 2026-12-23).
+[^36]: NVIDIA, "NVIDIA-Certified Storage: Certified Systems List," undated page. https://docs.nvidia.com/certification-technology/certified-storage/systems-list (retrieved 2026-12-23).
+[^37]: Everpure, "Pure KVA 1.0," blog, 2026-06-26. https://blog.everpuredata.com/perspectives/pure-kva-1-solution/ (retrieved 2026-12-23).
+[^38]: Everpure, "Operator's review of VAST DASE architecture," blog, 2026-12-15 (competitive content; vendor view). https://blog.everpuredata.com/purely-technical/operators-review-of-vast-dase-architecture/ (retrieved 2026-12-23).
+[^39]: NVIDIA, "NVIDIA-Certified Storage" programme documentation, undated page. https://docs.nvidia.com/certification-technology/certified-storage/ (retrieved 2026-12-23).
+[^40]: MLCommons, "storage_results_v3.0" official results repository, 2026-09-01. https://github.com/mlcommons/storage_results_v3.0 (retrieved 2026-12-23).
