@@ -2,7 +2,7 @@
 
 > 📄 英文原文：[docs/07-history-and-future/51-history-of-storage.md](../../../docs/07-history-and-future/51-history-of-storage.md) · 本文为简体中文参考译本，如有出入以英文原文为准。
 
-> **深度：** L2 · **阅读时间：** 约 12 分钟 · **最后核实：** 2026-11-01
+> **深度：** L2 · **阅读时间：** 约 12 分钟 · **最后核实：** 2026-12-23
 > **前置阅读：** [存储栈](../03-system-architecture/13-storage-stack.md) · [纵向扩展双控制器阵列](../03-system-architecture/14-scale-up-dual-controller.md) · [分解式全共享架构](../03-system-architecture/16-disaggregated-shared-everything.md) · [Everpure 公司历史](../04-everpure/25-company-history-and-strategy.md)
 
 ## 要点速览（TL;DR）
@@ -92,7 +92,7 @@ RAID 把磁盘变成了零部件，并把价值转移到**控制器**上：缓�
 
 ### 时代 5，2014–2020：再一次软件定义，以及传统厂商的退场
 
-当闪存初创公司还在争夺阵列市场时，采购决策中心已经转移。使用公有云和 Kubernetes 的开发者希望存储通过 API 获取，而不是靠提交工单。Pure 于 2020 年 9 月以约 US$370M 收购了 Kubernetes 数据服务公司 Portworx[^18]。EMC 作为 1990 年代和 2000 年代最具代表性的阵列公司，曾通过收购进入每一波新浪潮（横向扩展买了 Isilon，闪存买了 XtremIO）。尽管如此，Dell 仍于 2015 年 10 月同意以约 US$67B 收购 EMC，并于 2016 年 9 月 7 日完成交易[^16]。它的产品延续至今：在 2Q26，Dell 以 23.8% 的份额领跑外置存储市场[^29]。消失的是 EMC 的独立性，以及它设定行业议程的能力。
+当闪存初创公司还在争夺阵列市场时，采购决策中心已经转移。使用公有云和 Kubernetes 的开发者希望存储通过 API 获取，而不是靠提交工单。Pure 于 2020 年 9 月以约 US$370M 收购了 Kubernetes 数据服务公司 Portworx[^18]。EMC 作为 1990 年代和 2000 年代最具代表性的阵列公司，曾通过收购进入每一波新浪潮（横向扩展买了 Isilon，闪存买了 XtremIO）。尽管如此，Dell 仍于 2015 年 10 月同意以约 US$67B 收购 EMC，并于 2016 年 9 月 7 日完成交易[^16]。它的产品延续至今：在 3Q26，Dell 以 23.9% 的份额领跑外置存储市场[^48]。消失的是 EMC 的独立性，以及它设定行业议程的能力。
 
 ### 时代 6，2019–2026：AI 与吞吐量的回归
 
@@ -143,7 +143,7 @@ flowchart LR
 
 **2. 为什么存储*系统*从未像介质那样整合。** 资本密集度集中在介质上：晶圆厂以及磁头/盘片工厂。阵列厂商类似无晶圆厂（fabless）芯片公司：它们采购 NAND 或硬盘，加上控制器软件，然后销售整套系统。进入成本是几轮风险投资，而不是一座数十亿美元的晶圆厂，所以每一次技术转变都会催生一批新进入者。Everpure 的 DirectFlash 战略直接采购原始 NAND 并用自有软件管理，好比一家 fabless 公司自主设计内存控制器：无需拥有晶圆厂就能获取介质的经济性。
 
-**3. 为什么软件定义浪潮会反复出现。** 每当通用 CPU 和网络追上专有控制器，就会有人在标准服务器上以软件形式运行存储：2000 年代的横向扩展，2010 年代的 HCI 与云，2020 年代的 Kubernetes 原生存储以及 VAST 在 2021 年退出硬件业务[^39]。这些浪潮很少取代阵列。阵列吸收了这些模式（订阅、云版本、容器集成），而纯软件的大奖则留给了超大规模云厂商。**对 AI 时代的启示：** 预计当前的 AI 原生领导者也会面临同样的周期。它们会先被验证，再被传统厂商模仿（NetApp AFX、HPE X10000 和 Everpure EXA 已经推出了分解式设计），随后被整合或被迫平台化。悬而未决的问题是：由谁来整合。
+**3. 为什么软件定义浪潮会反复出现。** 每当通用 CPU 和网络追上专有控制器，就会有人在标准服务器上以软件形式运行存储：2000 年代的横向扩展，2010 年代的 HCI 与云，2020 年代的 Kubernetes 原生存储以及 VAST 在 2021 年退出硬件业务[^39]。下一个是 DDN：它计划从 2027 年上半年起，在通过认证的第三方服务器上销售 EXAScaler 7[^51]。这些浪潮很少取代阵列。阵列吸收了这些模式（订阅、云版本、容器集成），而纯软件的大奖则留给了超大规模云厂商。**对 AI 时代的启示：** 预计当前的 AI 原生领导者也会面临同样的周期。它们会先被验证，再被传统厂商模仿（NetApp AFX、HPE X10000 和 Everpure EXA 已经推出了分解式设计），随后被整合或被迫平台化。悬而未决的问题是：由谁来整合。
 
 ## Everpure 的做法与竞争对手对比
 
@@ -151,11 +151,11 @@ flowchart LR
 
 | 厂商 | 诞生时代 | 架构传承 | AI 时代的回应 | 最强版本论证（steelman） |
 |---|---|---|---|---|
-| Dell（EMC 血统） | 阵列（Symmetrix，1990） | Symmetrix 血统（PowerMax）、Isilon（PowerScale） | PowerScale 上的 Parallel NFS[^40]；产品组合广泛 | 最大的装机基础和渠道；份额第一[^29] |
-| NetApp | 阵列，1992 | ONTAP 统一文件/块操作系统 | AFX 分解式 ONTAP（2025）[^41] | 数十年积累的企业级数据管理功能 |
+| Dell（EMC 血统） | 阵列（Symmetrix，1990） | Symmetrix 血统（PowerMax）、Isilon（PowerScale） | PowerScale 上的 Parallel NFS[^40]；产品组合广泛 | 最大的装机基础和渠道；份额第一[^48] |
+| NetApp | 阵列，1992 | ONTAP 统一文件/块操作系统 | AFX 分解式 ONTAP（2025）[^41]；面向 AI 工厂的 Novus（2026）[^52] | 数十年积累的企业级数据管理功能 |
 | HPE | 阵列，通过收购 3PAR/Nimble | Alletra（3PAR、Nimble 血统） | X10000 全共享架构；GreenLake for File 运行 VAST 软件[^42] | 服务器 + 存储 + GreenLake 的捆绑组合 |
 | Everpure | 闪存，2009 | Purity、DirectFlash、Evergreen 订阅 | FlashBlade//EXA 元数据/数据分离 | 一套操作系统、一种升级模式；原始 NAND 的经济性 |
-| DDN | HPC，1998 | 基于 Lustre 的 EXAScaler | Infinia 对象平台；AI400X3 | 大型 GPU 集群部署，例如 xAI Colossus（公司自述）[^43]；HPC 经验 |
+| DDN | HPC，1998 | 基于 Lustre 的 EXAScaler | Infinia 对象平台；AI400X3；计划于 2027 年推出软件定义的 EXAScaler 7[^51] | 大型 GPU 集群部署，例如 xAI Colossus（公司自述）[^43]；HPC 经验 |
 | VAST Data | AI/分解式，2016 | 基于共享 QLC 与 SCM 的 DASE | 自我定位为"AI 操作系统"[^44] | 从一开始就为这个时代而构建 |
 | WEKA | 软件定义，2013 | 以软件形式实现的并行文件系统 | NeuralMesh（2025）[^45]；云与 neocloud 交易 | 与硬件无关；在公有云中实力强 |
 
@@ -167,8 +167,8 @@ flowchart LR
 
 三个有明确日期的信号，勾勒出这段历史的下一章：
 
-- **成本逆转。** 企业级 SSD 从 US$185/TB（Q2 2020）升至 Q3 2026 的指数价格 US$753/TB，近线 HDD 从 US$19/TB 升至约 US$40/TB[^34][^35]。此前每个时代都以介质价格下降为前提；NAND 供应紧张，反而让 Pure Storage 头十年赖以起家的数据缩减更有价值（[第 48 章](../06-industry-and-competition/48-media-suppliers-and-nand-cycle.md)）。
-- **市场随周期增长。** 在 2Q26，外置存储收入达到 US$10.3B（同比 +33.6%），其中全闪存阵列占 52.1%。Everpure 以 8.1% 的份额排名第 4，同比增长 +50.0%，是前五大厂商中增长最快的[^29]。
+- **成本逆转。** 企业级 SSD 从 US$185/TB（Q2 2020）升至 Q3 2026 的指数价格 US$753/TB，近线 HDD 从 US$19/TB 升至约 US$40/TB[^34][^35]。此前每个时代都以介质价格下降为前提；NAND 供应紧张，反而让 Pure Storage 头十年赖以起家的数据缩减更有价值。过去的下降斜率能否恢复，目前存在争议。2026 年 11 月，TrendForce 预测 NAND 合约价将在 2027 年一路走低[^49]；IDC 则认为 2028 年之前不会有实质性缓解[^50]（[第 48 章](../06-industry-and-competition/48-media-suppliers-and-nand-cycle.md)）。
+- **市场随周期增长。** 外置存储收入在 2Q26 增长 33.6%，在 3Q26 增长 39.8%，达到 US$11.3B，其中全闪存阵列占 53.7%。Everpure 以 8.8% 的份额排名第 4。其 +54.6% 的增速高于市场，但 NetApp（+58.2%）、HPE（+59.2%）和 IBM（+85.0%）增长更快[^48]。
 - **基准测试与生态系统成为把关者。** MLPerf Storage v3.0 有 19 家提交方，其中 11 家首次参与，Everpure 在列[^47]。与 Fibre Channel 和 VMware 时代一样，主导平台（如今是 NVIDIA）的认证决定了谁能进入考虑范围（[第 34 章](../05-ai-storage/34-nvidia-ecosystem.md)）。
 
 至于下一步走向——CXL、KV 缓存层和 PLC NAND——见[第 53 章](53-future-trends.md)。
@@ -185,7 +185,7 @@ flowchart LR
 | 企业级 SSD vs HDD，Q3 2026 | 每 TB 18.6× | US$753/TB vs US$40.5/TB，单一厂商指数 | Hardware Busters[^35] |
 | Dell–EMC | ~US$67B；2016-09-07 完成 | 传统厂商以被收购的方式退场 | PCWorld / TweakTown[^16] |
 | DRAM 前三份额 | ~90.5%（4Q25） | 介质整合的对照 | TrendForce via Evertiq[^37] |
-| Dell 外置存储份额 | 23.8%（2Q26）；Everpure 8.1% | 传统厂商仍居第一 | IDC via StorageReview[^29] |
+| Dell 外置存储份额 | 23.9%（3Q26）；Everpure 8.8% | 传统厂商仍居第一 | IDC via IT-Online[^48] |
 
 ## 对话手册
 
@@ -257,7 +257,6 @@ flowchart LR
 [^26]: AWS News Blog, "Celebrate Amazon S3's 17th birthday at AWS Pi Day 2023," 2023-03. https://aws.amazon.com/blogs/aws/celebrate-amazon-s3s-17th-birthday-at-aws-pi-day-2023/ (retrieved 2026-11-01).
 [^27]: Fusion-io, Inc., "Schedule TO-C (SanDisk merger agreement)," 2014-06. https://www.sec.gov/Archives/edgar/data/0001383729/000110465914046106/a14-15500_18k.htm (retrieved 2026-11-01); Bloomberg, "SanDisk to Buy Fusion-io for $1.1 Billion," 2014-06-16. https://www.bloomberg.com/news/articles/2014-06-16/sandisk-to-buy-fusion-io-in-deal-valued-at-about-1-1-billion (retrieved 2026-11-01).
 [^28]: Pure Storage, Inc., "Form 8-K (settlement with Dell/EMC)," 2016-10. https://www.sec.gov/Archives/edgar/data/1474432/000119312516741316/d275548d8k.htm (retrieved 2026-11-01).
-[^29]: StorageReview, "IDC External Storage Tracker: $10.3 Billion in Q2 2026 as Server Market Tops $166 Billion on AI Demand," 2026-09. https://www.storagereview.com/news/idc-external-storage-tracker-q2-2026-10-3-billion-as-server-market-tops-166-billion (retrieved 2026-11-01).
 [^30]: StorageNewsletter, "Start-up profile: Weka.io," 2016-12-26. https://www.storagenewsletter.com/2016/12/26/start-up-profile-weka-io (retrieved 2026-11-01).
 [^31]: Forbes Italia, "Chi è Alex Bouzari, il miliardario che rende più veloci i supercomputer dell'IA," 2026-08-10. https://forbes.it/2026/08/10/chi-e-alex-bouzari-il-miliardario-che-rende-piu-veloci-i-supercomputer-dellia/ (retrieved 2026-11-01).
 [^32]: Backblaze, "Hard Drive Cost Per Gigabyte," 2022-11. https://www.backblaze.com/blog/hard-drive-cost-per-gigabyte/ (retrieved 2026-11-01); corroborated by Blocks & Files, "Backblaze predicts HDD prices will fall to 1¢/GB by mid-2025," 2022-12-12. https://www.blocksandfiles.com/disk/2022/12/12/backblaze-predicts-hdd-prices-will-fall-to-1/gb-by-mid-2025/1604477 (retrieved 2026-11-01).
@@ -276,3 +275,8 @@ flowchart LR
 [^45]: Blocks & Files, "WEKA builds NeuralMesh for exascale AI," 2025-06-18. https://blocksandfiles.com/2025/06/18/weka-builds-neuralmesh-for-exascale-ai/ (retrieved 2026-11-01).
 [^46]: Everpure, "Everpure Lands New Design Win with Second Top-Five Hyperscaler," 2026-08-10. https://www.everpuredata.com/company/newsroom/press-releases/everpure-lands-new-design-win-with-second-top-five-hyperscaler.html (retrieved 2026-11-01).
 [^47]: MLCommons via GlobeNewswire, "MLCommons Releases New MLPerf Storage v3.0 Benchmark Results," 2026-09-01. https://www.globenewswire.com/news-release/2026/09/01/3354412/0/en/mlcommons-releases-new-mlperf-storage-v3-0-benchmark-results.html (retrieved 2026-11-01).
+[^48]: IDC, Worldwide Quarterly Enterprise Storage Systems Tracker, 3Q26, 2026-12-10, as reprinted in IT-Online, "Massive growth for external enterprise storage," 2026-12-14. https://it-online.co.za/2026/12/14/massive-growth-for-external-enterprise-storage/ (retrieved 2026-12-23).
+[^49]: TrendForce, "NAND Flash Prices Set to Decline in 2027 as Chinese CSP Order Cuts Outweigh North American Demand Growth," 2026-11-19. https://www.trendforce.com/presscenter/news/20261119-13314.html (retrieved 2026-12-23).
+[^50]: Blocks & Files, "IDC says enterprise storage is booming atop an AI surge," 2026-12-11. https://www.blocksandfiles.com/flash/2026/12/11/idc-says-enterprise-storage-is-booming-atop-an-ai-surge/5316121 (retrieved 2026-12-23).
+[^51]: Blocks & Files, "DDN frees EXAScaler from its own hardware lock-in," 2026-11-17. https://www.blocksandfiles.com/file/2026/11/17/ddn-frees-exascaler-from-its-own-hardware-lock-in/5310395 (retrieved 2026-12-23).
+[^52]: Blocks & Files, "Lenovo OEMing latest NetApp EF-Series block arrays as NetApp's Novus hits the ground running," 2026-11-11. https://www.blocksandfiles.com/ai-ml/2026/11/11/lenovo-oeming-latest-netapp-ef-series-block-arrays-as-netapps-novus-hits-the-ground-running/5309159 (retrieved 2026-12-23).

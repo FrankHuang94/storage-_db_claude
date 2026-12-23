@@ -1,6 +1,6 @@
 # 51. History of storage, 1956–2026
 
-> **Depth:** L2 · **Reading time:** ~12 min · **Last verified:** 2026-11-01
+> **Depth:** L2 · **Reading time:** ~12 min · **Last verified:** 2026-12-23
 > **Prerequisites:** [The storage stack](../03-system-architecture/13-storage-stack.md) · [Scale-up dual-controller arrays](../03-system-architecture/14-scale-up-dual-controller.md) · [Disaggregated shared-everything](../03-system-architecture/16-disaggregated-shared-everything.md) · [Everpure company history](../04-everpure/25-company-history-and-strategy.md)
 
 ## TL;DR
@@ -90,7 +90,7 @@ The difference was not raw performance, because flash made every array fast. Pur
 
 ### Era 5, 2014–2020: software-defined again, and the incumbent exits
 
-While flash start-ups fought for arrays, the buying centre moved. Developers on public cloud and Kubernetes wanted storage that came from an API, not a ticket. Pure bought Portworx, a Kubernetes data-services company, in September 2020 for about US$370M[^18]. EMC, the defining array company of the 1990s and 2000s, had bought into each new wave (Isilon for scale-out, XtremIO for flash). Dell nonetheless agreed to buy it in October 2015 for about US$67B and closed the deal on 7 September 2016[^16]. Its products live on: Dell led the external storage market in 2Q26 with 23.8% share[^29]. What disappeared was EMC's independence and its ability to set the agenda.
+While flash start-ups fought for arrays, the buying centre moved. Developers on public cloud and Kubernetes wanted storage that came from an API, not a ticket. Pure bought Portworx, a Kubernetes data-services company, in September 2020 for about US$370M[^18]. EMC, the defining array company of the 1990s and 2000s, had bought into each new wave (Isilon for scale-out, XtremIO for flash). Dell nonetheless agreed to buy it in October 2015 for about US$67B and closed the deal on 7 September 2016[^16]. Its products live on: Dell led the external storage market in 3Q26 with 23.9% share[^48]. What disappeared was EMC's independence and its ability to set the agenda.
 
 ### Era 6, 2019–2026: AI and the return of throughput
 
@@ -141,7 +141,7 @@ The swing has a mechanism. **Centralize** when the media is expensive and the ne
 
 **2. Why storage *systems* never consolidated like media.** The capital intensity sits in the media: fabs and head/disk plants. Array vendors resemble fabless chip companies. They buy NAND or drives, add controller software and sell a system. Entry costs are venture rounds, not a multi-billion-dollar fab, so every technology shift produces a new crop of entrants. Everpure's DirectFlash strategy, which buys raw NAND and manages it in its own software, is like a fabless company designing its own memory controller. It captures media economics without owning the fab.
 
-**3. Why software-defined waves recur.** Whenever commodity CPUs and networks catch up with the proprietary controller, someone runs storage as software on standard servers: scale-out in the 2000s, HCI and cloud in the 2010s, Kubernetes-native storage and VAST's 2021 exit from hardware[^39] in the 2020s. These waves rarely displace arrays. Arrays absorb the model (subscriptions, cloud editions, container integration), while hyperscalers keep the pure-software prize. **Implication for the AI era:** expect the current AI-native leaders to face the same cycle. They will be validated, imitated by incumbents (NetApp AFX, HPE X10000 and Everpure EXA already ship disaggregated designs), and then consolidated or forced into platforms. The open question is who does the consolidating.
+**3. Why software-defined waves recur.** Whenever commodity CPUs and networks catch up with the proprietary controller, someone runs storage as software on standard servers: scale-out in the 2000s, HCI and cloud in the 2010s, Kubernetes-native storage and VAST's 2021 exit from hardware[^39] in the 2020s. DDN is next: it plans to sell EXAScaler 7 on qualified third-party servers from the first half of 2027[^51]. These waves rarely displace arrays. Arrays absorb the model (subscriptions, cloud editions, container integration), while hyperscalers keep the pure-software prize. **Implication for the AI era:** expect the current AI-native leaders to face the same cycle. They will be validated, imitated by incumbents (NetApp AFX, HPE X10000 and Everpure EXA already ship disaggregated designs), and then consolidated or forced into platforms. The open question is who does the consolidating.
 
 ## How Everpure approaches it vs. competitors
 
@@ -149,11 +149,11 @@ Every major vendor still carries the architecture of the era it was born in.
 
 | Vendor | Born in era | Architectural inheritance | AI-era response | Steelman |
 |---|---|---|---|---|
-| Dell (EMC lineage) | Arrays (Symmetrix, 1990) | Symmetrix lineage (PowerMax), Isilon (PowerScale) | Parallel NFS on PowerScale[^40]; broad portfolio | Largest installed base and channel; #1 share[^29] |
-| NetApp | Arrays, 1992 | ONTAP unified file/block OS | AFX disaggregated ONTAP (2025)[^41] | Decades of enterprise data-management features |
+| Dell (EMC lineage) | Arrays (Symmetrix, 1990) | Symmetrix lineage (PowerMax), Isilon (PowerScale) | Parallel NFS on PowerScale[^40]; broad portfolio | Largest installed base and channel; #1 share[^48] |
+| NetApp | Arrays, 1992 | ONTAP unified file/block OS | AFX disaggregated ONTAP (2025)[^41]; Novus for AI factories (2026)[^52] | Decades of enterprise data-management features |
 | HPE | Arrays, via 3PAR/Nimble buys | Alletra (3PAR, Nimble lineage) | X10000 shared-everything; GreenLake for File runs VAST software[^42] | Server plus storage plus GreenLake bundle |
 | Everpure | Flash, 2009 | Purity, DirectFlash, Evergreen subscription | FlashBlade//EXA metadata/data split | One OS and one upgrade model; raw-NAND economics |
-| DDN | HPC, 1998 | Lustre-based EXAScaler | Infinia object platform; AI400X3 | Large GPU-cluster deployments, e.g. xAI Colossus (company-stated)[^43]; HPC know-how |
+| DDN | HPC, 1998 | Lustre-based EXAScaler | Infinia object platform; AI400X3; software-defined EXAScaler 7 planned for 2027[^51] | Large GPU-cluster deployments, e.g. xAI Colossus (company-stated)[^43]; HPC know-how |
 | VAST Data | AI/disaggregated, 2016 | DASE on shared QLC and SCM | Positions itself as an "AI operating system"[^44] | Built for this era from the start |
 | WEKA | Software-defined, 2013 | Parallel file system as software | NeuralMesh (2025)[^45]; cloud and neocloud deals | Hardware-agnostic; strong in public cloud |
 
@@ -165,8 +165,8 @@ The honest read: Everpure sits where EMC sat around 2012, a successful incumbent
 
 Three dated signals frame the next chapter of this history:
 
-- **Costs reversed.** Enterprise SSD went from US$185/TB (Q2 2020) to an index price of US$753/TB in Q3 2026, and nearline HDD from US$19/TB to about US$40/TB[^34][^35]. Every earlier era assumed falling media prices; tight NAND supply rewards the data reduction Pure Storage built its first decade on ([Chapter 48](../06-industry-and-competition/48-media-suppliers-and-nand-cycle.md)).
-- **The market grew with the cycle.** In 2Q26 external storage revenue reached US$10.3B (+33.6% YoY), and all-flash arrays were 52.1% of it. Everpure was #4 at 8.1% share and, at +50.0% YoY, the fastest grower among the top five vendors[^29].
+- **Costs reversed.** Enterprise SSD went from US$185/TB (Q2 2020) to an index price of US$753/TB in Q3 2026, and nearline HDD from US$19/TB to about US$40/TB[^34][^35]. Every earlier era assumed falling media prices; tight NAND supply rewards the data reduction Pure Storage built its first decade on. Whether the old slope returns is contested. In November 2026 TrendForce forecast NAND contract prices falling through 2027[^49]; IDC sees no meaningful relief before 2028[^50] ([Chapter 48](../06-industry-and-competition/48-media-suppliers-and-nand-cycle.md)).
+- **The market grew with the cycle.** External storage revenue grew 33.6% in 2Q26 and 39.8% in 3Q26, to US$11.3B, and all-flash arrays were 53.7% of it. Everpure was #4 at 8.8% share. Its +54.6% beat the market, but NetApp (+58.2%), HPE (+59.2%) and IBM (+85.0%) grew faster[^48].
 - **Benchmarks and ecosystems became the gatekeepers.** MLPerf Storage v3.0 had 19 submitters, 11 of them first-time, including Everpure[^47]. As in the Fibre Channel and VMware eras, certification by the dominant platform (now NVIDIA) decides who gets considered ([Chapter 34](../05-ai-storage/34-nvidia-ecosystem.md)).
 
 Where it goes next, with CXL, KV-cache tiers and PLC NAND, is covered in [Chapter 53](53-future-trends.md).
@@ -183,7 +183,7 @@ Where it goes next, with CXL, KV-cache tiers and PLC NAND, is covered in [Chapte
 | Enterprise SSD vs HDD, Q3 2026 | 18.6× per TB | US$753/TB vs US$40.5/TB, single-vendor index | Hardware Busters[^35] |
 | Dell–EMC | ~US$67B; closed 2016-09-07 | Incumbent exit by acquisition | PCWorld / TweakTown[^16] |
 | DRAM top-three share | ~90.5% (4Q25) | Media consolidation comparison | TrendForce via Evertiq[^37] |
-| Dell external storage share | 23.8% (2Q26); Everpure 8.1% | Incumbent still #1 | IDC via StorageReview[^29] |
+| Dell external storage share | 23.9% (3Q26); Everpure 8.8% | Incumbent still #1 | IDC via IT-Online[^48] |
 
 ## Conversation playbook
 
@@ -255,7 +255,6 @@ Where it goes next, with CXL, KV-cache tiers and PLC NAND, is covered in [Chapte
 [^26]: AWS News Blog, "Celebrate Amazon S3's 17th birthday at AWS Pi Day 2023," 2023-03. https://aws.amazon.com/blogs/aws/celebrate-amazon-s3s-17th-birthday-at-aws-pi-day-2023/ (retrieved 2026-11-01).
 [^27]: Fusion-io, Inc., "Schedule TO-C (SanDisk merger agreement)," 2014-06. https://www.sec.gov/Archives/edgar/data/0001383729/000110465914046106/a14-15500_18k.htm (retrieved 2026-11-01); Bloomberg, "SanDisk to Buy Fusion-io for $1.1 Billion," 2014-06-16. https://www.bloomberg.com/news/articles/2014-06-16/sandisk-to-buy-fusion-io-in-deal-valued-at-about-1-1-billion (retrieved 2026-11-01).
 [^28]: Pure Storage, Inc., "Form 8-K (settlement with Dell/EMC)," 2016-10. https://www.sec.gov/Archives/edgar/data/1474432/000119312516741316/d275548d8k.htm (retrieved 2026-11-01).
-[^29]: StorageReview, "IDC External Storage Tracker: $10.3 Billion in Q2 2026 as Server Market Tops $166 Billion on AI Demand," 2026-09. https://www.storagereview.com/news/idc-external-storage-tracker-q2-2026-10-3-billion-as-server-market-tops-166-billion (retrieved 2026-11-01).
 [^30]: StorageNewsletter, "Start-up profile: Weka.io," 2016-12-26. https://www.storagenewsletter.com/2016/12/26/start-up-profile-weka-io (retrieved 2026-11-01).
 [^31]: Forbes Italia, "Chi è Alex Bouzari, il miliardario che rende più veloci i supercomputer dell'IA," 2026-08-10. https://forbes.it/2026/08/10/chi-e-alex-bouzari-il-miliardario-che-rende-piu-veloci-i-supercomputer-dellia/ (retrieved 2026-11-01).
 [^32]: Backblaze, "Hard Drive Cost Per Gigabyte," 2022-11. https://www.backblaze.com/blog/hard-drive-cost-per-gigabyte/ (retrieved 2026-11-01); corroborated by Blocks & Files, "Backblaze predicts HDD prices will fall to 1¢/GB by mid-2025," 2022-12-12. https://www.blocksandfiles.com/disk/2022/12/12/backblaze-predicts-hdd-prices-will-fall-to-1/gb-by-mid-2025/1604477 (retrieved 2026-11-01).
@@ -274,3 +273,8 @@ Where it goes next, with CXL, KV-cache tiers and PLC NAND, is covered in [Chapte
 [^45]: Blocks & Files, "WEKA builds NeuralMesh for exascale AI," 2025-06-18. https://blocksandfiles.com/2025/06/18/weka-builds-neuralmesh-for-exascale-ai/ (retrieved 2026-11-01).
 [^46]: Everpure, "Everpure Lands New Design Win with Second Top-Five Hyperscaler," 2026-08-10. https://www.everpuredata.com/company/newsroom/press-releases/everpure-lands-new-design-win-with-second-top-five-hyperscaler.html (retrieved 2026-11-01).
 [^47]: MLCommons via GlobeNewswire, "MLCommons Releases New MLPerf Storage v3.0 Benchmark Results," 2026-09-01. https://www.globenewswire.com/news-release/2026/09/01/3354412/0/en/mlcommons-releases-new-mlperf-storage-v3-0-benchmark-results.html (retrieved 2026-11-01).
+[^48]: IDC, Worldwide Quarterly Enterprise Storage Systems Tracker, 3Q26, 2026-12-10, as reprinted in IT-Online, "Massive growth for external enterprise storage," 2026-12-14. https://it-online.co.za/2026/12/14/massive-growth-for-external-enterprise-storage/ (retrieved 2026-12-23).
+[^49]: TrendForce, "NAND Flash Prices Set to Decline in 2027 as Chinese CSP Order Cuts Outweigh North American Demand Growth," 2026-11-19. https://www.trendforce.com/presscenter/news/20261119-13314.html (retrieved 2026-12-23).
+[^50]: Blocks & Files, "IDC says enterprise storage is booming atop an AI surge," 2026-12-11. https://www.blocksandfiles.com/flash/2026/12/11/idc-says-enterprise-storage-is-booming-atop-an-ai-surge/5316121 (retrieved 2026-12-23).
+[^51]: Blocks & Files, "DDN frees EXAScaler from its own hardware lock-in," 2026-11-17. https://www.blocksandfiles.com/file/2026/11/17/ddn-frees-exascaler-from-its-own-hardware-lock-in/5310395 (retrieved 2026-12-23).
+[^52]: Blocks & Files, "Lenovo OEMing latest NetApp EF-Series block arrays as NetApp's Novus hits the ground running," 2026-11-11. https://www.blocksandfiles.com/ai-ml/2026/11/11/lenovo-oeming-latest-netapp-ef-series-block-arrays-as-netapps-novus-hits-the-ground-running/5309159 (retrieved 2026-12-23).
