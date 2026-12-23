@@ -1,5 +1,5 @@
 """Ch29 — Everpure subscription ARR (bars) and remaining performance obligations (line), fiscal
-period-ends FY2023–Q2 FY2027.
+period-ends FY2023–Q3 FY2027.
 
 Reads data/ch29_arr.csv (every row carries `source`, `as_of`, `verified`). ARR in US$B on the left axis;
 RPO in US$B on the right axis. Writes docs/assets/charts/ch29-arr.svg.
@@ -54,12 +54,12 @@ def build(out_dir: Path) -> Path:
     h1, l1 = ax.get_legend_handles_labels()
     h2, l2 = ax2.get_legend_handles_labels()
     ax.legend(h1 + h2, l1 + l2, loc="upper left", fontsize=9)
-    ax.set_title("Everpure subscription ARR and RPO at fiscal period-ends, FY2023–Q2 FY2027",
+    ax.set_title("Everpure subscription ARR and RPO at fiscal period-ends, FY2023–Q3 FY2027",
                  loc="left", fontsize=12.5)
-    _style.source_note(fig, "Sources: Pure Storage / Everpure Form 10-K FY2024–FY2026, Q4 FY25 results (8-K Ex. 99.1), Q1 and Q2 FY27 "
+    _style.source_note(fig, "Sources: Pure Storage / Everpure Form 10-K FY2024–FY2026, Q4 FY25 results (8-K Ex. 99.1), Q1–Q3 FY27 "
                             "results releases. ARR = annualised value of active subscriptions + quarterly on-demand revenue x4 "
-                            "(company definition). Period-ends are fiscal (FY2026 ended 2026-02-01; Q2 FY27 ended 2026-08-02). "
-                            "Figures from search summaries of the filings; Q2 FY27 ARR rounded. FY2023 RPO not charted. "
+                            "(company definition). Period-ends are fiscal (FY2026 ended 2026-02-01; Q3 FY27 ended 2026-11-01). "
+                            "Figures from search summaries of the filings; Q2 and Q3 FY27 ARR rounded. FY2023 RPO not charted. "
                             "Data: data/ch29_arr.csv")
     fig.tight_layout()
     return _style.save(fig, out_dir, NAME)

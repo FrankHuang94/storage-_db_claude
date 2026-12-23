@@ -1,9 +1,9 @@
-"""Ch48 — NAND contract-price cycle, 1Q23–4Q26: TrendForce quarterly QoQ forecasts.
+"""Ch48 — NAND contract-price cycle, 1Q23–2Q27: TrendForce quarterly QoQ forecasts.
 
 Reads data/ch48_nand_price.csv (one row per quarter x segment x forecast vintage; each row has its own
 `source`, `as_of`, `verified`). Bars show the midpoint of the latest TrendForce range for blended NAND
 and for enterprise SSD, with whiskers for the published range. Where TrendForce revised a quarter
-(4Q25, 1Q26) the superseded original forecast is drawn as a hollow diamond. A line on the right axis
+(4Q25, 1Q26, 4Q26) the superseded original forecast is drawn as a hollow diamond. A line on the right axis
 compounds the blended midpoints into an index (end-4Q22 = 100; 2Q25, with no blended figure, is held flat). These are forecasts,
 not realised prices. Writes docs/assets/charts/ch48-nand-price.svg.
 """
@@ -21,7 +21,7 @@ import _style
 CSV = _style.DATA / "ch48_nand_price.csv"
 NAME = "ch48-nand-price"
 QUARTERS = ["1Q23", "2Q23", "3Q23", "4Q23", "1Q24", "2Q24", "3Q24", "4Q24",
-            "1Q25", "2Q25", "3Q25", "4Q25", "1Q26", "2Q26", "3Q26", "4Q26"]
+            "1Q25", "2Q25", "3Q25", "4Q25", "1Q26", "2Q26", "3Q26", "4Q26", "1Q27", "2Q27"]
 BLEND = "#0072B2"
 ENT = "#E69F00"
 
@@ -92,12 +92,12 @@ def build(out_dir: Path) -> Path:
     handles = [Patch(color=BLEND, label="Blended NAND contract price (TrendForce)"),
                Patch(color=ENT, label="Enterprise SSD contract price (where published)"),
                Patch(facecolor="white", edgecolor="#555555", hatch="//", label="Seen only via secondary coverage [VERIFY]"),
-               Line2D([], [], marker="D", mfc="white", mec="#222222", ls="none", label="Original forecast, later revised up"),
+               Line2D([], [], marker="D", mfc="white", mec="#222222", ls="none", label="Original forecast, later revised"),
                Line2D([], [], color="#D55E00", lw=2, label="Index compounding blended midpoints (right axis)")]
     ax.legend(handles=handles, loc="upper left", fontsize=8.3)
-    ax.set_title("NAND contract-price cycle, 1Q23–4Q26: TrendForce quarterly forecasts (midpoint of range; whiskers = range)",
+    ax.set_title("NAND contract-price cycle, 1Q23–2Q27: TrendForce quarterly forecasts (midpoint of range; whiskers = range)",
                  loc="left", fontsize=12)
-    _style.source_note(fig, "Sources: TrendForce press releases and syndicated copies, 2023-01-05 to 2026-09-30; one source per row in "
+    _style.source_note(fig, "Sources: TrendForce press releases and syndicated copies, 2023-01-05 to 2026-11-19; one source per row in "
                             "data/ch48_nand_price.csv. Forecasts, not realised prices (realised moves were usually larger in "
                             "upturns, e.g. 1Q23 ASP fell ~15%). 2Q25 has no blended figure (enterprise SSD flat); 3Q24 enterprise "
                             "bar is the realised ~15% ASP rise; 4Q25 enterprise bar is a 'more than 25%' lower bound. Index is "

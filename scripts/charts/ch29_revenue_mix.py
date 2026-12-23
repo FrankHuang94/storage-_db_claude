@@ -32,7 +32,7 @@ def build(out_dir: Path) -> Path:
     fig, ax = plt.subplots(figsize=(10, 5.2))
     for i, r in enumerate(rows):
         p, s = float(r["product_musd"]), float(r["subscription_musd"])
-        half = r["period_type"].startswith("first half")
+        half = r["period_type"].startswith("first three")
         hatch = "//" if half else None
         ax.bar(i, p, color=PRODUCT, hatch=hatch, edgecolor="white", linewidth=0.8)
         ax.bar(i, s, bottom=p, color=SUBS, hatch=hatch, edgecolor="white", linewidth=0.8)
@@ -41,24 +41,24 @@ def build(out_dir: Path) -> Path:
         ax.text(i, p + s + 50, f"Subscription\n{s/(p+s)*100:.0f}% of revenue", ha="center", va="bottom",
                 fontsize=8.5, color="#222222")
     ax.set_xticks(range(len(rows)))
-    ax.set_xticklabels([r["period"] + ("\n(half year)" if r["period_type"].startswith("first half") else "")
+    ax.set_xticklabels([r["period"] + ("\n(nine months)" if r["period_type"].startswith("first three") else "")
                         for r in rows])
     ax.set_ylabel("Revenue (US$ millions)")
-    ax.set_ylim(0, 5000)
+    ax.set_ylim(0, 5300)
     ax.grid(axis="x", visible=False)
     ax.text(1, 3350, "FY24: product falls 9% as\nEvergreen//One shifts sales\ninto ratable subscription",
             ha="center", fontsize=8.5, color="#555555")
-    ax.text(4, 2900, "H1 FY27: product +54–55% YoY\n(price rises, large deals,\nhyperscale starts to ramp)",
+    ax.text(4, 4260, "9M FY27: product +63% YoY\n(price rises, large deals,\nhyperscale ramping in Q3)",
             ha="center", fontsize=8.5, color="#555555")
     handles = [Patch(color=PRODUCT, label="Product (arrays, DFMs, hyperscale licence/royalty)"),
                Patch(color=SUBS, label="Subscription services (Evergreen, Evergreen//One, Pure1, Portworx, support)"),
-               Patch(facecolor="white", edgecolor="#555555", hatch="//", label="Half year only: Q1+Q2 FY27, not comparable to full years")]
+               Patch(facecolor="white", edgecolor="#555555", hatch="//", label="Nine months only: Q1–Q3 FY27, not comparable to full years")]
     ax.legend(handles=handles, loc="upper left", fontsize=8.5)
-    ax.set_title("Everpure revenue mix by fiscal year: product vs subscription services, FY2023–H1 FY2027",
+    ax.set_title("Everpure revenue mix by fiscal year: product vs subscription services, FY2023–9M FY2027",
                  loc="left", fontsize=12.5)
-    _style.source_note(fig, "Sources: Pure Storage / Everpure Form 10-K FY2024, FY2025, FY2026; Q1 and Q2 FY27 results releases "
-                            "(2026-05-27, 2026-08-26). Fiscal years end near Feb 1 (FY2026 ended 2026-02-01). Figures taken from "
-                            "search summaries of the filings; FY2025 subscription derived as total minus product; H1 FY27 rounded. "
+    _style.source_note(fig, "Sources: Pure Storage / Everpure Form 10-K FY2024, FY2025, FY2026; Q3 FY27 results release "
+                            "(2026-11-18). Fiscal years end near Feb 1 (FY2026 ended 2026-02-01). Figures taken from "
+                            "search summaries of the filings; FY2025 subscription derived as total minus product; nine-month FY27 figures read from the release. "
                             "Data: data/ch29_revenue_mix.csv")
     fig.tight_layout()
     return _style.save(fig, out_dir, NAME)

@@ -41,7 +41,7 @@ def _bars(ax, rows, highlight):
                     color="#222222" if derived else "white", fontweight="bold")
     ax.set_xticks(xs)
     ax.set_xticklabels([r["period"] for r in rows], fontsize=9.5)
-    ax.set_ylim(0, 11.8)
+    ax.set_ylim(0, 13.6)
     ax.grid(axis="x", visible=False)
 
 
@@ -54,17 +54,17 @@ def build(out_dir: Path) -> Path:
     _bars(a1, hist, "2Q26")
     a1.set_title("Second quarters, 2018–2026", loc="left", fontsize=11)
     a1.set_ylabel("Vendor revenue, US$ billions")
-    _bars(a2, recent, "2Q26")
-    a2.set_title("Last eight quarters (Q4 is seasonally strongest)", loc="left", fontsize=11)
+    _bars(a2, recent, "3Q26")
+    a2.set_title("Recent quarters (Q4 is seasonally strongest)", loc="left", fontsize=11)
     handles = [Patch(color=BLUE, label="Reported by IDC"),
                Patch(facecolor="white", edgecolor=SKY, hatch="//", label="Derived from IDC growth or share tables"),
-               Patch(color=ACCENT, label="Latest quarter, 2Q26")]
+               Patch(color=ACCENT, label="Latest quarter in each panel")]
     a2.legend(handles=handles, loc="upper left", fontsize=9)
-    fig.suptitle("External enterprise storage systems revenue (IDC): flat for years, then +34% in 2Q26",
+    fig.suptitle("External enterprise storage systems revenue (IDC): flat for years, then +40% in 3Q26",
                  x=0.01, ha="left", fontsize=12.5, fontweight="bold")
     _style.source_note(fig, "Sources: IDC Worldwide Quarterly Enterprise Storage Systems Tracker press releases (2018-09, 2019-09, 2021-09, "
-                            "2025-12-11, 2026-03-12, 2026-06-15, 2026-09-10). Percentages inside bars are IDC-reported YoY growth. "
-                            "1Q26 growth was later restated by IDC from 22.7% to 28.7%; 2Q20, 2Q22-2Q24 omitted (no public figure retrieved). "
+                            "2025-12-11, 2026-03-12, 2026-06-15, 2026-09-10, 2026-12-10). Percentages inside bars are IDC-reported YoY growth. "
+                            "IDC's December 2026 release still gives 1Q26 growth as 22.7%; 2Q20, 2Q22-2Q24 omitted (no public figure retrieved). "
                             "Data: data/ch40_market_size.csv")
     fig.tight_layout()
     return _style.save(fig, out_dir, NAME)

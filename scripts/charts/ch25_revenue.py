@@ -58,7 +58,7 @@ def build(out_dir: Path) -> Path:
     ax.set_ylabel("Total revenue (US$ millions)")
     ax.set_ylim(0, 6000)
     notes = [(4.5, 2250, "FY21 +2%: COVID year;\nPortworx closes"), (7.6, 3400, "FY24 +3%: second\nnear-flat year"),
-             (9.3, 4700, "FY27 guide raised twice:\n4.3–4.4B (Feb 2026) to\n5.03–5.07B (Aug 2026)")]
+             (9.3, 4700, "FY27 guide raised three times:\n4.3–4.4B (Feb 2026) to\n5.20–5.21B (Nov 2026)")]
     for x, y, txt in notes:
         ax.text(x, y, txt, fontsize=8.5, color="#555555", ha="center", va="bottom")
     handles = [Patch(color=SKY, label="Actual, pre-ASC 606 as reported"), Patch(color=BLUE, label="Actual (ASC 606)"),
@@ -68,7 +68,7 @@ def build(out_dir: Path) -> Path:
                  loc="left", fontsize=12.5)
     ax.grid(axis="x", visible=False)
     _style.source_note(fig, "Sources: Pure Storage / Everpure Form 10-K filings FY2016–FY2026; FY2027 guidance from the "
-                            "Q2 FY27 results release, 2026-08-26. Fiscal years end near Feb 1. FY2022 had 53 weeks. "
+                            "Q3 FY27 results release, 2026-11-18. Fiscal years end near Feb 1. FY2022 had 53 weeks. "
                             "† = taken from search summaries of the 10-K, not re-checked against the filing this session. "
                             "Data: data/ch25_revenue.csv")
     fig.tight_layout()

@@ -1,4 +1,4 @@
-"""Ch48 — NAND supplier share, 2Q26: revenue share (TrendForce) vs bit-shipment share (Counterpoint).
+"""Ch48 — NAND supplier share: 3Q26 revenue share (TrendForce) vs 2Q26 bit-shipment share (Counterpoint).
 
 Reads data/ch48_nand_share.csv (every row carries `source`, `as_of`, `verified`). Two horizontal-bar
 panels: left = share of NAND brand revenue (TrendForce, top five plus a derived "all others"),
@@ -38,7 +38,7 @@ def build(out_dir: Path) -> Path:
     _style.apply()
     rows = _load()
     fig, axes = plt.subplots(1, 2, figsize=(11, 5.0), sharex=True)
-    panels = [("revenue", "Share of NAND revenue, 2Q26 (TrendForce)"),
+    panels = [("revenue", "Share of NAND revenue, 3Q26 (TrendForce)"),
               ("bits", "Share of NAND bits shipped, 2Q26 (Counterpoint)")]
     for ax, (panel, title) in zip(axes, panels):
         sub = [r for r in rows if r["panel"] == panel]
@@ -59,11 +59,11 @@ def build(out_dir: Path) -> Path:
         ax.set_xlabel("Share (%)")
         ax.grid(axis="y", visible=False)
         ax.set_title(title, loc="left", fontsize=11.5)
-    fig.suptitle("NAND supplier share, 2Q26: Samsung leads both ways; YMTC is #3 by bits but outside the top five by revenue",
+    fig.suptitle("NAND supplier share: Samsung leads both ways; YMTC is #3 by bits but outside the top five by revenue",
                  x=0.01, ha="left", fontsize=12, fontweight="bold")
-    _style.source_note(fig, "Sources: TrendForce, 'Combined Revenue of Top Five NAND Flash Brands Rises 77% QoQ in 2Q26', 2026-08-18 "
-                            "(top-five revenue \\$68.87B; 'All others' is derived as 100% minus top five, hatched). Counterpoint Research, "
+    _style.source_note(fig, "Sources: TrendForce, 'Global Top Five NAND Flash Suppliers’ Combined Revenue Rose by 25.2% QoQ in 3Q26', 2026-12-02 "
+                            "(top-five revenue \\$86.25B; 'All others' is derived as 100% minus top five, hatched). Counterpoint Research, "
                             "'Server-led eSSDs hit 48% of NAND shipments', 2026, via search summaries and Herald Corp coverage "
-                            "(residual 1% derived). Figures read from search summaries, not the full releases. Data: data/ch48_nand_share.csv")
+                            "(residual 1% derived). The two panels cover different quarters (3Q26 revenue, 2Q26 bits); Counterpoint figures read from search summaries. Data: data/ch48_nand_share.csv")
     fig.tight_layout(rect=(0, 0, 1, 0.95))
     return _style.save(fig, out_dir, NAME)
