@@ -163,7 +163,7 @@ timeline
 
 *图 54.3 — 2019 年至 2026 年间，交易活动的重心从存储底层管道（文件系统、NAND）转向数据管理和 AI 数据平台。*
 
-2019–2020 年，Pure Storage 收购的是能力（先是文件，后是 Kubernetes），以扩大 Purity 可服务的范围。从 2024 年起，最大的交易转向表格式、数据库、数据流和治理，买方是数据平台和安全公司，而非存储厂商。存储厂商则在 2025–2026 年以小型 AI 数据收购作为回应。接下来值得关注的信号包括：VAST 提交 S-1，这将提供经审计的 AI 原生存储经济数据（[第 42 章](../06-industry-and-competition/42-vast-data.md)）；DDN 据报道寻求战略投资者的结果，以及 EXAScaler 7 软件版的发布（[第 44 章](../06-industry-and-competition/44-ddn.md)）；NVIDIA 的 STX 是否会把 KV 缓存层级变成商品化货架产品；NVIDIA 的延续性，因为其认证是 AI 交易的门槛，而该公司已于 2026 年 11 月任命其 CFO 为临时 CEO[^56]；以及 Data Intelligence 能否赢得独立的、非 Everpure 存储上的部署。
+2019–2020 年，Pure Storage 收购的是能力（先是文件，后是 Kubernetes），以扩大 Purity 可服务的范围。从 2024 年起，最大的交易转向表格式、数据库、数据流和治理，买方是数据平台和安全公司，而非存储厂商。存储厂商则在 2025–2026 年以小型 AI 数据收购作为回应。接下来值得关注的信号包括：VAST 提交 S-1，这将提供经审计的 AI 原生存储经济数据（[第 42 章](../06-industry-and-competition/42-vast-data.md)）；DDN 据报道寻求战略投资者的结果，以及 EXAScaler 7 软件版的发布（[第 44 章](../06-industry-and-competition/44-ddn.md)）；NVIDIA 的 STX 是否会把 KV 缓存层级变成商品化货架产品；NVIDIA 的延续性，因为其认证是 AI 交易的门槛，而该公司 CEO 于 2026 年 11 月辞职，并在两周内复职[^56]；以及 Data Intelligence 能否赢得独立的、非 Everpure 存储上的部署。
 
 ## 关键数字
 
@@ -277,4 +277,4 @@ timeline
 [^53]: Blocks & Files, "DDN frees EXAScaler from its own hardware lock-in," 2026-11-17. https://www.blocksandfiles.com/file/2026/11/17/ddn-frees-exascaler-from-its-own-hardware-lock-in/5310395 (retrieved 2026-12-23).
 [^54]: Blocks & Files, "Rising AI tide lifting NetApp's flash and hybrid boats," 2026-12-02. https://www.blocksandfiles.com/flash/2026/12/02/rising-ai-tide-lifting-netapps-flash-and-hybrid-boats/5313963 (retrieved 2026-12-23).
 [^55]: Blocks & Files, "IDC says enterprise storage is booming atop an AI surge," 2026-12-11. https://www.blocksandfiles.com/flash/2026/12/11/idc-says-enterprise-storage-is-booming-atop-an-ai-surge/5316121 (retrieved 2026-12-23).
-[^56]: NVIDIA, "NVIDIA Announces Financial Results for Third Quarter Fiscal 2027," 2026-11-17. https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027 (retrieved 2026-12-23).
+[^56]: NVIDIA, Form 8-K Exhibit 99.1, press release on CEO reinstatement, 2026-11-23. https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000090/nov23pressrelease.htm (retrieved 2026-12-23).
