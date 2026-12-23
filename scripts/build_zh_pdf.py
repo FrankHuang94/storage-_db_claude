@@ -187,7 +187,7 @@ def build_html(workdir: Path, page_map: dict[str, int] | None) -> str:
     body.append("""<div class="cover"><div class="kicker">简体中文参考译本</div>
 <div class="title">Everpure 技术图谱</div><div class="subtitle">Everpure Tech Atlas · 存储与 AI 存储战略知识库</div>
 <div class="meta">面向企业发展 / 战略团队的存储与 AI 存储读本<br>英文原版与本译本均位于 GitHub 仓库 FrankHuang94/storage-_db_claude<br>
-内容截至 2026-11-01 · 本译本仅供参考，如有出入以英文原文为准</div></div>""")
+内容截至 2026-12-23 · 本译本仅供参考，如有出入以英文原文为准</div></div>""")
     # preface: the "关于本中文译本" section of the Chinese README
     readme = (ZH / "README.md").read_text()
     m = re.search(r"^##\s*关于本中文译本.*?(?=^##\s)", readme, flags=re.S | re.M)

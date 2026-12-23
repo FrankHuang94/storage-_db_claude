@@ -20,5 +20,5 @@ done
 tag="ch${pad}"
 git commit -q --allow-empty -m "docs(${tag}): ${msg}
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_015j6Et5cc16wRkKSRtDPPUF" && echo "committed ${tag}"

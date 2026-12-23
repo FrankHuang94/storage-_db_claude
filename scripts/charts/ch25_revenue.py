@@ -69,7 +69,7 @@ def build(out_dir: Path) -> Path:
     ax.grid(axis="x", visible=False)
     _style.source_note(fig, "Sources: Pure Storage / Everpure Form 10-K filings FY2016–FY2026; FY2027 guidance from the "
                             "Q3 FY27 results release, 2026-11-18. Fiscal years end near Feb 1. FY2022 had 53 weeks. "
-                            "† = taken from search summaries of the 10-K, not re-checked against the filing this session. "
+                            "Actuals checked against SEC XBRL company facts, 2026-12-23. "
                             "Data: data/ch25_revenue.csv")
     fig.tight_layout()
     return _style.save(fig, out_dir, NAME)
