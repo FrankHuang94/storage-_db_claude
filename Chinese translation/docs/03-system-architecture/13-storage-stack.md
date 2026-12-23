@@ -2,7 +2,7 @@
 
 > 📄 英文原文：[docs/03-system-architecture/13-storage-stack.md](../../../docs/03-system-architecture/13-storage-stack.md) · 本文为简体中文参考译本，如有出入以英文原文为准。
 
-> **深度：** L2 · **阅读时间：** 约 7 分钟 · **最后核实：** 2026-11-01
+> **深度：** L2 · **阅读时间：** 约 7 分钟 · **最后核实：** 2026-12-23
 > **前置阅读：** [存储的作用](../01-storage-fundamentals/01-what-storage-does.md) · [SSD 内部结构](../01-storage-fundamentals/03-inside-an-ssd.md) · [块协议与 NVMe-oF](../02-protocols-and-networking/07-block-protocols.md) · [文件协议](../02-protocols-and-networking/08-file-protocols.md) · [数据中心网络](../02-protocols-and-networking/10-datacenter-networking.md)
 
 ## 要点速览（TL;DR）
@@ -94,7 +94,7 @@ flowchart TD
 
 *表 13.2 — Everpure 和 IBM 一路整合到闪存层；多数竞争对手止步于阵列软件，纯软件厂商则完全停留在硬件之上。*
 
-**为什么要合并第 6 层和第 7 层**？标准 SSD 的 FTL 是"盲目"工作的：它不知道阵列即将覆盖哪些块，因此可能在垃圾回收时搬运即将失效的数据，而且它还自带预留空间和 DRAM。借助 DirectFlash，Purity 直接驱动裸 NAND，对所有模块统一进行数据放置、垃圾回收和磨损均衡[^16]。随着单盘容量增长，DRAM 的算术变得关键：每 4 KB 页对应一个 4 字节映射条目，即 1 TB ÷ 4 KB × 4 B ≈ 每 TB 1 GB DRAM，一块 150 TB 的盘就需要约 150 GB。把映射并入阵列软件（它本来就为去重和快照维护元数据），模块容量就能扩展而无需承担这笔 DRAM 成本。DFM 容量从 2023 年的 75 TB 增长到 150 TB，2026 年 8 月有报道称已达 300 TB[^17][^18] [VERIFY: 300 TB DFM 正式 GA 日期]。
+**为什么要合并第 6 层和第 7 层**？标准 SSD 的 FTL 是"盲目"工作的：它不知道阵列即将覆盖哪些块，因此可能在垃圾回收时搬运即将失效的数据，而且它还自带预留空间和 DRAM。借助 DirectFlash，Purity 直接驱动裸 NAND，对所有模块统一进行数据放置、垃圾回收和磨损均衡[^16]。随着单盘容量增长，DRAM 的算术变得关键：每 4 KB 页对应一个 4 字节映射条目，即 1 TB ÷ 4 KB × 4 B ≈ 每 TB 1 GB DRAM，一块 150 TB 的盘就需要约 150 GB。把映射并入阵列软件（它本来就为去重和快照维护元数据），模块容量就能扩展而无需承担这笔 DRAM 成本。DFM 容量从 2023 年的 75 TB 增长到 150 TB，随后又达到 300 TB；Everpure 称该型号于 2025 年发布[^17][^18][^34]。
 
 **为替代方案构建最强版本论证（steelman）**。纯软件厂商免费搭乘服务器和 SSD 的成本曲线，可在任何云中运行，并把研发集中在单一层次上。采用标准 SSD 的阵列厂商可以多源采购硬盘，每一代 SSD 通过认证即可采用；而 Everpure 必须为每一代 NAND 设计模块，并承担供应风险：2026 年 2 月 NAND 成本飙升时，它上调了价格[^19]。AWS 的 Nitro SSD 号称延迟比 OEM 硬盘低 60%，证明超大规模云厂商能够自建第 7 层[^15]。因此，授权业务的逻辑建立在保持容量上市时间（time-to-capacity）领先之上，而不是建立在该层无法被复制之上。
 
@@ -215,3 +215,4 @@ timeline
 [^31]: Everpure, "Technical Brief: FlashBlade//EXA," n.d. (2025). https://www.everpuredata.com/content/dam/pdf/en/technical-briefs/tb-flashblade-exa.pdf (retrieved 2026-11-01).
 [^32]: Blocks & Files, "NetApp disaggregates ONTAP storage and provides an AI Data Engine," 2025-10-14. https://blocksandfiles.com/2025/10/14/netapp-disaggregates-ontap-storage-and-provides-an-ai-data-engine/ (retrieved 2026-11-01).
 [^33]: StorageNewsletter, "Nvidia GTC 2026: Nvidia Launches BlueField-4 STX Storage Architecture With Broad Industry Adoption," 2026-03-17. https://www.storagenewsletter.com/2026/03/17/nvidia-gtc-2026-nvidia-launches-bluefield-4-stx-storage-architecture-with-broad-industry-adoption/ (retrieved 2026-11-01).
+[^34]: Everpure, Form 10-K for fiscal 2026, 2026-03. https://www.everpuredata.com/content/dam/pdf/en/legal/2026-form-10-k.pdf (retrieved 2026-12-23).

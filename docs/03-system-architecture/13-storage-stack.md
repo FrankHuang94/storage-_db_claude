@@ -1,6 +1,6 @@
 # 13. The storage stack, layer by layer
 
-> **Depth:** L2 · **Reading time:** ~7 min · **Last verified:** 2026-11-01
+> **Depth:** L2 · **Reading time:** ~7 min · **Last verified:** 2026-12-23
 > **Prerequisites:** [What storage does](../01-storage-fundamentals/01-what-storage-does.md) · [Inside an SSD](../01-storage-fundamentals/03-inside-an-ssd.md) · [Block protocols and NVMe-oF](../02-protocols-and-networking/07-block-protocols.md) · [File protocols](../02-protocols-and-networking/08-file-protocols.md) · [Datacenter networking](../02-protocols-and-networking/10-datacenter-networking.md)
 
 ## TL;DR
@@ -92,7 +92,7 @@ For any architecture, two diagnostic questions apply: where does metadata live, 
 
 *Table 13.2 — Everpure and IBM integrate down to the flash; most rivals stop at array software, and software-only players stop above the hardware entirely.*
 
-**Why collapse layers 6 and 7?** A standard SSD's FTL works blind: it does not know which blocks the array will soon overwrite, so it may copy dead-to-be data during garbage collection, and it carries its own spare area and DRAM. With DirectFlash, Purity drives raw NAND and handles placement, garbage collection and wear levelling across all modules at once[^16]. The DRAM arithmetic matters as drives grow: a 4-byte map entry per 4 KB page is 1 TB ÷ 4 KB × 4 B ≈ 1 GB of DRAM per TB, or ~150 GB for a 150 TB drive. Folding mapping into array software, which already keeps metadata for deduplication and snapshots, lets module capacity scale without that DRAM bill. DFMs went from 75 TB in 2023 to 150 TB, with 300 TB reported in August 2026[^17][^18] [VERIFY: official 300 TB DFM GA date].
+**Why collapse layers 6 and 7?** A standard SSD's FTL works blind: it does not know which blocks the array will soon overwrite, so it may copy dead-to-be data during garbage collection, and it carries its own spare area and DRAM. With DirectFlash, Purity drives raw NAND and handles placement, garbage collection and wear levelling across all modules at once[^16]. The DRAM arithmetic matters as drives grow: a 4-byte map entry per 4 KB page is 1 TB ÷ 4 KB × 4 B ≈ 1 GB of DRAM per TB, or ~150 GB for a 150 TB drive. Folding mapping into array software, which already keeps metadata for deduplication and snapshots, lets module capacity scale without that DRAM bill. DFMs went from 75 TB in 2023 to 150 TB, and then 300 TB, which Everpure says it released in 2025[^17][^18][^34].
 
 **Steelman the alternatives.** Software-only vendors ride server and SSD cost curves for free, run in any cloud and focus R&D on one layer. Array vendors on standard SSDs multi-source drives and adopt each SSD generation once qualified, while Everpure must engineer modules for each NAND generation and carries supply risk: it raised prices in February 2026 as NAND costs surged[^19]. AWS's Nitro SSD, claimed at 60% lower latency than OEM drives, proves hyperscalers can build layer 7 themselves[^15]. The licensing thesis therefore rests on staying ahead in time-to-capacity, not on the layer being unreplicable.
 
@@ -213,3 +213,4 @@ Each move answered a bottleneck: stranded DAS capacity, then controller limits, 
 [^31]: Everpure, "Technical Brief: FlashBlade//EXA," n.d. (2025). https://www.everpuredata.com/content/dam/pdf/en/technical-briefs/tb-flashblade-exa.pdf (retrieved 2026-11-01).
 [^32]: Blocks & Files, "NetApp disaggregates ONTAP storage and provides an AI Data Engine," 2025-10-14. https://blocksandfiles.com/2025/10/14/netapp-disaggregates-ontap-storage-and-provides-an-ai-data-engine/ (retrieved 2026-11-01).
 [^33]: StorageNewsletter, "Nvidia GTC 2026: Nvidia Launches BlueField-4 STX Storage Architecture With Broad Industry Adoption," 2026-03-17. https://www.storagenewsletter.com/2026/03/17/nvidia-gtc-2026-nvidia-launches-bluefield-4-stx-storage-architecture-with-broad-industry-adoption/ (retrieved 2026-11-01).
+[^34]: Everpure, Form 10-K for fiscal 2026, 2026-03. https://www.everpuredata.com/content/dam/pdf/en/legal/2026-form-10-k.pdf (retrieved 2026-12-23).
