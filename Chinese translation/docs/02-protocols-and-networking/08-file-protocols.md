@@ -2,7 +2,7 @@
 
 > 📄 英文原文：[docs/02-protocols-and-networking/08-file-protocols.md](../../../docs/02-protocols-and-networking/08-file-protocols.md) · 本文为简体中文参考译本，如有出入以英文原文为准。
 
-> **深度：** L2 · **阅读时间：** 约 9 分钟 · **最后核实：** 2026-11-01
+> **深度：** L2 · **阅读时间：** 约 9 分钟 · **最后核实：** 2026-12-23
 > **前置阅读：** [存储的作用](../01-storage-fundamentals/01-what-storage-does.md) · [块协议与 NVMe-oF](07-block-protocols.md) · [数据中心网络](10-datacenter-networking.md)（有帮助）
 
 ## 要点速览（TL;DR）
@@ -17,7 +17,7 @@
 
 GPU 服务器以 POSIX 文件系统的形式挂载数据、检查点和主目录，在 Linux 上这通常意味着 NFS——这也是 FlashBlade 的主要入口。因此，协议决定了交易的成败。专有并行客户端最快，但需要在每个 GPU 节点上安装软件、承受内核锁定并通过安全审查；标准 NFS 易于采用，但性能上限受制于服务器机头。
 
-FlashBlade//EXA（2025 年 3 月）是 Pure Storage（现为 Everpure）在中间路线上的押注。它使用 pNFS：元数据经由 NFSv4.1/TCP 发送到 FlashBlade 元数据核心，数据经由 NFSv3/RDMA 直接发送到数据节点，且无需专有客户端[^1]。竞争对手也在做同样的押注：2026 年 9 月，NetApp 宣布拟收购 PEAK:AIO（尚未完成），以便为 ONTAP 引入并行 NFS[^2]；Dell 正在为 PowerScale 增加 pNFS Flex Files[^3]。评估 EXA，需要弄清 pNFS 在哪些场景胜过 VAST 的多路径 NFS 或 Lustre 客户端、又在哪些场景不及；参见[第 17 章](../03-system-architecture/17-parallel-file-systems.md)和[第 16 章](../03-system-architecture/16-disaggregated-shared-everything.md)。
+FlashBlade//EXA（2025 年 3 月）是 Pure Storage（现为 Everpure）在中间路线上的押注。它使用 pNFS：元数据经由 NFSv4.1/TCP 发送到 FlashBlade 元数据核心，数据经由 NFSv3/RDMA 直接发送到数据节点，且无需专有客户端[^1]。竞争对手也在做同样的押注：NetApp 于 2026 年 9 月宣布收购 PEAK:AIO，以便为 ONTAP 引入并行 NFS[^2]，该收购现已完成[^30]；Dell 正在为 PowerScale 增加 pNFS Flex Files[^3]。评估 EXA，需要弄清 pNFS 在哪些场景胜过 VAST 的多路径 NFS 或 Lustre 客户端、又在哪些场景不及；参见[第 17 章](../03-system-architecture/17-parallel-file-systems.md)和[第 16 章](../03-system-architecture/16-disaggregated-shared-everything.md)。
 
 ## 核心概念
 
@@ -138,7 +138,7 @@ POSIX 有多重要取决于访问模式。以读为主的数据集和"先写后�
 | VAST Data | NFSv3/4.1、NFS/RDMA、SMB、S3 | 可选的 VAST NFS 多路径客户端 | 未发现公开的 pNFS 支持：其 NFS 客户端文档（v4.5，2026 年）列出了 NFSv3 和 v4.1 的多路径，未提及 pNFS[^23]；DASE 使任何节点都是有效目标[^13] |
 | Hammerspace | 基于现有 NFS 存储的 pNFS Flex Files | Linux 原生 NFSv4.2 客户端 | 元数据位于 Anvil 服务器[^24]；为 Meta 的 24k GPU 集群共同开发了并行 NFS[^25] |
 | Dell PowerScale / Lightning FS | 带独立元数据服务器的 pNFS Flex Files（2026 年） | 原生 | Lightning FS 面向 >16k GPU / 4 TB/s 规模的站点[^3] |
-| NetApp ONTAP / AFX | NFSv4.1 pNFS、链路聚合；PEAK:AIO 横向扩展元数据即将引入 | 原生 | 交易于 2026-09-25 宣布；条款未披露[^2][^26] |
+| NetApp ONTAP / AFX | NFSv4.1 pNFS、链路聚合；PEAK:AIO 横向扩展元数据即将引入 | 原生 | 交易于 2026-09-25 宣布，现已完成[^30]；条款未披露[^2][^26] |
 | WEKA、DDN EXAScaler、IBM Storage Scale | 专有 POSIX 客户端（另有 NFS/SMB/S3 网关） | 厂商客户端 | 单客户端吞吐量最高且具备完整 POSIX；部署负担最重[^19] |
 
 *表 8.2 — 应对单机头问题的三种答案：在标准 NFS 上使用更好的客户端（VAST）、采用 pNFS 标准（Everpure EXA、Hammerspace、Dell、NetApp），或使用专有客户端（WEKA、DDN、IBM）。*
@@ -147,7 +147,7 @@ POSIX 有多重要取决于访问模式。以读为主的数据集和"先写后�
 
 **pNFS 的薄弱之处。** 它的表现取决于各发行版的 Linux 客户端，而该客户端的一位上游维护者正是 Hammerspace 的 CTO[^28]。在频繁变动的情况下，布局召回可能导致客户端停顿，元数据也会成为扩展的瓶颈点。基于公开信息，战略团队可以评估的选项包括：
 
-- EXA 的 NFSv3/RDMA 数据段把 GDS 数据送入 GPU 显存的效果如何：Portworx 文档描述了 EXA 文件系统基于 RDMA NFS 的 GDS[^29] [VERIFY: 仅见于搜索摘要]，但 NVIDIA 对 EXA 的认证以及实测的单客户端数据尚未公开；
+- EXA 的 NFSv3/RDMA 数据段把 GDS 数据送入 GPU 显存的效果如何：Portworx 文档描述了 EXA 文件系统基于 RDMA NFS 的 GDS[^29] [VERIFY: 仅见于搜索摘要]，但实测的单客户端数据尚未公开，而且 NVIDIA 对 EXA 的存储认证止步于 Foundation 级别，即最多 256 个 GPU[^31][^32]；
 - FlashBlade//S 是否应增加 pNFS，从而形成从企业级到 EXA 的统一协议叙事；
 - Everpure 应在多大程度上投资上游的 Linux pNFS 客户端——所有 pNFS 厂商共用这一客户端。
 
@@ -167,7 +167,7 @@ timeline
     2019 : Linux 5.3 增加 nconnect
     2024 : Meta 在 GenAI 集群中使用 Hammerspace 并行 NFS
     2025 : Pure Storage 发布基于 pNFS 的 FlashBlade EXA : Dell 预览 PowerScale pNFS
-    2026 : NetApp 同意收购 PEAK AIO
+    2026 : NetApp 收购 PEAK AIO
 ```
 
 *图 8.4 — pNFS 标准自 2010 年就已存在，但直到 Flex Files（2018 年）出现、上游 Linux 客户端成熟之后，才在 AI 规模上得到采用；2024–2026 年是各大厂商纷纷投入的时期。*
@@ -258,3 +258,6 @@ timeline
 [^27]: Hammerspace via Business Wire, "Hammerspace Breaks IO500 Barriers: First Standards-Based Linux + NFS System To Achieve True HPC-Class Performance," 2025-11-20. https://www.businesswire.com/news/home/20251120823774/en/Hammerspace-Breaks-IO500-Barriers-First-Standards-Based-Linux-NFS-System-To-Achieve-True-HPC-Class-Performance (retrieved 2026-11-01).
 [^28]: SNIA, Trond Myklebust (Hammerspace), "Advancements in pNFS and NFSv4.2," SDC 2024 (posted 2025-05). https://snia.org/sites/default/files/2025-05/SNIA-SDC2024-Myklebust-Advancements-in-PNFS-NFSv4.2.pdf (retrieved 2026-11-01).
 [^29]: Portworx, "Enable the FlashArray and FlashBlade driver" (FlashBlade//EXA file systems with GPUDirect Storage over RDMA NFS), n.d. https://docs.portworx.com/portworx-enterprise/platform/configure-portworx-components/enable-fa-fb-driver (retrieved 2026-11-01; search-summary only, host not fetchable).
+[^30]: Blocks & Files, "Storage news ticker - 6 November," 2026-11-06. https://www.blocksandfiles.com/flash/2026/11/06/storage-news-ticker-6-november/5308146 (retrieved 2026-12-23).
+[^31]: NVIDIA, "NVIDIA-Certified Storage: Certified Systems List," undated page. https://docs.nvidia.com/certification-technology/certified-storage/systems-list (retrieved 2026-12-23).
+[^32]: NVIDIA, "NVIDIA-Certified Storage" programme documentation, undated page. https://docs.nvidia.com/certification-technology/certified-storage/ (retrieved 2026-12-23).

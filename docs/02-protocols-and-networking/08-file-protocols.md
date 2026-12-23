@@ -1,6 +1,6 @@
 # 8. File protocols
 
-> **Depth:** L2 · **Reading time:** ~9 min · **Last verified:** 2026-11-01
+> **Depth:** L2 · **Reading time:** ~9 min · **Last verified:** 2026-12-23
 > **Prerequisites:** [What storage does](../01-storage-fundamentals/01-what-storage-does.md) · [Block protocols and NVMe-oF](07-block-protocols.md) · [Datacenter networking](10-datacenter-networking.md) (helpful)
 
 ## TL;DR
@@ -15,7 +15,7 @@
 
 GPU servers mount data, checkpoints and home directories as a POSIX file system, which on Linux usually means NFS, FlashBlade's main front door. The protocol therefore gates the deal. A proprietary parallel client is fastest but costs an install, kernel lock-in and a security review on every GPU node. Standard NFS is easy to adopt but tops out at the server head.
 
-FlashBlade//EXA (March 2025) is Pure Storage's (now Everpure's) bet on a middle path. It speaks pNFS, with metadata over NFSv4.1/TCP to a FlashBlade metadata core and data over NFSv3/RDMA directly to data nodes, and needs no proprietary client[^1]. Rivals are making the same bet. In September 2026 NetApp announced its intent to acquire PEAK:AIO (not yet closed) to bring parallel NFS to ONTAP[^2], and Dell is adding pNFS Flex Files to PowerScale[^3]. Judging EXA means knowing where pNFS beats VAST's multipath NFS or a Lustre client, and where it falls short; see [Chapter 17](../03-system-architecture/17-parallel-file-systems.md) and [Chapter 16](../03-system-architecture/16-disaggregated-shared-everything.md).
+FlashBlade//EXA (March 2025) is Pure Storage's (now Everpure's) bet on a middle path. It speaks pNFS, with metadata over NFSv4.1/TCP to a FlashBlade metadata core and data over NFSv3/RDMA directly to data nodes, and needs no proprietary client[^1]. Rivals are making the same bet. NetApp announced its purchase of PEAK:AIO in September 2026 to bring parallel NFS to ONTAP[^2], and has since completed it[^30], and Dell is adding pNFS Flex Files to PowerScale[^3]. Judging EXA means knowing where pNFS beats VAST's multipath NFS or a Lustre client, and where it falls short; see [Chapter 17](../03-system-architecture/17-parallel-file-systems.md) and [Chapter 16](../03-system-architecture/16-disaggregated-shared-everything.md).
 
 ## Core concepts
 
@@ -136,7 +136,7 @@ The proprietary route has a cost. The Lustre client left the Linux staging tree 
 | VAST Data | NFSv3/4.1, NFS/RDMA, SMB, S3 | Optional VAST NFS multipath client | No public pNFS support found: its NFS client documentation (v4.5, 2026) lists multipath for NFSv3 and v4.1, not pNFS[^23]; DASE makes any node a valid target[^13] |
 | Hammerspace | pNFS Flex Files over existing NFS storage | Stock NFSv4.2 client | Metadata on Anvil servers[^24]; parallel NFS co-developed for Meta's 24k-GPU clusters[^25] |
 | Dell PowerScale / Lightning FS | pNFS Flex Files with separate metadata server (2026) | Stock | Lightning FS aimed at >16k-GPU / 4 TB/s sites[^3] |
-| NetApp ONTAP / AFX | NFSv4.1 pNFS, trunking; PEAK:AIO scale-out metadata to come | Stock | Deal announced 2026-09-25; terms undisclosed[^2][^26] |
+| NetApp ONTAP / AFX | NFSv4.1 pNFS, trunking; PEAK:AIO scale-out metadata to come | Stock | Deal announced 2026-09-25, since completed[^30]; terms undisclosed[^2][^26] |
 | WEKA, DDN EXAScaler, IBM Storage Scale | Proprietary POSIX client (plus NFS/SMB/S3 gateways) | Vendor client | Highest per-client throughput and full POSIX; heaviest footprint[^19] |
 
 *Table 8.2 — Three answers to the single head: a better client on standard NFS (VAST), the pNFS standard (Everpure EXA, Hammerspace, Dell, NetApp), or a proprietary client (WEKA, DDN, IBM).*
@@ -145,7 +145,7 @@ The proprietary route has a cost. The Lustre client left the Linux staging tree 
 
 **Where pNFS is weaker.** It is only as good as each distro's Linux client, one of whose upstream maintainers is Hammerspace's CTO[^28]. Layout recalls under churn can stall clients, and metadata becomes the scaling point. Options a strategy team might evaluate, based on public information:
 
-- how well EXA's NFSv3/RDMA data leg delivers GDS into GPU memory: Portworx documentation describes GDS for EXA file systems over RDMA NFS[^29] [VERIFY: search-summary only], but NVIDIA certification for EXA and measured per-client numbers are not yet public;
+- how well EXA's NFSv3/RDMA data leg delivers GDS into GPU memory: Portworx documentation describes GDS for EXA file systems over RDMA NFS[^29] [VERIFY: search-summary only], but measured per-client numbers are not public, and NVIDIA's storage certification for EXA stops at Foundation level, up to 256 GPUs[^31][^32];
 - whether FlashBlade//S should add pNFS, giving one protocol story from enterprise to EXA;
 - how much Everpure should invest upstream in the Linux pNFS client, which every pNFS vendor shares.
 
@@ -165,7 +165,7 @@ timeline
     2019 : Linux 5.3 adds nconnect
     2024 : Meta uses Hammerspace parallel NFS for GenAI clusters
     2025 : Pure Storage announces FlashBlade EXA on pNFS : Dell previews PowerScale pNFS
-    2026 : NetApp agrees to buy PEAK AIO
+    2026 : NetApp buys PEAK AIO
 ```
 
 *Figure 8.4 — The pNFS standard existed from 2010, but AI-scale adoption came only after Flex Files (2018) and an upstream Linux client matured; 2024–2026 is when the major vendors committed.*
@@ -256,3 +256,6 @@ For 15 years pNFS was a standard in search of a market while HPC ran Lustre or G
 [^27]: Hammerspace via Business Wire, "Hammerspace Breaks IO500 Barriers: First Standards-Based Linux + NFS System To Achieve True HPC-Class Performance," 2025-11-20. https://www.businesswire.com/news/home/20251120823774/en/Hammerspace-Breaks-IO500-Barriers-First-Standards-Based-Linux-NFS-System-To-Achieve-True-HPC-Class-Performance (retrieved 2026-11-01).
 [^28]: SNIA, Trond Myklebust (Hammerspace), "Advancements in pNFS and NFSv4.2," SDC 2024 (posted 2025-05). https://snia.org/sites/default/files/2025-05/SNIA-SDC2024-Myklebust-Advancements-in-PNFS-NFSv4.2.pdf (retrieved 2026-11-01).
 [^29]: Portworx, "Enable the FlashArray and FlashBlade driver" (FlashBlade//EXA file systems with GPUDirect Storage over RDMA NFS), n.d. https://docs.portworx.com/portworx-enterprise/platform/configure-portworx-components/enable-fa-fb-driver (retrieved 2026-11-01; search-summary only, host not fetchable).
+[^30]: Blocks & Files, "Storage news ticker - 6 November," 2026-11-06. https://www.blocksandfiles.com/flash/2026/11/06/storage-news-ticker-6-november/5308146 (retrieved 2026-12-23).
+[^31]: NVIDIA, "NVIDIA-Certified Storage: Certified Systems List," undated page. https://docs.nvidia.com/certification-technology/certified-storage/systems-list (retrieved 2026-12-23).
+[^32]: NVIDIA, "NVIDIA-Certified Storage" programme documentation, undated page. https://docs.nvidia.com/certification-technology/certified-storage/ (retrieved 2026-12-23).
