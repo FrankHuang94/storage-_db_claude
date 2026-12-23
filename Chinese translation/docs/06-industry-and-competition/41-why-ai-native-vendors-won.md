@@ -2,22 +2,22 @@
 
 > 📄 英文原文：[docs/06-industry-and-competition/41-why-ai-native-vendors-won.md](../../../docs/06-industry-and-competition/41-why-ai-native-vendors-won.md) · 本文为简体中文参考译本，如有出入以英文原文为准。
 
-> **深度：** L2 · **阅读时间：** 约 12 分钟 · **最后核实：** 2026-11-01
+> **深度：** L2 · **阅读时间：** 约 12 分钟 · **最后核实：** 2026-12-23
 > **前置阅读：** [分解式全共享架构](../03-system-architecture/16-disaggregated-shared-everything.md) · [并行文件系统](../03-system-architecture/17-parallel-file-systems.md) · [元数据](../03-system-architecture/21-metadata.md) · [NVIDIA 生态系统](../05-ai-storage/34-nvidia-ecosystem.md) · [AI 工厂与新兴 GPU 云](../05-ai-storage/35-ai-factories-and-neoclouds.md)
 
 ## 要点速览（TL;DR）
 
-- **牵引力是真实的，但高度集中。** VAST、WEKA 和 DDN 拿下了新兴 GPU 云（neocloud）和 AI 实验室中规模最大的 GPU 集群。VAST 与 CoreWeave 签订的 US$1.17B 协议[^1]以及 US$30B 估值[^2]是最醒目的信号。但按收入计算，企业级 AI 存储的大部分仍流向传统厂商。
+- **牵引力是真实的，但高度集中。** VAST、WEKA 和 DDN 拿下了新兴 GPU 云（neocloud）和 AI 实验室中规模最大的 GPU 集群。最醒目的信号来自 VAST：与 CoreWeave 签订的 US$1.17B 协议[^1]、US$30B 估值[^2]，以及超过 US$10B 的客户承诺（*公司自述*，并非收入）[^46]。但按收入计算，企业级 AI 存储的大部分仍流向传统厂商。
 - **三项驱动因素贡献了大部分作用，而且相互强化。** 第一，为并行、元数据密集型 GPU I/O 而构建的架构。第二，与 NVIDIA 的早期绑定：参考设计、认证和股权投资。第三，一个新的买家群体——新兴 GPU 云——其采购标准恰好与这些架构契合。
 - **另有四项驱动因素起到放大作用。** 基于通用服务器的软件、HPC 人才、快速的产品迭代节奏，以及传统厂商的盲点：以企业功能为导向的路线图、受控制器约束的设计、渠道激励机制和纵向扩展（scale-up）的惯性思维。
-- **这一论点在声量最大之处恰恰最薄弱。** 合计约 US$37B 的私募估值，建立在大约 US$1.1B 的收入信号之上。客户高度集中，NVIDIA 既能成就也能毁掉一家厂商，三家均未参加 MLPerf Storage v3.0，而 2026 年的 NAND 短缺冲击的正是那些不自行采购闪存的厂商。
+- **这一论点在声量最大之处恰恰最薄弱。** 合计约 US$37B 的私募估值，建立在大约 US$1.1B 的收入信号之上。客户高度集中，NVIDIA 既能成就也能毁掉一家厂商，三家均未参加 MLPerf Storage v3.0，而以 NAND 供应来质疑纯软件厂商的论据，如今正反两面都说得通。
 - **窗口正在收窄，但尚未关闭。** Everpure 的 FlashBlade//EXA、NetApp AFX、Dell Lightning 和 HPE X10000（2024–2026 年）消除了架构差距。但它们并未消除挑战者的装机基础，也未消除挑战者与 NVIDIA 的关系。
 
 ## 对 Everpure 战略的意义
 
 如今董事会层面关于 AI 存储的讨论，大多从挑战者的数字开始。如果读者无法把它们成功的原因与周边噪音区分开来，就会犯两类错误。一是过度模仿：追逐由估值驱动的叙事，例如"AI 操作系统"。二是反应不足：把 VAST、WEKA 和 DDN 视为小众的 HPC 供应商。本章把这一论点拆解为若干驱动因素，并逐一追问：它是可复制的、结构性的，还是正在消退的？
 
-对战略团队而言，这一框架有助于对各种选项进行归类。架构差距可以通过工程手段弥补，FlashBlade//EXA 正是这一押注（[第 27 章](../04-everpure/27-flasharray-and-flashblade.md)）。NVIDIA 认证可以争取。但新兴 GPU 云的锚定客户和 NVIDIA 的股权投资无法简单地自建，只能去赢取、通过合作获得或通过收购获得。各厂商的详细情况见[第 42 章](42-vast-data.md)（VAST）、[第 43 章](43-weka.md)（WEKA）和[第 44 章](44-ddn.md)（DDN）。本章是跨厂商的综合解释，并且有意持审慎怀疑的立场。
+对战略团队而言，这一框架有助于对各种选项进行归类。架构差距可以通过工程手段弥补，FlashBlade//EXA 正是这一押注（[第 27 章](../04-everpure/27-flasharray-and-flashblade.md)）。NVIDIA 认证可以争取（到 2026 年 12 月，EXA 已达到第一级，即 Foundation 级）[^47]。但新兴 GPU 云的锚定客户和 NVIDIA 的股权投资无法简单地自建，只能去赢取、通过合作获得或通过收购获得。各厂商的详细情况见[第 42 章](42-vast-data.md)（VAST）、[第 43 章](43-weka.md)（WEKA）和[第 44 章](44-ddn.md)（DDN）。本章是跨厂商的综合解释，并且有意持审慎怀疑的立场。
 
 ## 核心概念
 
@@ -25,10 +25,10 @@
 
 计分板上有四类证据，不应混为一谈：
 
-- **合同。** VAST 与 CoreWeave 签订的 US$1.17B 多年期协议（Reuters 于 2025-11-06 报道，VAST 已确认）[^1]。DDN 称其支持超过 500,000 块 NVIDIA GPU，其中包括 xAI 的 Colossus（*公司自述*）[^3]。WEKA 列出的客户包括 Nebius、Cohere、Midjourney 和 Stability AI[^4]。
+- **合同。** VAST 与 CoreWeave 签订的 US$1.17B 多年期协议（Reuters 于 2025-11-06 报道，VAST 已确认）[^1]。VAST 还称 14 家客户作出了超过 US$10B 的承诺，其中包含合作伙伴硬件[^46]。DDN 称其支持超过 500,000 块 NVIDIA GPU，其中包括 xAI 的 Colossus（*公司自述*）[^3]。WEKA 列出的客户包括 Nebius、Cohere、Midjourney 和 Stability AI[^4]。
 - **资本。** VAST 的估值从 2020 年的 US$1.2B[^5] 升至 2026 年 4 月的 US$30B（*公司自述*）[^2]。Blackstone 于 2025 年 1 月以 US$5B 估值向 DDN 投资 US$300M，Blackstone 称这是 DDN 的首笔机构投资[^6]。（DDN 确实在 2002 年前后接受过约 US$12M 的风险投资，后来回购了这些投资者的股份；见[第 44 章](44-ddn.md)。）WEKA 于 2024 年 5 月估值达到 US$1.6B[^7]。
-- **收入信号。** 全部为自行披露。VAST 称其已承诺 ARR（CARR）超过 US$500M[^8]。WEKA 表示其 ARR 在 2024 年突破 US$100M[^9]。据报道，DDN 的目标是 2026 年收入约 US$1B（*Forbes 报道*）[^10]。
-- **分析师认可。** Gartner 在其 2024 年文件与对象存储魔力象限中将 VAST 评为领导者（Leader），而同一版报告将 DDN 和 NetApp 移出了报告[^11]。
+- **收入信号。** 全部为自行披露。VAST 称其已承诺 ARR（CARR）截至 2026 年 1 月超过 US$500M[^8][^48]。WEKA 表示其 ARR 在 2024 年突破 US$100M[^9]。据报道，DDN 的目标是 2026 年收入约 US$1B（*Forbes 报道*）[^10]。
+- **分析师认可。** Gartner 在其 2024 年文件与对象存储魔力象限中将 VAST 评为领导者（Leader），而同一版报告将 DDN 和 NetApp 移出了报告[^11]。Gartner 首份 AI 数据存储象限（2026 年 11 月）把 VAST 列为六家"Market Shapers"之一，另外五家均为传统厂商；WEKA 和 DDN 不在该方框内[^49]。
 
 下图展示了各驱动因素之间的关联。它要说明的是：这些因素构成一个循环，而非一张清单。
 
@@ -67,13 +67,13 @@ flowchart LR
 
 **证据。** NVIDIA 于 2021 年参与了 VAST 的 D 轮融资[^14]，于 2024 年参与了 WEKA 的 E 轮融资[^7]。VAST、WEKA 和 DDN 都是 GPUDirect Storage 的早期合作伙伴[^15]。DDN 部署于 Selene 和 Eos 内部[^12]。
 
-**评级：历史上很强，如今已不具排他性。** 到 GTC 2025 时，至少已有七家厂商（包括 Pure Storage、Dell、NetApp 和 IBM）获得了 SuperPOD 认证或验证[^16]。NVIDIA 2026 年的 STX 存储架构列出了 12 家协同设计合作伙伴[^17]。认证设定了门槛，但已不再能区分厂商。
+**评级：历史上很强，如今已不具排他性。** 到 GTC 2025 时，至少已有七家厂商（包括 Pure Storage、Dell、NetApp 和 IBM）获得了 SuperPOD 认证或验证[^16]。NVIDIA 2026 年的 STX 存储架构列出了 12 家协同设计合作伙伴[^17]。认证设定了门槛。到 2026 年 12 月，Dell、NetApp 和 IBM 已与 VAST、WEKA、DDN 一样，出现在 NVIDIA 存储名单的每一级[^47]，因此认证只能区分出仍在逐级爬升的厂商或产品。
 
 ### 驱动因素 3：新兴 GPU 云作为新的买家群体
 
 **机制。** 新兴 GPU 云按 GB-月向数百个租户转售存储（[第 35 章](../05-ai-storage/35-ai-factories-and-neoclouds.md)）。它看重的是严格的多租户隔离、API 配置、部署速度和 NVIDIA 的背书，而非 $/TB，因为存储只占其资本开支的约 1%，却可能让所有 GPU 闲置。企业级阵列厂商面向的恰恰是相反类型的买家：单一租户、受信任的管理员、通过渠道合作伙伴采购。
 
-**证据。** CoreWeave 与 VAST 的协议是已披露的最大存储交易[^1]。WEKA 为 Nebius 的高端层级提供支撑[^18]。CoreWeave 将 VAST、WEKA、DDN、IBM 和 Pure Storage 列为专用存储合作伙伴[^19]。这是一个多厂商货架，而非垄断。
+**证据。** CoreWeave 与 VAST 的协议是已披露的最大存储交易[^1]。WEKA 为 Nebius 的高端层级提供支撑[^18]。CoreWeave 将 VAST、WEKA、DDN、IBM 和 Pure Storage 列为专用存储合作伙伴[^19]。荷兰新兴 GPU 云 Nebul 同时使用 DDN、NetApp 和 VAST[^50]。这是一个多厂商货架，而非垄断。
 
 **评级：强。** 这是解释挑战者*在哪里*获胜的最佳单一理由。它也解释了为什么它们的收入高度集中。
 
@@ -83,7 +83,7 @@ flowchart LR
 
 **证据。** VAST 报告称，尽管增长迅速，其自由现金流仍为正（*公司自述*）[^8]。WEKA 原生运行于 Nebius 的服务器上，并支持四家公有云（[第 43 章](43-weka.md)）。
 
-**评级：中等。** 反面证据是硬件依然有市场。DDN 据其自述已自筹资金并盈利约 25 年[^6]，销售的是一体化设备。WEKA 于 2026 年 7 月发布了 WEKApod 3——基于其自有硬件设计的一体化设备，自 2026 年秋季开始交付[^21]。在 2026 年 NAND 短缺中，掌握供应成为一项优势（见下文）。
+**评级：中等。** 证据正反都有。WEKA 于 2026 年 7 月发布了 WEKApod 3，这是基于其自有硬件设计的一体化设备，自 2026 年秋季开始交付[^21]。DDN 据其自述已自筹资金并盈利约 25 年[^6]，业务建立在一体化设备之上，但计划在 2027 年上半年让 EXAScaler 7 运行于经认证的第三方服务器[^51]。
 
 ### 驱动因素 5：HPC 传承与人才
 
@@ -132,10 +132,10 @@ flowchart TD
 | 1. 架构契合 | DDN 部署于 NVIDIA Eos，约 4 TB/s（2024）[^12]；WEKA 包揽 SPECstorage 各项第一（2025 年 1 月）[^13] | 强，正在削弱 | Everpure EXA 在 MLPerf v3.0 检查点保存测试中位居参赛者首位，而 VAST、WEKA 和 DDN 均缺席该轮（2026 年 9 月）[^30]；以及 SPECstorage AI_IMAGE（2026 年 3 月）[^31] |
 | 2. NVIDIA 绑定 | NVIDIA 入股 VAST（2021）和 WEKA（2024）[^14][^7] | 强，非排他 | 到 2025 年已有七家以上 SuperPOD 厂商[^16]；12 家 STX 合作伙伴（2026）[^17] |
 | 3. 新兴 GPU 云买家 | VAST–CoreWeave US$1.17B（2025 年 11 月）[^1]；WEKA–Nebius（2025 年 6 月）[^18] | 强 | CoreWeave 采用五家厂商的货架外加自有对象存储[^19] |
-| 4. 基于通用硬件的软件 | VAST 自 2021 年起纯软件，自由现金流为正（*公司自述*）[^20][^8] | 中等 | DDN 一体化设备；WEKApod 3（2026）[^21]；NAND 短缺有利于闪存采购方 |
+| 4. 基于通用硬件的软件 | VAST 自 2021 年起纯软件，自由现金流为正（*公司自述*）[^20][^8] | 中等 | WEKA 增加一体化设备（2026）[^21]，DDN 则计划走出仅售一体化设备的模式（2027）[^51] |
 | 5. HPC 传承与人才 | DDN 的 Whamcloud 团队（2018）[^22]；前 XIV 和前 XtremIO 创始人 | 中等 | VAST 没有 HPC 根基也胜出了 |
 | 6. 迭代速度 | WEKA AMG 正式发布（2025 年 11 月）[^25]；VAST 发布 CNode-X（2026 年 2 月）[^26] | 中等 | 独立审计很少；发布不等于采用 |
-| 7. 传统厂商盲点 | 所有传统厂商的回应均发生在 2024–2026 年；HPE 终止转售 WEKA（2025 年 11 月宣布，2026 年 3 月生效）[^29] | 中等，正在消退 | 2Q26 传统厂商增速快于市场[^32] |
+| 7. 传统厂商盲点 | 所有传统厂商的回应均发生在 2024–2026 年；HPE 终止转售 WEKA（2025 年 11 月宣布，2026 年 3 月生效）[^29] | 中等，正在消退 | 3Q26 六大厂商中有五家增速快于市场[^52] |
 
 *表 41.1 — 最强的驱动因素（架构契合、NVIDIA、新兴 GPU 云）解释了挑战者在哪里获胜；较弱的因素解释了它们获胜的速度，而且如今每一行都有注明日期的反面证据。*
 
@@ -154,28 +154,28 @@ flowchart TD
 
 *表 41.2 — 这一模式与 GPU 对 CPU 的历史相呼应，但存储领域没有 CUDA：标准协议使挑战者的锁定效应比 NVIDIA 浅。*
 
-最后一行是重要的注意事项。VAST 服务的是标准 NFS 和 S3 客户端。DDN 和 WEKA 需要各自的客户端，但对外暴露 POSIX 语义。存储领域没有任何东西像十年积累的 CUDA 内核那样具有粘性。无晶圆厂类比还有一个供给侧的启示：在晶圆代工短缺时，无晶圆厂公司要排在预付了产能的公司后面。而在 2026 年，这个"晶圆代工"就是 NAND。
+最后一行是重要的注意事项。VAST 服务的是标准 NFS 和 S3 客户端。DDN 和 WEKA 需要各自的客户端，但对外暴露 POSIX 语义。存储领域没有任何东西像十年积累的 CUDA 内核那样具有粘性。无晶圆厂类比还有一个供给侧的启示：在晶圆代工短缺时，无晶圆厂公司要排在签约锁定产能的公司后面；而在供过于求时，合约本身就成了负担。在 2026 年，这个"晶圆代工"就是 NAND。
 
 ### 论点薄弱或被过度炒作之处
 
-**估值与收入。** 最近一轮估值合计为 US$30B + US$5B + US$1.6B ≈ US$36.6B。收入信号合计约为：VAST 约 US$0.5B 的 CARR、WEKA 至少 US$0.1B 的 ARR[^9]，以及据报道 DDN 约 US$0.5B 的 2025 年收入[^10] [VERIFY: 仅见于搜索摘要]，总计约 US$1.1B。作为参照，IDC 的外部企业存储追踪数据显示，仅 2026 年第二季度就达 US$10.34B，年化约 US$41B[^32]。按收入计，挑战者约占其中的 3%。两者口径不同，IDC 对品牌外部存储系统的追踪可能低估在合作伙伴服务器上销售的软件，但不至于相差一个数量级。VAST 相对 CARR 的 60 倍估值倍数，以及其 F 轮约一半为老股转让[^35]，所定价的是"赢家通吃大部分"的结局。
+**估值与收入。** 最近一轮估值合计为 US$30B + US$5B + US$1.6B ≈ US$36.6B。收入信号合计约为：VAST 约 US$0.5B 的 CARR、WEKA 至少 US$0.1B 的 ARR[^9]，以及据报道 DDN 约 US$0.5B 的 2025 年收入[^10] [VERIFY: 仅见于搜索摘要]，总计约 US$1.1B。作为参照，IDC 的外部企业存储追踪数据显示，3Q26 市场规模为 US$11.29B，年化约 US$45B[^52]。挑战者的收入信号约相当于其中的 2.4%，不过 IDC 追踪的是品牌系统，可能低估在合作伙伴服务器上销售的软件。VAST 的 >US$10B 不应计入上述合计：它包含合作伙伴硬件，统计的是承诺，未必是已下的订单[^46]。但它确实表明收入信号滞后于需求。VAST 相对 CARR 的 60 倍估值倍数，以及其 F 轮约一半为老股转让[^35]，所定价的是"赢家通吃大部分"的结局。
 
 ![双面板图表。面板 A 以对数刻度绘制 2020 至 2026 年的投后估值：VAST 从 US$1.2B 升至 US$30B，WEKA 从 US$0.75B 升至 US$1.6B，DDN 仅有 2025 年 1 月的一个 US$5B 数据点。面板 B 展示估值相对收入信号的倍数算例：VAST 按 2026 年已承诺 ARR 计为 60x，按 2023 年 ARR 计为 45.5x，WEKA 按 2024 年 ARR 计为 16x，DDN 按 2024 年收入计为 12.5x。](../assets/charts/ch41-valuations.svg)
 
 *图 41.3 — 市场只为一个赢家定了价：VAST 的倍数约为 WEKA 的四倍、DDN 的五倍，因此所谓"AI 原生厂商"实际上是 VAST 的估值故事，外加两家定价较为温和的同行。*
 数据：`data/ch41_valuations.csv`
 
-**客户集中度。** 仅 CoreWeave 协议一项，就约占 VAST US$4B 累计订单的 29%（[第 42 章](42-vast-data.md)）。据报道，DDN 2026 年的增长与 xAI 及主权超级计算机项目挂钩[^10]。一旦新兴 GPU 云的资本开支出现停顿，三家将同时受到冲击。
+**客户集中度。** VAST 的 1,000 多家客户中，上述承诺仅来自 14 家，其中四家各超过 US$1B（*公司自述*）[^46]。据报道，DDN 2026 年的增长与 xAI 及主权超级计算机项目挂钩[^10]。一旦新兴 GPU 云的资本开支出现停顿，三家将同时受到冲击。
 
 **NVIDIA 是"造王者"，而造王者会改变主意。** 当初助推 VAST 和 WEKA 的股权投资与参考地位，如今已通过 STX 惠及所有厂商[^17]。NVIDIA 自己的软件决定了哪些层级对 KV 缓存重要。一家以"与 NVIDIA 绑定"作为差异化的厂商，持有的是一张 NVIDIA 可以随时稀释的许可证。
 
-**企业 AI 正在向传统厂商采购。** IDC 的 2Q26 追踪数据显示，外部存储市场增长 33.6%，Dell 增长 42.5%，Everpure 增长 50%[^32]。Dell 表示有超过 5,000 家客户正在部署其 AI Factory[^36]。企业主要在现有数据旁边运行推理和 RAG，因此装机基础和渠道起决定作用。
+**企业 AI 正在向传统厂商采购。** IDC 追踪数据显示，外部存储市场 2Q26 增长 33.6%[^32]，3Q26 增长 39.8%，部分原因是买方赶在涨价前提前采购[^52]。Dell 表示有超过 5,000 家客户正在部署其 AI Factory[^36]。企业主要在现有数据旁边运行推理和 RAG，因此装机基础和渠道起决定作用。
 
 **传统厂商在架构上已经追上。** 见表 41.3。每一次产品发布都消除了挑战者在 2023 年拥有的一个卖点。
 
 **MLPerf 缺席。** VAST、WEKA 和 DDN 均未参加 MLPerf Storage v3.0，这是首次包含 KV 缓存测试的一轮。三家的历史各不相同：DDN 参加了 v0.5、v1.0 和 v2.0，WEKA 参加了 v0.5 和 v1.0，而 VAST 从未提交过（[第 42 章](42-vast-data.md)–[第 44 章](44-ddn.md)）。Everpure 首次参赛，并在参赛者中取得了检查点保存的最佳成绩[^37][^30]。缺席并不能证明性能如何，但这使得挑战者关于推理的声明仍停留在厂商自测层面（[第 37 章](../05-ai-storage/37-reading-benchmarks.md)）。
 
-**NAND 短缺对纯软件厂商不利。** TrendForce 预测 4Q26 NAND 合约价格将再上涨 15–20%[^38]。VAST 以成本价转嫁硬件，因此价格飙升和配额风险由其客户和服务器合作伙伴承担。它的应对措施 Amplify 着眼于复用闪存，而非确保闪存供应[^27]。相比之下，Everpure 在 Q2 FY27 进行了战略性的 NAND 和元器件采购，导致自由现金流转负；分析师将预付费用约 US$577M 的增长解读为提前采购 NAND（这是第三方解读，并非 Everpure 的披露）[^39]（[第 26 章](../04-everpure/26-purity-and-directflash.md)）。这相当于晶圆代工短缺时拥有自有产能的 IDM 的地位，代价是占用营运资本。
+**NAND 论据如今正反两面都说得通。** VAST 以成本价转嫁硬件，因此在短缺时，价格和配额风险由其客户和服务器合作伙伴承担。但 VAST 称其供应协议覆盖到 2029 年的超过 200 EB 闪存（*公司自述*）[^46]。而且 TrendForce 如今预测，自 2Q27 起所有品类的价格都将下跌[^54]，不过 Micron 认为 2027 年 NAND 会和 2026 年一样紧张[^55]，Kioxia 也称其 2027 年产量已售罄[^53]。Everpure 则签下了在 2028 日历年内采购 US$5.8–6.7B 元器件的协议[^56]。这相当于拥有自有产能的 IDM 的地位：短缺持续则有利，价格或需求下滑则面临采购量风险（[第 48 章](48-media-suppliers-and-nand-cycle.md)）。
 
 ## Everpure 的做法与竞争对手对比
 
@@ -183,14 +183,14 @@ Everpure 对驱动因素 1、2 和 7 的回应是 FlashBlade//EXA。Pure Storage
 
 | 厂商与产品 | 日期 | 设计 | 弥补了什么 | 尚未弥补什么 |
 |---|---|---|---|---|
-| Everpure FlashBlade//EXA | 2025 年 3 月[^40] | 元数据核心加直连路径数据节点，标准 pNFS | 吞吐量与元数据扩展能力；经同行评审的 MLPerf v3.0 参赛者领先成绩[^30] | NVIDIA-Certified Storage 验证正扩展至 EXA（2026 年 3 月宣布）；截至 2026 年 11 月尚未公布已完成的 EXA 认证、NCP 或 SuperPOD 认证标识（[第 27 章](../04-everpure/27-flasharray-and-flashblade.md)）；没有大型新兴 GPU 云锚定客户 |
-| NetApp AFX | 2025 年 10 月[^41] | 分解式 ONTAP，可选 GPU 数据节点 | 横向扩展下的 ONTAP 数据服务 | 到 2026 年已出货（ONTAP 9.18.1 起，新增 AFX 2K）[^42]，但未找到新兴 GPU 云参考客户 [VERIFY: AFX 1K 正式发布日期] |
+| Everpure FlashBlade//EXA | 2025 年 3 月[^40] | 元数据核心加直连路径数据节点，标准 pNFS | 吞吐量与元数据扩展能力；经同行评审的 MLPerf v3.0 参赛者领先成绩[^30] | 截至 2026 年 12 月，在 NVIDIA 名单中仅位列 Foundation 级（最多 256 块 GPU），距 NCP 还差两级[^47]（[第 27 章](../04-everpure/27-flasharray-and-flashblade.md)）；没有大型新兴 GPU 云锚定客户 |
+| NetApp AFX | 2025 年 10 月[^41] | 分解式 ONTAP，可选 GPU 数据节点 | 横向扩展下的 ONTAP 数据服务；AFX 1K 已进入 NVIDIA 的 Enterprise 和 SuperPOD 名单[^47] | 到 2026 年已出货（ONTAP 9.18.1 起，新增 AFX 2K）[^42]，Novus 现已上市[^57]；未找到新兴 GPU 云参考客户 [VERIFY: AFX 1K 正式发布日期] |
 | Dell Lightning File System | 2026 年 3 月[^43] | Dell AI Data Platform 内的并行文件系统 | 通过 Dell 渠道销售的"Tier 0"并行文件系统 | 新代码，现场记录尚未经验证 |
-| HPE Alletra MP X10000 | 2024 年 11 月；原生文件功能 2026 年[^44] | 对象优先，16 个计算节点加 16 个存储节点，23 PB 原始容量 | Foundation 级别的 NVIDIA 认证对象存储 | 扩展上限远低于数 EB 级的新兴 GPU 云存储池 |
+| HPE Alletra MP X10000 | 2024 年 11 月；原生文件功能 2026 年[^44] | 对象优先，16 个计算节点加 16 个存储节点，23 PB 原始容量 | 文件和对象均获 NVIDIA 认证[^58] | 仅为 Foundation 级[^47]。扩展上限远低于数 EB 级的新兴 GPU 云存储池 |
 
 *表 41.3 — 到 2026 年，所有主要传统厂商都已推出 AI 规模的设计；挑战者剩余的优势在于装机基础、与 NVIDIA 的紧密关系和新兴 GPU 云参考客户，而非架构。*
 
-为挑战者构建最强版本论证（steelman）：传统厂商的产品发布仅有 12–24 个月的历史，而 100,000 块 GPU 部署中最难的部分是运维经验，而非一份数据手册。VAST 与 CoreWeave 的关系，以及 DDN 在 NVIDIA 自有集群中的地位，具有任何 2025 年发布的产品目前都无法比拟的参考价值。Everpure 的优势则不同：上市公司经审计的财务报表、NAND 供应、Evergreen 消费模式，以及 IDC 显示其增长最快的企业级装机基础。[第 45 章](45-head-to-head.md)进行四方对比，[第 46 章](46-incumbents.md)介绍各传统厂商。
+为挑战者构建最强版本论证（steelman）：传统厂商的产品发布仅有 12–24 个月的历史，而 100,000 块 GPU 部署中最难的部分是运维经验，而非一份数据手册。VAST 与 CoreWeave 的关系，以及 DDN 在 NVIDIA 自有集群中的地位，具有任何 2025 年发布的产品目前都无法比拟的参考价值。Everpure 的优势则不同：上市公司经审计的财务报表、NAND 供应、Evergreen 消费模式、企业级装机基础，以及高于市场的增速[^52]。[第 45 章](45-head-to-head.md)进行四方对比，[第 46 章](46-incumbents.md)介绍各传统厂商。
 
 ## 历史与发展轨迹
 
@@ -203,26 +203,27 @@ timeline
   2023 : VAST E 轮估值 9.1B 美元
   2024 : WEKA E 轮估值 1.6B 美元 : HPE 发布 X10000
   2025 : Blackstone 投资 DDN : Pure Storage FlashBlade EXA : NetApp AFX : VAST 与 CoreWeave 签约
-  2026 : Dell Lightning : VAST 估值 30B 美元 : MLPerf v3 缺少 VAST、WEKA 和 DDN
+  2026 : Dell Lightning : VAST 估值 30B 美元 : MLPerf v3 缺少 VAST、WEKA 和 DDN : VAST 披露超过 10B 美元的客户承诺 : EXA 进入 NVIDIA 名单的 Foundation 级
 ```
 
 *图 41.4 — 2018 至 2023 年，挑战者构建了这一品类；从 2024 年起，时间线上充满了传统厂商的回应，竞争焦点从架构转向客户。*
 
-2026–2027 年值得关注的信号：VAST 是否申请 IPO，这将是对该论点的首次经审计检验[^35]；DDN 能否在年底前完成其所称希望进行的战略融资[^45]；WEKA 是再次融资还是成为收购标的；新兴 GPU 云是否继续将容量转向自建对象存储；以及是否有挑战者带着 KV 缓存成绩重返 MLPerf。
+2026–2027 年值得关注的信号：VAST 是否申请 IPO，这将是对该论点的首次经审计检验[^35]；DDN 能否完成其原本希望在年底前达成的战略融资[^45]（截至 2026-12-23 未发现）；WEKA 是再次融资还是成为收购标的；新兴 GPU 云是否继续将容量转向自建对象存储；以及是否有挑战者带着 KV 缓存成绩重返 MLPerf。
 
 ## 关键数字
 
 | 指标 | 数值 | 背景 | 来源 / 日期 |
 |---|---|---|---|
 | VAST 估值 | US$30B | F 轮约 US$1B，约一半为老股转让 | CNBC，2026-04-22[^2] |
-| VAST 已承诺 ARR | > US$0.5B | 公司自述；估值倍数约 60x（算例） | Futuriom，2026-04[^8] |
+| VAST 已承诺 ARR | > US$0.5B | 公司自述，截至 2026 年 1 月；估值倍数约 60x（算例） | Futuriom，2026-04[^8] |
+| VAST 客户承诺 | > US$10B | 公司自述；2026 年 2–10 月，14 家客户，含合作伙伴硬件；不是 ARR 或收入 | Blocks & Files，2026-11-05[^46] |
 | VAST–CoreWeave 协议 | US$1.17B | 已披露的最大 AI 存储合同；多年期 | Reuters，2025-11-06[^1] |
 | WEKA 最近估值 / ARR | US$1.6B / > US$0.1B | 自 2024 年 5 月以来无定价融资轮 | WEKA，2024-05-15 及 2025-02[^7][^9] |
 | DDN 估值 / 2026 年收入目标 | US$5B / ~US$1B | 报道中的目标；基数数据相互矛盾 | Blackstone 2025-01；Forbes 2026-08[^6][^10] |
-| 合计估值 vs 收入信号 | ~US$36.6B vs ~US$1.1B | 约占外部存储年化规模的 3%（算例） | 算例 |
-| 外部存储市场，2Q26 | US$10.34B，同比 +33.6% | Dell +42.5%，Everpure +50% | IDC，2026-09-10[^32] |
+| 合计估值 vs 收入信号 | ~US$36.6B vs ~US$1.1B | 约相当于外部存储年化规模的 2.4%（算例） | 算例 |
+| 外部存储市场，3Q26 | US$11.29B，同比 +39.8% | Dell +48.9%，Everpure +54.6% | IDC，2026-12-10[^52] |
 | MLPerf Storage v3.0 | 19 家机构 | VAST、WEKA 和 DDN 缺席 | MLCommons，2026-09-01[^37] |
-| NAND 合约价格，4Q26 | 环比 +15–20% | 短缺有利于已锁定供应的厂商 | TrendForce，2026-09-30[^38] |
+| NAND 合约价格，4Q26 | 环比 +8–13%（原预测 +15–20%） | 预测自 2Q27 起下跌；Micron 持不同看法 | TrendForce，2026-11-19[^54] |
 
 ## 对话手册
 
@@ -230,7 +231,7 @@ timeline
 
 1. *"在我们输给 VAST 或 WEKA 的最近十笔 AI 交易中，是哪个驱动因素起了决定作用？"* 高质量回答会按买家类型（新兴 GPU 云、AI 实验室、企业）拆分丢单，并指出决定性因素：NVIDIA 认证、多租户、既有关系还是价格。把它们笼统归为"AI 交易"是低质量的回答。
 2. *"挑战者的哪些优势我们能在 12 个月内复制，哪些不能？"* 高质量回答：认证和多租户可以复制。NVIDIA 股权和 CoreWeave 级别的参考客户无法复制，需要通过合作或转向其他细分市场来应对。
-3. *"NAND 短缺如何改变我们针对纯软件厂商的销售说辞？"* 高质量回答：量化交付日期和价格锁定，与通过合作伙伴采购服务器的客户进行对比；并且不过度宣称，因为超大规模云厂商的 NAND 是单独采购的。
+3. *"NAND 周期如何改变我们针对纯软件厂商的销售说辞？"* 高质量回答：量化交付日期，与通过合作伙伴采购服务器的客户进行对比；同时能回应价格下跌的情形，以及 VAST 自己的供应协议。
 
 **向工程师提的问题**
 
@@ -241,9 +242,10 @@ timeline
 **不要这样说：**
 
 - "AI 原生厂商赢得了 AI 存储市场。"它们赢得的是规模最大的新兴 GPU 云和实验室集群。2026 年企业 AI 支出大部分流向了传统厂商。
+- "VAST 有 US$10B 收入。"它有的是超过 US$10B 的客户承诺，其中包含合作伙伴硬件。
 - "VAST 的估值证明了其技术更优越。"它证明的是投资者预期其将占据主导份额。经审计的检验尚未到来。
 - "NVIDIA 选择了 VAST。"NVIDIA 投资并认证了多家厂商，而它自己的集群运行在 DDN 上。
-- "纯软件始终是更好的模式。"在 NAND 短缺时，掌握供应才能赢得订单。
+- "纯软件始终是更好的模式。"在 NAND 短缺时，掌握供应可以赢得订单；价格下跌时，它也可能带来损失。
 - "它们回避 MLPerf 是因为会输。"缺席无论如何都不构成证据。应该说"它们关于推理的声明未经独立基准测试"。
 
 ## 深入阅读（可选，L3 指引）
@@ -303,11 +305,22 @@ timeline
 [^35]: Bloomberg, "Nvidia-Backed Vast Data Triples Value to $30 Billion, Mulls IPO," 2026-04. https://news.bloomberglaw.com/private-equity/nvidia-backed-vast-data-triples-value-to-30-billion-mulls-ipo (retrieved 2026-11-01).
 [^36]: Dell Technologies, "Dell Technologies World 2026: Enterprise AI Announcements This Week" (blog), 2026-05. https://www.dell.com/en-us/blog/dell-technologies-world-2026-enterprise-ai-announcements-this-week/ (retrieved 2026-11-01).
 [^37]: MLCommons via GlobeNewswire, "MLCommons Releases New MLPerf Storage v3.0 Benchmark Results," 2026-09-01. https://www.globenewswire.com/news-release/2026/09/01/3354412/0/en/mlcommons-releases-new-mlperf-storage-v3-0-benchmark-results.html ; StorageReview, "MLPerf Storage v3.0: 877 GiB/s Checkpoints, a Cloud First, and a Leaderboard Turned Over," 2026-09. https://www.storagereview.com/news/mlperf-storage-v3-0-877-gib-s-checkpoints-a-cloud-first-and-a-leaderboard-turned-over (retrieved 2026-11-01).
-[^38]: TrendForce, "AI Server Demand Sustains Memory Contract Price Increases in 4Q26, While Consumer-Side Pressure Persists," 2026-09-30. https://www.trendforce.com/presscenter/news/20260930-13258.html (retrieved 2026-11-01).
-[^39]: Yahoo Finance, "Everpure (P) Grew Revenue 38% but Free Cash Flow Was Negative," 2026-08. https://finance.yahoo.com/markets/stocks/articles/everpure-p-grew-revenue-38-023544268.html (retrieved 2026-11-01).
 [^40]: SiliconANGLE, "FlashBlade//EXA: Pure Storage helps enterprises avoid starving data-hungry GPUs," 2025-03-11. https://siliconangle.com/2025/03/11/flashblade-exa-pure-storage-helps-enterprises-avoid-starving-data-hungry-gpus-accelerate-ai-workloads/ (retrieved 2026-11-01).
 [^41]: Blocks & Files, "NetApp disaggregates ONTAP storage and provides an AI Data Engine," 2025-10-14. https://blocksandfiles.com/2025/10/14/netapp-disaggregates-ontap-storage-and-provides-an-ai-data-engine/ (retrieved 2026-11-01).
 [^42]: World Wide Technology, "NetApp AFX 2K: What's New in AFX for Scalable AI Storage" (blog), 2026. https://www.wwt.com/blog/netapp-afx-2k-whats-new-in-afx-for-scalable-ai-storage (retrieved 2026-11-01; search extract only).
 [^43]: Dell Technologies, "Dell AI Data Platform with NVIDIA Supercharges Enterprise AI with Breakthrough Data Orchestration and Storage Innovations" (press release), 2026-03-16. https://www.dell.com/en-us/dt/corporate/newsroom/announcements/detailpage.press-releases~usa~2026~03~dell-ai-data-platform-with-nvidia-supercharges-enterprise-ai-with-breakthrough-data-orchestration-and-storage-innovations.htm (retrieved 2026-11-01).
 [^44]: Blocks & Files, "HPE announces object storage software for Alletra MP," 2024-11-20. https://www.blocksandfiles.com/storage-management/2024/11/20/hpe-announces-object-storage-software-for-alletra-mp/1607549 ; Blocks & Files, "HPE updates Alletras X and B10000, Zerto and Data Fabric in GreenLake private cloud update blast," 2026-05-12. https://www.blocksandfiles.com/file/2026/05/12/hpe-updates-alletras-x-and-b10000-zerto-and-data-fabric-in-greenlake-private-cloud-update-blast/5239011 (retrieved 2026-11-01).
 [^45]: Bloomberg, "AI Data Firm DDN Eyeing a Fresh Funding Round by End of Year," 2026-06-10. https://www.bloomberg.com/news/articles/2026-06-10/ai-data-firm-ddn-eyeing-a-fresh-funding-round-by-end-of-year (retrieved 2026-11-01).
+[^46]: Blocks & Files, "VAST Data gets vast increase in orders for its all-flash storage," 2026-11-05. https://www.blocksandfiles.com/flash/2026/11/05/vast-data-gets-vast-increase-in-orders-for-its-all-flash-storage/5307771 (retrieved 2026-12-23).
+[^47]: NVIDIA, "NVIDIA-Certified Storage: Certified Systems List," undated page. https://docs.nvidia.com/certification-technology/certified-storage/systems-list (retrieved 2026-12-23).
+[^48]: VAST Data, "VAST Data Closes Series F Financing at $30 Billion Valuation," 2026-04-22. https://www.vastdata.com/press-releases/vast-series-f-financing-at-30-billion-valuation (retrieved 2026-12-23).
+[^49]: Blocks & Files, "Gartner spins up emerging market quadrant for AI Data Storage," 2026-11-18. https://www.blocksandfiles.com/ai-ml/2026/11/18/gartner-spins-up-emerging-market-quadrant-for-ai-data-storage/5310786 (retrieved 2026-12-23).
+[^50]: Blocks & Files, "DDN joins NetApp and VAST Data at Dutch neocloud Nebul," 2026-10-22. https://www.blocksandfiles.com/object/2026/10/22/ddn-joins-netapp-and-vast-data-at-dutch-neocloud-nebul/5304767 (retrieved 2026-12-23).
+[^51]: Blocks & Files, "DDN frees EXAScaler from its own hardware lock-in," 2026-11-17. https://www.blocksandfiles.com/file/2026/11/17/ddn-frees-exascaler-from-its-own-hardware-lock-in/5310395 (retrieved 2026-12-23).
+[^52]: IDC, Worldwide Quarterly Enterprise Storage Systems Tracker, 3Q26, 2026-12-10, as reprinted in IT-Online, "Massive growth for external enterprise storage," 2026-12-14. https://it-online.co.za/2026/12/14/massive-growth-for-external-enterprise-storage/ (retrieved 2026-12-23).
+[^53]: Blocks & Files, Kioxia results coverage, 2026-11-02. https://www.blocksandfiles.com/flash/2026/11/02/kioxias-ssd-revenues-explode/5306907 (retrieved 2026-12-23).
+[^54]: TrendForce, "NAND Flash Prices Set to Decline in 2027 as Chinese CSP Order Cuts Outweigh North American Demand Growth," 2026-11-19. https://www.trendforce.com/presscenter/news/20261119-13314.html (retrieved 2026-12-23).
+[^55]: Blocks & Files, "Tight DRAM and NAND supply powers strong Micron Q1," 2026-12-18. https://www.blocksandfiles.com/flash/2026/12/18/tight-dram-and-nand-supply-powers-strong-micron-q1/5317680 (retrieved 2026-12-23).
+[^56]: Everpure, Form 10-Q for the quarter ended 2026-11-01, filed 2026-12-09, Note 8. https://www.sec.gov/Archives/edgar/data/0001474432/000147443226000114/pstg-20261101.htm (retrieved 2026-12-23).
+[^57]: Blocks & Files, "Lenovo OEMing latest NetApp EF-Series block arrays as NetApp's Novus hits the ground running," 2026-11-11. https://www.blocksandfiles.com/ai-ml/2026/11/11/lenovo-oeming-latest-netapp-ef-series-block-arrays-as-netapps-novus-hits-the-ground-running/5309159 (retrieved 2026-12-23).
+[^58]: Blocks & Files, "Nvidia abandons BlueField-4 for heavy agentic AI storage read workloads," 2026-12-02. https://www.blocksandfiles.com/flash/2026/12/02/nvidia-abandons-bluefield-4-for-heavy-agentic-ai-storage-read-workloads/5313998 (retrieved 2026-12-23).
