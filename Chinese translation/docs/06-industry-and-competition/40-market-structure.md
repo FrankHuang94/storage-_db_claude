@@ -2,20 +2,20 @@
 
 > 📄 英文原文：[docs/06-industry-and-competition/40-market-structure.md](../../../docs/06-industry-and-competition/40-market-structure.md) · 本文为简体中文参考译本，如有出入以英文原文为准。
 
-> **深度：** L2 · **阅读时间：** 约 10 分钟 · **最后核实：** 2026-11-01
+> **深度：** L2 · **阅读时间：** 约 10 分钟 · **最后核实：** 2026-12-23
 > **前置阅读：** [存储的作用](../01-storage-fundamentals/01-what-storage-does.md) · [消费模式](../03-system-architecture/23-consumption-models.md) · [Everpure 的超大规模云业务与财务](../04-everpure/29-hyperscaler-ecosystem-financials.md) · [超大规模云厂商的 AI 存储](../05-ai-storage/36-hyperscaler-ai-storage.md)
 
 ## 要点速览（TL;DR）
 
-- **人们常说的"存储市场"，指的是 IDC 的外置企业存储系统追踪数据：2025 自然年为 US$33.0B，2Q26 为 US$10.3B，同比增长 33.6%。** 它统计的是销售给企业的品牌阵列。超大规模云厂商的存储支出大部分不在其中。
-- **2026 年的增长主要来自价格。** 2026 年上半年 NAND 合约价格翻了一倍多，IDC 称客户花了更多的钱却买到*更少*的容量。应把 30% 以上的收入增长视为成本传导带来的通胀，而不是出货量增长。
-- **份额分散且稳定。** Dell 占 23.8%，Huawei 11.3%，NetApp 9.6%，Everpure 8.1%，HPE 6.8%，约 40% 属于其他厂商。Everpure 在 2Q26 增幅最大（收入增长 +50%），但一年的份额提升不到一个百分点。
+- **人们常说的"存储市场"，指的是 IDC 的外置企业存储系统追踪数据：2025 自然年为 US$33.0B，3Q26 为 US$11.3B，同比增长 39.8%。** 它统计的是销售给企业的品牌阵列。超大规模云厂商的存储支出大部分不在其中。
+- **2026 年的增长主要来自价格。** 2026 年上半年 NAND 合约价格翻了一倍多。IDC 称客户在 2Q26 花了更多的钱却买到*更少*的容量，并在 3Q26 提前下单。应把 30–40% 的收入增长视为通胀加上透支的未来需求，而不是出货量增长。
+- **份额分散，变动缓慢。** 3Q26 Dell 占 23.9%，NetApp 10.5%，Huawei 10.4%，Everpure 8.8%，HPE 和 IBM 各 6.3%，约三分之一属于其他厂商。Everpure 一年内份额提升 0.9 个百分点，但 IBM、HPE 和 NetApp 的增速更快。
 - **不存在可信的公开"AI 存储 TAM"。** 那些大数字报告出自定义宽松的市场研究公司。IDC 的 AI 基础设施追踪数据显示，存储仅占 AI 基础设施支出的 2.4%。一个站得住脚的三角测算得出 2026 年约 US$9–25B，其中独立厂商可争取的部分要小得多。
-- **增长集中在全闪存、高端（单价 US$250K 以上的系统，+91%）以及 AI 专用的文件/对象平台。** 其中只有前两者能清晰地体现在 IDC 的追踪数据中。
+- **增长集中在全闪存、高端（单价 US$250K 以上的系统，3Q26 约 +100%）以及 AI 专用的文件/对象平台。** 其中只有前两者能清晰地体现在 IDC 的追踪数据中。
 
 ## 对 Everpure 战略的意义
 
-董事会材料、卖方模型或收购备忘录中的每一个市场数字，都始于一个定义。一个每年增长 3–4% 的 US$33B 市场，支撑的是份额提升的故事。一个增长 34% 的 US$10B 季度看似繁荣，但 NAND 价格回归常态后，大部分增长会回吐。一个到 2030 年规模达 US$100B+ 的"AI 存储市场"几乎可以为任何收购倍数背书，但这个数字出自那些把任何带"AI 驱动"功能的存储都计算在内的机构。
+董事会材料、卖方模型或收购备忘录中的每一个市场数字，都始于一个定义。一个每年增长 3–4% 的 US$33B 市场，支撑的是份额提升的故事。一个增长 40% 的 US$11B 季度看似繁荣，但 NAND 价格回归常态后，大部分增长会回吐。一个到 2030 年规模达 US$100B+ 的"AI 存储市场"几乎可以为任何收购倍数背书，但这个数字出自那些把任何带"AI 驱动"功能的存储都计算在内的机构。
 
 定义对 Everpure 尤为重要。其增长最快的新业务线——超大规模云厂商的 DirectFlash 设计导入（design win），以及面向新兴 GPU 云（neocloud）的 AI 工厂存储——部分或全部位于把它排在第四位的那份追踪数据*之外*。因此，基于追踪数据的份额和 TAM 都低估了它在存储支出增长领域的敞口。
 
@@ -50,40 +50,42 @@ flowchart LR
 
 ### 正确解读 IDC 数字
 
-![IDC 外置企业存储收入的双面板柱状图。左图：第二季度收入从 2Q18 的 US$6.1B 缓慢增长到 2Q25 的约 US$7.7B，随后在 2Q26 跃升至 US$10.3B。右图：最近八个季度，从 3Q24 的 US$7.8B 到 2Q26 的 US$10.3B，第四季度呈季节性高点。](../assets/charts/ch40-market-size.svg)
+![IDC 外置企业存储收入的双面板柱状图。左图：第二季度收入从 2Q18 的 US$6.1B 缓慢增长到 2Q25 的约 US$7.7B，随后在 2Q26 跃升至 US$10.3B。右图：最近九个季度，从 3Q24 的 US$7.8B 到 3Q26 的 US$11.3B，第四季度呈季节性高点。](../assets/charts/ch40-market-size.svg)
 
-*图 40.2 — 七年来外置阵列市场每年增长约 3%；2026 年打破了这一格局，而这一突破恰好与 NAND 价格飙升同步。*
+*图 40.2 — 七年来外置阵列市场每年增长约 3%；2026 年打破了这一格局（前三个季度分别为 +22.7%、+33.6% 和 +39.8%[^34]），而这一突破恰好与 NAND 价格飙升同步。*
 数据：`data/ch40_market_size.csv`
 
-有三点需要注意。第一，IDC 会重述数据。其 1Q26 增长率在一个季度后从 22.7% 修正为 28.7%[^7]。它公布的 2024 年数字为 US$33.5B[^8]，却把 2025 年的 US$33.0B 报告为增长 3.9%，这意味着 2024 年的基数被下调至约 US$31.8B。第二，季度数据有季节性（第四季度预算集中、中国第一季度偏弱）。1Q26 Huawei 的份额为 6.7%，Dell 为 31.2%[^9]，而上一季度分别为 12.6% 和 23.7%[^1]。应使用四个季度的合计数。第三，不同追踪机构对规模水平的判断不一致：Omdia 估计 2022 年外置存储约为 US$38B [VERIFY: 仅见于搜索摘要][^10]。切勿拼接两个来源的数据。
+有三点需要注意。第一，IDC 会重述数据。其 2026 年 12 月的表格把 3Q25 重述为 US$8.08B[^34]。它公布的 2024 年数字为 US$33.5B[^8]，却把 2025 年的 US$33.0B 报告为增长 3.9%，这意味着 2024 年的基数被下调至约 US$31.8B。第二，季度数据有季节性（第四季度预算集中、中国第一季度偏弱）。1Q26 Huawei 的份额为 6.7%，Dell 为 31.2%[^9]，而上一季度分别为 12.6% 和 23.7%[^1]。应使用四个季度的合计数。第三，不同追踪机构对规模水平的判断不一致：Omdia 估计 2022 年外置存储约为 US$38B [VERIFY: 仅见于搜索摘要][^10]。切勿拼接两个来源的数据。
 
 ### 是价格而非出货量：2026 年 NAND 涨价潮
 
-TrendForce 称 NAND 合约价格在 1Q26 环比上涨 55–60%，2Q26 再涨 70–75%（2Q26 的数字来自二手汇总）[^11]。它预计企业级 SSD 价格在 4Q26 还将再涨 23–28%[^12]。阵列厂商将涨价转嫁给客户；Everpure 于 2026 年 2 月 9 日提价[^13]。IDC 对 2Q26 的评论指出，部件涨价推高了全闪存、混合和纯 HDD 系统的价格，客户在支付更多费用的同时购买了更少的容量，部分订单为规避进一步涨价而提前下单[^14]。
+TrendForce 称 NAND 合约价格在 1Q26 环比上涨 55–60%，2Q26 再涨 70–75%（2Q26 的数字来自二手汇总）[^11]。9 月时它预计企业级 SSD 价格在 4Q26 上涨 23–28%[^12]；11 月它把该季度 NAND 综合合约价的涨幅预测从 15–20% 下调至 8–13%[^36]。阵列厂商将涨价转嫁给客户：Everpure 于 2026 年 2 月 9 日提价[^13]，随后在 11 月下调了多数型号的平均价格[^39]。IDC 对 2Q26 的评论指出，部件成本推高了各类系统的价格，客户在支付更多费用的同时购买了更少的容量，部分订单提前下达[^14]。其 3Q26 新闻稿再次提到提前采购[^34]。
 
-计算方法：收入增长 = (1 + 每 TB 价格变化) × (1 + 容量变化) − 1。如果收入增长 33.6% 而出货容量持平甚至下降，那么系统每 TB 价格至少上涨了 33.6%。
+计算方法：收入增长 = (1 + 每 TB 价格变化) × (1 + 容量变化) − 1。如果收入增长 39.8% 而出货容量持平甚至下降，那么系统每 TB 价格至少上涨了 39.8%。
 
 | 出货容量同比 | 隐含每 TB 价格同比 | 解读 |
 |---|---|---|
-| −10% | +48% | 配给状态；与 IDC"容量更少"的评论一致 |
-| 0% | +34% | 纯粹的价格传导 |
-| +10% | +21% | 在供应受限的情况下不太可能 |
-| +25%（2026 年之前的正常年份） | +7% | 需要一次历史性的需求激增 |
+| −10% | +55% | 配给状态；与 IDC 对 2Q26"容量更少"的评论一致 |
+| 0% | +40% | 纯粹的价格传导 |
+| +10% | +27% | 只有提前下单量很大时才可能 |
+| +25%（2026 年之前的正常年份） | +12% | 需要一次历史性的需求激增 |
 
-*表 40.1 — 算例：在容量持平或下降的情况下，2Q26 33.6% 的收入增长基本上全部来自每 TB 价格的上涨。*
+*表 40.1 — 算例：在容量持平或下降的情况下，3Q26 39.8% 的收入增长基本上全部来自每 TB 价格的上涨。未找到公开的 3Q26 容量数据。*
 
-对半导体背景的读者来说，这就是从下游看到的 DRAM 周期：部件短缺推高了系统市场的收入。一旦合约价格见顶，增长率会机械性地收窄；IDC 预计部件成本将在 2027 年相当长一段时间内保持高位[^14]。此外，短缺期间的份额提升部分反映的是*供应*渠道：手握 NAND 的厂商才能出货。Everpure 2Q FY27 的现金流为负，部分原因是战略性的 NAND 预付款[^15]，这实际上是用营运资金购买份额。[第 48 章](48-media-suppliers-and-nand-cycle.md)专门讨论这一周期。
+对半导体背景的读者来说，这就是从下游看到的 DRAM 周期：部件短缺推高了系统市场的收入。一旦合约价格见顶，增长率会机械性地收窄。时间点存在争议：TrendForce 预计综合合约价在 1Q27 持平至下跌 5%，从 2Q27 起所有品类都将下跌[^36]；IDC 则预计价格在 2027 年见顶，达到 2025 年的三倍以上，2028 年之前不会有实质性缓解[^35]。
+
+此外，短缺期间的份额提升部分反映的是*供应*渠道：手握 NAND 的厂商才能出货。按本图谱的解读，Everpure 正在用营运资金购买份额。其存货在九个月内从 US$75.9M 升至 US$379.5M[^38]，并承诺在 2028 自然年采购 US$5.8–6.7B 的部件[^37]；如果需求或 NAND 价格下跌，这会带来采购量风险。[第 48 章](48-media-suppliers-and-nand-cycle.md)专门讨论这一周期。
 
 ### 增长集中在哪里
 
-2Q26 全闪存阵列为 US$5.4B（+42.9%），占市场的 52.1%。单价 US$250K 以上的系统增长 90.6%，达到 US$2.7B[^14]。根据这些增长率倒推上年同期基数，可得总量约 US$7.74B、全闪存约 US$3.78B、高端约 US$1.42B。因此，混合和磁盘系统增长约 25%，而仅高端价格段就贡献了市场 US$2.6B 增量中的约 US$1.3B，大约一半。大型配置正是 AI 相关采购和提前下单最先显现的地方。
+3Q26 全闪存阵列为 US$6.1B（+55.4%），占市场的 53.7%。混合系统增长 28.7%，纯 HDD 系统增长 12.9%。单价 US$250K 以上的系统增长 99.7%，达到 US$3.3B[^34]。仅该价格段就增加了约 US$1.65B，约占市场 US$3.2B 增量的一半。
 
-![2Q25 与 2Q26 厂商份额对比的横向柱状图：Dell 从 22.3% 升至 23.8%，Huawei 从 11.7% 降至 11.3%，NetApp 从 9.5% 升至 9.6%，Everpure 从 7.2% 升至 8.1%，HPE 从 6.9% 降至 6.8%，其他厂商从 42.5% 降至 40.4%，并标注各厂商的同比收入增长。](../assets/charts/ch40-vendor-share.svg)
+![3Q25 与 3Q26 厂商份额对比的横向柱状图：Dell 从 22.4% 升至 23.9%，NetApp 从 9.3% 升至 10.5%，Huawei 从 11.8% 降至 10.4%，Everpure 从 7.9% 升至 8.8%，HPE 从 5.6% 升至 6.3%，IBM 从 4.8% 升至 6.3%，其他厂商从 38.2% 降至 33.7%，并标注各厂商的同比收入增长。](../assets/charts/ch40-vendor-share.svg)
 
-*图 40.3 — Everpure（+50%）和 Dell（+42.5%）在 2Q26 夺取了份额；长尾厂商丢失两个百分点，但市场仍然分散。*
+*图 40.3 — 六家具名厂商中有五家在 3Q26 夺取了份额，Dell 和 IBM 领先（各约 1.5 个百分点）；Huawei 和长尾厂商失去份额，但市场仍然分散。*
 数据：`data/ch40_vendor_share.csv`
 
-2Q26 的份额和增长率来自 IDC 的新闻稿和行业媒体的表格[^14][^16]；除 Dell 以外，上年同期份额均由此推算，因此半个百分点的变动应视为近似值。Dell 增加了约 US$0.73B，Everpure 增加了 US$0.28B。"其他"（IBM、Hitachi Vantara、Lenovo、IEIT Systems、Fujitsu 等）增长约 27%。
+所有数字均为 IDC 数据，取自媒体转载的 IDC 表格[^34]。Dell 增加了约 US$0.89B，NetApp 增加 US$0.44B，Everpure 增加 US$0.35B，IBM 增加 US$0.33B。"其他"（Hitachi Vantara、Lenovo、IEIT Systems、Fujitsu 等）增长约 24%。增速排名并不稳定：2Q26 Everpure 以约 +50% 领跑前五，份额为 8.1%[^16]；一个季度后，它的增速在六家中排第四。
 
 ### 细分市场地图
 
@@ -109,14 +111,14 @@ flowchart TB
 
 *图 40.4 — 传统厂商在可计量的细分市场中领先；增长最快的细分市场——AI 专用存储——由私营专业厂商主导，在追踪数据中只能部分看到。*
 
-各板块的证据质量不同。在块存储领域，IDC 前五名是一个合理的代理指标。在备份领域，Veeam 称 IDC 将其在 2H25 数据复制与保护软件市场中排名第一，份额为 13.6%（厂商自述）[^17]。Cohesity、Commvault、Rubrik、Veeam、Dell 和 Druva 是 2025 年 Gartner 领导者[^18]。对于文件、对象、HCI 和 AI 专用存储，目前没有公开的份额数据；所列名称是常见的入围名单，而非排名。公司详情见[第 46 章](46-incumbents.md)（传统厂商）、[第 47 章](47-other-challengers.md)（挑战者与 SDS），以及第 [42](42-vast-data.md)–[44](44-ddn.md) 章（VAST、WEKA、DDN）。
+各板块的证据质量不同。在块存储领域，IDC 前五名是一个合理的代理指标。在备份领域，Veeam 称 IDC 将其在 2H25 数据复制与保护软件市场中排名第一，份额为 13.6%（厂商自述）[^17]。Cohesity、Commvault、Rubrik、Veeam、Dell 和 Druva 是 2025 年 Gartner 领导者[^18]。对于文件、对象、HCI 和 AI 专用存储，目前没有公开的份额数据；所列名称是常见的入围名单，而非排名。公司详情见第 [42](42-vast-data.md)–[44](44-ddn.md)、[46](46-incumbents.md) 和 [47](47-other-challengers.md) 章。
 
 ### AI 存储规模测算：现有数据与三角测算
 
 | 估计值 | 来源与获取方式 | 年份 | 定义 | 注意事项 |
 |---|---|---|---|---|
 | US$33.0B（+3.9%） | IDC，公开新闻稿[^1] | CY2025 | 外置 OEM 企业存储系统，厂商收入 | 不含 ODM 直销、基于服务器的存储和云；会定期重述 |
-| US$10.3B（+33.6%） | IDC，公开新闻稿[^14] | 2Q26 | 同上 | 被 NAND 成本传导和提前下单推高 |
+| US$11.3B（+39.8%） | IDC 追踪表格，媒体转载[^34] | 3Q26 | 同上 | 被 NAND 成本传导和提前下单推高 |
 | US$2.2B，占 US$89.7B 的 2.4% | IDC AI Infrastructure Tracker，公开博客[^19] | 1Q26 | 部署于 AI 工作负载的存储系统占 AI 基础设施的比例 | 方法论和买方构成在付费追踪报告中；可能包含云建设方 |
 | US$497B AI 基础设施 | IDC，公开博客[^19] | 2026 年预测 | 用于 AI 的服务器加存储 | 预测中未给出存储占比 |
 | 2029 年存储约 US$10.5B（约 1.4%） | Next Platform，由 IDC 的 2029 年 US$758B 预测推算[^20] | 2029 | 媒体推算，非 IDC 数字 | [VERIFY: 仅见于搜索摘要] |
@@ -130,24 +132,25 @@ flowchart TB
 
 - **自上而下。** IDC 预测 2026 年 AI 基础设施支出为 US$497B[^19]。套用 IDC 实测的 1Q26 存储占比 2.4%（这是我们的外推；IDC 未给出预测中的存储占比），AI 存储约为 **US$12B**。*如果专用共享存储改为占集群支出的 5%*——对于数据密集型训练集群而言这是一个合理的上限（参见[第 31 章](../05-ai-storage/31-training-storage.md)）——则约为 **US$25B**。
 - **年化运行率。** IDC 1Q26 的 US$2.2B × 4，年化约 **US$9B**。
-- **自下而上的下限。** VAST 声称其 2026 财年末的已承诺 ARR 超过 US$0.5B（公司自述）[^24]。DDN 告诉 Forbes，预计 2026 年收入约 US$1B（媒体报道）[^25]。WEKA 的 ARR 估计为 US$0.10–0.15B（估算，Globes）[^26]。三家 AI 原生专业厂商合计约 **US$1.6–1.7B**。应将其视为数量级而非加总：这三个数字是不同的指标（已承诺 ARR、收入目标、ARR 估计），均未经审计，且 DDN 的数字包括 HPC 及其 Tintri 企业业务，而不仅仅是 AI。
+- **自下而上的下限。** VAST 声称其 2026 财年末的已承诺 ARR 超过 US$0.5B（公司自述）[^24]。DDN 告诉 Forbes，预计 2026 年收入约 US$1B（媒体报道）[^25]。WEKA 的 ARR 估计为 US$0.10–0.15B（估算，Globes）[^26]。三家 AI 原生专业厂商合计约 **US$1.6–1.7B**。应将其视为数量级：各项指标不同（已承诺 ARR、收入目标、ARR 估计），均未经审计，且 DDN 的数字包括 HPC 和 Tintri，而不仅仅是 AI。其中不包括 VAST 所称 14 家客户承诺的 US$10B+（公司自述）[^40]，该数字包含合作伙伴硬件，且不一定等于已下订单。
 
 结论是，2026 年 AI 存储支出约为 US$9–25B。下限锚定于 IDC 实测的占比；上限取决于我们的 5% 假设。*假设其中一半是任何厂商都无法触及的超大规模云厂商自建*：那么厂商可争取的资金池约为 US$5–12B。在这个池子里，10 个百分点的份额每年价值 US$0.5–1.2B，这有助于解释为何专业厂商的估值已经计入了尚未赢得的份额。
 
 ## Everpure 的做法与竞争对手对比
 
-| 厂商 | 可计量地位（IDC 2Q26） | 追踪数据之外的优势领域 | 市场结构押注 |
+| 厂商 | 可计量地位（IDC 3Q26[^34]） | 追踪数据之外的优势领域 | 市场结构押注 |
 |---|---|---|---|
-| Everpure | 第 4 名，8.1%，增长最快（+50%）[^14] | 超大规模云厂商 DirectFlash 授权（Meta 及第二家前五大厂商）[^6]；新兴 GPU 云 AI | 通过授权和 AI 在阵列 TAM 之外增长；Gartner 领导者，2026 年两轴均居首位[^27] |
-| Dell | 第 1 名，23.8%，+42.5%[^1] | 打包进 AI 工厂交易的 AI 服务器与存储 | 广度：把存储附着在服务器和 GPU 预算上销售 |
-| Huawei | 第 2 名，11.3%[^16] | 中国以及对美国厂商关闭的市场 | 地缘护城河；在美国敞口有限 |
-| NetApp | 第 3 名，9.6%[^16] | 统一文件存储，在三大超大规模云上都有第一方云服务 | 运行在超大规模云内部的存储操作系统 |
-| HPE | 第 5 名，6.8%[^16] | GreenLake 消费模式、AI 服务器 | 与计算和服务捆绑 |
-| VAST / DDN / WEKA | 未进入前五的报告；部分未被统计 | 新兴 GPU 云、主权 AI、超大规模云上的 AI 租户 | AI 专用平台；定义追踪数据遗漏的那个细分市场 |
+| Everpure | 第 4 名，8.8%，+54.6% | 超大规模云厂商 DirectFlash 授权（Meta 及第二家前五大厂商）[^6]；新兴 GPU 云 AI | 通过授权和 AI 在阵列 TAM 之外增长；Gartner 领导者，2026 年两轴均居首位[^27] |
+| Dell | 第 1 名，23.9%，+48.9% | 打包进 AI 工厂交易的 AI 服务器与存储 | 广度：把存储附着在服务器和 GPU 预算上销售 |
+| NetApp | 并列第 2 名，10.5%，+58.2% | 统一文件存储，在三大超大规模云上都有第一方云服务 | 运行在超大规模云内部的存储操作系统 |
+| Huawei | 并列第 2 名，10.4%，+23.0% | 中国以及对美国厂商关闭的市场 | 地缘护城河；在美国敞口有限 |
+| HPE | 并列第 5 名，6.3%，+59.2% | GreenLake 消费模式、AI 服务器 | 与计算和服务捆绑 |
+| IBM | 并列第 5 名，6.3%，+85.0% | HPC 和 AI 集群中的 Storage Scale（[第 46 章](46-incumbents.md)） | 面向存量客户的块存储阵列，加上一套用于 AI 的并行文件系统 |
+| VAST / DDN / WEKA | IDC 公开表格未列名；部分未被统计 | 新兴 GPU 云、主权 AI、超大规模云上的 AI 租户 | AI 专用平台；定义追踪数据遗漏的那个细分市场 |
 
 *表 40.3 — 传统厂商在一个增长缓慢、可计量的市场中争夺份额；Everpure 和 AI 专业厂商押注的是未被计量的部分。*
 
-为传统厂商构建最强版本论证（steelman）。Dell 在三倍于 Everpure 的基数上实现 +42.5% 的增长，增加的绝对金额最多；而在 AI 工厂中，销售 GPU 服务器的厂商往往也掌控着存储这一项。NetApp 则从另一侧应对超大规模云问题，在云内部将存储软件变现。Gartner 魔力象限（Magic Quadrant）评估的是愿景和执行力，而非份额。其 2025 年版本将原先分开的主存储报告和文件与对象存储报告合并为一份"Enterprise Storage Platforms"报告[^28]。2026 年的领导者为 Everpure、Huawei、HPE、NetApp、IBM 和 Dell[^27]。VAST 曾在 2024 年最后一份独立的文件与对象存储 MQ 中位列领导者[^29]，但未被纳入 2026 年报告，DDN 则被剔除[^30]。Gartner 在单独的研究中覆盖高性能文件与对象存储厂商。应把 MQ 当作买方认知的信号，而不是规模测算的输入。
+为传统厂商构建最强版本论证（steelman）。Dell 在接近三倍于 Everpure 的基数上实现 +48.9% 的增长，增加的绝对金额最多。NetApp、HPE 和 IBM 在 3Q26 的增速都超过 Everpure。而在 AI 工厂中，销售 GPU 服务器的厂商往往也掌控着存储这一项。NetApp 则从另一侧应对超大规模云问题，在云内部将存储软件变现。Gartner 魔力象限（Magic Quadrant）评估的是愿景和执行力，而非份额。其 2025 年版本将原先分开的主存储报告和文件与对象存储报告合并为一份"Enterprise Storage Platforms"报告[^28]。2026 年的领导者为 Everpure、Huawei、HPE、NetApp、IBM 和 Dell[^27]。VAST 曾在 2024 年最后一份独立的文件与对象存储 MQ 中位列领导者[^29]，但未被纳入 2026 年报告，DDN 则被剔除[^30]。Gartner 另有一份 AI 数据存储象限（2026 年 11 月），把 Dell、Everpure、Huawei、IBM、NetApp 和 VAST 列为"Market Shapers"，WEKA 和 DDN 不在其中[^41]。
 
 ## 历史与发展轨迹
 
@@ -158,22 +161,22 @@ timeline
     2021 : 疫情低谷后 2Q21 为 US$6.9B
     2024 : Gartner 将 VAST 列为文件与对象存储领导者
     2025 : 全年 US$33.0B，增长 3.9% : Gartner 将多个 MQ 合并为 Enterprise Storage Platforms
-    2026 : NAND 合约价格飙升 : 2Q26 为 US$10.3B，增长 33.6% : Everpure 赢得第二家超大规模云厂商
+    2026 : NAND 合约价格飙升 : Everpure 赢得第二家超大规模云厂商 : 3Q26 为 US$11.3B，增长 39.8%
 ```
 
 *图 40.5 — 八年的低个位数增长在 2026 年因部件定价而终结；而结构上更重要的转变——存储向超大规模云厂商和 AI 专业厂商转移——始终在追踪数据之下进行。*
 
-从 2Q18（约 US$6.1B）到 2Q25（约 US$7.7B），外置市场每年增长约 3%[^31]：闪存价格下降抵消了容量增长，而超大规模云厂商吸收了原本会购买阵列的工作负载。有三个前瞻信号。Gartner 将其 2026 年数据中心系统预测上调至 US$822B（+62.5%）[^32]，阵列只占其中一小部分。IDC 的 2.4% AI 存储占比是值得关注的数字：如果推理和 KV 缓存层（参见[第 32 章](../05-ai-storage/32-inference-and-kv-cache.md)）将其推高到 4–5%，在计算支出不变的情况下，AI 存储资金池将翻倍。此外，NAND 价格回归常态（预计 2027 年之前不会发生）将揭示 2026 年的增长中有多少来自价格。
+从 2Q18（约 US$6.1B）到 2Q25（约 US$7.7B），外置市场每年增长约 3%[^31]：闪存价格下降抵消了容量增长，而超大规模云厂商吸收了原本会购买阵列的工作负载。有三个前瞻信号。Gartner 将其 2026 年数据中心系统预测上调至 US$822B（+62.5%）[^32]，阵列只占其中一小部分。IDC 的 2.4% AI 存储占比是值得关注的数字：如果推理和 KV 缓存层（参见[第 32 章](../05-ai-storage/32-inference-and-kv-cache.md)）将其推高到 4–5%，在计算支出不变的情况下，AI 存储资金池将翻倍。此外，NAND 价格回归常态将揭示 2026 年的增长中有多少来自价格；TrendForce 现在认为这从 2027 年开始，IDC 则认为最早要到 2028 年[^36][^35]。
 
 ## 关键数字
 
 | 指标 | 数值 | 背景 | 来源 / 日期 |
 |---|---|---|---|
 | 外置企业存储，CY2025 | US$33.0B，+3.9% | 厂商引用份额的基准市场 | IDC，2026-03-12[^1] |
-| 外置企业存储，2Q26 | US$10.34B，+33.6% | 主要是价格传导 | IDC，2026-09-10[^14] |
-| 2Q26 全闪存份额 | US$5.4B，52.1%，+42.9% | 闪存现已占多数 | IDC，2026-09-10[^14] |
-| 单价 US$250K 以上的系统，2Q26 | US$2.7B，+90.6% | 约占同比美元增量的一半 | IDC，2026-09-10[^14]；算例 |
-| 前五份额，2Q26 | Dell 23.8, Huawei 11.3, NetApp 9.6, Everpure 8.1, HPE 6.8% | 约 40% 为"其他" | IDC via StorageReview，2026-09[^16] |
+| 外置企业存储，3Q26 | US$11.29B，+39.8% | 受价格和提前下单推高；2026 年前九个月为 US$30.9B，+32.2% | IDC，2026-12-10[^34] |
+| 3Q26 全闪存份额 | US$6.1B，53.7%，+55.4% | 闪存现已占多数 | IDC，2026-12-10[^34] |
+| 单价 US$250K 以上的系统，3Q26 | US$3.3B，+99.7% | 约占同比美元增量的一半 | IDC，2026-12-10[^34]；算例 |
+| 前六份额，3Q26 | Dell 23.9, NetApp 10.5, Huawei 10.4, Everpure 8.8, HPE 6.3, IBM 6.3% | 约 34% 为"其他" | IDC，2026-12-10[^34] |
 | 存储占 AI 基础设施的比例 | 2.4%（US$89.7B 中的 US$2.2B） | 1Q26 | IDC 博客，2026-07-21[^19] |
 | 前五企业级 SSD 收入，2Q26 | 约 US$37.6B | 外置阵列市场的 3.6 倍 | TrendForce，2026-09-01[^3] |
 | 四大超大规模云厂商资本支出，2026 | 约 US$725B（指引） | 大部分在阵列 TAM 之外 | FT tally via Yahoo Finance，2026-04[^4] |
@@ -195,8 +198,9 @@ timeline
 
 **不要这样说：**
 
-- "存储市场增长了 34%。"应该说外置阵列*收入*增长了 34%，主要来自价格，容量持平甚至下降。
-- "Everpure 拥有 8% 的存储市场。"它在某一个季度占 IDC 外置存储的 8.1%；若按包括超大规模云和云服务在内的存储总支出计算，则远低于此。
+- "存储市场增长了 40%。"应该说外置阵列*收入*增长了 40%，主要来自价格和提前下单。
+- "Everpure 增长最快。"3Q26 IBM、HPE 和 NetApp 增长更快。
+- "Everpure 拥有 9% 的存储市场。"它在某一个季度占 IDC 外置存储的 8.8%；若按包括超大规模云和云服务在内的存储总支出计算，则远低于此。
 - "AI 存储是一个 US$100B+ 的市场。"这些是可信度低、定义宽泛的数字；IDC 实测的是 AI 基础设施的 2.4%。
 - "Gartner 把 Everpure 排在第一。"它在 MQ 两个轴上都最高：这是一种评估，而不是份额。
 - 跨厂商比较单季度份额。季节性因素（第一季度的中国、第四季度的预算）会让份额变动好几个百分点。
@@ -226,7 +230,6 @@ timeline
 [^4]: Yahoo Finance (citing a Financial Times tally), "'Magnificent 7' earnings rush reveals AI spending surge, with hyperscaler capex set to reach $725 billion in 2026," 2026-04. https://finance.yahoo.com/markets/article/magnificent-7-earnings-rush-reveals-ai-spending-surge-with-hyperscaler-capex-set-to-reach-725-billion-in-2026-224901707.html (retrieved 2026-11-01).
 [^5]: S. Pan et al., "Facebook's Tectonic Filesystem: Efficiency from Exascale," USENIX FAST '21, 2021-02. https://www.usenix.org/conference/fast21/presentation/pan (retrieved 2026-11-01).
 [^6]: Everpure, "Everpure Lands New Design Win with Second Top Five Hyperscaler," 2026-08-10. https://www.everpuredata.com/company/newsroom/press-releases/everpure-lands-new-design-win-with-second-top-five-hyperscaler.html (retrieved 2026-11-01).
-[^7]: Blocks & Files, "IDC's latest enterprise storage tracker shows booming storage market growth," 2026-09-23. https://www.blocksandfiles.com/flash/2026/09/23/idcs-latest-enterprise-storage-tracker-shows-booming-storage-market-growth/5298577 (retrieved 2026-11-01).
 [^8]: IDC, "Enterprise Storage Systems Market Insights," n.d. (2025). https://www.idc.com/?p=4752 (retrieved 2026-11-01).
 [^9]: IDC, "Worldwide External Enterprise Storage Systems Market" 1Q26 tracker release, 2026-06-15. https://www.idc.com/?p=115848 (retrieved 2026-11-01).
 [^10]: Omdia, "Omdia's DC storage tracking finds worldwide external storage systems revenue increased in 2022," 2023. https://omdia.tech.informa.com/blogs/2023/omdias-dc-storage-tracking-finds-worldwide-external-storage-systems-revenue-increased-127-in-2022 (retrieved 2026-11-01).
@@ -234,7 +237,6 @@ timeline
 [^12]: TrendForce, "AI Server Demand Sustains Memory Contract Price Increases in 4Q26, While Consumer-Side Pressure Persists," 2026-09-30. https://www.trendforce.com/presscenter/news/20260930-13258.html (retrieved 2026-11-01).
 [^13]: Alpha Spread, "Everpure Q4-2026 Earnings Call," 2026-02-25. https://www.alphaspread.com/security/nyse/p/investor-relations/earnings-call/q4-2026 (retrieved 2026-11-01).
 [^14]: IDC, "2Q2026 ESS Tracker" press release, 2026-09-10. https://www.idc.com/resource-center/press-releases/2q2026-ess-tracker/ (retrieved 2026-11-01).
-[^15]: Yahoo Finance, "Everpure (P) Grew Revenue 38% but Free Cash Flow Was Negative," 2026-08. https://finance.yahoo.com/markets/stocks/articles/everpure-p-grew-revenue-38-023544268.html (retrieved 2026-11-01).
 [^16]: StorageReview, "IDC External Storage Tracker: $10.3 Billion in Q2 2026 as Server Market Tops $166 Billion on AI Demand," 2026-09. https://www.storagereview.com/news/idc-external-storage-tracker-q2-2026-10-3-billion-as-server-market-tops-166-billion (retrieved 2026-11-01).
 [^17]: StorageNewsletter (Veeam), "Veeam Ranked the #1 Data Protection Software in Market Share Worldwide for 2H 2025," 2026-05-07. https://www.storagenewsletter.com/2026/05/07/veeam-ranked-the-1-data-protection-software-in-market-share-worldwide-for-2h-2025/ (retrieved 2026-11-01).
 [^18]: Veeam via Business Wire, "Veeam Positioned as a Leader in the 2025 Gartner Magic Quadrant for Backup and Data Protection Platforms for the Ninth Consecutive Time," 2025-06-26. https://www.businesswire.com/news/home/20250626180903/en (retrieved 2026-11-01). Full Leader list from vendor releases and a secondary summary [VERIFY].
@@ -253,3 +255,11 @@ timeline
 [^31]: IDC via Business Wire, "Worldwide Enterprise External OEM Storage Systems Market Revenue Increased 9.7% During the Second Quarter of 2021," 2021-09-09, https://www.businesswire.com/news/home/20210909005847/en/ ; StorageNewsletter (IDC), 2Q18 external storage release, 2018-09, https://www.storagenewsletter.com/?p=193184 (both retrieved 2026-11-01).
 [^32]: Gartner, "Gartner Forecasts Worldwide IT Spending to Grow 14.2% in 2026, Totaling $6.37 Trillion," 2026-07-27. https://www.gartner.com/en/newsroom/press-releases/2026-07-27-gartner-forecasts-worldwide-it-spending-to-grow-14-point-2-percent-in-2026-totaling-6-point-37-trillion (retrieved 2026-11-01).
 [^33]: StorageNewsletter, "Everpure's Expanding Business Model Fuels New Long-Term Outlook," 2026-10-01. https://www.storagenewsletter.com/2026/10/01/everpures-expanding-business-model-fuels-new-long-term-outlook/ (retrieved 2026-11-01).
+[^34]: IDC, Worldwide Quarterly Enterprise Storage Systems Tracker, 3Q26, 2026-12-10, as reprinted in IT-Online, "Massive growth for external enterprise storage," 2026-12-14. https://it-online.co.za/2026/12/14/massive-growth-for-external-enterprise-storage/ (retrieved 2026-12-23).
+[^35]: Blocks & Files, "IDC says enterprise storage is booming atop an AI surge," 2026-12-11. https://www.blocksandfiles.com/flash/2026/12/11/idc-says-enterprise-storage-is-booming-atop-an-ai-surge/5316121 (retrieved 2026-12-23).
+[^36]: TrendForce, "NAND Flash Prices Set to Decline in 2027 as Chinese CSP Order Cuts Outweigh North American Demand Growth," 2026-11-19. https://www.trendforce.com/presscenter/news/20261119-13314.html (retrieved 2026-12-23).
+[^37]: Everpure, Form 10-Q for the quarter ended 2026-11-01, filed 2026-12-09, Note 8. https://www.sec.gov/Archives/edgar/data/0001474432/000147443226000114/pstg-20261101.htm (retrieved 2026-12-23).
+[^38]: Everpure, "Everpure Announces Third Quarter Fiscal 2027 Financial Results," 2026-11-18. https://www.everpuredata.com/content/dam/pdf/en/quarter-report/q3-2027.pdf (retrieved 2026-12-23).
+[^39]: Everpure, "Q3 FY27 Earnings: Prepared Remarks," 2026-11-18. https://s21.q4cdn.com/687136699/files/content_files/Everpure-Q3FY27-Prepared-Remarks.pdf (retrieved 2026-12-23).
+[^40]: Blocks & Files, "VAST Data gets vast increase in orders for its all-flash storage," 2026-11-05. https://www.blocksandfiles.com/flash/2026/11/05/vast-data-gets-vast-increase-in-orders-for-its-all-flash-storage/5307771 (retrieved 2026-12-23).
+[^41]: Blocks & Files, "Gartner spins up emerging market quadrant for AI Data Storage," 2026-11-18. https://www.blocksandfiles.com/ai-ml/2026/11/18/gartner-spins-up-emerging-market-quadrant-for-ai-data-storage/5310786 (retrieved 2026-12-23).

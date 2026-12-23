@@ -1,19 +1,19 @@
 # 40. Market structure and sizing
 
-> **Depth:** L2 · **Reading time:** ~10 min · **Last verified:** 2026-11-01
+> **Depth:** L2 · **Reading time:** ~10 min · **Last verified:** 2026-12-23
 > **Prerequisites:** [What storage does](../01-storage-fundamentals/01-what-storage-does.md) · [Consumption models](../03-system-architecture/23-consumption-models.md) · [Everpure's hyperscaler business and financials](../04-everpure/29-hyperscaler-ecosystem-financials.md) · [Hyperscaler AI storage](../05-ai-storage/36-hyperscaler-ai-storage.md)
 
 ## TL;DR
 
-- **The headline "storage market" is IDC's external enterprise storage systems tracker: US$33.0B in calendar 2025 and US$10.3B in 2Q26, up 33.6% year on year.** It counts branded arrays sold to enterprises. Most hyperscaler storage spend is outside it.
-- **The 2026 growth is mostly price.** NAND contract prices more than doubled in the first half of 2026, and IDC says customers paid more for *less* capacity. Treat 30%+ revenue growth as pass-through inflation, not units.
-- **Share is fragmented and stable.** Dell holds 23.8%, Huawei 11.3%, NetApp 9.6%, Everpure 8.1% and HPE 6.8%, and about 40% sits with everyone else. Everpure gained the most in 2Q26 (+50% revenue growth), but a year's gain is under one share point.
+- **The headline "storage market" is IDC's external enterprise storage systems tracker: US$33.0B in calendar 2025 and US$11.3B in 3Q26, up 39.8% year on year.** It counts branded arrays sold to enterprises. Most hyperscaler storage spend is outside it.
+- **The 2026 growth is mostly price.** NAND contract prices more than doubled in the first half of 2026. IDC says customers paid more for *less* capacity in 2Q26 and pulled orders forward in 3Q26. Treat 30–40% revenue growth as inflation plus borrowed demand, not units.
+- **Share is fragmented and moves slowly.** In 3Q26 Dell held 23.9%, NetApp 10.5%, Huawei 10.4%, Everpure 8.8%, and HPE and IBM 6.3% each; about a third sits with everyone else. Everpure gained 0.9 points in a year, but IBM, HPE and NetApp grew faster.
 - **No credible public "AI storage TAM" exists.** The big-number reports come from market-research firms with loose definitions. IDC's AI infrastructure tracker puts storage at only 2.4% of AI infrastructure spend. A defensible triangulation gives roughly US$9–25B for 2026, and the independent-vendor slice of that is much smaller.
-- **Growth is concentrated in all-flash, in the high end (systems above US$250K, +91%), and in AI-dedicated file/object platforms.** Of those, only the first two appear cleanly in IDC's tracker.
+- **Growth is concentrated in all-flash, in the high end (systems above US$250K, about +100% in 3Q26), and in AI-dedicated file/object platforms.** Of those, only the first two appear cleanly in IDC's tracker.
 
 ## Why this matters for Everpure strategy
 
-Every market number in a board deck, sell-side model or acquisition memo starts from a definition. A US$33B market growing 3–4% a year supports a share-gain story. A US$10B quarter growing 34% looks like a boom, but much of it reverses when NAND prices normalise. An "AI storage market" of US$100B+ by 2030 would justify almost any acquisition multiple, yet it comes from firms that count any storage with "AI-powered" features.
+Every market number in a board deck, sell-side model or acquisition memo starts from a definition. A US$33B market growing 3–4% a year supports a share-gain story. A US$11B quarter growing 40% looks like a boom, but much of it reverses when NAND prices normalise. An "AI storage market" of US$100B+ by 2030 would justify almost any acquisition multiple, yet it comes from firms that count any storage with "AI-powered" features.
 
 Definitions matter for Everpure specifically. Its fastest-growing new lines, hyperscaler DirectFlash design wins and AI-factory storage for neoclouds, sit partly or wholly *outside* the tracker that ranks it fourth. Tracker share and tracker-based TAMs therefore understate its exposure to where storage dollars are growing.
 
@@ -48,40 +48,42 @@ flowchart LR
 
 ### Reading the IDC number properly
 
-![Two-panel bar chart of IDC external enterprise storage revenue. Left: second-quarter revenue rose slowly from US$6.1B in 2Q18 to about US$7.7B in 2Q25, then jumped to US$10.3B in 2Q26. Right: the last eight quarters, from US$7.8B in 3Q24 to US$10.3B in 2Q26, with fourth quarters seasonally high.](../assets/charts/ch40-market-size.svg)
+![Two-panel bar chart of IDC external enterprise storage revenue. Left: second-quarter revenue rose slowly from US$6.1B in 2Q18 to about US$7.7B in 2Q25, then jumped to US$10.3B in 2Q26. Right: the last nine quarters, from US$7.8B in 3Q24 to US$11.3B in 3Q26, with fourth quarters seasonally high.](../assets/charts/ch40-market-size.svg)
 
-*Figure 40.2 — For seven years the external array market grew about 3% a year; 2026 broke the pattern, and the break coincides with the NAND price spike.*
+*Figure 40.2 — For seven years the external array market grew about 3% a year; 2026 broke the pattern (+22.7%, +33.6% and +39.8% in its first three quarters[^34]), and the break coincides with the NAND price spike.*
 Data: `data/ch40_market_size.csv`
 
-Three cautions apply. First, IDC restates. Its 1Q26 growth rate was revised from 22.7% to 28.7% one quarter later[^7]. It published 2024 at US$33.5B[^8], yet reported 2025's US$33.0B as 3.9% growth, which implies a lower 2024 base of about US$31.8B. Second, quarters are seasonal (Q4 budgets, a weak Chinese Q1). In 1Q26 Huawei's share was 6.7% and Dell's 31.2%[^9], against 12.6% and 23.7% the quarter before[^1]. Use four-quarter totals. Third, trackers disagree on level: Omdia sized 2022 external storage at about US$38B [VERIFY: search-summary only][^10]. Never splice two sources.
+Three cautions apply. First, IDC restates. Its December 2026 table restated 3Q25 to US$8.08B[^34]. It published 2024 at US$33.5B[^8], yet reported 2025's US$33.0B as 3.9% growth, which implies a lower 2024 base of about US$31.8B. Second, quarters are seasonal (Q4 budgets, a weak Chinese Q1). In 1Q26 Huawei's share was 6.7% and Dell's 31.2%[^9], against 12.6% and 23.7% the quarter before[^1]. Use four-quarter totals. Third, trackers disagree on level: Omdia sized 2022 external storage at about US$38B [VERIFY: search-summary only][^10]. Never splice two sources.
 
 ### Price, not units: the 2026 NAND surge
 
-TrendForce put NAND contract prices up 55–60% quarter on quarter in 1Q26 and a further 70–75% in 2Q26 (the 2Q26 figure comes from secondary aggregation)[^11]. It expects enterprise SSD prices to rise another 23–28% in 4Q26[^12]. Array vendors passed it on; Everpure raised prices on 9 February 2026[^13]. IDC's 2Q26 commentary says the component increase lifted system prices across all-flash, hybrid and HDD-only systems, that customers bought less capacity while paying more, and that some orders were pulled forward to beat further increases[^14].
+TrendForce put NAND contract prices up 55–60% quarter on quarter in 1Q26 and a further 70–75% in 2Q26 (the 2Q26 figure comes from secondary aggregation)[^11]. In September it expected enterprise SSD prices to rise 23–28% in 4Q26[^12]; in November it cut its blended NAND forecast for that quarter to 8–13%, from 15–20%[^36]. Array vendors passed it on: Everpure raised prices on 9 February 2026[^13], then cut average prices on most models in November[^39]. IDC's 2Q26 commentary says component costs lifted prices across all system types and that customers bought less capacity while paying more, with some orders pulled forward[^14]. Its 3Q26 release again cites pulled-forward purchases[^34].
 
-The arithmetic: revenue growth = (1 + price per TB change) × (1 + capacity change) − 1. If revenue grew 33.6% while capacity shipped was flat to down, the price per TB of a system rose at least 33.6%.
+The arithmetic: revenue growth = (1 + price per TB change) × (1 + capacity change) − 1. If revenue grew 39.8% while capacity shipped was flat to down, the price per TB of a system rose at least 39.8%.
 
 | Capacity shipped, YoY | Implied price per TB, YoY | Reading |
 |---|---|---|
-| −10% | +48% | Rationing; consistent with IDC's "less capacity" comment |
-| 0% | +34% | Pure price pass-through |
-| +10% | +21% | Unlikely given supply constraints |
-| +25% (a normal pre-2026 year) | +7% | Would need a historic demand surge |
+| −10% | +55% | Rationing; consistent with IDC's 2Q26 "less capacity" comment |
+| 0% | +40% | Pure price pass-through |
+| +10% | +27% | Possible only if pulled-forward orders were large |
+| +25% (a normal pre-2026 year) | +12% | Would need a historic demand surge |
 
-*Table 40.1 — Worked example: with capacity flat or falling, essentially all of 2Q26's 33.6% revenue growth is higher prices per terabyte.*
+*Table 40.1 — Worked example: with capacity flat or falling, essentially all of 3Q26's 39.8% revenue growth is higher prices per terabyte. No public 3Q26 capacity figure was found.*
 
-For a semis reader this is the DRAM cycle seen from downstream: a component shortage inflates the system market's revenue line. Growth rates will compress mechanically once contract prices plateau; IDC expects component costs to stay high well into 2027[^14]. And share gains during a shortage partly reflect *supply* access: the vendor with secured NAND ships. Everpure's 2Q FY27 cash flow was negative partly because of strategic NAND prepayments[^15], which is effectively buying share with working capital. [Chapter 48](48-media-suppliers-and-nand-cycle.md) covers the cycle itself.
+For a semis reader this is the DRAM cycle seen from downstream: a component shortage inflates the system market's revenue line. Growth will compress once contract prices plateau. When is contested: TrendForce sees blended prices flat to down 5% in 1Q27 and every category falling from 2Q27[^36]; IDC expects a 2027 peak at more than three times 2025 prices and no meaningful relief before 2028[^35].
+
+Share gains during a shortage also partly reflect *supply* access: the vendor with secured NAND ships. Everpure is, in the atlas's reading, buying share with working capital. Its inventory rose from US$75.9M to US$379.5M in nine months[^38], and it has committed to US$5.8–6.7B of component purchases in calendar 2028[^37], which adds volume risk if demand or NAND prices fall. [Chapter 48](48-media-suppliers-and-nand-cycle.md) covers the cycle itself.
 
 ### Where the growth is concentrated
 
-In 2Q26, all-flash arrays were US$5.4B (+42.9%), or 52.1% of the market. Systems priced above US$250K grew 90.6% to US$2.7B[^14]. Backing out the year-ago bases from those growth rates gives about US$7.74B total, US$3.78B all-flash and US$1.42B high-end. So hybrid and disk systems grew about 25%, and the high-end band alone contributed about US$1.3B of the market's US$2.6B increase, roughly half. Large configurations are where AI-adjacent buying and pull-forward show up first.
+In 3Q26, all-flash arrays were US$6.1B (+55.4%), or 53.7% of the market. Hybrid grew 28.7% and all-HDD 12.9%. Systems priced above US$250K grew 99.7% to US$3.3B[^34]. That band alone added about US$1.65B, roughly half of the market's US$3.2B increase.
 
-![Horizontal bar chart comparing 2Q25 and 2Q26 vendor share: Dell 22.3% to 23.8%, Huawei 11.7% to 11.3%, NetApp 9.5% to 9.6%, Everpure 7.2% to 8.1%, HPE 6.9% to 6.8%, Others 42.5% to 40.4%, with each vendor's year-on-year revenue growth.](../assets/charts/ch40-vendor-share.svg)
+![Horizontal bar chart comparing 3Q25 and 3Q26 vendor share: Dell 22.4% to 23.9%, NetApp 9.3% to 10.5%, Huawei 11.8% to 10.4%, Everpure 7.9% to 8.8%, HPE 5.6% to 6.3%, IBM 4.8% to 6.3%, Others 38.2% to 33.7%, with each vendor's year-on-year revenue growth.](../assets/charts/ch40-vendor-share.svg)
 
-*Figure 40.3 — Everpure (+50%) and Dell (+42.5%) took share in 2Q26; the long tail lost two points, but the market remains fragmented.*
+*Figure 40.3 — Five of the six named vendors took share in 3Q26, led by Dell and IBM (about 1.5 points each); Huawei and the long tail lost it, but the market remains fragmented.*
 Data: `data/ch40_vendor_share.csv`
 
-The 2Q26 shares and growth rates come from IDC's release and trade-press tables[^14][^16]; year-ago shares other than Dell's are derived from them, so treat half-point moves as approximate. Dell added about US$0.73B, Everpure US$0.28B. "Others" (IBM, Hitachi Vantara, Lenovo, IEIT Systems, Fujitsu and more) grew about 27%.
+All figures are IDC's, read from a reprint of its table[^34]. Dell added about US$0.89B, NetApp US$0.44B, Everpure US$0.35B and IBM US$0.33B. "Others" (Hitachi Vantara, Lenovo, IEIT Systems, Fujitsu and more) grew about 24%. Growth rankings are unstable: Everpure led the top five in 2Q26 at about +50%, with 8.1% share[^16], and ranked fourth of six a quarter later.
 
 ### The segment map
 
@@ -107,14 +109,14 @@ flowchart TB
 
 *Figure 40.4 — Incumbents lead the measured segments; the fastest-growing segment, AI-dedicated storage, is led by private specialists and only partly visible in the trackers.*
 
-Evidence differs by box. In block, the IDC top five is a fair proxy. In backup, Veeam says IDC ranked it first with 13.6% of data-replication-and-protection software in 2H25 (vendor-reported)[^17]. Cohesity, Commvault, Rubrik, Veeam, Dell and Druva were 2025 Gartner Leaders[^18]. For file, object, HCI and AI-dedicated storage, no current public share data exists; the names are frequent shortlist entries, not a ranking. Company detail lives in [Chapter 46](46-incumbents.md) (incumbents), [Chapter 47](47-other-challengers.md) (challengers and SDS) and Chapters [42](42-vast-data.md)–[44](44-ddn.md) (VAST, WEKA, DDN).
+Evidence differs by box. In block, the IDC top five is a fair proxy. In backup, Veeam says IDC ranked it first with 13.6% of data-replication-and-protection software in 2H25 (vendor-reported)[^17]. Cohesity, Commvault, Rubrik, Veeam, Dell and Druva were 2025 Gartner Leaders[^18]. For file, object, HCI and AI-dedicated storage, no current public share data exists; the names are frequent shortlist entries, not a ranking. Company detail is in Chapters [42](42-vast-data.md)–[44](44-ddn.md), [46](46-incumbents.md) and [47](47-other-challengers.md).
 
 ### Sizing AI storage: what exists, and a triangulation
 
 | Estimate | Source and access | Year | Definition | Caveats |
 |---|---|---|---|---|
 | US$33.0B (+3.9%) | IDC, public press release[^1] | CY2025 | External OEM enterprise storage systems, vendor revenue | Excludes ODM direct, server-based, cloud; restated periodically |
-| US$10.3B (+33.6%) | IDC, public press release[^14] | 2Q26 | Same | Inflated by NAND pass-through and pull-forward |
+| US$11.3B (+39.8%) | IDC tracker table, as reprinted by the press[^34] | 3Q26 | Same | Inflated by NAND pass-through and pull-forward |
 | US$2.2B, 2.4% of US$89.7B | IDC AI Infrastructure Tracker, public blog[^19] | 1Q26 | Storage systems deployed for AI workloads, as share of AI infrastructure | Methodology and buyer mix in paid tracker; likely includes cloud builders |
 | US$497B AI infrastructure | IDC, public blog[^19] | 2026 forecast | Servers plus storage for AI | Storage share not given for the forecast |
 | ~US$10.5B storage in 2029 (~1.4%) | Next Platform, derived from IDC's US$758B 2029 forecast[^20] | 2029 | Press derivation, not an IDC number | [VERIFY: search-summary only] |
@@ -124,28 +126,29 @@ Evidence differs by box. In block, the IDC top five is a fair proxy. In backup, 
 
 *Table 40.2 — Public market-size estimates: only IDC's tracker figures are measured spend; the "AI storage" reports differ by 2× because they measure different things.*
 
-No analyst firm publicly publishes a measured, vendor-addressable AI storage market, so a strategy team must triangulate. Worked example (assumptions in italics):
+No analyst firm publishes a measured, vendor-addressable AI storage market, so a strategy team must triangulate. Worked example (assumptions in italics):
 
 - **Top-down.** IDC forecasts US$497B of 2026 AI infrastructure spend[^19]. Applying IDC's measured 1Q26 storage share of 2.4% (our extrapolation; IDC gives no storage share for the forecast), AI storage is about **US$12B**. *If dedicated shared storage is instead 5% of cluster spend*, a plausible upper bound for data-heavy training clusters (see [Chapter 31](../05-ai-storage/31-training-storage.md)), it is about **US$25B**.
 - **Run-rate.** IDC's US$2.2B in 1Q26 × 4 is about **US$9B** annualised.
-- **Bottom-up floor.** VAST claims over US$0.5B of committed ARR exiting its fiscal year 2026 (company-stated)[^24]. DDN told Forbes it expects about US$1B of 2026 revenue (reported by press)[^25]. WEKA's ARR is estimated at US$0.10–0.15B (estimated, Globes)[^26]. Together that is about **US$1.6–1.7B** for the three AI-native specialists. Treat it as an order of magnitude, not a sum: the three figures are different metrics (committed ARR, a revenue target, an ARR estimate), none is audited, and DDN's includes HPC and its Tintri enterprise business, not only AI.
+- **Bottom-up floor.** VAST claims over US$0.5B of committed ARR exiting its fiscal year 2026 (company-stated)[^24]. DDN told Forbes it expects about US$1B of 2026 revenue (reported by press)[^25]. WEKA's ARR is estimated at US$0.10–0.15B (estimated, Globes)[^26]. Together that is about **US$1.6–1.7B** for the three AI-native specialists. Treat it as an order of magnitude: the metrics differ (committed ARR, a revenue target, an ARR estimate), none is audited, and DDN's includes HPC and Tintri, not only AI. It excludes the US$10B+ of commitments VAST claims from 14 customers (company-stated)[^40], which include partner hardware and are not necessarily orders.
 
 The result is a 2026 AI storage spend range of roughly US$9–25B. The low end is anchored on IDC's measured share; the high end rests on our 5% assumption. *Assume half of it is hyperscaler self-build that no vendor can address*: the vendor-addressable pool is then about US$5–12B. There, 10 points of share is worth US$0.5–1.2B a year, which helps explain specialist valuations that price in share not yet won.
 
 ## How Everpure approaches it vs. competitors
 
-| Vendor | Measured position (IDC 2Q26) | Where it is strong outside the tracker | Market-structure bet |
+| Vendor | Measured position (IDC 3Q26[^34]) | Where it is strong outside the tracker | Market-structure bet |
 |---|---|---|---|
-| Everpure | #4, 8.1%, fastest-growing (+50%)[^14] | Hyperscaler DirectFlash licensing (Meta plus a second top-five)[^6]; neocloud AI | Grow outside the array TAM via licensing and AI; Gartner Leader, top on both axes in 2026[^27] |
-| Dell | #1, 23.8%, +42.5%[^1] | AI servers and storage bundled into AI-factory deals | Breadth: sell storage attached to the server and GPU wallet |
-| Huawei | #2, 11.3%[^16] | China and markets closed to US vendors | Geographic moat; limited exposure in the US |
-| NetApp | #3, 9.6%[^16] | Unified file, first-party cloud services on all three hyperscalers | Storage OS that runs inside the hyperscalers |
-| HPE | #5, 6.8%[^16] | GreenLake consumption, AI servers | Bundling with compute and services |
-| VAST / DDN / WEKA | Not reported in top five; partly uncounted | Neoclouds, sovereign AI, hyperscaler AI tenants | AI-dedicated platforms; define the segment the trackers miss |
+| Everpure | #4, 8.8%, +54.6% | Hyperscaler DirectFlash licensing (Meta plus a second top-five)[^6]; neocloud AI | Grow outside the array TAM via licensing and AI; Gartner Leader, top on both axes in 2026[^27] |
+| Dell | #1, 23.9%, +48.9% | AI servers and storage bundled into AI-factory deals | Breadth: sell storage attached to the server and GPU wallet |
+| NetApp | Tied #2, 10.5%, +58.2% | Unified file, first-party cloud services on all three hyperscalers | Storage OS that runs inside the hyperscalers |
+| Huawei | Tied #2, 10.4%, +23.0% | China and markets closed to US vendors | Geographic moat; limited exposure in the US |
+| HPE | Tied #5, 6.3%, +59.2% | GreenLake consumption, AI servers | Bundling with compute and services |
+| IBM | Tied #5, 6.3%, +85.0% | Storage Scale in HPC and AI clusters ([Chapter 46](46-incumbents.md)) | Block arrays for existing accounts, one parallel file system for AI |
+| VAST / DDN / WEKA | Not named in IDC's public table; partly uncounted | Neoclouds, sovereign AI, hyperscaler AI tenants | AI-dedicated platforms; define the segment the trackers miss |
 
 *Table 40.3 — Incumbents compete on share of a slow, measured market; Everpure and the AI specialists are betting on the unmeasured parts.*
 
-Steelman the incumbents. Dell's +42.5% on a base three times Everpure's added the most absolute dollars, and in AI factories the vendor selling GPU servers often controls the storage line too. NetApp attacks the hyperscaler problem from the other side by monetising storage software inside the clouds. Gartner's Magic Quadrant assesses vision and execution, not share. Its 2025 edition merged the separate primary-storage and file-and-object reports into one "Enterprise Storage Platforms" report[^28]. In 2026 its Leaders were Everpure, Huawei, HPE, NetApp, IBM and Dell[^27]. VAST, a Leader in the last standalone file-and-object MQ in 2024[^29], was not included in the 2026 report, and DDN was dropped from it[^30]. Gartner covers high-performance file and object vendors in separate research. Use the MQ as a buyer-perception signal, not a sizing input.
+Steelman the incumbents. Dell's +48.9% on a base nearly three times Everpure's added the most absolute dollars. NetApp, HPE and IBM outgrew Everpure in 3Q26. In AI factories the vendor selling GPU servers often controls the storage line too. NetApp attacks the hyperscaler problem from the other side by monetising storage software inside the clouds. Gartner's Magic Quadrant assesses vision and execution, not share. Its 2025 edition merged the separate primary-storage and file-and-object reports into one "Enterprise Storage Platforms" report[^28]. In 2026 its Leaders were Everpure, Huawei, HPE, NetApp, IBM and Dell[^27]. VAST, a Leader in the last standalone file-and-object MQ in 2024[^29], was not included in the 2026 report, and DDN was dropped from it[^30]. Gartner's separate AI Data Storage quadrant (November 2026) names Dell, Everpure, Huawei, IBM, NetApp and VAST "Market Shapers", but not WEKA or DDN[^41].
 
 ## History and trajectory
 
@@ -156,22 +159,22 @@ timeline
     2021 : 2Q21 at US$6.9B after the pandemic dip
     2024 : Gartner names VAST a file and object Leader
     2025 : Year at US$33.0B, up 3.9% : Gartner merges MQs into Enterprise Storage Platforms
-    2026 : NAND contract prices surge : 2Q26 at US$10.3B, up 33.6% : Everpure second hyperscaler win
+    2026 : NAND contract prices surge : Everpure second hyperscaler win : 3Q26 at US$11.3B, up 39.8%
 ```
 
 *Figure 40.5 — Eight years of low-single-digit growth ended in 2026 because of component pricing, while the structurally important shift, storage moving to hyperscalers and AI specialists, ran underneath the tracker the whole time.*
 
-From 2Q18 (about US$6.1B) to 2Q25 (about US$7.7B) the external market grew roughly 3% a year[^31]: falling flash prices offset capacity growth, and hyperscalers absorbed workloads that once bought arrays. Three signals point ahead. Gartner raised its 2026 data-centre systems forecast to US$822B (+62.5%)[^32], of which arrays are a small fraction. IDC's 2.4% AI storage share is the number to watch: if inference and KV-cache tiers (see [Chapter 32](../05-ai-storage/32-inference-and-kv-cache.md)) push it toward 4–5%, the AI storage pool doubles at the same compute spend. And NAND normalisation, not expected before 2027, will expose how much of 2026's growth was price.
+From 2Q18 (about US$6.1B) to 2Q25 (about US$7.7B) the external market grew roughly 3% a year[^31]: falling flash prices offset capacity growth, and hyperscalers absorbed workloads that once bought arrays. Three signals point ahead. Gartner raised its 2026 data-centre systems forecast to US$822B (+62.5%)[^32], of which arrays are a small fraction. IDC's 2.4% AI storage share is the number to watch: if inference and KV-cache tiers (see [Chapter 32](../05-ai-storage/32-inference-and-kv-cache.md)) push it toward 4–5%, the AI storage pool doubles at the same compute spend. And NAND normalisation, which TrendForce now dates from 2027 and IDC from 2028 at the earliest[^36][^35], will expose how much of 2026's growth was price.
 
 ## Numbers that matter
 
 | Metric | Value | Context | Source / date |
 |---|---|---|---|
 | External enterprise storage, CY2025 | US$33.0B, +3.9% | Market vendors quote share against | IDC, 2026-03-12[^1] |
-| External enterprise storage, 2Q26 | US$10.34B, +33.6% | Mostly price pass-through | IDC, 2026-09-10[^14] |
-| All-flash share of 2Q26 | US$5.4B, 52.1%, +42.9% | Flash now the majority | IDC, 2026-09-10[^14] |
-| Systems above US$250K, 2Q26 | US$2.7B, +90.6% | About half of the YoY dollar increase | IDC, 2026-09-10[^14]; worked example |
-| Top-5 share, 2Q26 | Dell 23.8, Huawei 11.3, NetApp 9.6, Everpure 8.1, HPE 6.8% | ~40% "Others" | IDC via StorageReview, 2026-09[^16] |
+| External enterprise storage, 3Q26 | US$11.29B, +39.8% | Inflated by price and pull-forward; nine months of 2026 at US$30.9B, +32.2% | IDC, 2026-12-10[^34] |
+| All-flash share of 3Q26 | US$6.1B, 53.7%, +55.4% | Flash now the majority | IDC, 2026-12-10[^34] |
+| Systems above US$250K, 3Q26 | US$3.3B, +99.7% | About half of the YoY dollar increase | IDC, 2026-12-10[^34]; worked example |
+| Top-6 share, 3Q26 | Dell 23.9, NetApp 10.5, Huawei 10.4, Everpure 8.8, HPE 6.3, IBM 6.3% | ~34% "Others" | IDC, 2026-12-10[^34] |
 | Storage share of AI infrastructure | 2.4% (US$2.2B of US$89.7B) | 1Q26 | IDC blog, 2026-07-21[^19] |
 | Top-5 enterprise SSD revenue, 2Q26 | ~US$37.6B | 3.6× the external array market | TrendForce, 2026-09-01[^3] |
 | Big-4 hyperscaler capex, 2026 | ~US$725B (guided) | Mostly outside array TAMs | FT tally via Yahoo Finance, 2026-04[^4] |
@@ -193,8 +196,9 @@ From 2Q18 (about US$6.1B) to 2Q25 (about US$7.7B) the external market grew rough
 
 **Don't say this:**
 
-- "The storage market grew 34%." Say that external array *revenue* grew 34%, mostly on price, and that capacity was flat to down.
-- "Everpure has 8% of the storage market." It has 8.1% of IDC external storage in one quarter; of total storage spend including hyperscalers and cloud, far less.
+- "The storage market grew 40%." Say that external array *revenue* grew 40%, mostly on price and pulled-forward orders.
+- "Everpure is the fastest grower." In 3Q26 IBM, HPE and NetApp grew faster.
+- "Everpure has 9% of the storage market." It has 8.8% of IDC external storage in one quarter; of total storage spend including hyperscalers and cloud, far less.
 - "AI storage is a US$100B+ market." Those are low-confidence, broadly defined figures; IDC measures 2.4% of AI infrastructure.
 - "Gartner ranks Everpure #1." It is highest on both MQ axes: an assessment, not share.
 - Comparing single-quarter shares across vendors. Seasonality (Q1 China, Q4 budgets) moves them several points.
@@ -224,7 +228,6 @@ From 2Q18 (about US$6.1B) to 2Q25 (about US$7.7B) the external market grew rough
 [^4]: Yahoo Finance (citing a Financial Times tally), "'Magnificent 7' earnings rush reveals AI spending surge, with hyperscaler capex set to reach $725 billion in 2026," 2026-04. https://finance.yahoo.com/markets/article/magnificent-7-earnings-rush-reveals-ai-spending-surge-with-hyperscaler-capex-set-to-reach-725-billion-in-2026-224901707.html (retrieved 2026-11-01).
 [^5]: S. Pan et al., "Facebook's Tectonic Filesystem: Efficiency from Exascale," USENIX FAST '21, 2021-02. https://www.usenix.org/conference/fast21/presentation/pan (retrieved 2026-11-01).
 [^6]: Everpure, "Everpure Lands New Design Win with Second Top Five Hyperscaler," 2026-08-10. https://www.everpuredata.com/company/newsroom/press-releases/everpure-lands-new-design-win-with-second-top-five-hyperscaler.html (retrieved 2026-11-01).
-[^7]: Blocks & Files, "IDC's latest enterprise storage tracker shows booming storage market growth," 2026-09-23. https://www.blocksandfiles.com/flash/2026/09/23/idcs-latest-enterprise-storage-tracker-shows-booming-storage-market-growth/5298577 (retrieved 2026-11-01).
 [^8]: IDC, "Enterprise Storage Systems Market Insights," n.d. (2025). https://www.idc.com/?p=4752 (retrieved 2026-11-01).
 [^9]: IDC, "Worldwide External Enterprise Storage Systems Market" 1Q26 tracker release, 2026-06-15. https://www.idc.com/?p=115848 (retrieved 2026-11-01).
 [^10]: Omdia, "Omdia's DC storage tracking finds worldwide external storage systems revenue increased in 2022," 2023. https://omdia.tech.informa.com/blogs/2023/omdias-dc-storage-tracking-finds-worldwide-external-storage-systems-revenue-increased-127-in-2022 (retrieved 2026-11-01).
@@ -232,7 +235,6 @@ From 2Q18 (about US$6.1B) to 2Q25 (about US$7.7B) the external market grew rough
 [^12]: TrendForce, "AI Server Demand Sustains Memory Contract Price Increases in 4Q26, While Consumer-Side Pressure Persists," 2026-09-30. https://www.trendforce.com/presscenter/news/20260930-13258.html (retrieved 2026-11-01).
 [^13]: Alpha Spread, "Everpure Q4-2026 Earnings Call," 2026-02-25. https://www.alphaspread.com/security/nyse/p/investor-relations/earnings-call/q4-2026 (retrieved 2026-11-01).
 [^14]: IDC, "2Q2026 ESS Tracker" press release, 2026-09-10. https://www.idc.com/resource-center/press-releases/2q2026-ess-tracker/ (retrieved 2026-11-01).
-[^15]: Yahoo Finance, "Everpure (P) Grew Revenue 38% but Free Cash Flow Was Negative," 2026-08. https://finance.yahoo.com/markets/stocks/articles/everpure-p-grew-revenue-38-023544268.html (retrieved 2026-11-01).
 [^16]: StorageReview, "IDC External Storage Tracker: $10.3 Billion in Q2 2026 as Server Market Tops $166 Billion on AI Demand," 2026-09. https://www.storagereview.com/news/idc-external-storage-tracker-q2-2026-10-3-billion-as-server-market-tops-166-billion (retrieved 2026-11-01).
 [^17]: StorageNewsletter (Veeam), "Veeam Ranked the #1 Data Protection Software in Market Share Worldwide for 2H 2025," 2026-05-07. https://www.storagenewsletter.com/2026/05/07/veeam-ranked-the-1-data-protection-software-in-market-share-worldwide-for-2h-2025/ (retrieved 2026-11-01).
 [^18]: Veeam via Business Wire, "Veeam Positioned as a Leader in the 2025 Gartner Magic Quadrant for Backup and Data Protection Platforms for the Ninth Consecutive Time," 2025-06-26. https://www.businesswire.com/news/home/20250626180903/en (retrieved 2026-11-01). Full Leader list from vendor releases and a secondary summary [VERIFY].
@@ -251,3 +253,11 @@ From 2Q18 (about US$6.1B) to 2Q25 (about US$7.7B) the external market grew rough
 [^31]: IDC via Business Wire, "Worldwide Enterprise External OEM Storage Systems Market Revenue Increased 9.7% During the Second Quarter of 2021," 2021-09-09, https://www.businesswire.com/news/home/20210909005847/en/ ; StorageNewsletter (IDC), 2Q18 external storage release, 2018-09, https://www.storagenewsletter.com/?p=193184 (both retrieved 2026-11-01).
 [^32]: Gartner, "Gartner Forecasts Worldwide IT Spending to Grow 14.2% in 2026, Totaling $6.37 Trillion," 2026-07-27. https://www.gartner.com/en/newsroom/press-releases/2026-07-27-gartner-forecasts-worldwide-it-spending-to-grow-14-point-2-percent-in-2026-totaling-6-point-37-trillion (retrieved 2026-11-01).
 [^33]: StorageNewsletter, "Everpure's Expanding Business Model Fuels New Long-Term Outlook," 2026-10-01. https://www.storagenewsletter.com/2026/10/01/everpures-expanding-business-model-fuels-new-long-term-outlook/ (retrieved 2026-11-01).
+[^34]: IDC, Worldwide Quarterly Enterprise Storage Systems Tracker, 3Q26, 2026-12-10, as reprinted in IT-Online, "Massive growth for external enterprise storage," 2026-12-14. https://it-online.co.za/2026/12/14/massive-growth-for-external-enterprise-storage/ (retrieved 2026-12-23).
+[^35]: Blocks & Files, "IDC says enterprise storage is booming atop an AI surge," 2026-12-11. https://www.blocksandfiles.com/flash/2026/12/11/idc-says-enterprise-storage-is-booming-atop-an-ai-surge/5316121 (retrieved 2026-12-23).
+[^36]: TrendForce, "NAND Flash Prices Set to Decline in 2027 as Chinese CSP Order Cuts Outweigh North American Demand Growth," 2026-11-19. https://www.trendforce.com/presscenter/news/20261119-13314.html (retrieved 2026-12-23).
+[^37]: Everpure, Form 10-Q for the quarter ended 2026-11-01, filed 2026-12-09, Note 8. https://www.sec.gov/Archives/edgar/data/0001474432/000147443226000114/pstg-20261101.htm (retrieved 2026-12-23).
+[^38]: Everpure, "Everpure Announces Third Quarter Fiscal 2027 Financial Results," 2026-11-18. https://www.everpuredata.com/content/dam/pdf/en/quarter-report/q3-2027.pdf (retrieved 2026-12-23).
+[^39]: Everpure, "Q3 FY27 Earnings: Prepared Remarks," 2026-11-18. https://s21.q4cdn.com/687136699/files/content_files/Everpure-Q3FY27-Prepared-Remarks.pdf (retrieved 2026-12-23).
+[^40]: Blocks & Files, "VAST Data gets vast increase in orders for its all-flash storage," 2026-11-05. https://www.blocksandfiles.com/flash/2026/11/05/vast-data-gets-vast-increase-in-orders-for-its-all-flash-storage/5307771 (retrieved 2026-12-23).
+[^41]: Blocks & Files, "Gartner spins up emerging market quadrant for AI Data Storage," 2026-11-18. https://www.blocksandfiles.com/ai-ml/2026/11/18/gartner-spins-up-emerging-market-quadrant-for-ai-data-storage/5310786 (retrieved 2026-12-23).
