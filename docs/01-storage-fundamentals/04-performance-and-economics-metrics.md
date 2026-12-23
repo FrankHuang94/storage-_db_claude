@@ -1,6 +1,6 @@
 # 4. Performance and economics metrics
 
-> **Depth:** L2 · **Reading time:** ~12 min · **Last verified:** 2026-11-01
+> **Depth:** L2 · **Reading time:** ~12 min · **Last verified:** 2026-12-23
 > **Prerequisites:** [Media physics for a semis person](02-media-physics.md) · [Inside an SSD](03-inside-an-ssd.md)
 
 ## TL;DR
@@ -15,7 +15,7 @@
 
 Every competitive claim in storage is a metric choice. Everpure's long-running pitch, that flash can replace disk, rests on effective capacity (data reduction), density (TB per rack unit) and efficiency (TB per watt). AI-native rivals pitch GB/s per rack, and disk vendors pitch $/TB. Each frame is true on its own terms and misleading on someone else's. Translating between them tells you which deals are winnable and which "TCO advantage" slides would not survive a customer's spreadsheet.
 
-The 2026 NAND shortage makes this urgent. TrendForce expects enterprise SSD contract prices to rise another 23–28% quarter on quarter in 4Q26[^1]. One vendor's index put a 30 TB QLC SSD at 22.6× the $/TB of a 30 TB nearline disk in Q1 2026, up from 4.9× in Q2 2025[^2], versus about 10× in 2020[^3]. When the media gap widens that much, flash's other arguments (performance per TB, power, density and reduction) must carry more of the case, and knowing what each is worth is where credibility lies.
+The 2026 NAND shortage makes this urgent. In September TrendForce expected enterprise SSD contract prices to rise another 23–28% quarter on quarter in 4Q26[^1]. In November it cut its overall NAND forecast and predicted declines from 1Q27[^31], though Micron and IDC still expect tight supply into 2028[^32][^33]. One vendor's index put a 30 TB QLC SSD at 22.6× the $/TB of a 30 TB nearline disk in Q1 2026, up from 4.9× in Q2 2025[^2], versus about 10× in 2020[^3]. When the media gap widens that much, flash's other arguments (performance per TB, power, density and reduction) must carry more of the case, and knowing what each is worth is where credibility lies.
 
 ## Core concepts
 
@@ -141,9 +141,9 @@ Both flatter large drives and high DRRs and ignore performance: a system can be 
 | **Five-year TCO** | **$4.29M** ($429 per effective TB) | **$1.33M** ($133 per effective TB) | Flash ≈ 3.2× |
 | Random-read capability | Millions of IOPS (controller-bound) | ~58K IOPS (342 × 170) | Disk fails any random-I/O requirement |
 
-*Table 4.2 — Illustrative: at 2026 NAND prices, disk wins cold-capacity TCO by about 3×; power and space are under 10% of either total.*
+*Table 4.2 — Illustrative, at early-2026 prices: disk wins cold-capacity TCO by about 3×; power and space are under 10% of either total.*
 
-Note what the inputs imply: $302 against $22 per TB is a 13.7× media premium, well below the 22.6× index headline, because a 122 TB drive's street price per TB sits below the index's 30 TB QLC drive (about $504/TB in Q1 2026[^2]). The base case is therefore kind to flash. Disk prices moved as well: the same index's 30 TB HDD rose to $1,216 (about $40/TB) by Q3 2026[^23]. At that disk price, with everything else unchanged, flash costs ~2.7× disk rather than 3.2×. Three sensitivities change the answer. At mid-2025 media prices (about $80/TB for 30 TB QLC and $16.50/TB for HDD[^19]), flash falls to ~2.0× disk. At 2026 prices but with 4:1 reduction on the flash side, it is ~1.6×. With *both* cheap NAND and 4:1, the two options reach parity (~$1.17M versus $1.16M). Power alone cannot close the gap: even valuing each freed kilowatt at $15,000 a year of GPU output (an assumption), 3.3 kW saved is worth ~$250K over five years. Flash for capacity tiers needs some mix of (a) a performance requirement disk cannot meet without overbuying spindles, (b) reducible data, (c) a power- or space-capped site, and (d) NAND costs below street price, which is the hyperscaler DirectFlash thesis ([Chapter 29](../04-everpure/29-hyperscaler-ecosystem-financials.md)).
+Note what the inputs imply: $302 against $22 per TB is a 13.7× media premium, well below the 22.6× index headline, because a 122 TB drive's street price per TB sits below the index's 30 TB QLC drive (about $504/TB in Q1 2026[^2]). The base case is therefore kind to flash. Disk prices moved as well: the same index's 30 TB HDD rose to $1,216 (about $40/TB) by Q3 2026[^23]. At that disk price, with everything else unchanged, flash costs ~2.7× disk rather than 3.2×. The declines TrendForce forecasts for 1H 2027 matter less: a 5% cut in the $302/TB input moves the ratio only to ~3.1×. Three larger sensitivities change the answer. At mid-2025 media prices (about $80/TB for 30 TB QLC and $16.50/TB for HDD[^19]), flash falls to ~2.0× disk. At 2026 prices but with 4:1 reduction on the flash side, it is ~1.6×. With *both* cheap NAND and 4:1, the two options reach parity (~$1.17M versus $1.16M). Power alone cannot close the gap: even valuing each freed kilowatt at $15,000 a year of GPU output (an assumption), 3.3 kW saved is worth ~$250K over five years. Flash for capacity tiers needs some mix of (a) a performance requirement disk cannot meet without overbuying spindles, (b) reducible data, (c) a power- or space-capped site, and (d) NAND costs below street price, which is the hyperscaler DirectFlash thesis ([Chapter 29](../04-everpure/29-hyperscaler-ecosystem-financials.md)).
 
 ## How Everpure approaches it vs. competitors
 
@@ -174,7 +174,7 @@ timeline
 
 *Figure 4.5 — The metrics are old; what changed is that power became the binding constraint just as NAND became expensive again.*
 
-Storage marketing moved from IOPS (the disk era) to latency and effective capacity (2010s all-flash), then to GB/s per rack and TB/W (AI). Two forces now pull in opposite directions. Micron's 245 TB QLC SSD began shipping in May 2026[^13], and DirectFlash modules are reported at up to 300 TB[^30] [VERIFY: official 300 TB DFM availability]. That improves TB/W and TB/RU every year, while NAND contract prices have risen in every quarter of 2026 on AI server demand[^1], reopening a $/TB gap that flash vendors had expected to keep closing. Expect TCO arguments to lean harder on power, density and guarantees, and buyers to ask for usable rather than effective numbers. [Chapter 37](../05-ai-storage/37-reading-benchmarks.md) (benchmarks) and [Chapter 38](../05-ai-storage/38-power-and-density.md) (power) build on this chapter.
+Storage marketing moved from IOPS (the disk era) to latency and effective capacity (2010s all-flash), then to GB/s per rack and TB/W (AI). Two forces now pull in opposite directions. Micron's 245 TB QLC SSD began shipping in May 2026[^13], and DirectFlash modules reach 300 TB[^30], a size Everpure says it released in 2025[^34]. That improves TB/W and TB/RU every year, while AI server demand drove NAND contract prices up through 2026[^1], reopening a $/TB gap that flash vendors had expected to keep closing. Even if prices ease in 2027, as TrendForce forecasts[^31], the gap starts from far above its 2025 level. Expect TCO arguments to lean harder on power, density and guarantees, and buyers to ask for usable rather than effective numbers. [Chapter 37](../05-ai-storage/37-reading-benchmarks.md) (benchmarks) and [Chapter 38](../05-ai-storage/38-power-and-density.md) (power) build on this chapter.
 
 ## Numbers that matter
 
@@ -261,3 +261,7 @@ Storage marketing moved from IOPS (the disk era) to latency and effective capaci
 [^28]: Pure Storage Blog, post 110226 on the Evergreen//One energy efficiency SLA (title not retrieved), 2023. https://blog.purestorage.com/?p=110226 (retrieved 2026-11-01).
 [^29]: Pure Storage, "Evergreen//One Product Guide (June 16, 2024 – August 4, 2024)," 2024. https://www.purestorage.com/content/dam/pdf/en/legal/evergreen-one-product-guide-jun-16-2024-aug-4-2024.pdf (retrieved via search 2026-11-01); Everpure support, "Evergreen//One and Everpure Cloud Dedicated Array capacity" (EUC as the billing unit), n.d. https://support.everpuredata.com/r/everpure-cloud-dedicated-aws/eg1-pscd-array-capacity (retrieved via search 2026-11-01).
 [^30]: Blocks & Files, "Second hyperscaler plumps for Everpure's flash technology," 2026-08-11. https://www.blocksandfiles.com/flash/2026/08/11/second-hyperscaler-plumps-for-everpures-flash-technology/5285903 (retrieved 2026-11-01).
+[^31]: TrendForce, "NAND Flash Prices Set to Decline in 2027 as Chinese CSP Order Cuts Outweigh North American Demand Growth," 2026-11-19. https://www.trendforce.com/presscenter/news/20261119-13314.html (retrieved 2026-12-23).
+[^32]: Blocks & Files, "Tight DRAM and NAND supply powers strong Micron Q1," 2026-12-18. https://www.blocksandfiles.com/flash/2026/12/18/tight-dram-and-nand-supply-powers-strong-micron-q1/5317680 (retrieved 2026-12-23).
+[^33]: Blocks & Files, "IDC says enterprise storage is booming atop an AI surge," 2026-12-11. https://www.blocksandfiles.com/flash/2026/12/11/idc-says-enterprise-storage-is-booming-atop-an-ai-surge/5316121 (retrieved 2026-12-23).
+[^34]: Everpure, Form 10-K for fiscal 2026, 2026-03. https://www.everpuredata.com/content/dam/pdf/en/legal/2026-form-10-k.pdf (retrieved 2026-12-23).

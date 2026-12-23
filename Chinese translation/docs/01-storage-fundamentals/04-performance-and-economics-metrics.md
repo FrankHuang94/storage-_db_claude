@@ -2,7 +2,7 @@
 
 > 📄 英文原文：[docs/01-storage-fundamentals/04-performance-and-economics-metrics.md](../../../docs/01-storage-fundamentals/04-performance-and-economics-metrics.md) · 本文为简体中文参考译本，如有出入以英文原文为准。
 
-> **深度：** L2 · **阅读时间：** 约 12 分钟 · **最后核实：** 2026-11-01
+> **深度：** L2 · **阅读时间：** 约 12 分钟 · **最后核实：** 2026-12-23
 > **前置阅读：** [面向半导体从业者的介质物理](02-media-physics.md) · [固态硬盘（SSD）内部](03-inside-an-ssd.md)
 
 ## 要点速览（TL;DR）
@@ -17,7 +17,7 @@
 
 存储领域的每一个竞争性主张，本质上都是对指标的选择。Everpure 长期以来"闪存可以取代磁盘"的论点，建立在有效容量（数据缩减）、密度（每机架单元 TB 数）和能效（每瓦 TB 数）之上。AI 原生的竞争对手主打每机架 GB/s，磁盘厂商主打 $/TB。每种框架在其自身口径下都成立，换到别人的口径下则会产生误导。能够在这些框架之间互相换算，你就能判断哪些交易可以赢下，哪些"TCO 优势"幻灯片经不起客户电子表格的检验。
 
-2026 年的 NAND 短缺让这件事变得紧迫。TrendForce 预计 4Q26 企业级 SSD 合约价将再环比上涨 23–28%[^1]。某厂商的指数显示，2026 年 Q1，30 TB QLC SSD 的 $/TB 是 30 TB 近线磁盘的 22.6 倍，而 2025 年 Q2 为 4.9 倍[^2]，2020 年约为 10 倍[^3]。当介质价差扩大到如此程度时，闪存的其他论据（每 TB 性能、功耗、密度和数据缩减）就必须承担更多说服力，而清楚每项论据的价值，正是可信度所在。
+2026 年的 NAND 短缺让这件事变得紧迫。9 月，TrendForce 预计 4Q26 企业级 SSD 合约价将再环比上涨 23–28%[^1]。11 月，它下调了整体 NAND 预测，并预测价格自 1Q27 起下跌[^31]，但 Micron 和 IDC 仍预计供应紧张将延续到 2028 年[^32][^33]。某厂商的指数显示，2026 年 Q1，30 TB QLC SSD 的 $/TB 是 30 TB 近线磁盘的 22.6 倍，而 2025 年 Q2 为 4.9 倍[^2]，2020 年约为 10 倍[^3]。当介质价差扩大到如此程度时，闪存的其他论据（每 TB 性能、功耗、密度和数据缩减）就必须承担更多说服力，而清楚每项论据的价值，正是可信度所在。
 
 ## 核心概念
 
@@ -143,9 +143,9 @@ DRR 是*客户数据*的属性，而非阵列的属性。数据库和虚拟机�
 | **五年 TCO** | **$4.29M**（每有效 TB $429） | **$1.33M**（每有效 TB $133） | 闪存 ≈ 3.2 倍 |
 | 随机读能力 | 数百万 IOPS（受控制器限制） | 约 58K IOPS（342 × 170） | 磁盘无法满足任何随机 I/O 需求 |
 
-*表 4.2 — 示意：按 2026 年 NAND 价格，磁盘在冷容量 TCO 上约以 3 倍胜出；电力与空间在两种方案总额中均不到 10%。*
+*表 4.2 — 示意，按 2026 年初价格：磁盘在冷容量 TCO 上约以 3 倍胜出；电力与空间在两种方案总额中均不到 10%。*
 
-注意这些输入意味着什么：每 TB $302 对 $22 是 13.7 倍的介质溢价，远低于 22.6 倍的指数标题数字，因为 122 TB 盘每 TB 的市场价低于该指数所用的 30 TB QLC 盘（2026 年 Q1 约 $504/TB[^2]）。因此基准情形对闪存是宽厚的。磁盘价格也在变动：同一指数中的 30 TB HDD 到 2026 年 Q3 已涨至 $1,216（约 $40/TB）[^23]。按此磁盘价格、其他条件不变，闪存成本约为磁盘的 2.7 倍，而非 3.2 倍。有三项敏感性会改变结论。按 2025 年年中的介质价格（30 TB QLC 约 $80/TB，HDD $16.50/TB[^19]），闪存降至磁盘的约 2.0 倍。按 2026 年价格但闪存侧缩减比为 4:1 时，约为 1.6 倍。在 NAND 便宜*且*缩减 4:1 的*双重*条件下，两种方案打平（约 $1.17M 对 $1.16M）。仅靠电力无法弥合差距：即便把每腾出 1 kW 估值为每年 $15,000 的 GPU 产出（一个假设），节省的 3.3 kW 在五年内也只值约 $250K。闪存要拿下容量层，需要以下条件的某种组合：(a) 磁盘不超额采购盘位就无法满足的性能需求；(b) 可缩减的数据；(c) 电力或空间受限的站点；(d) 低于市场价的 NAND 成本——后者正是超大规模云厂商 DirectFlash 的投资逻辑（[第 29 章](../04-everpure/29-hyperscaler-ecosystem-financials.md)）。
+注意这些输入意味着什么：每 TB $302 对 $22 是 13.7 倍的介质溢价，远低于 22.6 倍的指数标题数字，因为 122 TB 盘每 TB 的市场价低于该指数所用的 30 TB QLC 盘（2026 年 Q1 约 $504/TB[^2]）。因此基准情形对闪存是宽厚的。磁盘价格也在变动：同一指数中的 30 TB HDD 到 2026 年 Q3 已涨至 $1,216（约 $40/TB）[^23]。按此磁盘价格、其他条件不变，闪存成本约为磁盘的 2.7 倍，而非 3.2 倍。TrendForce 预测的 2027 年上半年跌幅影响更小：把 $302/TB 这一输入下调 5%，比值也只降到约 3.1 倍。有三项更大的敏感性会改变结论。按 2025 年年中的介质价格（30 TB QLC 约 $80/TB，HDD $16.50/TB[^19]），闪存降至磁盘的约 2.0 倍。按 2026 年价格但闪存侧缩减比为 4:1 时，约为 1.6 倍。在 NAND 便宜*且*缩减 4:1 的*双重*条件下，两种方案打平（约 $1.17M 对 $1.16M）。仅靠电力无法弥合差距：即便把每腾出 1 kW 估值为每年 $15,000 的 GPU 产出（一个假设），节省的 3.3 kW 在五年内也只值约 $250K。闪存要拿下容量层，需要以下条件的某种组合：(a) 磁盘不超额采购盘位就无法满足的性能需求；(b) 可缩减的数据；(c) 电力或空间受限的站点；(d) 低于市场价的 NAND 成本——后者正是超大规模云厂商 DirectFlash 的投资逻辑（[第 29 章](../04-everpure/29-hyperscaler-ecosystem-financials.md)）。
 
 ## Everpure 的做法与竞争对手对比
 
@@ -176,7 +176,7 @@ timeline
 
 *图 4.5 — 这些指标由来已久；变化在于，电力恰好在 NAND 再度变贵之时成为硬约束。*
 
-存储营销的重心从 IOPS（磁盘时代）转向延迟和有效容量（2010 年代的全闪存），再转向每机架 GB/s 和 TB/W（AI 时代）。如今两股力量方向相反。Micron 的 245 TB QLC SSD 于 2026 年 5 月开始出货[^13]，据报道 DirectFlash 模块容量最高达 300 TB[^30] [VERIFY: 300 TB DFM 是否已正式供货]。这使 TB/W 和 TB/RU 逐年改善；与此同时，受 AI 服务器需求推动，NAND 合约价在 2026 年每个季度都在上涨[^1]，重新拉开了闪存厂商原以为会持续收窄的 $/TB 差距。可以预期，TCO 论证将更多倚重功耗、密度和保证条款，买家也会要求看可用容量而非有效容量数字。[第 37 章](../05-ai-storage/37-reading-benchmarks.md)（基准测试）与[第 38 章](../05-ai-storage/38-power-and-density.md)（功耗）都以本章为基础。
+存储营销的重心从 IOPS（磁盘时代）转向延迟和有效容量（2010 年代的全闪存），再转向每机架 GB/s 和 TB/W（AI 时代）。如今两股力量方向相反。Micron 的 245 TB QLC SSD 于 2026 年 5 月开始出货[^13]，DirectFlash 模块容量已达 300 TB[^30]，Everpure 称该规格已于 2025 年发布[^34]。这使 TB/W 和 TB/RU 逐年改善；与此同时，AI 服务器需求推动 NAND 合约价在 2026 年持续上涨[^1]，重新拉开了闪存厂商原以为会持续收窄的 $/TB 差距。即便价格如 TrendForce 预测的那样在 2027 年回落[^31]，差距的起点也远高于 2025 年的水平。可以预期，TCO 论证将更多倚重功耗、密度和保证条款，买家也会要求看可用容量而非有效容量数字。[第 37 章](../05-ai-storage/37-reading-benchmarks.md)（基准测试）与[第 38 章](../05-ai-storage/38-power-and-density.md)（功耗）都以本章为基础。
 
 ## 关键数字
 
@@ -263,3 +263,7 @@ timeline
 [^28]: Pure Storage Blog, post 110226 on the Evergreen//One energy efficiency SLA (title not retrieved), 2023. https://blog.purestorage.com/?p=110226 (retrieved 2026-11-01).
 [^29]: Pure Storage, "Evergreen//One Product Guide (June 16, 2024 – August 4, 2024)," 2024. https://www.purestorage.com/content/dam/pdf/en/legal/evergreen-one-product-guide-jun-16-2024-aug-4-2024.pdf (retrieved via search 2026-11-01); Everpure support, "Evergreen//One and Everpure Cloud Dedicated Array capacity" (EUC as the billing unit), n.d. https://support.everpuredata.com/r/everpure-cloud-dedicated-aws/eg1-pscd-array-capacity (retrieved via search 2026-11-01).
 [^30]: Blocks & Files, "Second hyperscaler plumps for Everpure's flash technology," 2026-08-11. https://www.blocksandfiles.com/flash/2026/08/11/second-hyperscaler-plumps-for-everpures-flash-technology/5285903 (retrieved 2026-11-01).
+[^31]: TrendForce, "NAND Flash Prices Set to Decline in 2027 as Chinese CSP Order Cuts Outweigh North American Demand Growth," 2026-11-19. https://www.trendforce.com/presscenter/news/20261119-13314.html (retrieved 2026-12-23).
+[^32]: Blocks & Files, "Tight DRAM and NAND supply powers strong Micron Q1," 2026-12-18. https://www.blocksandfiles.com/flash/2026/12/18/tight-dram-and-nand-supply-powers-strong-micron-q1/5317680 (retrieved 2026-12-23).
+[^33]: Blocks & Files, "IDC says enterprise storage is booming atop an AI surge," 2026-12-11. https://www.blocksandfiles.com/flash/2026/12/11/idc-says-enterprise-storage-is-booming-atop-an-ai-surge/5316121 (retrieved 2026-12-23).
+[^34]: Everpure, Form 10-K for fiscal 2026, 2026-03. https://www.everpuredata.com/content/dam/pdf/en/legal/2026-form-10-k.pdf (retrieved 2026-12-23).
