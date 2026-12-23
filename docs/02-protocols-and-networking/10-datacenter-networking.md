@@ -1,6 +1,6 @@
 # 10. Datacenter networking for storage
 
-> **Depth:** L2 · **Reading time:** ~11 min · **Last verified:** 2026-11-01
+> **Depth:** L2 · **Reading time:** ~11 min · **Last verified:** 2026-12-23
 > **Prerequisites:** [Block protocols and NVMe-oF](07-block-protocols.md) · [File protocols](08-file-protocols.md) · [Performance and economics metrics](../01-storage-fundamentals/04-performance-and-economics-metrics.md)
 
 ## TL;DR
@@ -9,7 +9,7 @@
 - **RDMA is DMA stretched across a fabric.** The NIC moves data between registered memory regions with no kernel copies and no remote CPU.
 - **Ethernet has won the volume argument against InfiniBand.** Dell'Oro reports Ethernet took more than two-thirds of AI back-end switch sales in 2025, up from about 20% two years earlier[^1]. InfiniBand still anchors many of the largest training clusters.
 - **RoCE's weak spot is congestion.** Classic RoCEv2 assumes a lossless fabric (PFC pauses plus ECN-driven DCQCN). Spectrum-X, Ultra Ethernet (UEC 1.0, June 2025) and Meta's 2026 MetaRoCE all try to escape that fragility[^2][^3].
-- **The DPU is moving storage logic into the NIC.** NVIDIA's BlueField-4 STX reference architecture (March 2026) runs storage services on an 800G DPU. Everpure is a named co-design partner, alongside nearly every competitor[^4][^5].
+- **The DPU is moving storage logic into the NIC.** NVIDIA's BlueField-4 STX reference architecture (March 2026) runs storage services on an 800G DPU, with Everpure and nearly every competitor as co-design partners[^4][^5]. A December 2026 NVIDIA design routes the heaviest reads around the DPU[^38].
 
 ## Why this matters for Everpure strategy
 
@@ -139,6 +139,8 @@ DPUs play three storage roles:
 
 The tension: STX makes NVIDIA the reference controller hardware, so vendors compete on software running on NVIDIA silicon, which favours software-defined players over those differentiated by controller hardware.
 
+**The DPU is not the only path.** On 2 December 2026 NVIDIA published a Reference Architecture for Data Processing. For scan-heavy agentic and analytics reads, it moves storage off the BlueField-4 north-south link and onto ConnectX SuperNICs and Spectrum-X, the east-west fabric. NVIDIA's modelling says each GPU idles below 35 GB/s from storage, and one 800G BlueField-4 shared by eight GPUs gives 12.5 GB/s each[^38]. BlueField-4 stays in the Vera Rubin NVL72 design, so both approaches coexist, with the same storage vendors in each. Everpure names FlashBlade//S500 and //EXA but calls its support a plan; validated configurations are still in development[^38].
+
 ### Link speeds and the SerDes engine underneath
 
 Port speed is lane rate × lane count, and SerDes generations set the lane rate:
@@ -163,7 +165,7 @@ The 224G generation has arrived in silicon. Quantum-X800 (March 2024), whose 800
 
 | Vendor | Fabric posture (public) | NVIDIA networking alignment | Other network alignment |
 |---|---|---|---|
-| Everpure | Ethernet only: NVMe/RoCE on FlashArray since Purity 5.2 (2019)[^28]; FlashBlade on RoCE at 400GbE, 16 ports per FlashBlade//S R2 in SuperPOD designs[^29] | SuperPOD-certified over Ethernet (2024)[^30]; Spectrum-X testing[^13]; STX co-design partner[^5] | Cisco FlashStack and Secure AI Factory[^31][^32] |
+| Everpure | Ethernet only: NVMe/RoCE on FlashArray since Purity 5.2 (2019)[^28]; FlashBlade on RoCE at 400GbE, 16 ports per FlashBlade//S R2 in SuperPOD designs[^29] | SuperPOD-certified over Ethernet (2024)[^30]; Spectrum-X testing[^13]; STX co-design partner[^5]; data-processing design planned[^38] | Cisco FlashStack and Secure AI Factory[^31][^32] |
 | VAST Data | NFS over RDMA; BlueField DPUs inside DBoxes[^17] | Spectrum-X tested[^12]; CNode on BlueField-4[^19] | Cisco UCS and Nexus HyperFabric[^33] |
 | DDN | Lustre heritage on InfiniBand (EXAScaler); Infinia on Ethernet | Spectrum-X "Inferno" bundle (GTC 2025)[^34] | HPC system integrators |
 | WEKA | DPDK user-space stack over Ethernet or InfiniBand[^9] | Spectrum-X tested[^12]; STX integration | Cloud-native networking (AWS, OCI) |
@@ -188,14 +190,14 @@ timeline
     2022 : VAST puts BlueField DPUs in DBoxes
     2024 : IEEE 800GbE approved : Quantum-X800 InfiniBand : Meta details RoCE for AI training
     2025 : Spectrum-X storage results : Tomahawk 6 ships : UEC 1.0 published : BlueField-4 announced : Ethernet passes two-thirds of AI back-end sales
-    2026 : BlueField-4 STX and CMX : Spectrum-6 : MetaRoCE goes lossy : 1.6TbE in final ballot
+    2026 : BlueField-4 STX and CMX : NVIDIA data-processing design bypasses the DPU : Spectrum-6 : MetaRoCE goes lossy : 1.6TbE in final ballot
 ```
 
 *Figure 10.6 — RDMA spent 20 years as an HPC niche, then AI made it the default storage transport, and the argument shifted from "InfiniBand or Ethernet" to "which kind of Ethernet".*
 
 InfiniBand began around 2000 as an effort to replace server I/O and survived in HPC, where Mellanox made it the default. Buying Mellanox (announced 11 March 2019 at US$6.9 billion; closed April 2020) gave NVIDIA both the leading InfiniBand stack and the leading RNIC line[^35]. The Ultra Ethernet Consortium formed in July 2023 as a Linux Foundation (Joint Development Foundation) project, founded by AMD, Arista, Broadcom, Cisco, Eviden, HPE, Intel, Meta and Microsoft, to bring InfiniBand-like behaviour to open Ethernet[^36]. NVIDIA was not a founder. SNIA's Storage.AI project (August 2025) lists UEC as a partner, hinting that storage protocols will be profiled for UET[^37].
 
-Three signals for 2026–2028: (1) **1.6T client ports** on 224G SerDes as 802.3dj completes[^24]; (2) **lossy-tolerant RDMA** (UEC, MetaRoCE) easing PFC tuning; (3) **storage software moving onto DPUs** via STX, with 2H 2026 hardware[^4].
+Three signals for 2026–2028: (1) **1.6T client ports** on 224G SerDes as 802.3dj completes[^24]; (2) **lossy-tolerant RDMA** (UEC, MetaRoCE) easing PFC tuning; (3) **how much storage traffic goes through DPUs**. STX hardware was due in 2H 2026[^4], but no vendor shipment had been found by 23 December and NVIDIA's November results do not mention it[^39]; the data-processing design pulls heavy reads the other way[^38].
 
 ## Numbers that matter
 
@@ -209,6 +211,7 @@ Three signals for 2026–2028: (1) **1.6T client ports** on 224G SerDes as 802.3
 | UEC 1.0 published | 11 June 2025 | New UET transport; lossy or lossless | DCD, 2025-06-11[^2] |
 | Top switch ASIC bandwidth | 102.4 Tb/s (200G lanes) | Tomahawk 6, Spectrum-6 | Broadcom 2025-06-03[^26]; SDxCentral 2026-01[^27] |
 | DRAM traffic per 400G port, TCP vs RDMA | ~150 GB/s vs ~50 GB/s | One kernel copy on receive | Worked example |
+| Storage read per GPU, scan-heavy work | ≥35 GB/s needed; 12.5 GB/s via a shared BlueField-4 | NVIDIA modelling, 8 GPUs per DPU | Blocks & Files, 2026-12-02[^38] |
 | PFC headroom per 400G port | ~70 KB per lossless class | 100 m link, ~1 µs reaction | Worked example |
 
 ## Conversation playbook
@@ -216,7 +219,7 @@ Three signals for 2026–2028: (1) **1.6T client ports** on 224G SerDes as 802.3
 **Questions for a PM**
 
 1. *"In which AI deals do we lose because the customer's fabric is InfiniBand?"* A strong answer quantifies lost opportunities and knows whether those customers run a separate Ethernet storage network anyway, which is common.
-2. *"What does BlueField-4 STX mean for our controller roadmap: partner, port or compete?"* A strong answer separates the CMX context-memory tier from the full controller role and has a view on Purity running on Arm/Grace.
+2. *"What does BlueField-4 STX mean for our controller roadmap: partner, port or compete?"* A strong answer separates the CMX context-memory tier from the full controller role, says which reads NVIDIA now routes around the DPU, and has a view on Purity running on Arm/Grace.
 3. *"How much of a FlashBlade//EXA bill of materials is networking, and who supplies it?"* A strong answer gives a percentage and says whether the customer's fabric is reused.
 
 **Questions for an engineer**
@@ -290,3 +293,5 @@ Three signals for 2026–2028: (1) **1.6T client ports** on 224G SerDes as 802.3
 [^35]: NVIDIA and Mellanox, "NVIDIA to Acquire Mellanox for $6.9 Billion" (joint press release, Exhibit 99.1 to NVIDIA Form 8-K), 2019-03-11. https://www.sec.gov/Archives/edgar/data/1045810/000104581019000031/ex991jointpr.htm (retrieved 2026-11-01; search-summary only, sec.gov not fetchable; closing c. 2020-04-27 per NVIDIA).
 [^36]: Linux Foundation, "Leading Cloud Service, Semiconductor, and System Providers Unite to Form Ultra Ethernet Consortium," 2023-07-19. https://www.linuxfoundation.org/press/announcing-ultra-ethernet-consortium-uec (retrieved 2026-11-01; search-summary only).
 [^37]: SNIA, "SNIA Announces Storage.AI," 2025-08-04. https://www.snia.org/news_events/newsroom/announces-storageai (retrieved 2026-11-01).
+[^38]: Blocks & Files, "Nvidia abandons BlueField-4 for heavy agentic AI storage read workloads," 2026-12-02. https://www.blocksandfiles.com/flash/2026/12/02/nvidia-abandons-bluefield-4-for-heavy-agentic-ai-storage-read-workloads/5313998 (retrieved 2026-12-23).
+[^39]: NVIDIA, "NVIDIA Announces Financial Results for Third Quarter Fiscal 2027," 2026-11-17. https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027 (retrieved 2026-12-23).

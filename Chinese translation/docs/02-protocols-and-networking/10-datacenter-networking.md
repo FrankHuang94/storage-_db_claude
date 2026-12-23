@@ -2,7 +2,7 @@
 
 > 📄 英文原文：[docs/02-protocols-and-networking/10-datacenter-networking.md](../../../docs/02-protocols-and-networking/10-datacenter-networking.md) · 本文为简体中文参考译本，如有出入以英文原文为准。
 
-> **深度：** L2 · **阅读时间：** 约 11 分钟 · **最后核实：** 2026-11-01
+> **深度：** L2 · **阅读时间：** 约 11 分钟 · **最后核实：** 2026-12-23
 > **前置阅读：** [块协议与 NVMe-oF](07-block-protocols.md) · [文件协议](08-file-protocols.md) · [性能与经济性指标](../01-storage-fundamentals/04-performance-and-economics-metrics.md)
 
 ## 要点速览（TL;DR）
@@ -11,7 +11,7 @@
 - **RDMA 就是延伸到整个网络上的 DMA。** 网卡在已注册的内存区域之间搬运数据，无需内核拷贝，也无需远端 CPU 参与。
 - **以太网在出货量之争中已胜过 InfiniBand。** Dell'Oro 报告称，2025 年以太网占 AI 后端交换机销售额的三分之二以上，而两年前约为 20%[^1]。但 InfiniBand 仍是许多最大规模训练集群的支柱。
 - **RoCE 的软肋是拥塞。** 经典 RoCEv2 假定网络无损（PFC 暂停加上由 ECN 驱动的 DCQCN）。Spectrum-X、Ultra Ethernet（UEC 1.0，2025 年 6 月）以及 Meta 2026 年的 MetaRoCE 都在设法摆脱这种脆弱性[^2][^3]。
-- **DPU 正把存储逻辑搬进网卡。** NVIDIA 的 BlueField-4 STX 参考架构（2026 年 3 月）在 800G DPU 上运行存储服务。Everpure 是点名的联合设计合作伙伴，几乎所有竞争对手也都在列[^4][^5]。
+- **DPU 正把存储逻辑搬进网卡。** NVIDIA 的 BlueField-4 STX 参考架构（2026 年 3 月）在 800G DPU 上运行存储服务，Everpure 和几乎所有竞争对手都是联合设计合作伙伴[^4][^5]。2026 年 12 月，NVIDIA 的一项设计让最繁重的读取绕开了 DPU[^38]。
 
 ## 对 Everpure 战略的意义
 
@@ -141,6 +141,8 @@ DPU 在存储中扮演三种角色：
 
 其中的张力在于：STX 让 NVIDIA 成为参考控制器硬件的提供方，厂商只能在 NVIDIA 芯片上运行的软件层面竞争，这有利于软件定义型厂商，而不利于依靠控制器硬件实现差异化的厂商。
 
+**DPU 并非唯一路径。** 2026 年 12 月 2 日，NVIDIA 发布了 Reference Architecture for Data Processing（数据处理参考架构）。面向扫描密集型的智能体与分析读取，它把存储从 BlueField-4 的南北向链路移到 ConnectX SuperNIC 和 Spectrum-X 上，也就是东西向网络。按 NVIDIA 的建模，每个 GPU 的存储带宽低于 35 GB/s 就会闲置，而八个 GPU 共享一块 800G BlueField-4 时，每个 GPU 只有 12.5 GB/s[^38]。BlueField-4 仍保留在 Vera Rubin NVL72 设计中，因此两种方式并存，参与的存储厂商也相同。Everpure 点名了 FlashBlade//S500 和 //EXA，但称其支持仍是计划，经过验证的配置仍在开发中[^38]。
+
 ### 链路速率及其底层的 SerDes 引擎
 
 端口速率 = 通道（lane）速率 × 通道数，而通道速率由 SerDes 代际决定：
@@ -165,7 +167,7 @@ DPU 在存储中扮演三种角色：
 
 | 厂商 | 网络姿态（公开信息） | 与 NVIDIA 网络的协同 | 其他网络协同 |
 |---|---|---|---|
-| Everpure | 只做以太网：FlashArray 自 Purity 5.2（2019 年）起支持 NVMe/RoCE[^28]；FlashBlade 采用 400GbE RoCE，在 SuperPOD 设计中每台 FlashBlade//S R2 配 16 个端口[^29] | 基于以太网获得 SuperPOD 认证（2024 年）[^30]；Spectrum-X 测试[^13]；STX 联合设计合作伙伴[^5] | Cisco FlashStack 与 Secure AI Factory[^31][^32] |
+| Everpure | 只做以太网：FlashArray 自 Purity 5.2（2019 年）起支持 NVMe/RoCE[^28]；FlashBlade 采用 400GbE RoCE，在 SuperPOD 设计中每台 FlashBlade//S R2 配 16 个端口[^29] | 基于以太网获得 SuperPOD 认证（2024 年）[^30]；Spectrum-X 测试[^13]；STX 联合设计合作伙伴[^5]；数据处理设计处于计划阶段[^38] | Cisco FlashStack 与 Secure AI Factory[^31][^32] |
 | VAST Data | 基于 RDMA 的 NFS；DBox 内置 BlueField DPU[^17] | 经 Spectrum-X 测试[^12]；CNode 运行于 BlueField-4[^19] | Cisco UCS 与 Nexus HyperFabric[^33] |
 | DDN | 源自 InfiniBand 上的 Lustre（EXAScaler）；Infinia 运行于以太网 | Spectrum-X "Inferno" 捆绑方案（GTC 2025）[^34] | HPC 系统集成商 |
 | WEKA | 基于以太网或 InfiniBand 的 DPDK 用户态协议栈[^9] | 经 Spectrum-X 测试[^12]；STX 集成 | 云原生网络（AWS、OCI） |
@@ -190,14 +192,14 @@ timeline
     2022 : VAST 在 DBox 中采用 BlueField DPU
     2024 : IEEE 800GbE 获批 : Quantum-X800 InfiniBand : Meta 详述用于 AI 训练的 RoCE
     2025 : Spectrum-X 存储测试结果 : Tomahawk 6 出货 : UEC 1.0 发布 : BlueField-4 发布 : 以太网超过 AI 后端销售额的三分之二
-    2026 : BlueField-4 STX 与 CMX : Spectrum-6 : MetaRoCE 转向有损 : 1.6TbE 进入最终投票
+    2026 : BlueField-4 STX 与 CMX : NVIDIA 数据处理设计绕开 DPU : Spectrum-6 : MetaRoCE 转向有损 : 1.6TbE 进入最终投票
 ```
 
 *图 10.6 — RDMA 作为 HPC 小众技术存在了 20 年，随后 AI 使其成为默认的存储传输协议，争论也从"InfiniBand 还是以太网"转向"哪一种以太网"。*
 
 InfiniBand 起源于 2000 年前后一项旨在取代服务器 I/O 的努力，后来在 HPC 领域存活下来，Mellanox 使其成为该领域的默认选择。收购 Mellanox（2019 年 3 月 11 日宣布，作价 US$6.9 billion；2020 年 4 月完成）让 NVIDIA 同时拥有了领先的 InfiniBand 技术栈和领先的 RNIC 产品线[^35]。Ultra Ethernet Consortium 于 2023 年 7 月作为 Linux Foundation（Joint Development Foundation）项目成立，创始成员为 AMD、Arista、Broadcom、Cisco、Eviden、HPE、Intel、Meta 和 Microsoft，目标是为开放以太网带来类似 InfiniBand 的特性[^36]。NVIDIA 并非创始成员。SNIA 的 Storage.AI 项目（2025 年 8 月）将 UEC 列为合作伙伴，暗示存储协议将针对 UET 制定配置规范（profile）[^37]。
 
-2026–2028 年的三个信号：（1）随着 802.3dj 完成，基于 224G SerDes 的 **1.6T 客户端端口**[^24]；（2）**容忍有损的 RDMA**（UEC、MetaRoCE）降低 PFC 调优难度；（3）通过 STX 实现**存储软件迁移到 DPU 上**，硬件于 2026 年下半年推出[^4]。
+2026–2028 年的三个信号：（1）随着 802.3dj 完成，基于 224G SerDes 的 **1.6T 客户端端口**[^24]；（2）**容忍有损的 RDMA**（UEC、MetaRoCE）降低 PFC 调优难度；（3）**有多少存储流量经过 DPU**。STX 硬件原定于 2026 年下半年推出[^4]，但截至 12 月 23 日未发现任何厂商出货，NVIDIA 11 月的业绩公告也未提及[^39]；数据处理设计则把繁重读取拉向相反方向[^38]。
 
 ## 关键数字
 
@@ -211,6 +213,7 @@ InfiniBand 起源于 2000 年前后一项旨在取代服务器 I/O 的努力，�
 | UEC 1.0 发布 | 2025 年 6 月 11 日 | 全新 UET 传输协议；有损或无损 | DCD，2025-06-11[^2] |
 | 顶级交换机 ASIC 带宽 | 102.4 Tb/s（200G 通道） | Tomahawk 6、Spectrum-6 | Broadcom 2025-06-03[^26]；SDxCentral 2026-01[^27] |
 | 每个 400G 端口的 DRAM 流量，TCP 对 RDMA | 约 150 GB/s 对约 50 GB/s | 接收时一次内核拷贝 | 算例 |
+| 扫描密集型工作的每 GPU 存储读取 | 需 ≥35 GB/s；共享 BlueField-4 仅 12.5 GB/s | NVIDIA 建模，每 DPU 8 个 GPU | Blocks & Files，2026-12-02[^38] |
 | 每个 400G 端口的 PFC 余量 | 每个无损类别约 70 KB | 100 m 链路，约 1 µs 反应时间 | 算例 |
 
 ## 对话手册
@@ -218,7 +221,7 @@ InfiniBand 起源于 2000 年前后一项旨在取代服务器 I/O 的努力，�
 **向产品经理提的问题**
 
 1. *"在哪些 AI 交易中，我们因客户网络是 InfiniBand 而失利？"* 高质量回答会量化流失的商机，并清楚这些客户是否本就另建了以太网存储网络——这种情况很常见。
-2. *"BlueField-4 STX 对我们的控制器路线图意味着什么：合作、移植还是竞争？"* 高质量回答会把 CMX 上下文内存层与完整的控制器角色区分开，并对 Purity 运行在 Arm/Grace 上有明确看法。
+2. *"BlueField-4 STX 对我们的控制器路线图意味着什么：合作、移植还是竞争？"* 高质量回答会把 CMX 上下文内存层与完整的控制器角色区分开，说明 NVIDIA 现在让哪些读取绕开 DPU，并对 Purity 运行在 Arm/Grace 上有明确看法。
 3. *"FlashBlade//EXA 的物料清单中网络占多少，由谁供应？"* 高质量回答会给出百分比，并说明是否复用客户现有网络。
 
 **向工程师提的问题**
@@ -292,3 +295,5 @@ InfiniBand 起源于 2000 年前后一项旨在取代服务器 I/O 的努力，�
 [^35]: NVIDIA and Mellanox, "NVIDIA to Acquire Mellanox for $6.9 Billion" (joint press release, Exhibit 99.1 to NVIDIA Form 8-K), 2019-03-11. https://www.sec.gov/Archives/edgar/data/1045810/000104581019000031/ex991jointpr.htm (retrieved 2026-11-01; search-summary only, sec.gov not fetchable; closing c. 2020-04-27 per NVIDIA).
 [^36]: Linux Foundation, "Leading Cloud Service, Semiconductor, and System Providers Unite to Form Ultra Ethernet Consortium," 2023-07-19. https://www.linuxfoundation.org/press/announcing-ultra-ethernet-consortium-uec (retrieved 2026-11-01; search-summary only).
 [^37]: SNIA, "SNIA Announces Storage.AI," 2025-08-04. https://www.snia.org/news_events/newsroom/announces-storageai (retrieved 2026-11-01).
+[^38]: Blocks & Files, "Nvidia abandons BlueField-4 for heavy agentic AI storage read workloads," 2026-12-02. https://www.blocksandfiles.com/flash/2026/12/02/nvidia-abandons-bluefield-4-for-heavy-agentic-ai-storage-read-workloads/5313998 (retrieved 2026-12-23).
+[^39]: NVIDIA, "NVIDIA Announces Financial Results for Third Quarter Fiscal 2027," 2026-11-17. https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027 (retrieved 2026-12-23).
