@@ -2,7 +2,7 @@
 
 > 📄 英文原文：[docs/03-system-architecture/19-software-defined-and-hci.md](../../../docs/03-system-architecture/19-software-defined-and-hci.md) · 本文为简体中文参考译本，如有出入以英文原文为准。
 
-> **深度：** L2 · **阅读时间：** 约 7 分钟 · **最后核实：** 2026-11-01
+> **深度：** L2 · **阅读时间：** 约 7 分钟 · **最后核实：** 2026-12-23
 > **前置阅读：** [纵向扩展双控制器阵列](14-scale-up-dual-controller.md) · [横向扩展无共享集群](15-scale-out-shared-nothing.md) · [块协议与 NVMe-oF](../02-protocols-and-networking/07-block-protocols.md) · [数据保护与韧性](../01-storage-fundamentals/06-data-protection-and-resilience.md)
 
 ## 要点速览（TL;DR）
@@ -117,7 +117,7 @@ Block Express 的内部细节只在较高层面公开，因此读取示意图没
 
 | 维度 | 纯软件订阅 | 一体机 | 云服务 |
 |---|---|---|---|
-| 毛利结构 | 百分比极高，但仅针对软件收入（Nutanix 非 GAAP 88.0%，FY2026）[^12] | 百分比较低，但针对整机收入（Everpure 产品 66.2%、订阅 74.9%，Q2 FY27，非 GAAP，据财报摘要）[^13] | 并入云厂商的服务毛利；按 GB-月和按 IOPS 计价 |
+| 毛利结构 | 百分比极高，但仅针对软件收入（Nutanix 非 GAAP 88.0%，FY2026）[^12] | 百分比较低，但针对整机收入（Everpure 产品 67.3%、订阅 72.6%，Q3 FY27，非 GAAP）[^32] | 并入云厂商的服务毛利；按 GB-月和按 IOPS 计价 |
 | 支持负担 | 最重：任何 HCL 服务器、固件和网卡组合都可能出故障 | 单系统最轻：厂商掌控整个物料清单 | 由云厂商承担；客户只看到 SLA |
 | 硬件认证矩阵 | 庞大（服务器 × 硬盘 × 网卡 × 固件），或通过"认证节点（ready node）"计划收窄 | 规模小，由厂商掌控 | 每一代只有一种集群设计 |
 | NAND / 元器件风险敞口 | 转嫁给客户或 OEM | 计入厂商损益表（Everpure 于 2026 年 2 月初及之后再次提价，理由是 NAND 和元器件成本）[^14][^15] | 计入云厂商资本开支 |
@@ -161,7 +161,7 @@ Broadcom 于 2023 年 11 月 22 日完成对 VMware 的收购，随后终止永�
 | 指标 | 数值 | 背景 | 来源 / 日期 |
 |---|---|---|---|
 | Nutanix ARR / 非 GAAP 毛利率 | US$2.55B（+16%）/ 88.0% | FY2026，纯软件 HCI | Nutanix 8-K，2026-08-26[^12] |
-| Everpure 产品 / 订阅毛利率 | 66.2% / 74.9% | Q2 FY27，非 GAAP；以一体机为主 | Q2 FY27 业绩，2026-08[^13] |
+| Everpure 产品 / 订阅毛利率 | 67.3% / 72.6% | Q3 FY27，非 GAAP；以一体机为主。Q2 为 66.2% / 74.9%[^13] | Q3 FY27 业绩，2026-11-18[^32] |
 | io2 Block Express 单卷上限 | 256K IOPS、4,000 MB/s、64 TiB | 16 KiB 平均 <500 µs；持久性 99.999% | AWS 文档[^9] |
 | Physalia 单元规模 | 每卷 7 个节点 | Paxos 复制的配置 | NSDI 2020[^6] |
 | EBS 每日 I/O 操作数 | >140 trillion（超过 140 万亿） | 集群总量 | AWS（Olson），2024-08-22[^31] |
@@ -238,3 +238,4 @@ Broadcom 于 2023 年 11 月 22 日完成对 VMware 的收购，随后终止永�
 [^29]: TechTarget, "Broadcom discontinues vVols storage capability for VMware," 2025. https://www.techtarget.com/it-infrastructure/news/366627334/Broadcom-discontinues-vVols-storage-capability-for-VMware (retrieved 2026-11-01).
 [^30]: Dell Technologies, "Dell Unity: vVols Support Ending - Upgrade and Migration Considerations" (KB 000414330), updated 2026-01-12. https://www.dell.com/support/kbdoc/en-us/000414330/dell-unity-vvols-support-ending-upgrade-and-migration-considerations (retrieved 2026-11-01; seen via search summary).
 [^31]: M. Olson (AWS), "Continuous reinvention: A brief history of block storage at AWS," All Things Distributed, 2024-08. https://www.allthingsdistributed.com/2024/08/continuous-reinvention-a-brief-history-of-block-storage-at-aws.html (retrieved 2026-11-01; seen via search summaries, which agree on >140 trillion operations a day).
+[^32]: Everpure, "Everpure Announces Third Quarter Fiscal 2027 Financial Results," 2026-11-18. https://www.everpuredata.com/content/dam/pdf/en/quarter-report/q3-2027.pdf (retrieved 2026-12-23).

@@ -1,6 +1,6 @@
 # 19. Software-defined storage and HCI
 
-> **Depth:** L2 · **Reading time:** ~7 min · **Last verified:** 2026-11-01
+> **Depth:** L2 · **Reading time:** ~7 min · **Last verified:** 2026-12-23
 > **Prerequisites:** [Scale-up dual-controller arrays](14-scale-up-dual-controller.md) · [Scale-out shared-nothing clusters](15-scale-out-shared-nothing.md) · [Block protocols and NVMe-oF](../02-protocols-and-networking/07-block-protocols.md) · [Data protection and resilience](../01-storage-fundamentals/06-data-protection-and-resilience.md)
 
 ## TL;DR
@@ -115,7 +115,7 @@ Block Express internals are public only at a high level, so the read diagram lea
 
 | Dimension | Software-only subscription | Appliance | Cloud service |
 |---|---|---|---|
-| Gross margin structure | Very high %, on software revenue only (Nutanix non-GAAP 88.0%, FY2026)[^12] | Lower %, on full system revenue (Everpure product 66.2%, subscription 74.9%, Q2 FY27, non-GAAP per earnings summaries)[^13] | Bundled into the provider's service margin; per-GB-month and per-IOPS pricing |
+| Gross margin structure | Very high %, on software revenue only (Nutanix non-GAAP 88.0%, FY2026)[^12] | Lower %, on full system revenue (Everpure product 67.3%, subscription 72.6%, Q3 FY27, non-GAAP)[^32] | Bundled into the provider's service margin; per-GB-month and per-IOPS pricing |
 | Support burden | Highest: any HCL server, firmware and NIC combination can fail | Lowest per system: vendor controls the whole bill of materials | Provider absorbs it; customer sees only the SLA |
 | Hardware qualification matrix | Large (servers × drives × NICs × firmware), or narrowed with "ready node" programmes | Small and vendor-owned | Single fleet design per generation |
 | NAND / component exposure | Passed to customer or OEM | On the vendor's P&L (Everpure raised prices in early February 2026, and again later, citing NAND and component costs)[^14][^15] | On the provider's capex |
@@ -159,7 +159,7 @@ Storage felt it. Gartner expects over a third of VMware workloads to move by 202
 | Metric | Value | Context | Source / date |
 |---|---|---|---|
 | Nutanix ARR / non-GAAP gross margin | US$2.55B (+16%) / 88.0% | FY2026, software-only HCI | Nutanix 8-K, 2026-08-26[^12] |
-| Everpure product / subscription GM | 66.2% / 74.9% | Q2 FY27, non-GAAP; appliance-centric | Q2 FY27 results, 2026-08[^13] |
+| Everpure product / subscription GM | 67.3% / 72.6% | Q3 FY27, non-GAAP; appliance-centric. Q2 was 66.2% / 74.9%[^13] | Q3 FY27 results, 2026-11-18[^32] |
 | io2 Block Express per-volume max | 256K IOPS, 4,000 MB/s, 64 TiB | <500 µs average for 16 KiB; 99.999% durability | AWS docs[^9] |
 | Physalia cell size | 7 nodes per volume | Paxos-replicated configuration | NSDI 2020[^6] |
 | EBS daily I/O operations | >140 trillion | Fleet aggregate | AWS (Olson), 2024-08-22[^31] |
@@ -236,3 +236,4 @@ Storage felt it. Gartner expects over a third of VMware workloads to move by 202
 [^29]: TechTarget, "Broadcom discontinues vVols storage capability for VMware," 2025. https://www.techtarget.com/it-infrastructure/news/366627334/Broadcom-discontinues-vVols-storage-capability-for-VMware (retrieved 2026-11-01).
 [^30]: Dell Technologies, "Dell Unity: vVols Support Ending - Upgrade and Migration Considerations" (KB 000414330), updated 2026-01-12. https://www.dell.com/support/kbdoc/en-us/000414330/dell-unity-vvols-support-ending-upgrade-and-migration-considerations (retrieved 2026-11-01; seen via search summary).
 [^31]: M. Olson (AWS), "Continuous reinvention: A brief history of block storage at AWS," All Things Distributed, 2024-08. https://www.allthingsdistributed.com/2024/08/continuous-reinvention-a-brief-history-of-block-storage-at-aws.html (retrieved 2026-11-01; seen via search summaries, which agree on >140 trillion operations a day).
+[^32]: Everpure, "Everpure Announces Third Quarter Fiscal 2027 Financial Results," 2026-11-18. https://www.everpuredata.com/content/dam/pdf/en/quarter-report/q3-2027.pdf (retrieved 2026-12-23).
