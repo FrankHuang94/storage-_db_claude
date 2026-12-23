@@ -2,7 +2,7 @@
 
 > 📄 英文原文：[docs/01-storage-fundamentals/02-media-physics.md](../../../docs/01-storage-fundamentals/02-media-physics.md) · 本文为简体中文参考译本，如有出入以英文原文为准。
 
-> **深度：** L2 · **阅读时间：** 约 14 分钟 · **最后核实：** 2026-11-01
+> **深度：** L2 · **阅读时间：** 约 14 分钟 · **最后核实：** 2026-12-23
 > **前置阅读：** [存储做什么](01-what-storage-does.md) · 半导体领域的 NAND 基础知识（默认已具备）
 
 ## 要点速览（TL;DR）
@@ -17,7 +17,7 @@
 
 Everpure 的核心技术押注是：谁能最好地管理裸 NAND，谁就能在成本、密度和功耗上胜出。其 DirectFlash 模块（DFM）将裸 NAND 直接暴露给 Purity 软件，而不是把它隐藏在每块盘自带的控制器之后；同一技术也支撑了它与 Meta（2024 年 12 月）以及第二家前五大超大规模云厂商（2026 年 8 月）的设计导入（design win）[^1][^2]。关于耐久度、QLC 可行性或"闪存比磁盘便宜"的各种说法，都可以追溯到本章所讲的物理原理；掌握这些原理，你就能检验这些说法，而不是人云亦云。
 
-2025–26 年的存储器短缺使这一点变得紧迫。2026 年每个季度 NAND 合约价都在上涨。TrendForce 预计 4Q26 将再涨 15–20%，企业级 SSD 上涨 23–28%[^3]。当闪存的每 TB 成本是磁盘的 18× 而非 6× 时，替代磁盘的论据就从"买起来更便宜"变成了"供电、安置和运行起来更便宜"。[第 48 章](../06-industry-and-competition/48-media-suppliers-and-nand-cycle.md)讨论供给周期。
+2025–26 年的存储器短缺使这一点变得紧迫。2026 年前三个季度 NAND 合约价持续上涨。11 月，TrendForce 将 4Q26 预测从 +15–20%[^3] 下调至 +8–13%，并预测自 1Q27 起下跌[^41]；Micron 和 IDC 仍预计供应紧张将延续到 2028 年[^42][^43]。无论哪种情形，闪存与磁盘的差距都依然很大。当闪存的每 TB 成本是磁盘的 18× 而非 6× 时，替代磁盘的论据就从"买起来更便宜"变成了"供电、安置和运行起来更便宜"。[第 48 章](../06-industry-and-competition/48-media-suppliers-and-nand-cycle.md)讨论供给周期。
 
 ## 核心概念
 
@@ -61,7 +61,7 @@ Everpure 的核心技术押注是：谁能最好地管理裸 NAND，谁就能在
 | MLC | 2 | 4 | 约 3,000–10,000 | 约 50 µs | 在数据中心中已基本被取代 |
 | TLC | 3 | 8 | 约 3,000–10,000（企业级处于上限） | 约 40–80 µs | 性能层；出货量主力 |
 | QLC | 4 | 16 | 约 1,000–3,000 | 约 100–160 µs | 容量层；122–256 TB SSD[^18][^19][^20] |
-| PLC | 5 | 32 | 更低（尚未商用） | 更慢 | 仅限研究；SK hynix 于 2025 年 12 月在 IEDM 上展示了分裂单元设计[^21] |
+| PLC | 5 | 32 | 更低（尚未商用） | 更慢 | 尚无产品；SK hynix 于 2025 年 12 月展示了分裂单元设计[^21]，Solidigm 将于 2027 年发表一款 2.5 Tb 裸片[^44] |
 
 *表 2.1 — 每增加 1 bit，每单元位数依次增加 100%、50%、33%、25%，而需要分辨的状态数却翻倍。成本收益在缩小，物理代价却在增大。* 耐久度和 tR 为各厂商的典型区间。NAND 厂商很少公布 P/E 额定值。在扣除预留空间和 WAF 之后，TLC 和 QLC 的区间与本章及[第 3 章](03-inside-an-ssd.md)所引 Micron 产品的 DWPD 额定值一致，但它们并非数据手册数值 [VERIFY: 用 2025–26 年 NAND 厂商披露信息核实 P/E 区间]。
 
@@ -96,7 +96,7 @@ flowchart LR
 
 层数是一个营销数字。据报道，Kioxia/Sandisk 的 332 层 BiCS10 以 QLC 形式可达约 37 Gb/mm²，比 Samsung 的 400+ 层 V10（以 TLC 形式约 28 Gb/mm²）更密[^25][^24]。Micron 的 276 层 G9 在 TLC 下约为 21 Gb/mm²[^26]。拿 QLC 与 TLC 比较会让 BiCS10 显得更好看，但结论依然成立：要像评估逻辑工艺节点一样，询问 Gb/mm²、晶圆成本和良率。每增加一个堆栈都会增加沉积和刻蚀步骤，因此即便每 bit 成本下降，每片晶圆的资本开支仍在上升，这使得供应商即便在短缺期间也对扩产持谨慎态度。
 
-更大的晶粒和更多的层数造就了更大的盘。Micron 于 2026 年 5 月开始出货基于 G9 QLC 的 245.76 TB 6600 ION[^18]。Sandisk 推出了基于 218 层 BiCS8 的 256 TB 盘，并在路线图上列出 2027 年的 512 TB[^20]。据报道，Everpure 的 DirectFlash 模块容量最高可达 300 TB[^27] [VERIFY: 300 TB DFM 的 GA 及出货日期]。
+更大的晶粒和更多的层数造就了更大的盘。Micron 于 2026 年 5 月开始出货基于 G9 QLC 的 245.76 TB 6600 ION[^18]。Sandisk 推出了基于 218 层 BiCS8 的 256 TB 盘，并在路线图上列出 2027 年的 512 TB[^20]。Everpure 的 DirectFlash 模块容量最高可达 300 TB[^27]；其 10-K 称该模块已于 2025 年发布[^47]，但我们未找到公开的支持阵列清单。
 
 ### HDD 机械原理：容量不断提升，性能停滞不前
 
@@ -121,7 +121,7 @@ flowchart LR
 *图 2.5 — 闪存相对磁盘的价格溢价在 2017 至 2020 年间大约减半，随后 2026 年的短缺又将其推回到约 20×；各来源的统计口径不同，因此应关注方向，而非小数点。*
 数据：`data/ch02_hdd_vs_nand_cost.csv`
 
-HDD 的曲线缓慢而平稳。Backblaze 的采购成本从 2009 年的约 $0.11/GB 降至 2022 年 11 月的 $0.014/GB[^33]，平均每月下降约 1.2%，即每年约 14%。NAND 的曲线更陡，但具有周期性。根据 TrendForce 数据，2020 年第二季度企业级 SSD 约为 $185/TB，而近线磁盘为 $19/TB，溢价 9.7×[^34]。Seagate 在 2024 年表示，预计到 2027 年磁盘将保持 >6:1 的优势，平均为 6.6:1（公司自述）[^35]。随后短缺来袭。VDURA 的 Flash Volatility Index 显示，2026 年第一季度一块 30 TB QLC SSD 的每 TB 价格是一块 30 TB HDD 的 22.6×，而 2025 年第二季度为 4.9×[^36]；2026 年第三季度一块 30 TB TLC SSD 为 18.6×（$22,600 对 $1,216）[^13]。该指数来自一家同时销售闪存和磁盘的混合型厂商，它没有披露价格来源，而且在不同版本之间切换过 QLC 与 TLC 口径，因此对其绝对水平应审慎看待 [VERIFY: 用 TrendForce 或 Coughlin 数据佐证 2026 年的溢价水平]。磁盘也在涨价：该指数中的 30 TB HDD 从 2026 年第一季度的 $668 涨到第三季度的 $1,216。
+HDD 的曲线缓慢而平稳。Backblaze 的采购成本从 2009 年的约 $0.11/GB 降至 2022 年 11 月的 $0.014/GB[^33]，平均每月下降约 1.2%，即每年约 14%。NAND 的曲线更陡，但具有周期性。根据 TrendForce 数据，2020 年第二季度企业级 SSD 约为 $185/TB，而近线磁盘为 $19/TB，溢价 9.7×[^34]。Seagate 在 2024 年表示，预计到 2027 年磁盘将保持 >6:1 的优势，平均为 6.6:1（公司自述）[^35]。随后短缺来袭。VDURA 的 Flash Volatility Index 显示，2026 年第一季度一块 30 TB QLC SSD 的每 TB 价格是一块 30 TB HDD 的 22.6×，而 2025 年第二季度为 4.9×[^36]；2026 年第三季度一块 30 TB TLC SSD 为 18.6×（$22,600 对 $1,216）[^13]。该指数来自一家同时销售闪存和磁盘的混合型厂商，它没有披露价格来源，而且在不同版本之间切换过 QLC 与 TLC 口径，因此对其绝对水平应审慎看待 [VERIFY: 用 TrendForce 或 Coughlin 数据佐证 2026 年的溢价水平]。磁盘也在涨价：该指数中的 30 TB HDD 从 2026 年第一季度的 $668 涨到第三季度的 $1,216。到 11 月，VDURA 的价格追踪显示 SSD 价格下跌 5–15%[^48]，这只是回落的第一步，并未回到 6×。
 
 闪存在其他方面胜出。Micron 给出的 245 TB 盘约为 8.2 TB/W，而 44 TB HDD 约为 4.4 TB/W（厂商对比）[^19]。Everpure 声称 DirectFlash 与 HDD 相比最多可降低 75% 的功耗（厂商声明）[^37]。在功耗和空间受限的场景中，例如 AI 数据中心，尽管存在溢价，TCO 仍可能有利于闪存。[第 4 章](04-performance-and-economics-metrics.md)给出 TCO 的测算。
 
@@ -137,7 +137,7 @@ HDD 的曲线缓慢而平稳。Backblaze 的采购成本从 2009 年的约 $0.11
 
 *表 2.3 — 竞争的问题不在于"闪存还是磁盘"，而在于闪存管理的智能放在哪里、由谁来买单。*
 
-通用 SSD 方案的最强论证是供应灵活性：一块新的 245 TB 盘可以很快完成认证，而模块厂商必须自行开发。磁盘方案的最强论证是：在 18× 的差距下，EB 级冷数据还将在 HDD 和磁带上保留多年。有两项公开事实塑造了 Everpure 的处境。第一，它与 Meta 及第二家超大规模云厂商的交易是对 DirectFlash 技术的授权，管理层表示 Everpure 不为超大规模云业务采购 NAND[^2]，这使该收入线免受 NAND 价格飙升的冲击。第二，它已认证了多个 NAND 来源（Micron G8/G9 QLC、Kioxia BiCS8）[^39]。基于公开信息，战略团队可能评估的选项包括：2026 年 NAND 涨价中有多少传导到了阵列定价、有多少由利润率吸收；以及结构性走高的闪存溢价是否会拖慢替代 HDD 的交易，同时又强化面向 AI 站点的功耗与密度论据。
+通用 SSD 方案的最强论证是供应灵活性：一块新的 245 TB 盘可以很快完成认证，而模块厂商必须自行开发。磁盘方案的最强论证是：在 18× 的差距下，EB 级冷数据还将在 HDD 和磁带上保留多年。有两项公开事实塑造了 Everpure 的处境。第一，它与 Meta 及第二家超大规模云厂商的交易是对 DirectFlash 技术的授权，管理层表示 Everpure 不为超大规模云业务采购 NAND[^2]，这使该收入线免受 NAND 价格飙升的冲击。第二，它已认证了多个 NAND 来源（Micron G8/G9 QLC、Kioxia BiCS8）[^39]。基于公开信息，战略团队可能评估的选项包括：NAND 价格的涨跌有多少传导到阵列定价、有多少由利润率吸收（Everpure 自 2026 年 11 月起下调了大多数型号的平均价格[^49]）；以及结构性走高的闪存溢价是否会拖慢替代 HDD 的交易，同时又强化面向 AI 站点的功耗与密度论据。
 
 ## 历史与发展轨迹
 
@@ -156,7 +156,7 @@ timeline
 
 *图 2.6 — 2026 年，单设备闪存容量已超过磁盘约 5×，而 HDD 的新技术 HAMR 才刚刚进入量产。*
 
-RAMAC 的日期来自 Computer History Museum[^40]；Toshiba 的 NAND 论文（Masuoka 等，IEDM 1987）和 Samsung 的 24 层 V-NAND（2013 年）属于业界公认的历史，图 2.4 中 2016–2022 年的层数数据点仅作背景参考。展望未来：各厂商的层数路线图瞄准约 500 层，尽管时间表互有出入[^26]。PLC 仍处于研究阶段[^21]。HDD 容量路线图（WD：2029 年达到 100 TB）取决于 HAMR 能否按期爬坡[^30]。与此同时，2026 年的价格冲击是一场供给纪律事件，而非物理事件。AI 服务器吸纳了大量 bit 供给，TrendForce 报告称大部分新增供给已被预订[^3]。冲击持续多久，对 2027 年的定价至关重要。
+RAMAC 的日期来自 Computer History Museum[^40]；Toshiba 的 NAND 论文（Masuoka 等，IEDM 1987）和 Samsung 的 24 层 V-NAND（2013 年）属于业界公认的历史，图 2.4 中 2016–2022 年的层数数据点仅作背景参考。展望未来：Samsung 将于 2027 年 2 月发表约 500 层的产品[^45]，Micron 计划在 2027 年下半年突破 400 层[^46]。目前尚无供应商出货 PLC[^44]。HDD 容量路线图（WD：2029 年达到 100 TB）取决于 HAMR 能否按期爬坡[^30]。与此同时，2026 年的价格冲击是一场供给纪律事件，而非物理事件。AI 服务器吸纳 bit 的速度，超过了谨慎的供应商增加供给的速度。冲击会持续多久如今存在争议：TrendForce 认为，随着供给增长和中国云厂商订单减少，价格将在 2027 年下跌[^41]；Micron 则认为 2027 年会与 2026 年一样紧张[^42]。
 
 ## 关键数字
 
@@ -166,7 +166,7 @@ RAMAC 的日期来自 Computer History Museum[^40]；Toshiba 的 NAND 论文（M
 | 领先 3D NAND 层数 | 400+（Samsung V10） | 混合键合；每 mm² 密度更重要 | Tom's Hardware，2026[^24] |
 | 向超大规模云厂商出货的最大 HDD | 最高 44 TB（Seagate Mozaic 4+，HAMR） | 自 2026 年 3 月起向两家超大规模云厂商批量出货 | Seagate，2026-03-03[^32] |
 | 企业级 SSD ÷ 近线 HDD 的 $/TB | 22.6×（QLC，2026 年第一季度）；约 18.6×（TLC，2026 年第三季度）；9.7×（2020 年第二季度） | 单一厂商指数与 TrendForce 数据 | Blocks & Files[^36]；Hardware Busters[^13]；Blocks & Files[^34] |
-| 4Q26 NAND 合约价变化 | 环比 +15–20%（企业级 SSD +23–28%） | 预测值；此前 1H26 已大幅上涨 | TrendForce，2026-09-30[^3] |
+| NAND 合约价预测 | 4Q26：环比 +8–13%（由 +15–20% 下调）；1Q27：−0–5% | Micron 和 IDC 持不同看法；此前 1H26 已大幅上涨 | TrendForce，2026-11-19[^41]；2026-09-30[^3] |
 | 每瓦容量 | 约 8.2 TB/W（245 TB QLC）对约 4.4 TB/W（44 TB HDD） | 厂商对比 | StorageReview[^19] |
 | CXL 内存加载延迟 | 约 214–271 ns | 实测扩展器设备 | arXiv，2024[^9] |
 | LTO-10 磁带盒 | 原生 30 TB，约 $275–315 | 仅介质约 $0.01/GB | TechRadar[^14] |
@@ -178,7 +178,7 @@ RAMAC 的日期来自 Computer History Museum[^40]；Toshiba 的 NAND 论文（M
 **向产品经理提的问题**
 
 1. *"按照当前闪存相对磁盘的溢价，全闪存方案在哪些场景仍能凭 TCO 胜出，在哪些场景会输？"* 高质量回答：指出每个细分市场的约束条件（功耗、机架空间、重建风险）和盈亏平衡溢价，而不是"闪存总是更便宜"。
-2. *"产品利润率对 2026 年 NAND 涨价的敞口有多大？有多少可以转嫁出去？"* 高质量回答：把阵列业务（Everpure 采购 NAND）与超大规模云授权业务（客户采购 NAND）区分开，并涵盖合同时点以及限制重新定价的 Evergreen 承诺。
+2. *"产品利润率对 NAND 价格波动的敞口有多大？无论涨跌，有多少会传导出去？"* 高质量回答：把阵列业务（Everpure 采购 NAND）与超大规模云授权业务（客户采购 NAND）区分开，并涵盖合同时点以及限制重新定价的 Evergreen 承诺。
 3. *"QLC 让我们能卖出哪些 TLC 卖不了的东西？在哪些场景我们会拒绝使用 QLC？"* 高质量回答：在文件、对象和备份场景中赢在容量和功耗；对于写密集、延迟敏感的块工作负载则需谨慎，除非写路径能够吸收这些写入。
 
 **向工程师提的问题**
@@ -255,3 +255,12 @@ RAMAC 的日期来自 Computer History Museum[^40]；Toshiba 的 NAND 论文（M
 [^38]: VAST Data Knowledge Base, "DBox DF-3015V2/DF-3060V2 Ceres Datasheet," n.d. https://kb.vastdata.com/docs/dbox-df-3015v2df-3060v2-ceres-datasheet (retrieved 2026-11-01).
 [^39]: Blocks & Files, "Pure qualifies Micron's 276-layer flash," 2025-01-08. https://blocksandfiles.com/2025/01/08/pure-qualifies-microns-276-layer-flash/ (retrieved 2026-11-01); Blocks & Files, "Kioxia 2 terabit NAND," 2024-07-03. https://blocksandfiles.com/2024/07/03/kioxia-2-terabit-nand/ (retrieved 2026-11-01).
 [^40]: Computer History Museum, "1956: First commercial hard disk drive shipped," n.d. https://www.computerhistory.org/storageengine/first-commercial-hard-disk-drive-shipped/ (retrieved 2026-11-01).
+[^41]: TrendForce, "NAND Flash Prices Set to Decline in 2027 as Chinese CSP Order Cuts Outweigh North American Demand Growth," 2026-11-19. https://www.trendforce.com/presscenter/news/20261119-13314.html (retrieved 2026-12-23).
+[^42]: Blocks & Files, "Tight DRAM and NAND supply powers strong Micron Q1," 2026-12-18. https://www.blocksandfiles.com/flash/2026/12/18/tight-dram-and-nand-supply-powers-strong-micron-q1/5317680 (retrieved 2026-12-23).
+[^43]: Blocks & Files, "IDC says enterprise storage is booming atop an AI surge," 2026-12-11. https://www.blocksandfiles.com/flash/2026/12/11/idc-says-enterprise-storage-is-booming-atop-an-ai-surge/5316121 (retrieved 2026-12-23).
+[^44]: Blocks & Files, "Solidigm presenting penta-level cell flash at 2027 ISSCC conference," 2026-12-15. https://www.blocksandfiles.com/flash/2026/12/15/solidigm-presenting-penta-level-cell-flash-at-2027-isscc-conference/5316635 (retrieved 2026-12-23).
+[^45]: Blocks & Files, "Samsung 500-layer 3D-NAND coming next year," 2026-11-30. https://www.blocksandfiles.com/flash/2026/11/30/samsung-500-layer-3d-nand-coming-next-year/5313408 (retrieved 2026-12-23).
+[^46]: Blocks & Files, "Micron skipping planned NAND generation," 2026-10-22. https://www.blocksandfiles.com/flash/2026/10/22/micron-skipping-planned-nand-generation/5304729 (retrieved 2026-12-23).
+[^47]: Everpure, Form 10-K for fiscal 2026, 2026-03. https://www.everpuredata.com/content/dam/pdf/en/legal/2026-form-10-k.pdf (retrieved 2026-12-23).
+[^48]: Blocks & Files, "Flash prices start to fall," 2026-11-20. https://www.blocksandfiles.com/flash/2026/11/20/flash-prices-start-to-fall/5311258 (retrieved 2026-12-23).
+[^49]: Everpure, "Q3 FY27 Earnings: Prepared Remarks," 2026-11-18. https://s21.q4cdn.com/687136699/files/content_files/Everpure-Q3FY27-Prepared-Remarks.pdf (retrieved 2026-12-23).

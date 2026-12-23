@@ -1,6 +1,6 @@
 # 2. Media physics for a semis person
 
-> **Depth:** L2 · **Reading time:** ~14 min · **Last verified:** 2026-11-01
+> **Depth:** L2 · **Reading time:** ~14 min · **Last verified:** 2026-12-23
 > **Prerequisites:** [What storage does](01-what-storage-does.md) · NAND basics from semiconductors (assumed)
 
 ## TL;DR
@@ -15,7 +15,7 @@
 
 Everpure's core technical bet is that whoever manages raw NAND best wins on cost, density and power. Its DirectFlash Modules expose raw NAND to Purity software rather than hiding it behind a per-drive controller, and the same technology underpins its hyperscaler design wins with Meta (December 2024) and a second top-five hyperscaler (August 2026)[^1][^2]. Claims about endurance, QLC viability or "flash cheaper than disk" all trace back to the physics in this chapter; knowing it lets you test them rather than repeat them.
 
-The 2025–26 memory shortage makes this urgent. NAND contract prices rose every quarter of 2026. TrendForce expected another 15–20% rise in 4Q26, with enterprise SSDs up 23–28%[^3]. When flash costs 18× disk per TB instead of 6×, the argument for replacing disk changes from "cheaper to buy" to "cheaper to power, house and run". [Chapter 48](../06-industry-and-competition/48-media-suppliers-and-nand-cycle.md) covers the supply cycle.
+The 2025–26 memory shortage makes this urgent. NAND contract prices rose through the first three quarters of 2026. In November TrendForce cut its 4Q26 forecast from +15–20%[^3] to +8–13% and predicted declines from 1Q27[^41]; Micron and IDC still expect tight supply into 2028[^42][^43]. Either way the gap to disk stays wide. When flash costs 18× disk per TB instead of 6×, the argument for replacing disk changes from "cheaper to buy" to "cheaper to power, house and run". [Chapter 48](../06-industry-and-competition/48-media-suppliers-and-nand-cycle.md) covers the supply cycle.
 
 ## Core concepts
 
@@ -59,7 +59,7 @@ Four behaviours matter for system design:
 | MLC | 2 | 4 | ~3,000–10,000 | ~50 µs | Largely displaced in data centers |
 | TLC | 3 | 8 | ~3,000–10,000 (enterprise grades at the top) | ~40–80 µs | Performance tier; the volume workhorse |
 | QLC | 4 | 16 | ~1,000–3,000 | ~100–160 µs | Capacity tier; 122–256 TB SSDs[^18][^19][^20] |
-| PLC | 5 | 32 | Lower still (not commercial) | Slower still | Research only; SK hynix showed a split-cell design at IEDM in December 2025[^21] |
+| PLC | 5 | 32 | Lower still (not commercial) | Slower still | No product; SK hynix showed a split-cell design in December 2025[^21], and Solidigm will present a 2.5 Tb die in 2027[^44] |
 
 *Table 2.1 — Each added bit gives 100%, 50%, 33% then 25% more bits per cell, while doubling the states to resolve. The cost gain shrinks as the physics penalty grows.* Endurance and tR are typical ranges across vendors. NAND makers rarely publish P/E ratings. The TLC and QLC ranges are consistent with the DWPD ratings of the Micron drives cited in this chapter and [Chapter 3](03-inside-an-ssd.md) once over-provisioning and WAF are backed out, but they are not datasheet values [VERIFY: confirm P/E ranges against 2025–26 NAND vendor disclosures].
 
@@ -94,7 +94,7 @@ Data: `data/ch02_nand_layers.csv`
 
 Layer count is a marketing number. Kioxia/Sandisk's 332-layer BiCS10 reportedly reaches about 37 Gb/mm² as QLC, which is denser than Samsung's 400+-layer V10 (about 28 Gb/mm² as TLC)[^25][^24]. Micron's 276-layer G9 is about 21 Gb/mm² in TLC[^26]. Comparing QLC with TLC flatters BiCS10, but the lesson stands: ask for Gb/mm², wafer cost and yield, as for a logic node. Each deck adds deposition and etch steps, so capex per wafer rises even as cost per bit falls, which makes suppliers cautious about adding capacity even in a shortage.
 
-Bigger dies and more layers produce bigger drives. Micron began shipping the 245.76 TB 6600 ION, built on G9 QLC, in May 2026[^18]. Sandisk has a 256 TB drive on 218-layer BiCS8 and shows 512 TB on its roadmap for 2027[^20]. Everpure's DirectFlash Module is reported at up to 300 TB[^27] [VERIFY: GA and ship date of the 300 TB DFM].
+Bigger dies and more layers produce bigger drives. Micron began shipping the 245.76 TB 6600 ION, built on G9 QLC, in May 2026[^18]. Sandisk has a 256 TB drive on 218-layer BiCS8 and shows 512 TB on its roadmap for 2027[^20]. Everpure's DirectFlash Module goes up to 300 TB[^27]; its 10-K says that module was released in 2025[^47], though we found no public list of the arrays that support it.
 
 ### HDD mechanics: capacity keeps rising, performance does not
 
@@ -119,7 +119,7 @@ Note the SMR/NAND parallel: both prefer large sequential writes into zones that 
 *Figure 2.5 — Flash's price premium over disk roughly halved between 2017 and 2020, then the 2026 shortage pushed it back to around 20×; the sources use different bases, so read direction, not decimals.*
 Data: `data/ch02_hdd_vs_nand_cost.csv`
 
-The HDD curve is slow and steady. Backblaze's purchase cost fell from about $0.11/GB in 2009 to $0.014/GB in November 2022[^33], an average decline of ~1.2% a month, or ~14% a year. NAND's curve is steeper but cyclical. In Q2 2020, TrendForce data put enterprise SSDs at about $185/TB against $19/TB for nearline disk, a 9.7× premium[^34]. Seagate said in 2024 that it expected disk to hold a >6:1 advantage through 2027, averaging 6.6:1 (company-stated)[^35]. Then the shortage hit. VDURA's Flash Volatility Index put a 30 TB QLC SSD at 22.6× a 30 TB HDD per TB in Q1 2026, up from 4.9× in Q2 2025[^36], and a 30 TB TLC SSD at 18.6× in Q3 2026 ($22,600 against $1,216)[^13]. The index comes from a hybrid flash-and-disk vendor that does not disclose its price sources, and it has switched between QLC and TLC bases between releases, so read the level with caution [VERIFY: corroborate the 2026 premium with TrendForce or Coughlin data]. Disk rose too: the index's 30 TB HDD went from $668 in Q1 to $1,216 in Q3 2026.
+The HDD curve is slow and steady. Backblaze's purchase cost fell from about $0.11/GB in 2009 to $0.014/GB in November 2022[^33], an average decline of ~1.2% a month, or ~14% a year. NAND's curve is steeper but cyclical. In Q2 2020, TrendForce data put enterprise SSDs at about $185/TB against $19/TB for nearline disk, a 9.7× premium[^34]. Seagate said in 2024 that it expected disk to hold a >6:1 advantage through 2027, averaging 6.6:1 (company-stated)[^35]. Then the shortage hit. VDURA's Flash Volatility Index put a 30 TB QLC SSD at 22.6× a 30 TB HDD per TB in Q1 2026, up from 4.9× in Q2 2025[^36], and a 30 TB TLC SSD at 18.6× in Q3 2026 ($22,600 against $1,216)[^13]. The index comes from a hybrid flash-and-disk vendor that does not disclose its price sources, and it has switched between QLC and TLC bases between releases, so read the level with caution [VERIFY: corroborate the 2026 premium with TrendForce or Coughlin data]. Disk rose too: the index's 30 TB HDD went from $668 in Q1 to $1,216 in Q3 2026. By November VDURA's tracker showed SSD prices down 5–15%[^48], a first step back, not a return to 6×.
 
 Flash wins elsewhere. Micron rates the 245 TB drive at ~8.2 TB/W against ~4.4 TB/W for a 44 TB HDD (vendor comparison)[^19]. Everpure claims DirectFlash cuts power by up to 75% compared with HDD (vendor claim)[^37]. Where power and space bind, as in AI data centers, TCO can favour flash despite the premium. [Chapter 4](04-performance-and-economics-metrics.md) works the TCO.
 
@@ -135,7 +135,7 @@ Flash wins elsewhere. Micron rates the 245 TB drive at ~8.2 TB/W against ~4.4 TB
 
 *Table 2.3 — The competitive question is not "flash or disk" but where the flash-management intelligence lives and who pays for it.*
 
-The steelman for commodity SSDs is supply flexibility: a new 245 TB drive can be qualified quickly, while a module vendor must build its own. The steelman for disk: at an 18× gap, exabyte-scale cold data stays on HDD and tape for years. Two public facts shape Everpure's position. Its Meta and second-hyperscaler deals license DirectFlash technology, and management has said Everpure does not procure the NAND for the hyperscaler business[^2], which insulates that revenue line from NAND price spikes. It has also qualified multiple NAND sources (Micron G8/G9 QLC, Kioxia BiCS8)[^39]. Options a strategy team might evaluate, based on public information: how much of the 2026 NAND price rise flows through array pricing versus margin, and whether a structurally higher flash premium slows HDD-replacement deals while strengthening the power-and-density argument for AI sites.
+The steelman for commodity SSDs is supply flexibility: a new 245 TB drive can be qualified quickly, while a module vendor must build its own. The steelman for disk: at an 18× gap, exabyte-scale cold data stays on HDD and tape for years. Two public facts shape Everpure's position. Its Meta and second-hyperscaler deals license DirectFlash technology, and management has said Everpure does not procure the NAND for the hyperscaler business[^2], which insulates that revenue line from NAND price spikes. It has also qualified multiple NAND sources (Micron G8/G9 QLC, Kioxia BiCS8)[^39]. Options a strategy team might evaluate, based on public information: how much of a NAND price move, up or down, flows through array pricing versus margin (Everpure cut average prices on most models from November 2026[^49]), and whether a structurally higher flash premium slows HDD-replacement deals while strengthening the power-and-density argument for AI sites.
 
 ## History and trajectory
 
@@ -154,7 +154,7 @@ timeline
 
 *Figure 2.6 — Flash capacity per device overtook disk by roughly 5× in 2026, while HDD's new technology, HAMR, is only now reaching volume.*
 
-The RAMAC date is from the Computer History Museum[^40]; Toshiba's NAND paper (Masuoka et al., IEDM 1987) and Samsung's 24-layer V-NAND (2013) are standard history, and the 2016–2022 layer points in Figure 2.4 are background only. Looking forward: Layer roadmaps target ~500 layers, though vendor timelines conflict[^26]. PLC remains research[^21]. HDD capacity roadmaps (WD: 100 TB by 2029) depend on HAMR ramping on schedule[^30]. Meanwhile the 2026 price shock is a supply-discipline event, not a physics event. AI servers absorbed bits, and TrendForce reported most new supply already committed[^3]. Its length matters for 2027 pricing.
+The RAMAC date is from the Computer History Museum[^40]; Toshiba's NAND paper (Masuoka et al., IEDM 1987) and Samsung's 24-layer V-NAND (2013) are standard history, and the 2016–2022 layer points in Figure 2.4 are background only. Looking forward: Samsung will present a ~500-layer part in February 2027[^45], and Micron plans to pass 400 layers in 2H 2027[^46]. No supplier ships PLC yet[^44]. HDD capacity roadmaps (WD: 100 TB by 2029) depend on HAMR ramping on schedule[^30]. Meanwhile the 2026 price shock is a supply-discipline event, not a physics event. AI servers absorbed bits faster than cautious suppliers added them. How long it lasts is now disputed: TrendForce sees prices falling in 2027 as supply grows and Chinese cloud orders shrink[^41], while Micron sees 2027 as tight as 2026[^42].
 
 ## Numbers that matter
 
@@ -164,7 +164,7 @@ The RAMAC date is from the Computer History Museum[^40]; Toshiba's NAND paper (M
 | Leading 3D NAND layer count | 400+ (Samsung V10) | Hybrid-bonded; density per mm² matters more | Tom's Hardware, 2026[^24] |
 | Largest HDD shipping to hyperscalers | Up to 44 TB (Seagate Mozaic 4+, HAMR) | Shipping in volume to two hyperscalers from March 2026 | Seagate, 2026-03-03[^32] |
 | Enterprise SSD ÷ nearline HDD $/TB | 22.6× (QLC, Q1 2026); ~18.6× (TLC, Q3 2026); 9.7× (Q2 2020) | Single-vendor index vs TrendForce data | Blocks & Files[^36]; Hardware Busters[^13]; Blocks & Files[^34] |
-| 4Q26 NAND contract price change | +15–20% QoQ (enterprise SSD +23–28%) | Forecast; follows large 1H26 rises | TrendForce, 2026-09-30[^3] |
+| NAND contract price forecast | 4Q26: +8–13% QoQ (cut from +15–20%); 1Q27: −0–5% | Contested by Micron and IDC; follows large 1H26 rises | TrendForce, 2026-11-19[^41]; 2026-09-30[^3] |
 | Capacity per watt | ~8.2 TB/W (245 TB QLC) vs ~4.4 TB/W (44 TB HDD) | Vendor comparison | StorageReview[^19] |
 | CXL memory load latency | ~214–271 ns | Measured expander devices | arXiv, 2024[^9] |
 | LTO-10 cartridge | 30 TB native, ~$275–315 | ~$0.01/GB media only | TechRadar[^14] |
@@ -176,7 +176,7 @@ The RAMAC date is from the Computer History Museum[^40]; Toshiba's NAND paper (M
 **Questions for a PM**
 
 1. *"At today's flash premium over disk, where does an all-flash pitch still win on TCO, and where do we lose?"* Strong: names the binding constraint per segment (power, rack space, rebuild risk) and a break-even premium, not "flash is always cheaper".
-2. *"How exposed are product margins to the 2026 NAND price rise, and how much is passed through?"* Strong: separates arrays (Everpure buys NAND) from hyperscaler licensing (customer buys NAND), and covers contract timing and Evergreen commitments that limit repricing.
+2. *"How exposed are product margins to NAND price swings, and how much is passed through, up or down?"* Strong: separates arrays (Everpure buys NAND) from hyperscaler licensing (customer buys NAND), and covers contract timing and Evergreen commitments that limit repricing.
 3. *"What does QLC let us sell that TLC doesn't, and where would we refuse to put QLC?"* Strong: capacity and power wins for file, object and backup; caution for write-heavy, latency-critical block workloads unless the write path absorbs them.
 
 **Questions for an engineer**
@@ -253,3 +253,12 @@ The RAMAC date is from the Computer History Museum[^40]; Toshiba's NAND paper (M
 [^38]: VAST Data Knowledge Base, "DBox DF-3015V2/DF-3060V2 Ceres Datasheet," n.d. https://kb.vastdata.com/docs/dbox-df-3015v2df-3060v2-ceres-datasheet (retrieved 2026-11-01).
 [^39]: Blocks & Files, "Pure qualifies Micron's 276-layer flash," 2025-01-08. https://blocksandfiles.com/2025/01/08/pure-qualifies-microns-276-layer-flash/ (retrieved 2026-11-01); Blocks & Files, "Kioxia 2 terabit NAND," 2024-07-03. https://blocksandfiles.com/2024/07/03/kioxia-2-terabit-nand/ (retrieved 2026-11-01).
 [^40]: Computer History Museum, "1956: First commercial hard disk drive shipped," n.d. https://www.computerhistory.org/storageengine/first-commercial-hard-disk-drive-shipped/ (retrieved 2026-11-01).
+[^41]: TrendForce, "NAND Flash Prices Set to Decline in 2027 as Chinese CSP Order Cuts Outweigh North American Demand Growth," 2026-11-19. https://www.trendforce.com/presscenter/news/20261119-13314.html (retrieved 2026-12-23).
+[^42]: Blocks & Files, "Tight DRAM and NAND supply powers strong Micron Q1," 2026-12-18. https://www.blocksandfiles.com/flash/2026/12/18/tight-dram-and-nand-supply-powers-strong-micron-q1/5317680 (retrieved 2026-12-23).
+[^43]: Blocks & Files, "IDC says enterprise storage is booming atop an AI surge," 2026-12-11. https://www.blocksandfiles.com/flash/2026/12/11/idc-says-enterprise-storage-is-booming-atop-an-ai-surge/5316121 (retrieved 2026-12-23).
+[^44]: Blocks & Files, "Solidigm presenting penta-level cell flash at 2027 ISSCC conference," 2026-12-15. https://www.blocksandfiles.com/flash/2026/12/15/solidigm-presenting-penta-level-cell-flash-at-2027-isscc-conference/5316635 (retrieved 2026-12-23).
+[^45]: Blocks & Files, "Samsung 500-layer 3D-NAND coming next year," 2026-11-30. https://www.blocksandfiles.com/flash/2026/11/30/samsung-500-layer-3d-nand-coming-next-year/5313408 (retrieved 2026-12-23).
+[^46]: Blocks & Files, "Micron skipping planned NAND generation," 2026-10-22. https://www.blocksandfiles.com/flash/2026/10/22/micron-skipping-planned-nand-generation/5304729 (retrieved 2026-12-23).
+[^47]: Everpure, Form 10-K for fiscal 2026, 2026-03. https://www.everpuredata.com/content/dam/pdf/en/legal/2026-form-10-k.pdf (retrieved 2026-12-23).
+[^48]: Blocks & Files, "Flash prices start to fall," 2026-11-20. https://www.blocksandfiles.com/flash/2026/11/20/flash-prices-start-to-fall/5311258 (retrieved 2026-12-23).
+[^49]: Everpure, "Q3 FY27 Earnings: Prepared Remarks," 2026-11-18. https://s21.q4cdn.com/687136699/files/content_files/Everpure-Q3FY27-Prepared-Remarks.pdf (retrieved 2026-12-23).
