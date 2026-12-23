@@ -1,6 +1,6 @@
 # 33. RAG, vector databases and AI-native data formats
 
-> **Depth:** L2 · **Reading time:** ~10 min · **Last verified:** 2026-11-01
+> **Depth:** L2 · **Reading time:** ~10 min · **Last verified:** 2026-12-23
 > **Prerequisites:** [Object storage and S3](../02-protocols-and-networking/09-object-storage-and-s3.md) · [Metadata](../03-system-architecture/21-metadata.md) · [The AI data pipeline end to end](30-ai-data-pipeline.md) · [Inference and KV cache](32-inference-and-kv-cache.md)
 
 ## TL;DR
@@ -131,7 +131,7 @@ The catalog is the prize. In June 2024 Snowflake announced Polaris as an open Ic
 | Vendor | Storage layer | Vector / table layer it ships | Posture |
 |---|---|---|---|
 | Everpure | FlashBlade S3/NFS; Portworx for Kubernetes data services | Data Stream: ingest, curate, embed and index on the NVIDIA AI Data Platform design, GA June 2026[^6]; built-in vector DB with NeMo Retriever per a sponsored article[^26] [VERIFY: which vector engine Data Stream ships]; Data Intelligence with MCP[^27] | Storage plus pipeline and metadata; partners for engines |
-| VAST Data | DASE all-flash ([Ch 16](../03-system-architecture/16-disaggregated-shared-everything.md)) | VAST DataBase with native vectors and InsightEngine (2025); claims trillion-vector scale (*company-stated*)[^3]; CNode-X GPUs run cuVS[^28] | Storage becoming a database |
+| VAST Data | DASE all-flash ([Ch 16](../03-system-architecture/16-disaggregated-shared-everything.md)) | VAST DataBase with native vectors and InsightEngine (2025); claims trillion-vector scale (*company-stated*)[^3]; CNode-X puts GPUs (two or more RTX PRO 6000) in its compute nodes, so cuVS vector search, RAG and SQL run inside the cluster[^28][^38] | Storage becoming a database |
 | NetApp | ONTAP, AFX | AI Data Engine: Metadata Engine, Data Curator (embeddings and vector search APIs), Data Guardrails; lighthouse launch March 2026[^4][^29] | Metadata-first, inside ONTAP licensing |
 | Dell | PowerScale, ObjectScale, Lightning FS | AI Data Platform: Data Search Engine (Elastic) and Data Analytics Engine (Starburst/Trino); cuVS hybrid search planned for H1 2026[^5] | Storage plus partner engines |
 | AWS | S3 | S3 Vectors (GA Dec 2025, 2B vectors/index)[^1]; S3 Tables (managed Iceberg, Dec 2024)[^2] | Absorbs the database into the bucket |
@@ -279,3 +279,4 @@ The arc runs from DRAM-resident specialist databases (2019–2023), through stor
 [^35]: MLCommons via GlobeNewswire, "MLCommons Releases New MLPerf Storage v3.0 Benchmark Results," 2026-09-01. https://www.globenewswire.com/news-release/2026/09/01/3354412/0/en/mlcommons-releases-new-mlperf-storage-v3-0-benchmark-results.html (retrieved 2026-11-01).
 [^36]: Blocks & Files, "Pure gets FlashBlade up close and cloud-adjacent co-lo personal with Snowflake," 2022-05-11. https://blocksandfiles.com/2022/05/11/pure-gets-flashblade-up-close-and-cloud-adjacent-co-lo-personal-with-snowflake/ ; Pure Storage, "Pure Storage and Dremio solution brief," n.d. https://www.purestorage.com/content/dam/pdf/en/solution-briefs/sb-pure-storage-dremio.pdf (both retrieved 2026-11-01).
 [^37]: HPCwire, "IBM Demonstrates Extreme Scale for Content-Aware Storage with 100B Vector Database," 2026. https://www.hpcwire.com/off-the-wire/ibm-demonstrates-extreme-scale-for-content-aware-storage-with-100b-vector-database/ (retrieved 2026-11-01).
+[^38]: Blocks & Files, "VAST Data's GPU-powered storage controllers," 2026-12-04. https://www.blocksandfiles.com/ai-ml/2026/12/04/vast-datas-gpu-powered-storage-controllers/5314600 (retrieved 2026-12-23).

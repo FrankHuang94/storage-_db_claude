@@ -2,7 +2,7 @@
 
 > 📄 英文原文：[docs/05-ai-storage/33-rag-vector-lakehouse.md](../../../docs/05-ai-storage/33-rag-vector-lakehouse.md) · 本文为简体中文参考译本，如有出入以英文原文为准。
 
-> **深度：** L2 · **阅读时间：** 约 10 分钟 · **最后核实：** 2026-11-01
+> **深度：** L2 · **阅读时间：** 约 10 分钟 · **最后核实：** 2026-12-23
 > **前置阅读：** [对象存储与 S3](../02-protocols-and-networking/09-object-storage-and-s3.md) · [元数据](../03-system-architecture/21-metadata.md) · [端到端的 AI 数据管道](30-ai-data-pipeline.md) · [推理与 KV 缓存](32-inference-and-kv-cache.md)
 
 ## 要点速览（TL;DR）
@@ -133,7 +133,7 @@ flowchart TB
 | 厂商 | 存储层 | 提供的向量 / 表层 | 定位 |
 |---|---|---|---|
 | Everpure | FlashBlade S3/NFS；面向 Kubernetes 数据服务的 Portworx | Data Stream：基于 NVIDIA AI Data Platform 设计的摄取、整理、嵌入与索引，2026 年 6 月正式发布[^6]；据一篇赞助文章称内置搭配 NeMo Retriever 的向量数据库[^26] [VERIFY: Data Stream 搭载的是哪一种向量引擎]；支持 MCP 的 Data Intelligence[^27] | 存储加管道和元数据；引擎依靠合作伙伴 |
-| VAST Data | DASE 全闪存（[第 16 章](../03-system-architecture/16-disaggregated-shared-everything.md)） | 原生支持向量的 VAST DataBase 及 InsightEngine（2025）；声称可达万亿向量规模（*公司自述*）[^3]；CNode-X GPU 运行 cuVS[^28] | 存储正在变成数据库 |
+| VAST Data | DASE 全闪存（[第 16 章](../03-system-architecture/16-disaggregated-shared-everything.md)） | 原生支持向量的 VAST DataBase 及 InsightEngine（2025）；声称可达万亿向量规模（*公司自述*）[^3]；CNode-X 在计算节点中配置 GPU（两块或更多 RTX PRO 6000），使 cuVS 向量搜索、RAG 和 SQL 在集群内部运行[^28][^38] | 存储正在变成数据库 |
 | NetApp | ONTAP、AFX | AI Data Engine：Metadata Engine、Data Curator（嵌入与向量检索 API）、Data Guardrails；2026 年 3 月以标杆客户方式发布[^4][^29] | 元数据优先，纳入 ONTAP 许可体系 |
 | Dell | PowerScale、ObjectScale、Lightning FS | AI Data Platform：Data Search Engine（Elastic）和 Data Analytics Engine（Starburst/Trino）；计划于 2026 年上半年推出 cuVS 混合检索[^5] | 存储加合作伙伴引擎 |
 | AWS | S3 | S3 Vectors（2025 年 12 月正式发布，每索引 2B 向量）[^1]；S3 Tables（托管 Iceberg，2024 年 12 月）[^2] | 把数据库吸收进存储桶 |
@@ -281,3 +281,4 @@ timeline
 [^35]: MLCommons via GlobeNewswire, "MLCommons Releases New MLPerf Storage v3.0 Benchmark Results," 2026-09-01. https://www.globenewswire.com/news-release/2026/09/01/3354412/0/en/mlcommons-releases-new-mlperf-storage-v3-0-benchmark-results.html (retrieved 2026-11-01).
 [^36]: Blocks & Files, "Pure gets FlashBlade up close and cloud-adjacent co-lo personal with Snowflake," 2022-05-11. https://blocksandfiles.com/2022/05/11/pure-gets-flashblade-up-close-and-cloud-adjacent-co-lo-personal-with-snowflake/ ; Pure Storage, "Pure Storage and Dremio solution brief," n.d. https://www.purestorage.com/content/dam/pdf/en/solution-briefs/sb-pure-storage-dremio.pdf (both retrieved 2026-11-01).
 [^37]: HPCwire, "IBM Demonstrates Extreme Scale for Content-Aware Storage with 100B Vector Database," 2026. https://www.hpcwire.com/off-the-wire/ibm-demonstrates-extreme-scale-for-content-aware-storage-with-100b-vector-database/ (retrieved 2026-11-01).
+[^38]: Blocks & Files, "VAST Data's GPU-powered storage controllers," 2026-12-04. https://www.blocksandfiles.com/ai-ml/2026/12/04/vast-datas-gpu-powered-storage-controllers/5314600 (retrieved 2026-12-23).
