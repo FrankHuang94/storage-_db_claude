@@ -139,7 +139,7 @@ WEKA is the chosen case because its public record ([Chapter 43](43-weka.md)) is 
 | Metadata (6) | 4 | Metadata hashed into buckets on every node[^20] | Cross-shard operation cost at scale | Medium |
 | Durability (10) | 3 | 2 or 4 parity strips per stripe[^16] | Field AFR, rebuild data, incident log | Low |
 | Security (6) | 3 | NeuralMesh 6 adds per-tenant keys and isolation[^21] | Immutability, pen tests, CVE history | Low |
-| Roadmap (6) | 3 | AMG: unveiled March 2025[^22], available November 2025[^19]; NeuralMesh 6 GA planned 2H 2026[^21], no GA announcement found by 2026-11-01 | Whether NeuralMesh 6 hit GA on time | Medium |
+| Roadmap (6) | 3 | AMG: unveiled March 2025[^22], available November 2025[^19]; NeuralMesh 6 GA planned 2H 2026[^21], no GA announcement found by 2026-12-23 | Whether NeuralMesh 6 hit GA on time | Medium |
 | Team and code (10) | 2 | President, CFO, CRO left December 2024[^23]; next CFO left after four months[^24]; MinIO licence dispute[^9] | Key-author retention, SBOM | Medium |
 | Support (6) | 2 | Many hardware partners[^25] and four clouds; HPE stopped reselling March 2026[^26]; OEM Hitachi Vantara expanded its Hammerspace partnership in December 2026[^41] | Tickets per system, telemetry coverage | Medium |
 | Hardware (6) | 3 | Software-only, but WEKApod 3 adds direct SSD exposure[^27] | WEKApod revenue share, supply terms | Medium |
