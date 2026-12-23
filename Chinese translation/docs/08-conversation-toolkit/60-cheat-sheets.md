@@ -160,7 +160,7 @@
 | 文件 | SMB3 | 有状态；Multichannel、SMB Direct | 与 NFS 类似；仍是每个共享对应一台服务器 | Windows 共享、VDI、媒体 | FlashBlade；FlashArray 文件服务 |
 | 文件 | 并行文件系统客户端 | 内核模块或代理；IB/RoCE | 客户端直接向服务器条带化读写 | 最大规模的 HPC 和 AI 集群 | 无；EXA 改用 pNFS |
 | 对象 | S3 | HTTPS REST，签名请求 | AWS S3 Standard 首字节约 ~100–200 ms[^11]；Express One Zone 为个位数毫秒[^12] | 数据湖、备份、AI 流水线 | FlashBlade S3；FlashArray S3（2025 年）[^6] |
-| 对象 | S3 over RDMA | HTTP 控制通路，RDMA 数据通路 | 加载 16 GiB 用时 0.65 s，而 HTTP 为 12.16 s（MinIO，厂商数据）[^13] | GPU 数据加载、检查点、KV 层级 | FlashBlade//S，2025 年 3 月宣布[^14]；现已包含在出货的 Purity//FB 中 [VERIFY: 首个支持版本的发布日期] |
+| 对象 | S3 over RDMA | HTTP 控制通路，RDMA 数据通路 | 加载 16 GiB 用时 0.65 s，而 HTTP 为 12.16 s（MinIO，厂商数据）[^13] | GPU 数据加载、检查点、KV 层级 | FlashBlade//S，2025 年 3 月宣布[^14]；自 Purity//FB 4.8.4 起支持 //EXA，但有早期版本限制[^41] |
 
 *表 60.2 — 图 60.1 的无障碍文本版本，来源标注在单元格中。*
 
@@ -319,3 +319,4 @@
 [^38]: Everpure, "Operator's review of VAST DASE architecture," blog, 2026-12-15 (competitive content; vendor view). https://blog.everpuredata.com/purely-technical/operators-review-of-vast-dase-architecture/ (retrieved 2026-12-23).
 [^39]: NVIDIA, "NVIDIA-Certified Storage" programme documentation, undated page. https://docs.nvidia.com/certification-technology/certified-storage/ (retrieved 2026-12-23).
 [^40]: MLCommons, "storage_results_v3.0" official results repository, 2026-09-01. https://github.com/mlcommons/storage_results_v3.0 (retrieved 2026-12-23).
+[^41]: Everpure, "What production AI demands from the data layer," blog, 2026-11-17. https://blog.everpuredata.com/solutions/what-production-ai-demands-from-the-data-layer/ (retrieved 2026-12-23).

@@ -158,7 +158,7 @@ Third, coverage depends on the array family. FlashArray offers every block trans
 | File | SMB3 | Stateful; Multichannel, SMB Direct | NFS-like; still one server per share | Windows shares, VDI, media | FlashBlade; FlashArray file services |
 | File | Parallel FS clients | Kernel module or agent; IB/RoCE | Client stripes straight to servers | Largest HPC and AI clusters | None; EXA uses pNFS instead |
 | Object | S3 | HTTPS REST, signed requests | AWS S3 Standard ~100–200 ms first byte[^11]; Express One Zone single-digit ms[^12] | Data lakes, backup, AI pipelines | FlashBlade S3; FlashArray S3 (2025)[^6] |
-| Object | S3 over RDMA | HTTP control, RDMA data | 16 GiB load 0.65 s vs 12.16 s over HTTP (MinIO, vendor)[^13] | GPU loading, checkpoints, KV tiers | FlashBlade//S, announced March 2025[^14]; now in shipping Purity//FB [VERIFY: first release date] |
+| Object | S3 over RDMA | HTTP control, RDMA data | 16 GiB load 0.65 s vs 12.16 s over HTTP (MinIO, vendor)[^13] | GPU loading, checkpoints, KV tiers | FlashBlade//S, announced March 2025[^14]; on //EXA from Purity//FB 4.8.4, early-release limits[^41] |
 
 *Table 60.2 — Accessible version of Figure 60.1, with sources in the cells.*
 
@@ -317,3 +317,4 @@ The posters are December 2026 snapshots. Three cells move fastest: GPU data path
 [^38]: Everpure, "Operator's review of VAST DASE architecture," blog, 2026-12-15 (competitive content; vendor view). https://blog.everpuredata.com/purely-technical/operators-review-of-vast-dase-architecture/ (retrieved 2026-12-23).
 [^39]: NVIDIA, "NVIDIA-Certified Storage" programme documentation, undated page. https://docs.nvidia.com/certification-technology/certified-storage/ (retrieved 2026-12-23).
 [^40]: MLCommons, "storage_results_v3.0" official results repository, 2026-09-01. https://github.com/mlcommons/storage_results_v3.0 (retrieved 2026-12-23).
+[^41]: Everpure, "What production AI demands from the data layer," blog, 2026-11-17. https://blog.everpuredata.com/solutions/what-production-ai-demands-from-the-data-layer/ (retrieved 2026-12-23).
