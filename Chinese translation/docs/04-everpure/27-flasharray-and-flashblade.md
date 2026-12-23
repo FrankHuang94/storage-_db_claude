@@ -2,7 +2,7 @@
 
 > 📄 英文原文：[docs/04-everpure/27-flasharray-and-flashblade.md](../../../docs/04-everpure/27-flasharray-and-flashblade.md) · 本文为简体中文参考译本，如有出入以英文原文为准。
 
-> **深度：** L2 · **阅读时间：** 约 11 分钟 · **最后核实：** 2026-11-01
+> **深度：** L2 · **阅读时间：** 约 11 分钟 · **最后核实：** 2026-12-23
 > **前置阅读：** [核心技术：Purity 与 DirectFlash](26-purity-and-directflash.md) · [纵向扩展双控制器阵列](../03-system-architecture/14-scale-up-dual-controller.md) · [横向扩展无共享集群](../03-system-architecture/15-scale-out-shared-nothing.md) · [分解式全共享架构](../03-system-architecture/16-disaggregated-shared-everything.md)
 
 ## 要点速览（TL;DR）
@@ -10,12 +10,12 @@
 - **两个产品家族、两套操作系统、一套介质战略。** FlashArray 运行 Purity//FA，采用双控制器、纵向扩展（scale-up）设计，以块存储为主（文件和 S3 是后来加入的）。FlashBlade 运行 Purity//FB，基于横向扩展（scale-out）的刀片，面向文件和对象存储。几乎所有型号都使用 Everpure 自研的 DirectFlash 模块（DFM），例外是 FlashArray//ST 和 FlashBlade//EXA 的数据节点。
 - **各型号的差异主要在介质和控制器规格。** //XL、//X 和 //ST 是 TLC 性能层；//C 和 //E 是 QLC 容量层。FlashBlade//S 是性能层，FlashBlade//E 是容量层。"R 编号"（R4、R5）是控制器换代，客户可以原地升级。
 - **FlashBlade//EXA 是面向 AI 规模的特例。** Purity//FB 元数据核心运行在 DFM 刀片上，数据则存放在独立的第三方 Linux/NVMe 数据节点上。客户端通过 pNFS 从元数据核心获取文件布局（layout），然后直接与数据节点收发数据。[第 16 章](../03-system-architecture/16-disaggregated-shared-everything.md)解释了为什么这是元数据/数据分离，而不是 DASE。
-- **EXA 在 MLPerf Storage v3.0（2026 年 9 月）中取得最高成绩，** 检查点写入为 877.5 GiB/s，KV 缓存读取为 1,623.4 GiB/s。VAST、WEKA、DDN、Dell、IBM 和 NetApp 均未参加该轮测试，因此"第一"只是参测系统中的第一。
-- **AI 认证差距已缩小但尚未弥合。** FlashBlade//S 持有 DGX SuperPOD 和 NCP 高性能存储认证。对于 EXA，Everpure 于 2026 年 3 月宣布将 NVIDIA-Certified Storage 验证扩展到该平台，作为迈向 NCP 级别的一步；截至 2026 年 11 月，尚未公布任何已完成的 EXA 认证。
+- **EXA 在 MLPerf Storage v3.0（2026 年 9 月）中取得最高成绩，** 检查点写入为 877.5 GiB/s，KV 缓存读取为 1,623.4 GiB/s。它没有提交训练类成绩，而 VAST、WEKA、DDN、Dell、IBM 和 NetApp 均未参加该轮测试，因此"第一"只是参测系统中的第一。
+- **AI 认证差距已缩小但尚未弥合。** 截至 2026 年 12 月，NVIDIA 仅在 Foundation 级别将 EXA 列为认证存储，该级别面向最多 256 块 GPU 的部署。FlashBlade//S500 则列于 Foundation、Enterprise 和 NCP 级别以及 DGX SuperPOD 清单[^44]。各级别必须依次取得，因此 EXA 要先拿到 Enterprise，才能获得 NCP[^45]。
 
 ## 对 Everpure 战略的意义
 
-产品组合是收入引擎：Q2 FY27 产品收入同比增长 54%，达到 US$687 million[^1]，而增长内部的结构显示了业务的走向。每个 FlashArray 层级面对不同的传统厂商（在位者），每个 FlashBlade 层级面对不同的挑战者。EXA 是进入 GPU 集群交易的入场券，而这类交易此前一直由 VAST、WEKA 和 DDN 拿下（[第 41 章](../06-industry-and-competition/41-why-ai-native-vendors-won.md)）。
+产品组合是收入引擎：Q3 FY27 产品收入同比增长 77%，达到 US$947.8 million[^46]。每个 FlashArray 层级面对不同的传统厂商（在位者），每个 FlashBlade 层级面对不同的挑战者。EXA 是进入 GPU 集群交易的入场券，而这类交易此前一直由 VAST、WEKA 和 DDN 拿下（[第 41 章](../06-industry-and-competition/41-why-ai-native-vendors-won.md)）。管理层如今将其作为独立领域（Scale AI）介绍，但计划只以合并口径披露各项新业务的收入[^47]。
 
 能把型号与工作负载对应起来，是与产品经理进行可信对话的最低要求；知道*基准测试究竟测了什么*，则是与 Office of the CTO 对话的最低要求。底层技术见[第 26 章](26-purity-and-directflash.md)，上层软件见[第 28 章](28-platform-and-software.md)。
 
@@ -81,7 +81,7 @@ flowchart LR
 
 FlashBlade//S 在 5U 机箱内将每块刀片的计算与 DirectFlash 容量分离，使客户可以通过增加刀片提升性能，或通过更大的 DFM 扩充容量[^6]。合作伙伴对 R2 代的介绍称，使用 300 TB DFM 时每块刀片最高 1,200 TB，并配备 400GbE 网络[^13] [VERIFY: 单刀片容量数据为合作伙伴说法]。FlashBlade//E 仅在控制机箱中保留 CPU，在其后挂接纯存储机箱，这种设计降低了冷非结构化数据的 $/TB[^7]。Purity DeepReduce 于 2026 年初登陆 //E[^13]。2026 年 9 月，Everpure 将其改为始终开启，预计在 //E 和 //S200 R2 上实现中位数 2:1 的全局缩减[^18]。
 
-在 AI 领域，FlashBlade//S 是主力产品。FlashBlade//S500 于 2024 年 11 月获得基于以太网的 DGX SuperPOD 认证[^19]。2025 年 3 月，FlashBlade 获得 Foundation 和 Enterprise 级别的 NVIDIA-Certified Storage，以及面向 HGX B200/H200 参考架构的 NCP 高性能存储认证[^20]。Everpure 称 //S R2 平台已通过 GB200 和 GB300 SuperPOD 认证[^21] [VERIFY: 仅见于搜索摘要]。
+在 AI 领域，FlashBlade//S 是主力产品。FlashBlade//S500 于 2024 年 11 月获得基于以太网的 DGX SuperPOD 认证[^19]。2025 年 3 月，FlashBlade 获得 Foundation 和 Enterprise 级别的 NVIDIA-Certified Storage，以及面向 HGX B200/H200 参考架构的 NCP 高性能存储认证[^20]。Everpure 称 //S R2 平台已通过 GB200 和 GB300 SuperPOD 认证[^21] [VERIFY: 仅见于搜索摘要]。NVIDIA 2026 年 12 月的清单显示出一处差距：//S500 的 NCP 条目只链接了 HGX 设计，而多数竞争对手的条目还链接了 GBx00 NVL72。另外，对象存储的单独清单中有 Cloudian、HPE 和 VAST，却没有 Everpure[^44]。
 
 ### FlashBlade//EXA：元数据核心加数据节点
 
@@ -115,7 +115,7 @@ flowchart LR
 
 1. **元数据核心**是运行 Purity//FB 的 FlashBlade 硬件，在 DFM 刀片上保存命名空间、文件布局和锁。Pure Storage 的发布材料描述为一到十个机箱、每箱十块刀片[^17]。
 2. **数据节点**在发布时是配备 NVMe SSD 的现成 Linux 服务器，运行 Everpure 的 Purity//DN 软件栈[^17][^23]。根据 EXA 使用条款，数据节点是与元数据核心配对的第三方服务器。每个节点附带 160 TiB 可用容量授权，超出部分按 TB 授权[^24]。SPECstorage 提交使用 Supermicro ASG-1115S-NE316R 服务器作为数据节点[^23]。
-3. **基于 DFM 的数据节点**原计划于 2025 年下半年（2H 2025）推出，采用 75 TB 和 150 TB 模块，每台服务器最多 24 个[^25]。截至 2026 年 11 月，未找到公开来源确认其已 GA：使用条款仍描述为第三方服务器[^24]，2026 年 9 月的 MLPerf 提交也使用 Linux/NVMe 数据节点[^26] [VERIFY: DFM 数据节点的 GA 状态]。
+3. **基于 DFM 的数据节点**原计划于 2025 年下半年（2H 2025）推出，采用 75 TB 和 150 TB 模块，每台服务器最多 24 个[^25]。截至 2026 年 12 月，未见其已出货的证据：使用条款描述的是第三方服务器[^24]，2026 年 9 月的 MLPerf 提交使用 Linux/NVMe 数据节点[^26]，公司 12 月的一篇博客也称 EXA 数据节点是其 DirectFlash 系统的"例外"（the exception）[^48]。
 
 ```mermaid
 sequenceDiagram
@@ -135,7 +135,7 @@ sequenceDiagram
 
 ### 基准测试究竟测了什么
 
-MLPerf Storage 以软件模拟加速器。只要存储能让每块模拟 GPU 的利用率保持在阈值以上，测试即为通过。整个过程不涉及真实 GPU（[第 37 章](../05-ai-storage/37-reading-benchmarks.md)）[^29]。2026 年 9 月 1 日发布的 v3.0 轮次将模拟加速器从 H100 换成 B200，并新增 KV 缓存和向量数据库工作负载[^30]。Everpure 是 11 家首次提交者之一[^30]；DDN、Dell、Huawei、IBM、NetApp、VAST 和 WEKA 均未参加[^31]。Pure Storage 早先的"v2.0 结果"是一份白皮书，而非 MLCommons 列表中的正式条目[^32] [VERIFY: 是否有任何 v2.0 结果曾正式提交]。
+MLPerf Storage 以软件模拟加速器。只要存储能让每块模拟 GPU 的利用率保持在阈值以上，测试即为通过。整个过程不涉及真实 GPU（[第 37 章](../05-ai-storage/37-reading-benchmarks.md)）[^29]。2026 年 9 月 1 日发布的 v3.0 轮次将模拟加速器从 H100 换成 B200，并新增 KV 缓存和向量数据库工作负载[^30]。Everpure 是 11 家首次提交者之一[^30]，且只参加了检查点和 KV 缓存测试[^49]；DDN、Dell、Huawei、IBM、NetApp、VAST 和 WEKA 均未参加[^31]。Pure Storage 早先的"v2.0 结果"是一份白皮书，而非 MLCommons 列表中的正式条目[^32] [VERIFY: 是否有任何 v2.0 结果曾正式提交]。
 
 ![FlashBlade//EXA 在 MLPerf Storage v3.0 中检查点写入带宽的柱状图：10 个数据节点时 327.65 GiB/s，15 个时 484.1，20 个时 655.6，30 个时 877.52，并以虚线表示从 10 节点点位出发的完全线性扩展；单节点吞吐量从约 32.8 GiB/s 降至 30 节点时的 29.3 GiB/s。](../assets/charts/ch27-mlperf-checkpoint-scaling.svg)
 
@@ -146,14 +146,15 @@ MLPerf Storage 以软件模拟加速器。只要存储能让每块模拟 GPU 的
 
 | 声明 | 基准测试 | 日期 | 配置 | 注意事项 |
 |---|---|---|---|---|
-| 877.5 GiB/s 检查点写入，本轮第一 | MLPerf Storage v3.0，检查点 | 2026-09-01 | 30 块 EXA 刀片（120 个 DFM，元数据）+ 30 个 Linux/NVMe 数据节点，约 866 TB 可用[^26] | VAST、WEKA、DDN 未参加。数据节点不是 DFM。公布的读取数据存在矛盾（588.3 vs 833.0 GiB/s）[^26][^33] |
+| 877.5 GiB/s 检查点写入，本轮第一 | MLPerf Storage v3.0，检查点 | 2026-09-01 | 30 块 EXA 刀片（120 个 DFM，元数据）+ 30 个 Linux/NVMe 数据节点，约 866 TB 可用[^26] | VAST、WEKA、DDN 未参加。数据节点不是 DFM。为两次运行的平均值；检查点读取平均为 588.3 GiB/s[^49] |
 | 近线性扩展，327.6 → 877.5 GiB/s | 同上 | 2026-09-01 | 10 → 30 个数据节点 | 单节点速率下降约 11%。15 和 20 节点数据点来自单一二手来源 |
-| 1,623.4 GiB/s KV 缓存读取 | MLPerf Storage v3.0，KV 缓存 | 2026-09-01 | 51 台主机的 EXA 配置[^26] | 新工作负载的首轮测试。次优成绩约 443 GiB/s（UBIX、FarmGPU）。主机数与节点数关系不明 |
+| 1,623.4 GiB/s KV 缓存读取 | MLPerf Storage v3.0，KV 缓存 | 2026-09-01 | 20 个数据节点、51 台主机[^49] | 取两次运行中的较好者（另一次为 1,191）。新工作负载的首轮测试。次优成绩约 443 GiB/s（UBIX、FarmGPU）[^26] |
 | 85,736 tokens/s（Llama 3.1 8B）、33,403（70B），仅存储 | MLPerf Storage v3.0，KV 缓存 | 2026-09-01 | 报道中未说明[^34] | 这是存储系统能够供给的 token 数，而非 GPU 服务速率。"参测项目全部第一"是 Everpure 的表述 |
 | 6,300 AI_Jobs，0.97 ms，第一 | SPECstorage Solution 2020 AI_IMAGE | 2026 年 1 月测试，2026-02-17 发布 | 30 块 S500R1-EXA 刀片、60 个数据节点、80 台主机[^23] | 取代 HPE/WEKA（5,000）[^35]。图像训练代理测试，提交者很少 |
 | >10 TB/s 读取，单一命名空间 | Everpure 初步测试 | 2025-03-11 | 未披露[^36] | 厂商测试，未经审计 |
 | 60 个数据节点时 >5 TB/s 读取 | Everpure 技术简报 | 2025 | 60 个数据节点[^37] | 厂商测试。每节点 ≥83 GB/s |
-| 首 token 延迟（TTFT）最高快 20×（PureKVA） | Everpure 内部 | 2026-09-30 | 未公布[^18] | "最高"；基线推测为重新计算 |
+| 首 token 延迟（TTFT）最高快 20×（PureKVA） | Everpure 内部 | 2026-09-30；公司称已于 Q3 FY27 交付[^47] | 未公布[^18] | "最高"；远高于 Everpure 自己公布的测试结果（见下一行） |
+| PureKVA 比 vLLM 快 5.4–11.5×，比 LMCache 快 1.7–2× | Everpure 自行测试 | 2026-11-18 | Kimi-K3，B300 GPU，NFS，100k–200k token 上下文，并发数 1[^50] | 厂商测试。与另一种 KV 缓存相比，提升最多为 2× |
 
 *表 27.2 — FlashBlade//EXA 的基准测试声明。经同行评审的结果很亮眼，但它们来自主要 AI 原生竞争对手缺席的轮次，且使用第三方数据节点。*
 
@@ -172,13 +173,13 @@ Everpure 的产品组合论点是：*每个家族一条软件谱系、全线自�
 
 *表 27.3 — 按产品线给出最强版本论证（steelman）。FlashArray 的软肋在覆盖广度（大型机、NAS 传统）；FlashBlade//EXA 的软肋在参考案例和认证成熟度。*
 
-Everpure 最强的地方在于一套操作系统横跨多个层级（FlashArray 从 //ST 到 //E）；最薄弱的地方在于买家首先要求生态徽章或参考客户：在 EXA 的规模上，"谁在 10,000 块 GPU 上跑这个？"比速度更先被问到。基于公开信息，战略团队可能评估的选项包括：对新兴 GPU 云的赢单率而言，DFM 数据节点（弥合介质成本差距）与 EXA 的 NCP/SuperPOD 认证（弥合徽章差距）哪个更重要；以及 //ST 和 //E 是否值得其 SKU 复杂度，还是应随时间并入 //X 和 //C。
+Everpure 最强的地方在于一套操作系统横跨多个层级（FlashArray 从 //ST 到 //E）；最薄弱的地方在于买家首先要求生态徽章或参考客户：在 EXA 的规模上，"谁在 10,000 块 GPU 上跑这个？"比速度更先被问到。此外，DDN 计划于 2027 年上半年在合格的第三方服务器上提供 EXAScaler 7[^51]，届时 EXA"客户自购硬件"的特点也将不再那么独特。基于公开信息，战略团队可能评估的选项包括：对新兴 GPU 云的赢单率而言，DFM 数据节点（弥合介质成本差距）与 EXA 先取得 Enterprise、再取得 NCP 认证（弥合徽章差距）哪个更重要；以及 //ST 和 //E 是否值得其 SKU 复杂度，还是应随时间并入 //X 和 //C。
 
 ## 历史与发展轨迹
 
 产品组合通过分化而非收购来扩张（图 27.1），而分化轨迹与 NAND 路线图同步：QLC 密度让 //C 和 //E 成为可能，75 → 150 → 300 TB 的 DFM 演进（[第 26 章](26-purity-and-directflash.md)）让容量层能够与磁盘竞争。
 
-2026–2027 年的信号：2026 年 3 月，Everpure 表示正将 NVIDIA-Certified Storage 验证扩展到 EXA，这是迈向 NCP 级别的一步，Blocks & Files 报道称将在"今年晚些时候"（later this year）实现[^41]；同时 Everpure 将 EXA 与 NVIDIA 的 BlueField-4 STX 参考架构对齐[^42]。截至 2026-11-01，既未在 NVIDIA 认证存储列表中找到 EXA 条目，也未发现 NCP 认证。PureKVA 和始终开启的 DeepReduce 于 2026 年 9 月 30 日发布[^18]。首个企业级 EXA 客户见诸 Q4 FY26 的报道[^43]。值得关注三件事：DFM 数据节点 GA、EXA 获得 NCP 和 SuperPOD 徽章，以及 VAST、WEKA 或 DDN 真正参加的 MLPerf v4.0 轮次。
+2026–2027 年的信号：2026 年 3 月，Everpure 表示正将 NVIDIA-Certified Storage 验证扩展到 EXA，这是迈向 NCP 级别的一步，Blocks & Files 报道称将在"今年晚些时候"（later this year）实现[^41]；同时 Everpure 将 EXA 与 NVIDIA 的 BlueField-4 STX 参考架构对齐[^42]。截至 2026 年 12 月，EXA 列于 Foundation 级别；必须先取得 Enterprise（最多 4,000 块 GPU），才能获得 NCP（约 100,000 块 GPU 量级）[^44][^45]。Everpure 还表示将以 //S500 和 //EXA 支持 NVIDIA 2026 年 12 月发布的数据处理参考架构，经验证的配置仍在开发中[^52]。PureKVA 1.0 于 2026 年 6 月宣布 GA[^53]；更快的版本和始终开启的 DeepReduce 随后于 9 月 30 日发布[^18]。首个企业级 EXA 客户见诸 Q4 FY26 的报道[^43]。值得关注三件事：DFM 数据节点 GA、EXA 列入 Enterprise 级别，以及 VAST、WEKA 或 DDN 真正参加的 MLPerf v4.0 轮次。
 
 ## 关键数字
 
@@ -189,22 +190,23 @@ Everpure 最强的地方在于一套操作系统横跨多个层级（FlashArray 
 | FlashArray//ST | 每 5RU >10 M IOPS | 无去重或压缩 | Everpure，2025[^16] |
 | EXA 检查点写入 | 877.52 GiB/s（≈942 GB/s） | 30 个数据节点，MLPerf v3.0 | 2026-09[^33] |
 | EXA 扩展效率，10 → 30 节点 | ≈89% | 单节点 29.25 vs 32.77 GiB/s | 算例 |
-| EXA KV 缓存读取 | 1,623.4 GiB/s | 51 台主机配置 | 2026-09[^26] |
+| EXA KV 缓存读取 | 1,623.4 GiB/s | 20 个数据节点、51 台主机；取两次运行中的较好者 | MLCommons，2026-09[^49] |
+| EXA 的 NVIDIA 认证 | Foundation（最多 256 块 GPU） | //S500 还列于 Enterprise、NCP 和 DGX SuperPOD | NVIDIA 清单，2026-12-23 检索[^44] |
 | SPECstorage AI_IMAGE | 6,300 AI_Jobs，0.97 ms | 60 个数据节点 | SPEC，2026-02[^23] |
 | EXA 数据节点容量授权 | 每节点 160 TiB 可用 | 超出部分按 TB 授权 | 使用条款[^24] |
-| 产品收入，Q2 FY27 | US$687M（+54%） | 总收入 US$1.19B | Everpure，2026-08-26[^1] |
+| 产品收入，Q3 FY27 | US$947.8M（+77%） | 总收入 US$1,459.8M（+51%）。Q2：US$687M（+54%）[^1] | Everpure，2026-11-18[^46] |
 
 ## 对话手册
 
 **向产品经理提的问题**
 
 1. *"//ST 在哪些交易中能赢，而搭载 Purity Turbo 的 //XL190 会输？这个市场池有多大？"* 高质量回答：区分受延迟约束和受 IOPS 约束的买家，给出 //ST 不做缩减不再构成劣势的缩减比阈值，并承认与 //XL 存在重叠。
-2. *"EXA 销售管线中有多大比例需要先有 DFM 数据节点或 NCP 认证才能签约？"* 高质量回答：区分企业买家和新兴 GPU 云买家，分别给出卡点要求和时间表。
+2. *"EXA 销售管线中有多大比例需要先有 DFM 数据节点，或高于 Foundation 的认证，才能签约？"* 高质量回答：区分企业买家和新兴 GPU 云买家，分别给出卡点要求和时间表。
 3. *"与 FlashBlade//E 竞争最频繁的对手是谁？我们在哪个指标上输？"* 高质量回答：在 $/TB 上输给基于 HDD 的对象存储，并给出在特定容量和期限下扭转 TCO 的功耗、机架和换代数据。
 
 **向工程师提的问题**
 
-1. *"在 30 节点的 MLPerf 测试中，限制单节点吞吐量的是什么：数据节点网卡、SSD 还是元数据？"* 高质量回答：指出瓶颈所在，说明换成 DFM 节点后会有什么变化，并解释读取数据不一致的原因。
+1. *"在 30 节点的 MLPerf 测试中，限制单节点吞吐量的是什么：数据节点网卡、SSD 还是元数据？"* 高质量回答：指出瓶颈所在，说明换成 DFM 节点后会有什么变化，并解释检查点读取为何慢于写入。
 2. *"目前数据节点如何保护？检查点过程中丢失一个数据节点，在客户端看来是什么情况？"* 高质量回答：说出保护方案、降级模式下的吞吐量和重建时间。
 3. *"当备用控制器服务读请求时，Purity Turbo 对控制器缓存一致性做了哪些改变？"* 高质量回答：解释两份缓存如何保持一致、故障切换如何表现，以及为何这仅限 XL190。
 
@@ -212,7 +214,7 @@ Everpure 最强的地方在于一套操作系统横跨多个层级（FlashArray 
 
 - "EXA 在 MLPerf 中击败了 VAST 和 WEKA。"它们没有参加 v3.0。
 - "Everpure 的每款产品都运行在 DirectFlash 上。"//ST 和 EXA 数据节点使用商用 SSD。
-- "FlashBlade//EXA 已获 SuperPOD 认证。"截至本文撰写时，公开记录显示获认证的是 //S，而非 EXA。
+- "FlashBlade//EXA 已获 SuperPOD 认证"，或"EXA 没有任何 NVIDIA 认证"。NVIDIA 的清单显示 EXA 仅列于 Foundation 级别；Everpure 的 SuperPOD 和 NCP 条目是 //S500[^44]。
 - "R5 是新产品。"它是控制器换代，Evergreen 客户可以原地升级。
 - "877 GiB/s 就是 877 GB/s。"GiB 大约大 7%，所以该数字约为 942 GB/s。
 
@@ -276,3 +278,13 @@ Everpure 最强的地方在于一套操作系统横跨多个层级（FlashArray 
 [^41]: Blocks & Files, "Everpure dives deeper into AI," 2026-03-16. https://www.blocksandfiles.com/ai-ml/2026/03/16/everpure-dives-deeper-into-ai/5209351 (retrieved 2026-11-01).
 [^42]: StorageReview, "Everpure aligns FlashBlade//EXA with NVIDIA AI Factory architectures, previews Data Stream," 2026-03-16. https://www.storagereview.com/news/everpure-aligns-flashblade-exa-with-nvidia-ai-factory-architectures-previews-data-stream (retrieved 2026-11-01).
 [^43]: Futurum, "Everpure Q4 FY 2026 Revenue Passes $1 Billion as Platform Strategy Scales," 2026-02. https://futurumgroup.com/insights/everpure-q4-fy-2026-revenue-passes-1-billion-as-platform-strategy-scales (retrieved 2026-11-01).
+[^44]: NVIDIA, "NVIDIA-Certified Storage: Certified Systems List," undated page. https://docs.nvidia.com/certification-technology/certified-storage/systems-list (retrieved 2026-12-23).
+[^45]: NVIDIA, "NVIDIA-Certified Storage" programme documentation, undated page. https://docs.nvidia.com/certification-technology/certified-storage/ (retrieved 2026-12-23).
+[^46]: Everpure, "Everpure Announces Third Quarter Fiscal 2027 Financial Results," 2026-11-18. https://www.everpuredata.com/content/dam/pdf/en/quarter-report/q3-2027.pdf (retrieved 2026-12-23).
+[^47]: Everpure, "Q3 FY27 Earnings: Prepared Remarks," 2026-11-18. https://s21.q4cdn.com/687136699/files/content_files/Everpure-Q3FY27-Prepared-Remarks.pdf (retrieved 2026-12-23).
+[^48]: Everpure, "Operator's review of VAST DASE architecture," blog, 2026-12-15 (competitive content; vendor view). https://blog.everpuredata.com/purely-technical/operators-review-of-vast-dase-architecture/ (retrieved 2026-12-23).
+[^49]: MLCommons, "storage_results_v3.0" official results repository, 2026-09-01. https://github.com/mlcommons/storage_results_v3.0 (retrieved 2026-12-23).
+[^50]: Everpure, "Squeezing inference from your GPUs with Pure KVA," blog, 2026-11-18. https://blog.everpuredata.com/solutions/squeezing-inference-from-your-gpus-with-pure-kva/ (retrieved 2026-12-23).
+[^51]: Blocks & Files, "DDN frees EXAScaler from its own hardware lock-in," 2026-11-17. https://www.blocksandfiles.com/file/2026/11/17/ddn-frees-exascaler-from-its-own-hardware-lock-in/5310395 (retrieved 2026-12-23).
+[^52]: Blocks & Files, "Nvidia abandons BlueField-4 for heavy agentic AI storage read workloads," 2026-12-02. https://www.blocksandfiles.com/flash/2026/12/02/nvidia-abandons-bluefield-4-for-heavy-agentic-ai-storage-read-workloads/5313998 (retrieved 2026-12-23).
+[^53]: Everpure, "Pure KVA 1.0," blog, 2026-06-26. https://blog.everpuredata.com/perspectives/pure-kva-1-solution/ (retrieved 2026-12-23).

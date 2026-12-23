@@ -1,6 +1,6 @@
 # 27. Product portfolio: FlashArray and FlashBlade
 
-> **Depth:** L2 · **Reading time:** ~11 min · **Last verified:** 2026-11-01
+> **Depth:** L2 · **Reading time:** ~11 min · **Last verified:** 2026-12-23
 > **Prerequisites:** [Core technology: Purity and DirectFlash](26-purity-and-directflash.md) · [Scale-up dual-controller arrays](../03-system-architecture/14-scale-up-dual-controller.md) · [Scale-out shared-nothing clusters](../03-system-architecture/15-scale-out-shared-nothing.md) · [Disaggregated shared-everything](../03-system-architecture/16-disaggregated-shared-everything.md)
 
 ## TL;DR
@@ -8,12 +8,12 @@
 - **Two product families, two operating systems, one media strategy.** FlashArray runs Purity//FA on a dual-controller, scale-up design and serves block storage first (file and S3 were added later). FlashBlade runs Purity//FB on scale-out blades for file and object. Almost every model uses Everpure's own DirectFlash Modules (DFMs). The exceptions are FlashArray//ST and the FlashBlade//EXA data nodes.
 - **Models differ mainly in media and controller size.** //XL, //X and //ST are TLC performance tiers. //C and //E are QLC capacity tiers. FlashBlade//S is the performance tier and FlashBlade//E the capacity tier. "R-numbers" (R4, R5) are controller refreshes that customers can apply in place.
 - **FlashBlade//EXA is the AI-scale outlier.** A Purity//FB metadata core sits on DFM blades, and separate third-party Linux/NVMe data nodes hold the data. Clients use pNFS to fetch a file's layout from the metadata core, then move data directly to and from the data nodes. [Chapter 16](../03-system-architecture/16-disaggregated-shared-everything.md) explains why this is a metadata/data split rather than DASE.
-- **EXA posted the top numbers in MLPerf Storage v3.0 (September 2026),** with 877.5 GiB/s of checkpoint write and 1,623.4 GiB/s of KV-cache read. VAST, WEKA, DDN, Dell, IBM and NetApp did not submit to that round, so "#1" means first among the systems that entered.
-- **The AI certification gap has narrowed but not closed.** FlashBlade//S holds DGX SuperPOD and NCP high-performance-storage certification. For EXA, Everpure announced in March 2026 that it was extending NVIDIA-Certified Storage validation to the platform as a step toward the NCP level; no completed EXA certification had been published by November 2026.
+- **EXA posted the top numbers in MLPerf Storage v3.0 (September 2026),** with 877.5 GiB/s of checkpoint write and 1,623.4 GiB/s of KV-cache read. It submitted no training result, and VAST, WEKA, DDN, Dell, IBM and NetApp skipped the round, so "#1" means first among the systems that entered.
+- **The AI certification gap has narrowed but not closed.** As of December 2026 NVIDIA lists EXA as certified storage at Foundation level only, sized for up to 256 GPUs. FlashBlade//S500 is listed at Foundation, Enterprise and NCP level and for DGX SuperPOD[^44]. Levels must be earned in sequence, so EXA still needs Enterprise before NCP[^45].
 
 ## Why this matters for Everpure strategy
 
-The portfolio is the revenue engine: product revenue grew 54% year on year in Q2 FY27, to US$687 million[^1], and the mix within that growth shows where the business is heading. Each FlashArray tier meets a different incumbent, each FlashBlade tier a different challenger. EXA is the entry ticket to the GPU-cluster deals that VAST, WEKA and DDN have been winning ([Chapter 41](../06-industry-and-competition/41-why-ai-native-vendors-won.md)).
+The portfolio is the revenue engine: product revenue grew 77% year on year in Q3 FY27, to US$947.8 million[^46]. Each FlashArray tier meets a different incumbent, each FlashBlade tier a different challenger. EXA is the entry ticket to the GPU-cluster deals that VAST, WEKA and DDN have been winning ([Chapter 41](../06-industry-and-competition/41-why-ai-native-vendors-won.md)). Management now presents it as its own area, Scale AI, but plans to report revenue from its newer businesses only in aggregate[^47].
 
 Placing a model against a workload is the minimum for credible PM conversations; knowing *what the benchmarks actually measured* is the minimum for the Office of the CTO. The technology underneath is in [Chapter 26](26-purity-and-directflash.md), the software layer on top in [Chapter 28](28-platform-and-software.md).
 
@@ -79,7 +79,7 @@ Every FlashArray is a two-controller, scale-up system ([Chapter 14](../03-system
 
 FlashBlade//S separates per-blade compute from DirectFlash capacity inside a 5U chassis. This lets customers add blades for performance or larger DFMs for capacity[^6]. Partner listings for the R2 generation cite up to 1,200 TB per blade with 300 TB DFMs and 400GbE networking[^13] [VERIFY: per-blade figure is a partner claim]. FlashBlade//E keeps CPUs only in a control chassis and adds storage-only chassis behind it. That design lowers $/TB for cold unstructured data[^7]. Purity DeepReduce reached //E in early 2026[^13]. In September 2026 Everpure made it always-on, with a median 2:1 global reduction expected on //E and //S200 R2[^18].
 
-In AI, FlashBlade//S is the workhorse. FlashBlade//S500 earned DGX SuperPOD certification over Ethernet in November 2024[^19]. In March 2025 FlashBlade earned NVIDIA-Certified Storage at the Foundation and Enterprise levels, plus NCP high-performance-storage certification for HGX B200/H200 reference architectures[^20]. Everpure says the //S R2 platform is certified for GB200 and GB300 SuperPODs[^21] [VERIFY: search-summary only].
+In AI, FlashBlade//S is the workhorse. FlashBlade//S500 earned DGX SuperPOD certification over Ethernet in November 2024[^19]. In March 2025 FlashBlade earned NVIDIA-Certified Storage at the Foundation and Enterprise levels, plus NCP high-performance-storage certification for HGX B200/H200 reference architectures[^20]. Everpure says the //S R2 platform is certified for GB200 and GB300 SuperPODs[^21] [VERIFY: search-summary only]. One gap shows in NVIDIA's December 2026 list: the //S500 NCP entry links only an HGX design, while most rivals' entries also link GBx00 NVL72. Nor does Everpure appear in the separate object-storage list, where Cloudian, HPE and VAST do[^44].
 
 ### FlashBlade//EXA: metadata core plus data nodes
 
@@ -113,7 +113,7 @@ flowchart LR
 
 1. **The metadata core** is FlashBlade hardware running Purity//FB. It holds the namespace, file layouts and locks on DFM blades. Pure Storage's launch materials described one to ten chassis of ten blades each[^17].
 2. **Data nodes** at launch were off-the-shelf Linux servers with NVMe SSDs, running Everpure's Purity//DN stack[^17][^23]. Under the EXA terms of use, a data node is a third-party server paired with the metadata core. Each node comes with a 160 TiB usable-capacity entitlement, and larger capacity is licensed per TB[^24]. The SPECstorage submission used Supermicro ASG-1115S-NE316R servers as data nodes[^23].
-3. **DFM-based data nodes**, with 75 TB and 150 TB modules and up to 24 per server, were planned for 2H 2025[^25]. No public source found confirms they are GA as of November 2026: the terms of use still describe third-party servers[^24], and the September 2026 MLPerf submission used Linux/NVMe data nodes[^26] [VERIFY: DFM data-node GA status].
+3. **DFM-based data nodes**, with 75 TB and 150 TB modules and up to 24 per server, were planned for 2H 2025[^25]. No evidence of shipment had appeared by December 2026: the terms of use describe third-party servers[^24], the September 2026 MLPerf submission used Linux/NVMe data nodes[^26], and a December company blog calls EXA's data nodes "the exception" to its DirectFlash systems[^48].
 
 ```mermaid
 sequenceDiagram
@@ -133,7 +133,7 @@ Clients speak standard pNFS. Metadata travels as NFSv4.1 over TCP, and data move
 
 ### What the benchmarks actually measured
 
-MLPerf Storage emulates accelerators in software. A run passes if the storage keeps every simulated GPU above a utilisation threshold. No real GPUs are involved ([Chapter 37](../05-ai-storage/37-reading-benchmarks.md))[^29]. Round v3.0, published September 1, 2026, moved the simulated accelerator from H100 to B200. It also added KV-cache and vector-database workloads[^30]. Everpure was one of 11 first-time submitters[^30]; DDN, Dell, Huawei, IBM, NetApp, VAST and WEKA were absent[^31]. Earlier "v2.0 results" from Pure Storage were a white paper, not an MLCommons-listed entry[^32] [VERIFY: whether any v2.0 result was officially submitted].
+MLPerf Storage emulates accelerators in software. A run passes if the storage keeps every simulated GPU above a utilisation threshold. No real GPUs are involved ([Chapter 37](../05-ai-storage/37-reading-benchmarks.md))[^29]. Round v3.0, published September 1, 2026, moved the simulated accelerator from H100 to B200. It also added KV-cache and vector-database workloads[^30]. Everpure was one of 11 first-time submitters[^30] and entered only the checkpointing and KV-cache tests[^49]; DDN, Dell, Huawei, IBM, NetApp, VAST and WEKA were absent[^31]. Earlier "v2.0 results" from Pure Storage were a white paper, not an MLCommons-listed entry[^32] [VERIFY: whether any v2.0 result was officially submitted].
 
 ![Bar chart of FlashBlade//EXA checkpoint write bandwidth in MLPerf Storage v3.0: 327.65 GiB/s at 10 data nodes, 484.1 at 15, 655.6 at 20 and 877.52 at 30, against a dashed line for perfectly linear scaling from the 10-node point; per-node throughput falls from about 32.8 to 29.3 GiB/s at 30 nodes.](../assets/charts/ch27-mlperf-checkpoint-scaling.svg)
 
@@ -144,14 +144,15 @@ Data: `data/ch27_mlperf_checkpoint_scaling.csv`
 
 | Claim | Benchmark | Date | Configuration | Caveat |
 |---|---|---|---|---|
-| 877.5 GiB/s checkpoint write, top of round | MLPerf Storage v3.0, checkpointing | 2026-09-01 | 30 EXA blades (120 DFMs, metadata) + 30 Linux/NVMe data nodes, ~866 TB usable[^26] | VAST, WEKA, DDN absent. Data nodes are not DFMs. Reported read figure conflicts (588.3 vs 833.0 GiB/s)[^26][^33] |
+| 877.5 GiB/s checkpoint write, top of round | MLPerf Storage v3.0, checkpointing | 2026-09-01 | 30 EXA blades (120 DFMs, metadata) + 30 Linux/NVMe data nodes, ~866 TB usable[^26] | VAST, WEKA, DDN absent. Data nodes are not DFMs. Average of two runs; checkpoint read averaged 588.3 GiB/s[^49] |
 | Near-linear scaling, 327.6 → 877.5 GiB/s | Same | 2026-09-01 | 10 → 30 data nodes | Per-node rate down ~11%. 15- and 20-node points from one secondary source |
-| 1,623.4 GiB/s KV-cache read | MLPerf Storage v3.0, KV cache | 2026-09-01 | 51-host EXA configuration[^26] | First round of a new workload. Next results ~443 GiB/s (UBIX, FarmGPU). Host vs node counts unclear |
+| 1,623.4 GiB/s KV-cache read | MLPerf Storage v3.0, KV cache | 2026-09-01 | 20 data nodes, 51 hosts[^49] | Better of two runs (the other was 1,191). First round of a new workload. Next results ~443 GiB/s (UBIX, FarmGPU)[^26] |
 | 85,736 tokens/s (Llama 3.1 8B), 33,403 (70B), storage-only | MLPerf Storage v3.0, KV cache | 2026-09-01 | Not stated in coverage[^34] | Tokens a storage system can feed, not a GPU serving rate. "#1 on every test entered" is Everpure's framing |
 | 6,300 AI_Jobs at 0.97 ms, #1 | SPECstorage Solution 2020 AI_IMAGE | Tested Jan 2026, published 2026-02-17 | 30 S500R1-EXA blades, 60 data nodes, 80 hosts[^23] | Displaced HPE/WEKA (5,000)[^35]. Image-training proxy with few submitters |
 | >10 TB/s read, single namespace | Everpure preliminary testing | 2025-03-11 | Not disclosed[^36] | Vendor test, unaudited |
 | >5 TB/s read with 60 data nodes | Everpure technical brief | 2025 | 60 data nodes[^37] | Vendor test. ≥83 GB/s per node |
-| Up to 20× faster time to first token (PureKVA) | Everpure internal | 2026-09-30 | Not published[^18] | "Up to"; baseline presumably recompute |
+| Up to 20× faster time to first token (PureKVA) | Everpure internal | 2026-09-30; delivered in Q3 FY27, per company[^47] | Not published[^18] | "Up to"; far above Everpure's own published test (next row) |
+| PureKVA 5.4–11.5× faster than vLLM, 1.7–2× faster than LMCache | Everpure-run test | 2026-11-18 | Kimi-K3 on B300 GPUs, NFS, 100k–200k-token contexts, concurrency 1[^50] | Vendor test. Against another KV cache, the gain is 2× at best |
 
 *Table 27.2 — Benchmark claims for FlashBlade//EXA. The peer-reviewed results are strong, but they come from rounds the main AI-native rivals skipped, on third-party data nodes.*
 
@@ -170,13 +171,13 @@ Everpure's portfolio argument is *one software lineage per family, own media eve
 
 *Table 27.3 — Steelman by product line. FlashArray's exposures are breadth (mainframe, NAS heritage). FlashBlade//EXA's are references and certification maturity.*
 
-Everpure is strongest where one OS stretches across tiers (FlashArray from //ST to //E) and most exposed where buyers want an ecosystem badge or a reference customer first: at EXA scale, "who runs this on 10,000 GPUs?" comes before speed. Options a strategy team might evaluate, based on public information: whether DFM data nodes (closing the media-cost gap) or NCP/SuperPOD certification for EXA (closing the badge gap) matters more to neocloud win rates, and whether //ST and //E justify their SKU complexity or should fold into //X and //C over time.
+Everpure is strongest where one OS stretches across tiers (FlashArray from //ST to //E) and most exposed where buyers want an ecosystem badge or a reference customer first: at EXA scale, "who runs this on 10,000 GPUs?" comes before speed. EXA's customer-sourced hardware is also less distinctive once DDN offers EXAScaler 7 on qualified third-party servers, planned for the first half of 2027[^51]. Options a strategy team might evaluate, based on public information: whether DFM data nodes (closing the media-cost gap) or Enterprise and then NCP certification for EXA (closing the badge gap) matters more to neocloud win rates, and whether //ST and //E justify their SKU complexity or should fold into //X and //C over time.
 
 ## History and trajectory
 
 The portfolio grew by forking, not acquiring (Figure 27.1), and the forks track the NAND roadmap: QLC density made //C and //E viable, and the 75 → 150 → 300 TB DFM progression ([Chapter 26](26-purity-and-directflash.md)) lets the capacity tiers compete with disk.
 
-Signals for 2026–2027: in March 2026 Everpure said it was extending NVIDIA-Certified Storage validation to EXA, a step toward the NCP level that Blocks & Files reported for "later this year"[^41], and aligned EXA with NVIDIA's BlueField-4 STX reference architecture[^42]. Neither an EXA entry on NVIDIA's certified-storage list nor an NCP certification had been found by 2026-11-01. PureKVA and always-on DeepReduce were announced on 30 September 2026[^18]. The first enterprise EXA customer was reported in Q4 FY26[^43]. Watch for three things: DFM data-node GA, NCP and SuperPOD badges for EXA, and an MLPerf v4.0 round that VAST, WEKA or DDN actually enter.
+Signals for 2026–2027: in March 2026 Everpure said it was extending NVIDIA-Certified Storage validation to EXA, a step toward the NCP level that Blocks & Files reported for "later this year"[^41], and aligned EXA with NVIDIA's BlueField-4 STX reference architecture[^42]. As of December 2026 EXA is listed at Foundation; Enterprise (up to 4,000 GPUs) has to come before NCP (on the order of 100,000)[^44][^45]. Everpure also named //S500 and //EXA for NVIDIA's December 2026 data-processing reference architecture, with validated configurations still in development[^52]. PureKVA 1.0 was announced as generally available in June 2026[^53]; a faster release and always-on DeepReduce followed on 30 September[^18]. The first enterprise EXA customer was reported in Q4 FY26[^43]. Watch for three things: DFM data-node GA, an Enterprise-level listing for EXA, and an MLPerf v4.0 round that VAST, WEKA or DDN actually enter.
 
 ## Numbers that matter
 
@@ -187,22 +188,23 @@ Signals for 2026–2027: in March 2026 Everpure said it was extending NVIDIA-Cer
 | FlashArray//ST | >10 M IOPS per 5RU | No dedupe or compression | Everpure, 2025[^16] |
 | EXA checkpoint write | 877.52 GiB/s (≈942 GB/s) | 30 data nodes, MLPerf v3.0 | 2026-09[^33] |
 | EXA scaling efficiency, 10 → 30 nodes | ≈89% | 29.25 vs 32.77 GiB/s per node | Worked example |
-| EXA KV-cache read | 1,623.4 GiB/s | 51-host configuration | 2026-09[^26] |
+| EXA KV-cache read | 1,623.4 GiB/s | 20 data nodes, 51 hosts; better of two runs | MLCommons, 2026-09[^49] |
+| EXA NVIDIA certification | Foundation (up to 256 GPUs) | //S500 also holds Enterprise, NCP and DGX SuperPOD | NVIDIA list, retrieved 2026-12-23[^44] |
 | SPECstorage AI_IMAGE | 6,300 AI_Jobs, 0.97 ms | 60 data nodes | SPEC, 2026-02[^23] |
 | EXA data-node capacity entitlement | 160 TiB usable per node | Beyond that, licensed per TB | Terms of use[^24] |
-| Product revenue, Q2 FY27 | US$687M (+54%) | Total revenue US$1.19B | Everpure, 2026-08-26[^1] |
+| Product revenue, Q3 FY27 | US$947.8M (+77%) | Total revenue US$1,459.8M (+51%). Q2: US$687M (+54%)[^1] | Everpure, 2026-11-18[^46] |
 
 ## Conversation playbook
 
 **Questions for a PM**
 
 1. *"Where does //ST win deals that //XL190 with Purity Turbo would lose, and how big is that pool?"* Strong: separates latency-bound from IOPS-bound buyers, gives the reduction ratio at which //ST's lack of reduction stops mattering, and admits overlap with //XL.
-2. *"What share of EXA pipeline needs DFM data nodes or NCP certification before signing?"* Strong: splits enterprise from neocloud buyers, with the gating requirement and a date for each.
+2. *"What share of EXA pipeline needs DFM data nodes, or certification above Foundation, before signing?"* Strong: splits enterprise from neocloud buyers, with the gating requirement and a date for each.
 3. *"Which competitor shows up most against FlashBlade//E, and on what metric do we lose?"* Strong: HDD-based object on $/TB, plus the power, rack and refresh numbers that flip TCO at a stated capacity and term.
 
 **Questions for an engineer**
 
-1. *"In the 30-node MLPerf run, what limited per-node throughput: data-node NICs, SSDs or metadata?"* Strong: names the bottleneck, says what changes with DFM nodes, and explains the read-figure discrepancy.
+1. *"In the 30-node MLPerf run, what limited per-node throughput: data-node NICs, SSDs or metadata?"* Strong: names the bottleneck, says what changes with DFM nodes, and explains why checkpoint reads trail writes.
 2. *"How are data nodes protected today, and what does a data-node loss during a checkpoint look like to the client?"* Strong: names the protection scheme, the degraded-mode throughput and the rebuild time.
 3. *"What does Purity Turbo change in controller cache coherence when the secondary serves reads?"* Strong: explains how the two caches stay consistent, how failover behaves, and why this is XL190-only.
 
@@ -210,7 +212,7 @@ Signals for 2026–2027: in March 2026 Everpure said it was extending NVIDIA-Cer
 
 - "EXA beat VAST and WEKA in MLPerf." They did not submit to v3.0.
 - "Every Everpure product runs on DirectFlash." //ST and EXA data nodes use commercial SSDs.
-- "FlashBlade//EXA is SuperPOD-certified." The public record shows //S, not EXA, as of this writing.
+- "FlashBlade//EXA is SuperPOD-certified," or "EXA has no NVIDIA certification." NVIDIA's list shows EXA at Foundation only; Everpure's SuperPOD and NCP entries are //S500[^44].
 - "R5 is a new product." It is a controller refresh that Evergreen customers can apply in place.
 - "877 GiB/s means 877 GB/s." GiB is about 7% larger, so the figure is ≈942 GB/s.
 
@@ -274,3 +276,13 @@ Signals for 2026–2027: in March 2026 Everpure said it was extending NVIDIA-Cer
 [^41]: Blocks & Files, "Everpure dives deeper into AI," 2026-03-16. https://www.blocksandfiles.com/ai-ml/2026/03/16/everpure-dives-deeper-into-ai/5209351 (retrieved 2026-11-01).
 [^42]: StorageReview, "Everpure aligns FlashBlade//EXA with NVIDIA AI Factory architectures, previews Data Stream," 2026-03-16. https://www.storagereview.com/news/everpure-aligns-flashblade-exa-with-nvidia-ai-factory-architectures-previews-data-stream (retrieved 2026-11-01).
 [^43]: Futurum, "Everpure Q4 FY 2026 Revenue Passes $1 Billion as Platform Strategy Scales," 2026-02. https://futurumgroup.com/insights/everpure-q4-fy-2026-revenue-passes-1-billion-as-platform-strategy-scales (retrieved 2026-11-01).
+[^44]: NVIDIA, "NVIDIA-Certified Storage: Certified Systems List," undated page. https://docs.nvidia.com/certification-technology/certified-storage/systems-list (retrieved 2026-12-23).
+[^45]: NVIDIA, "NVIDIA-Certified Storage" programme documentation, undated page. https://docs.nvidia.com/certification-technology/certified-storage/ (retrieved 2026-12-23).
+[^46]: Everpure, "Everpure Announces Third Quarter Fiscal 2027 Financial Results," 2026-11-18. https://www.everpuredata.com/content/dam/pdf/en/quarter-report/q3-2027.pdf (retrieved 2026-12-23).
+[^47]: Everpure, "Q3 FY27 Earnings: Prepared Remarks," 2026-11-18. https://s21.q4cdn.com/687136699/files/content_files/Everpure-Q3FY27-Prepared-Remarks.pdf (retrieved 2026-12-23).
+[^48]: Everpure, "Operator's review of VAST DASE architecture," blog, 2026-12-15 (competitive content; vendor view). https://blog.everpuredata.com/purely-technical/operators-review-of-vast-dase-architecture/ (retrieved 2026-12-23).
+[^49]: MLCommons, "storage_results_v3.0" official results repository, 2026-09-01. https://github.com/mlcommons/storage_results_v3.0 (retrieved 2026-12-23).
+[^50]: Everpure, "Squeezing inference from your GPUs with Pure KVA," blog, 2026-11-18. https://blog.everpuredata.com/solutions/squeezing-inference-from-your-gpus-with-pure-kva/ (retrieved 2026-12-23).
+[^51]: Blocks & Files, "DDN frees EXAScaler from its own hardware lock-in," 2026-11-17. https://www.blocksandfiles.com/file/2026/11/17/ddn-frees-exascaler-from-its-own-hardware-lock-in/5310395 (retrieved 2026-12-23).
+[^52]: Blocks & Files, "Nvidia abandons BlueField-4 for heavy agentic AI storage read workloads," 2026-12-02. https://www.blocksandfiles.com/flash/2026/12/02/nvidia-abandons-bluefield-4-for-heavy-agentic-ai-storage-read-workloads/5313998 (retrieved 2026-12-23).
+[^53]: Everpure, "Pure KVA 1.0," blog, 2026-06-26. https://blog.everpuredata.com/perspectives/pure-kva-1-solution/ (retrieved 2026-12-23).
