@@ -1,6 +1,6 @@
 # 32. Inference and KV cache
 
-> **Depth:** L2 · **Reading time:** ~11 min · **Last verified:** 2026-11-01
+> **Depth:** L2 · **Reading time:** ~11 min · **Last verified:** 2026-12-23
 > **Prerequisites:** [Media physics](../01-storage-fundamentals/02-media-physics.md) · [The GPU data path](../02-protocols-and-networking/11-gpu-data-path.md) · [Interfaces and emerging tech (CXL)](../02-protocols-and-networking/12-interfaces-and-emerging-tech.md) · [Training storage](31-training-storage.md)
 
 ## TL;DR
@@ -9,11 +9,11 @@
 - **Prefill is compute-bound; decode is memory-bound.** Decode rereads the whole cache for every new token, so active KV must sit in HBM. Storage can only hold KV that is *not being decoded right now*.
 - **It is a recompute-or-fetch trade.** Rebuilding a 128K context costs an 8-GPU node ~2.6 s of compute; fetching it over 8 × 400 Gb/s NICs takes ~0.13 s. Fetching wins above roughly 2–5 GB/s per GPU, so hit rate and bandwidth decide the economics.
 - **NVIDIA has standardized the hierarchy.** Dynamo's KV Block Manager (KVBM) defines tiers G1 (HBM) to G4 (networked storage), NIXL moves the bytes, and BlueField-4 STX/CMX adds a pod-level "G3.5" flash tier. Storage vendors, Everpure included, compete to be the G3.5/G4 backend.
-- **Discount the multipliers.** Everpure, WEKA, DDN and HPE each claim 20× or more faster time to first token, mostly against a no-cache baseline; VAST and NVIDIA claim power and throughput gains instead. MLPerf Storage v3.0 (September 2026) added the first neutral KV-cache test[^1].
+- **Discount the multipliers.** Everpure, WEKA, DDN and HPE each claim 20× or more faster time to first token, mostly against a no-cache baseline; VAST and NVIDIA claim power and throughput gains instead. Everpure's own November 2026 test found 5.4–11.5× over plain vLLM but only 1.7–2× over LMCache[^40]. MLPerf Storage v3.0 (September 2026) added the first neutral KV-cache test[^1].
 
 ## Why this matters for Everpure strategy
 
-Training storage is a one-time sale per cluster; inference spending recurs, and KV caching is the first inference workload that needs *shared-storage capacity and bandwidth on every user request*. If a cache tier lets a GPU fleet serve more conversations per GPU, storage is paid for out of the GPU budget, the most persuasive argument a storage vendor has ([Chapter 11](../02-protocols-and-networking/11-gpu-data-path.md)). Everpure has entered with PureKVA on FlashBlade, led the MLPerf Storage v3.0 KV-cache runs it entered[^2] (company-stated) and is a named partner in NVIDIA's BlueField-4 STX architecture[^3].
+Training storage is a one-time sale per cluster; inference spending recurs, and KV caching is the first inference workload that needs *shared-storage capacity and bandwidth on every user request*. If a cache tier lets a GPU fleet serve more conversations per GPU, storage is paid for out of the GPU budget, the most persuasive argument a storage vendor has ([Chapter 11](../02-protocols-and-networking/11-gpu-data-path.md)). Everpure has entered with PureKVA on FlashBlade (version 1.0 generally available since June 2026[^39]), led the MLPerf Storage v3.0 KV-cache runs it entered[^2] (company-stated) and is a named partner in NVIDIA's BlueField-4 STX architecture[^3].
 
 The risk is equally direct. NVIDIA is defining the tier (names, software, and now a reference rack, CMX), in which storage can become a commodity flash shelf behind NVIDIA's DPUs. The strategic question: is KV cache a new socket for Everpure, or a feature that NVIDIA, local NVMe and leaner model architectures will absorb?
 
@@ -77,11 +77,11 @@ The semiconductor bridge is direct: the block hash is a cache tag, eviction is L
 
 *Table 32.1 — Worked example, not vendor data: one recompute costs about as much as holding the same KV in DRAM for two hours or on flash for ~40 hours, so the economics come down to hit rate and fetch bandwidth.*
 
-Three conclusions. First, eight 400G NICs out-run eight local U.2 drives, which is why NVIDIA put its context tier on Ethernet. Second, DRAM and [CXL memory](../02-protocols-and-networking/12-interfaces-and-emerging-tech.md) win on speed for the hottest evicted blocks but cost ~20× more per GB-hour; Synopsys claims CXL offloads KV 3.6× faster than SSDs[^15] (vendor claim), but the test is tokens per dollar. Third, the shared tier's main advantage is invisible per node: **any GPU can hit any session's prefix**, so the router can send a returning user to whichever node is free.
+Three conclusions. First, eight 400G NICs out-run eight local U.2 drives, which is why NVIDIA put its context tier on Ethernet. Second, DRAM and [CXL memory](../02-protocols-and-networking/12-interfaces-and-emerging-tech.md) win on speed for the hottest evicted blocks but cost ~20× more per GB-hour; Synopsys claims CXL offloads KV 3.6× faster than SSDs[^15], and Micron and Liqid report 2.8× the throughput and 2.9× faster TTFT from shared CXL memory than from same-size DRAM caches (Llama 3 70B, 90% shared prefixes)[^43]. Both are vendor claims, and the real test is tokens per dollar. Third, the shared tier's main advantage is invisible per node: **any GPU can hit any session's prefix**, so the router can send a returning user to whichever node is free.
 
 ### Why long context and agents turn KV into a storage problem
 
-Agents are long and stop-start. A coding agent that runs 50 turns, growing to 100K tokens and waiting seconds to minutes on tools between turns, would re-prefill its history every turn without a cache: about 50 × 50K ≈ **2.5 million prefill tokens**, 25× the work with perfect reuse. Across thousands of agents the retained state is the right-hand side of Figure 32.1: tens of TB to PB, reused within minutes, recomputable but expensive to lose. That is the profile of a shared flash cache. TrendForce attributes part of 4Q26 enterprise SSD demand to QLC purchases for KV cache[^16]. DeepSeek moved its API cache to disk in 2024, pricing hits at one-tenth of a miss, and reported that first-token latency on a heavily reused 128K prompt fell from 13 s to about 0.5 s[^17] (company-stated). Anthropic bills cache reads at 0.1× the base input price[^18]. **Prompt-cache pricing is the market's own valuation of a KV hit.**
+Agents are long and stop-start. A coding agent that runs 50 turns, growing to 100K tokens and waiting seconds to minutes on tools between turns, would re-prefill its history every turn without a cache: about 50 × 50K ≈ **2.5 million prefill tokens**, 25× the work with perfect reuse. Across thousands of agents the retained state is the right-hand side of Figure 32.1: tens of TB to PB, reused within minutes, recomputable but expensive to lose. That is the profile of a shared flash cache. TrendForce attributes part of 4Q26 enterprise SSD demand to QLC purchases for KV cache[^16]; Sandisk expects KV cache to take about a third of AI datacenter flash by decade-end (company forecast)[^45]. DeepSeek moved its API cache to disk in 2024, pricing hits at one-tenth of a miss, and reported that first-token latency on a heavily reused 128K prompt fell from 13 s to about 0.5 s[^17] (company-stated). Anthropic bills cache reads at 0.1× the base input price[^18]. **Prompt-cache pricing is the market's own valuation of a KV hit.**
 
 ### The software stack: Dynamo, KVBM, NIXL, LMCache, llm-d
 
@@ -115,13 +115,13 @@ Open-source layers keep the tier vendor-neutral. **LMCache** moves KV from vLLM 
 
 ### Where storage vendors can, and can't, add value
 
-**Can:** capacity at flash cost; a namespace shared across nodes (higher hit rates, free routing); persistence across restarts; tenant isolation and encryption of sensitive user context; and bandwidth to feed hundreds of GPUs (FlashBlade//EXA's MLPerf v3.0 entry read KV at 1,623.4 GiB/s on 51 hosts[^26], vendor-submitted; the standard-scale leaders, UBIX and FarmGPU, posted ~444 GiB/s on much smaller configurations, so compare per host, not headline). **Can't:** touch the decode loop; beat DRAM or CXL for blocks reused within seconds; charge for durability on recomputable data; or stop model-side shrinkage (MLA, fp8/fp4 KV, hybrid attention), which moves the break-even toward local memory. The defensible position is the **shared, pod-to-cluster tier**: too big for DRAM, too shared for local NVMe.
+**Can:** capacity at flash cost; a namespace shared across nodes (higher hit rates, free routing); persistence across restarts; tenant isolation and encryption of sensitive user context; and bandwidth to feed hundreds of GPUs (FlashBlade//EXA's MLPerf v3.0 entry read KV at 1,623.4 GiB/s on 51 hosts[^26], vendor-submitted and the better of two runs, the other being 1,191[^42]; the standard-scale leaders, UBIX and FarmGPU, posted ~444 GiB/s on much smaller configurations, so compare per host, not headline). **Can't:** touch the decode loop; beat DRAM or CXL for blocks reused within seconds; charge for durability on recomputable data; or stop model-side shrinkage (MLA, fp8/fp4 KV, hybrid attention), which moves the break-even toward local memory. The defensible position is the **shared, pod-to-cluster tier**: too big for DRAM, too shared for local NVMe.
 
 ## How Everpure approaches it vs. competitors
 
 | Vendor | Offering | Integration path | Headline claim (vendor claim) | Caveat |
 |---|---|---|---|---|
-| **Everpure** | PureKVA on FlashBlade (S3 and NFS); EXA for scale | vLLM and Dynamo; RDMA pre-staging into GPU memory[^27] | Up to 20× faster TTFT; DeepReduce always-on; availability announced for October 2026[^28] | Test details unpublished; MLPerf v3.0 KV results are its neutral data point[^2] |
+| **Everpure** | PureKVA on FlashBlade (S3 and NFS); EXA for scale | vLLM and Dynamo; RDMA pre-staging into GPU memory[^27] | Up to 20× faster TTFT; DeepReduce always-on[^28]; company says that release was delivered in Q3 FY27[^41] | Own published test: 5.4–11.5× vs vLLM, 1.7–2× vs LMCache, at concurrency 1[^40]; MLPerf v3.0 KV results are its neutral data point[^2] |
 | WEKA | Augmented Memory Grid on NeuralMesh | RDMA + GDS; open-sourced NIXL plugin; GA 2025-11-18, OCI launch partner[^29] | "1000×" GPU memory extension; up to 20× lower TTFT[^29] | Longest commercial track record; NeuralMesh 6 claims lack a reproducible method[^30] |
 | VAST Data | VUA (open source, Apr 2025); CNode software on BlueField-4 (CES 2026) | vLLM, LMCache, Dynamo[^31] | 75% lower power for KV operations; hardware 2H 2026[^32] | Strongest fit with NVIDIA's DPU-centric CMX design |
 | DDN | KV cache on Infinia and EXAScaler via Dynamo/NIXL | Dynamo-integrated since June 2026[^33] | Up to 55× faster KV loading (2026); 27× faster, 75% lower input-token cost (2025)[^33][^34] | Multipliers vary widely by baseline |
@@ -130,7 +130,7 @@ Open-source layers keep the tier vendor-neutral. **LMCache** moves KV from vLLM 
 
 *Table 32.2 — Every claim here is vendor-reported, most against a no-cache baseline; comparable numbers exist only in MLPerf Storage v3.0.*
 
-**Steelmanning the alternatives.** WEKA moved first (AMG at GTC 2025, OCI as launch partner) and has production references Everpure is still building. VAST running its software *on* the BlueField-4 DPU inside GPU servers fits NVIDIA's CMX blueprint most closely, which can decide NVIDIA-led deals ([Chapter 34](34-nvidia-ecosystem.md)). The simplest rival is the "free" one: a DGX already ships with ~31 TB of local NVMe, and LMCache can use it at no extra licence cost.
+**Steelmanning the alternatives.** WEKA moved first (AMG at GTC 2025, OCI as launch partner) and has production references Everpure is still building. VAST running its software *on* the BlueField-4 DPU inside GPU servers fits NVIDIA's CMX blueprint most closely, which can decide NVIDIA-led deals ([Chapter 34](34-nvidia-ecosystem.md)). The simplest rival is the "free" one: a DGX already ships with ~31 TB of local NVMe, and LMCache can use it at no extra licence cost. A 1.7–2× edge over LMCache in Everpure's own test[^40] leaves that rival close, and the gap at production concurrency is unpublished.
 
 **Everpure's case.** PureKVA reuses FlashBlade's existing shared, multi-tenant, high-bandwidth position rather than adding a silo, and its MLPerf v3.0 KV results are benchmark evidence, not a marketing multiplier, though WEKA, VAST and DDN did not enter that round[^26]. Options a strategy team might evaluate, based on public information: an upstream NIXL backend and LMCache/llm-d connectors so PureKVA reaches every serving stack; positioning EXA as the software layer for STX/CMX racks rather than a rival to them; and pricing KV capacity by GB-hour or tokens served, as inference buyers already price cache hits.
 
@@ -142,12 +142,12 @@ timeline
     2023 : vLLM PagedAttention pages KV like virtual memory
     2024 : Disaggregated prefill and decode papers : SGLang RadixAttention : DeepSeek moves API context cache to disk
     2025 : Mooncake wins FAST best paper : Dynamo and NIXL launched : WEKA AMG announced then GA : VAST open-sources VUA : llm-d launched : Pure KVA integrates Dynamo
-    2026 : NVIDIA context memory storage at CES : Dynamo 1.0 and BlueField-4 STX with CMX : DDN KV cache on Infinia : MLPerf Storage v3.0 adds KV cache : PureKVA announced
+    2026 : NVIDIA context memory storage at CES : Dynamo 1.0 and BlueField-4 STX with CMX : DDN KV cache on Infinia : PureKVA 1.0 GA : MLPerf Storage v3.0 adds KV cache
 ```
 
 *Figure 32.5 — In three years KV cache went from a GPU memory-management trick to a named storage tier with a reference rack and a benchmark.*
 
-Three forces point forward. **Standardization:** NVIDIA named the tiers and shipped the library and a rack; MLCommons defined a test. **Commoditization:** with NIXL as the interface, backends are interchangeable unless they differ on throughput, sharing or price. **Model-side shrinkage:** MLA-style compression and low-precision KV cut bytes per token 4–10× while contexts and agent counts rise. Whether total KV demand outruns the shrinkage decides if this tier becomes a revenue line or stays a feature ([Chapter 53](../07-history-and-future/53-future-trends.md)).
+Three forces point forward. **Standardization:** NVIDIA named the tiers, shipped the library and published a rack design; MLCommons defined a test. The rack is still a design: no vendor shipment of CMX storage had been found by 2026-12-23, and NVIDIA's November 2026 results do not mention it[^46]. **Commoditization:** with NIXL as the interface, backends are interchangeable unless they differ on throughput, sharing or price. **Model-side shrinkage:** MLA-style compression and low-precision KV cut bytes per token 4–10× while contexts and agent counts rise. A Kioxia–NVIDIA demo points further out, with 1.1 PB of NVMe extending GPU memory in one GB200 NVL72 rack[^44]. Whether total KV demand outruns the shrinkage decides if this tier becomes a revenue line or stays a feature ([Chapter 53](../07-history-and-future/53-future-trends.md)).
 
 ## Numbers that matter
 
@@ -160,14 +160,15 @@ Three forces point forward. **Standardization:** NVIDIA named the tiers and ship
 | Recompute vs fetch, 128K context | ≈ 2.6 s vs ≈ 0.13 s | 16 PFLOPS delivered vs 320 GB/s fetch | Worked example |
 | Fetch break-even bandwidth | ~2–5 GB/s per GPU | Below this, recompute is faster | Worked example |
 | DeepSeek disk cache | Hit priced at 1/10 of miss; 13 s → 0.5 s TTFT on a 128K prompt | Company-stated, 2024 | DeepSeek, 2024-08-02[^17] |
-| FlashBlade//EXA MLPerf v3.0 KV | 85,736 tok/s (8B); 33,403 tok/s (70B); 1,623.4 GiB/s read | Company-reported; v3.0 simulates B200s | Everpure / StorageReview, 2026-09[^2][^26] |
+| FlashBlade//EXA MLPerf v3.0 KV | 85,736 tok/s (8B); 33,403 tok/s (70B); 1,623.4 GiB/s read | Company-reported; read figure is the better of two runs (other: 1,191) on 20 data nodes and 51 hosts; v3.0 simulates B200s | Everpure / StorageReview, 2026-09[^2][^26]; MLCommons raw files[^42] |
+| PureKVA, Everpure's own test | 5.4–11.5× faster than vLLM; 1.7–2× faster than LMCache | Kimi-K3 on B300 GPUs, NFS, 100k–200k-token contexts, concurrency 1; vendor-run | Everpure, 2026-11-18[^40] |
 | NVIDIA CMX claim | 5× tokens/s, 5× power efficiency | vs "traditional storage"; vendor claim, made at CES for the platform since branded CMX | NVIDIA, 2026-01[^37] |
 
 ## Conversation playbook
 
 **Questions for a PM**
 
-1. *"What hit rate and context length does PureKVA's 20× TTFT figure assume, and what is the baseline: recompute, local NVMe or LMCache on DRAM?"* Strong: model, context, concurrency and baseline, plus where the benefit vanishes (short contexts, low reuse).
+1. *"Our own test shows PureKVA 1.7–2× faster than LMCache at concurrency 1. What is it at production concurrency, and what does the 20× headline assume?"* Strong: model, context, hit rate, concurrency and baseline, plus where the benefit vanishes (short contexts, low reuse).
 2. *"Are we a supplier to NVIDIA's CMX racks, a competitor to them, or the G4 tier behind them?"* Strong: a position per NVIDIA deal type and what Everpure adds beyond a BlueField-4 flash shelf (sharing, tenancy, operations).
 3. *"How would we price a KV tier: per TB, per GB-hour or per token served?"* Strong: anchors price to the customer's recompute cost, visible in API prompt-cache pricing.
 
@@ -242,3 +243,11 @@ Three forces point forward. **Standardization:** NVIDIA named the tiers and ship
 [^36]: NAND Research, "NVIDIA STX & CMX: Infrastructure for AI Context Storage (GTC 2026)," 2026-03. https://nand-research.com/nvidia-stx-cmx-infrastructure-for-agentic-ai-context-storage/ (retrieved 2026-11-01).
 [^37]: NVIDIA Newsroom, "NVIDIA BlueField-4 Powers New Class of AI-Native Storage Infrastructure for the Next Frontier of AI," 2026-01-05. https://nvidianews.nvidia.com/news/nvidia-bluefield-4-powers-new-class-of-ai-native-storage-infrastructure-for-the-next-frontier-of-ai (retrieved 2026-11-01); NVIDIA Developer Blog, "Introducing NVIDIA BlueField-4-Powered Inference Context Memory Storage Platform for the Next Frontier of AI," 2026-01. https://developer.nvidia.com/blog/introducing-nvidia-bluefield-4-powered-inference-context-memory-storage-platform-for-the-next-frontier-of-ai/ (retrieved 2026-11-01).
 [^38]: MLCommons, `storage` repository, "kv_cache_benchmark/README.md," n.d. https://github.com/mlcommons/storage/blob/main/kv_cache_benchmark/README.md (retrieved 2026-11-01).
+[^39]: Everpure, "Pure KVA 1.0," blog, 2026-06-26. https://blog.everpuredata.com/perspectives/pure-kva-1-solution/ (retrieved 2026-12-23).
+[^40]: Everpure, "Squeezing inference from your GPUs with Pure KVA," blog, 2026-11-18. https://blog.everpuredata.com/solutions/squeezing-inference-from-your-gpus-with-pure-kva/ (retrieved 2026-12-23).
+[^41]: Everpure, "Q3 FY27 Earnings: Prepared Remarks," 2026-11-18. https://s21.q4cdn.com/687136699/files/content_files/Everpure-Q3FY27-Prepared-Remarks.pdf (retrieved 2026-12-23).
+[^42]: MLCommons, "storage_results_v3.0" official results repository, 2026-09-01. https://github.com/mlcommons/storage_results_v3.0 (retrieved 2026-12-23).
+[^43]: Blocks & Files, "Breaking the KV cache memory wall using Dynamo and Liqid CXL shared memory," 2026-10-26. https://www.blocksandfiles.com/architecture/2026/10/26/breaking-the-kv-cache-memory-wall-using-dynamo-and-liqid-cxl-shared-memory/5305130 (retrieved 2026-12-23).
+[^44]: Blocks & Files, "High-band memory capacity bottleneck avoidance by Kioxia and Nvidia," 2026-11-30. https://www.blocksandfiles.com/flash/2026/11/30/high-band-memory-capacity-bottleneck-avoidance-by-kioxia-and-nvidia/5313350 (retrieved 2026-12-23).
+[^45]: Blocks & Files, "Sandisk's flash revenue rocket accelerates some more," 2026-10-30. https://www.blocksandfiles.com/flash/2026/10/30/sandisks-flash-revenue-rocket-accelerates-some-more/5306734 (retrieved 2026-12-23).
+[^46]: NVIDIA, "NVIDIA Announces Financial Results for Third Quarter Fiscal 2027," 2026-11-17. https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027 (retrieved 2026-12-23).

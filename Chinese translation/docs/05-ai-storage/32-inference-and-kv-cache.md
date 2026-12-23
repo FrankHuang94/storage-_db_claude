@@ -2,7 +2,7 @@
 
 > 📄 英文原文：[docs/05-ai-storage/32-inference-and-kv-cache.md](../../../docs/05-ai-storage/32-inference-and-kv-cache.md) · 本文为简体中文参考译本，如有出入以英文原文为准。
 
-> **深度：** L2 · **阅读时间：** 约 11 分钟 · **最后核实：** 2026-11-01
+> **深度：** L2 · **阅读时间：** 约 11 分钟 · **最后核实：** 2026-12-23
 > **前置阅读：** [介质物理](../01-storage-fundamentals/02-media-physics.md) · [GPU 数据路径](../02-protocols-and-networking/11-gpu-data-path.md) · [接口与新兴技术（CXL）](../02-protocols-and-networking/12-interfaces-and-emerging-tech.md) · [训练存储](31-training-storage.md)
 
 ## 要点速览（TL;DR）
@@ -11,11 +11,11 @@
 - **预填充（prefill）受算力限制；解码（decode）受内存限制。** 解码每生成一个新 token 都要重读整个缓存，因此活跃的 KV 必须驻留在 HBM 中。存储只能保存*当前未在解码*的 KV。
 - **这是一道"重算还是读取"的权衡题。** 重建一个 128K 上下文需要一台 8-GPU 节点约 2.6 s 的计算；经 8 × 400 Gb/s 网卡读取只需约 0.13 s。当每 GPU 带宽高于约 2–5 GB/s 时读取胜出，因此命中率和带宽决定经济性。
 - **NVIDIA 已将这一层级体系标准化。** Dynamo 的 KV Block Manager（KVBM）定义了从 G1（HBM）到 G4（网络化存储）的层级，NIXL 负责搬运字节，BlueField-4 STX/CMX 增加了一个机柜组（pod）级的"G3.5"闪存层。包括 Everpure 在内的存储供应商竞相成为 G3.5/G4 的后端。
-- **对倍数打折看待。** Everpure、WEKA、DDN 和 HPE 都宣称首 token 延迟加快 20 倍或更多，但大多以无缓存为基线；VAST 和 NVIDIA 则宣称功耗与吞吐量的提升。MLPerf Storage v3.0（2026 年 9 月）加入了首个中立的 KV 缓存测试[^1]。
+- **对倍数打折看待。** Everpure、WEKA、DDN 和 HPE 都宣称首 token 延迟加快 20 倍或更多，但大多以无缓存为基线；VAST 和 NVIDIA 则宣称功耗与吞吐量的提升。Everpure 自己 2026 年 11 月的测试显示，比普通 vLLM 快 5.4–11.5×，但只比 LMCache 快 1.7–2×[^40]。MLPerf Storage v3.0（2026 年 9 月）加入了首个中立的 KV 缓存测试[^1]。
 
 ## 对 Everpure 战略的意义
 
-训练存储是每个集群的一次性销售；推理支出则是经常性的，而 KV 缓存是第一个*在每次用户请求时都需要共享存储容量与带宽*的推理工作负载。如果缓存层能让 GPU 集群在每块 GPU 上服务更多对话，存储费用就可以从 GPU 预算中支出——这是存储供应商最有说服力的论点（[第 11 章](../02-protocols-and-networking/11-gpu-data-path.md)）。Everpure 已凭借基于 FlashBlade 的 PureKVA 入场，在其参加的 MLPerf Storage v3.0 KV 缓存测试中领先[^2]（公司自述），并且是 NVIDIA BlueField-4 STX 架构的具名合作伙伴[^3]。
+训练存储是每个集群的一次性销售；推理支出则是经常性的，而 KV 缓存是第一个*在每次用户请求时都需要共享存储容量与带宽*的推理工作负载。如果缓存层能让 GPU 集群在每块 GPU 上服务更多对话，存储费用就可以从 GPU 预算中支出——这是存储供应商最有说服力的论点（[第 11 章](../02-protocols-and-networking/11-gpu-data-path.md)）。Everpure 已凭借基于 FlashBlade 的 PureKVA 入场（1.0 版自 2026 年 6 月起正式上市[^39]），在其参加的 MLPerf Storage v3.0 KV 缓存测试中领先[^2]（公司自述），并且是 NVIDIA BlueField-4 STX 架构的具名合作伙伴[^3]。
 
 风险同样直接。NVIDIA 正在定义这一层级（名称、软件，以及如今的参考机柜 CMX），在这种架构中，存储可能沦为 NVIDIA DPU 背后的商品化闪存货架。战略问题在于：KV 缓存对 Everpure 而言是一个新的插槽（socket），还是一个将被 NVIDIA、本地 NVMe 和更精简的模型架构吸收掉的功能？
 
@@ -79,11 +79,11 @@ flowchart LR
 
 *表 32.1 — 算例，非供应商数据：一次重算的成本约等于把同样的 KV 在 DRAM 中保存两小时或在闪存中保存约 40 小时，因此经济性归结为命中率和读取带宽。*
 
-三点结论。第一，八块 400G 网卡的速度超过八块本地 U.2 盘，这正是 NVIDIA 把上下文层放在以太网上的原因。第二，对最热的被淘汰块而言，DRAM 和 [CXL 内存](../02-protocols-and-networking/12-interfaces-and-emerging-tech.md)在速度上胜出，但每 GB-小时成本高出约 20 倍；Synopsys 宣称 CXL 卸载 KV 比 SSD 快 3.6 倍[^15]（供应商宣称），但真正的检验标准是每美元 token 数。第三，共享层的主要优势在单节点视角下看不见：**任何 GPU 都能命中任何会话的前缀**，因此路由器可以把回访用户发送到任意空闲节点。
+三点结论。第一，八块 400G 网卡的速度超过八块本地 U.2 盘，这正是 NVIDIA 把上下文层放在以太网上的原因。第二，对最热的被淘汰块而言，DRAM 和 [CXL 内存](../02-protocols-and-networking/12-interfaces-and-emerging-tech.md)在速度上胜出，但每 GB-小时成本高出约 20 倍；Synopsys 宣称 CXL 卸载 KV 比 SSD 快 3.6 倍[^15]；Micron 与 Liqid 报告，与同等容量的 DRAM 缓存相比，共享 CXL 内存的吞吐量为 2.8×、TTFT 快 2.9×（Llama 3 70B，90% 前缀共享）[^43]。两者都是供应商宣称，真正的检验标准是每美元 token 数。第三，共享层的主要优势在单节点视角下看不见：**任何 GPU 都能命中任何会话的前缀**，因此路由器可以把回访用户发送到任意空闲节点。
 
 ### 为什么长上下文和智能体会把 KV 变成存储问题
 
-智能体（agent）的会话很长，而且走走停停。一个运行 50 轮的编程智能体，上下文增长到 100K token，并在轮次之间等待工具数秒到数分钟；如果没有缓存，它每一轮都要重新预填充其历史：约 50 × 50K ≈ **250 万个预填充 token**，是完美复用情况下工作量的 25 倍。在数千个智能体之上，保留状态就是图 32.1 的右半部分：数十 TB 到 PB 级，在数分钟内被复用，可重算但丢失代价高昂。这正是共享闪存缓存的画像。TrendForce 将 4Q26 企业级 SSD 需求的一部分归因于为 KV 缓存采购 QLC[^16]。DeepSeek 在 2024 年把其 API 缓存移到磁盘，将命中价格定为未命中的十分之一，并报告一个被大量复用的 128K 提示的首 token 延迟从 13 s 降至约 0.5 s[^17]（公司自述）。Anthropic 对缓存读取按基础输入价格的 0.1× 计费[^18]。**提示缓存（prompt cache）定价就是市场自己对一次 KV 命中的估值。**
+智能体（agent）的会话很长，而且走走停停。一个运行 50 轮的编程智能体，上下文增长到 100K token，并在轮次之间等待工具数秒到数分钟；如果没有缓存，它每一轮都要重新预填充其历史：约 50 × 50K ≈ **250 万个预填充 token**，是完美复用情况下工作量的 25 倍。在数千个智能体之上，保留状态就是图 32.1 的右半部分：数十 TB 到 PB 级，在数分钟内被复用，可重算但丢失代价高昂。这正是共享闪存缓存的画像。TrendForce 将 4Q26 企业级 SSD 需求的一部分归因于为 KV 缓存采购 QLC[^16]；Sandisk 预计到本十年末，KV 缓存将占 AI 数据中心闪存的约三分之一（公司预测）[^45]。DeepSeek 在 2024 年把其 API 缓存移到磁盘，将命中价格定为未命中的十分之一，并报告一个被大量复用的 128K 提示的首 token 延迟从 13 s 降至约 0.5 s[^17]（公司自述）。Anthropic 对缓存读取按基础输入价格的 0.1× 计费[^18]。**提示缓存（prompt cache）定价就是市场自己对一次 KV 命中的估值。**
 
 ### 软件栈：Dynamo、KVBM、NIXL、LMCache、llm-d
 
@@ -117,13 +117,13 @@ sequenceDiagram
 
 ### 存储供应商在哪里能、在哪里不能创造价值
 
-**能做到的**：以闪存成本提供容量；跨节点共享的命名空间（更高的命中率、自由路由）；跨重启的持久化；租户隔离以及对敏感用户上下文的加密；以及为数百块 GPU 供数的带宽（FlashBlade//EXA 的 MLPerf v3.0 提交在 51 台主机上以 1,623.4 GiB/s 读取 KV[^26]，供应商提交；标准规模的领先者 UBIX 和 FarmGPU 以小得多的配置取得约 444 GiB/s，因此应按每主机比较，而非看标题数字）。**做不到的**：介入解码循环；对于数秒内即被复用的块，速度胜过 DRAM 或 CXL；对可重算数据的持久性收费；或阻止模型侧的压缩（MLA、fp8/fp4 KV、混合注意力），这些压缩会把盈亏平衡点推向本地内存。可守住的位置是**共享的、机柜组到集群级的层级**：对 DRAM 来说太大，对本地 NVMe 来说共享需求太强。
+**能做到的**：以闪存成本提供容量；跨节点共享的命名空间（更高的命中率、自由路由）；跨重启的持久化；租户隔离以及对敏感用户上下文的加密；以及为数百块 GPU 供数的带宽（FlashBlade//EXA 的 MLPerf v3.0 提交在 51 台主机上以 1,623.4 GiB/s 读取 KV[^26]，供应商提交，且为两次运行中较好的一次，另一次为 1,191[^42]；标准规模的领先者 UBIX 和 FarmGPU 以小得多的配置取得约 444 GiB/s，因此应按每主机比较，而非看标题数字）。**做不到的**：介入解码循环；对于数秒内即被复用的块，速度胜过 DRAM 或 CXL；对可重算数据的持久性收费；或阻止模型侧的压缩（MLA、fp8/fp4 KV、混合注意力），这些压缩会把盈亏平衡点推向本地内存。可守住的位置是**共享的、机柜组到集群级的层级**：对 DRAM 来说太大，对本地 NVMe 来说共享需求太强。
 
 ## Everpure 的做法与竞争对手对比
 
 | 供应商 | 产品 | 集成路径 | 主打宣称（供应商宣称） | 注意事项 |
 |---|---|---|---|---|
-| **Everpure** | 基于 FlashBlade 的 PureKVA（S3 与 NFS）；规模化用 EXA | vLLM 与 Dynamo；经 RDMA 预置到 GPU 内存[^27] | TTFT 最高加快 20 倍；DeepReduce 始终开启；宣布于 2026 年 10 月上市[^28] | 测试细节未公开；MLPerf v3.0 KV 成绩是其中立数据点[^2] |
+| **Everpure** | 基于 FlashBlade 的 PureKVA（S3 与 NFS）；规模化用 EXA | vLLM 与 Dynamo；经 RDMA 预置到 GPU 内存[^27] | TTFT 最高加快 20 倍；DeepReduce 始终开启[^28]；公司称该版本已于 Q3 FY27 交付[^41] | 自行公布的测试：比 vLLM 快 5.4–11.5×，比 LMCache 快 1.7–2×，并发为 1[^40]；MLPerf v3.0 KV 成绩是其中立数据点[^2] |
 | WEKA | 基于 NeuralMesh 的 Augmented Memory Grid | RDMA + GDS；开源 NIXL 插件；2025-11-18 正式上市（GA），OCI 为首发合作伙伴[^29] | "1000×" GPU 内存扩展；TTFT 最高降低 20 倍[^29] | 商用记录最长；NeuralMesh 6 的宣称缺乏可复现的方法[^30] |
 | VAST Data | VUA（开源，2025 年 4 月）；运行于 BlueField-4 的 CNode 软件（CES 2026） | vLLM、LMCache、Dynamo[^31] | KV 操作功耗降低 75%；硬件 2H 2026[^32] | 与 NVIDIA 以 DPU 为中心的 CMX 设计契合度最高 |
 | DDN | 经 Dynamo/NIXL 在 Infinia 和 EXAScaler 上提供 KV 缓存 | 自 2026 年 6 月起与 Dynamo 集成[^33] | KV 加载最高快 55 倍（2026）；快 27 倍、输入 token 成本降低 75%（2025）[^33][^34] | 倍数随基线差异很大 |
@@ -132,7 +132,7 @@ sequenceDiagram
 
 *表 32.2 — 此处所有宣称均为供应商报告，大多以无缓存为基线；可比数字只存在于 MLPerf Storage v3.0 中。*
 
-**为替代方案构建最强论证（steelman）。** WEKA 先行一步（在 GTC 2025 发布 AMG，OCI 为首发合作伙伴），拥有 Everpure 仍在积累的生产环境客户案例。VAST 把软件*运行在* GPU 服务器内部的 BlueField-4 DPU 上，最贴合 NVIDIA 的 CMX 蓝图，这可能左右 NVIDIA 主导的交易（[第 34 章](34-nvidia-ecosystem.md)）。最简单的对手是"免费"的那个：DGX 本身已配备约 31 TB 本地 NVMe，LMCache 可以使用它而无需额外的许可费用。
+**为替代方案构建最强论证（steelman）。** WEKA 先行一步（在 GTC 2025 发布 AMG，OCI 为首发合作伙伴），拥有 Everpure 仍在积累的生产环境客户案例。VAST 把软件*运行在* GPU 服务器内部的 BlueField-4 DPU 上，最贴合 NVIDIA 的 CMX 蓝图，这可能左右 NVIDIA 主导的交易（[第 34 章](34-nvidia-ecosystem.md)）。最简单的对手是"免费"的那个：DGX 本身已配备约 31 TB 本地 NVMe，LMCache 可以使用它而无需额外的许可费用。Everpure 自己的测试中，相对 LMCache 的优势为 1.7–2×[^40]，说明这个对手差距不大，而生产并发下的差距尚未公布。
 
 **Everpure 的论据。** PureKVA 复用 FlashBlade 现有的共享、多租户、高带宽定位，而不是新增一个孤岛；其 MLPerf v3.0 KV 成绩是基准测试证据而非营销倍数，尽管 WEKA、VAST 和 DDN 没有参加那一轮[^26]。以下是战略团队基于公开信息可能评估的选项：提供上游 NIXL 后端以及 LMCache/llm-d 连接器，使 PureKVA 覆盖所有推理服务栈；把 EXA 定位为 STX/CMX 机柜的软件层而不是其竞争对手；以及按 GB-小时或所服务的 token 数为 KV 容量定价，正如推理买家已经在为缓存命中定价一样。
 
@@ -144,12 +144,12 @@ timeline
     2023 : vLLM PagedAttention 像虚拟内存一样对 KV 分页
     2024 : 预填充与解码分离的论文 : SGLang RadixAttention : DeepSeek 把 API 上下文缓存移到磁盘
     2025 : Mooncake 获 FAST 最佳论文 : Dynamo 与 NIXL 发布 : WEKA AMG 发布并正式上市 : VAST 开源 VUA : llm-d 发起 : Pure KVA 集成 Dynamo
-    2026 : NVIDIA 在 CES 发布上下文内存存储 : Dynamo 1.0 与带 CMX 的 BlueField-4 STX : DDN 在 Infinia 上提供 KV 缓存 : MLPerf Storage v3.0 加入 KV 缓存 : PureKVA 发布
+    2026 : NVIDIA 在 CES 发布上下文内存存储 : Dynamo 1.0 与带 CMX 的 BlueField-4 STX : DDN 在 Infinia 上提供 KV 缓存 : PureKVA 1.0 正式上市 : MLPerf Storage v3.0 加入 KV 缓存
 ```
 
 *图 32.5 — 三年间，KV 缓存从一种 GPU 内存管理技巧变成了一个有参考机柜和基准测试的具名存储层级。*
 
-三股力量指向未来。**标准化**：NVIDIA 命名了各层级，并推出了软件库和机柜；MLCommons 定义了测试。**商品化**：以 NIXL 为接口，各后端可以互换，除非它们在吞吐量、共享或价格上有所不同。**模型侧压缩**：MLA 式压缩和低精度 KV 把每 token 字节数削减 4–10 倍，而上下文长度和智能体数量都在上升。KV 总需求能否跑赢这种压缩，决定了这一层级会成为一条收入线，还是仍只是一项功能（[第 53 章](../07-history-and-future/53-future-trends.md)）。
+三股力量指向未来。**标准化**：NVIDIA 命名了各层级，推出了软件库，并公布了机柜设计；MLCommons 定义了测试。机柜目前仍是设计：截至 2026-12-23，尚未发现任何厂商出货 CMX 存储，NVIDIA 2026 年 11 月的业绩公告也未提及它[^46]。**商品化**：以 NIXL 为接口，各后端可以互换，除非它们在吞吐量、共享或价格上有所不同。**模型侧压缩**：MLA 式压缩和低精度 KV 把每 token 字节数削减 4–10 倍，而上下文长度和智能体数量都在上升。Kioxia 与 NVIDIA 的一项演示指向更远的方向：用 1.1 PB 的 NVMe 在一个 GB200 NVL72 机柜中扩展 GPU 内存[^44]。KV 总需求能否跑赢这种压缩，决定了这一层级会成为一条收入线，还是仍只是一项功能（[第 53 章](../07-history-and-future/53-future-trends.md)）。
 
 ## 关键数字
 
@@ -162,14 +162,15 @@ timeline
 | 重算与读取对比，128K 上下文 | ≈ 2.6 s 对 ≈ 0.13 s | 实际交付 16 PFLOPS 对 320 GB/s 读取 | 算例 |
 | 读取盈亏平衡带宽 | 每 GPU ~2–5 GB/s | 低于此值时重算更快 | 算例 |
 | DeepSeek 磁盘缓存 | 命中价格为未命中的 1/10；128K 提示 TTFT 13 s → 0.5 s | 公司自述，2024 | DeepSeek，2024-08-02[^17] |
-| FlashBlade//EXA MLPerf v3.0 KV | 85,736 tok/s（8B）；33,403 tok/s（70B）；1,623.4 GiB/s 读取 | 公司报告；v3.0 模拟 B200 | Everpure / StorageReview，2026-09[^2][^26] |
+| FlashBlade//EXA MLPerf v3.0 KV | 85,736 tok/s（8B）；33,403 tok/s（70B）；1,623.4 GiB/s 读取 | 公司报告；读取数字为 20 个数据节点、51 台主机上两次运行中较好的一次（另一次为 1,191）；v3.0 模拟 B200 | Everpure / StorageReview，2026-09[^2][^26]；MLCommons 原始文件[^42] |
+| PureKVA，Everpure 自测 | 比 vLLM 快 5.4–11.5×；比 LMCache 快 1.7–2× | Kimi-K3，B300 GPU，NFS，100k–200k token 上下文，并发 1；厂商自行运行 | Everpure，2026-11-18[^40] |
 | NVIDIA CMX 宣称 | 5 倍 tokens/s、5 倍能效 | 相对"传统存储"；供应商宣称，在 CES 上针对后来命名为 CMX 的平台提出 | NVIDIA，2026-01[^37] |
 
 ## 对话手册
 
 **向产品经理提的问题**
 
-1. *"PureKVA 的 20 倍 TTFT 数字假设了怎样的命中率和上下文长度？基线是什么：重算、本地 NVMe，还是 DRAM 上的 LMCache？"* 高质量回答：说明模型、上下文、并发量和基线，以及收益在哪些情况下消失（短上下文、低复用）。
+1. *"我们自己的测试显示，并发为 1 时 PureKVA 比 LMCache 快 1.7–2×。在生产并发下是多少？20 倍这一宣传数字又假设了什么？"* 高质量回答：说明模型、上下文、命中率、并发量和基线，以及收益在哪些情况下消失（短上下文、低复用）。
 2. *"我们是 NVIDIA CMX 机柜的供应商、竞争对手，还是其后的 G4 层？"* 高质量回答：针对每种 NVIDIA 交易类型给出定位，以及 Everpure 在 BlueField-4 闪存货架之外还能提供什么（共享、多租户、运维）。
 3. *"我们应如何为 KV 层定价：按 TB、按 GB-小时，还是按所服务的 token？"* 高质量回答：把价格锚定在客户的重算成本上，这一成本可从 API 提示缓存定价中看到。
 
@@ -244,3 +245,11 @@ timeline
 [^36]: NAND Research, "NVIDIA STX & CMX: Infrastructure for AI Context Storage (GTC 2026)," 2026-03. https://nand-research.com/nvidia-stx-cmx-infrastructure-for-agentic-ai-context-storage/ (retrieved 2026-11-01).
 [^37]: NVIDIA Newsroom, "NVIDIA BlueField-4 Powers New Class of AI-Native Storage Infrastructure for the Next Frontier of AI," 2026-01-05. https://nvidianews.nvidia.com/news/nvidia-bluefield-4-powers-new-class-of-ai-native-storage-infrastructure-for-the-next-frontier-of-ai (retrieved 2026-11-01); NVIDIA Developer Blog, "Introducing NVIDIA BlueField-4-Powered Inference Context Memory Storage Platform for the Next Frontier of AI," 2026-01. https://developer.nvidia.com/blog/introducing-nvidia-bluefield-4-powered-inference-context-memory-storage-platform-for-the-next-frontier-of-ai/ (retrieved 2026-11-01).
 [^38]: MLCommons, `storage` repository, "kv_cache_benchmark/README.md," n.d. https://github.com/mlcommons/storage/blob/main/kv_cache_benchmark/README.md (retrieved 2026-11-01).
+[^39]: Everpure, "Pure KVA 1.0," blog, 2026-06-26. https://blog.everpuredata.com/perspectives/pure-kva-1-solution/ (retrieved 2026-12-23).
+[^40]: Everpure, "Squeezing inference from your GPUs with Pure KVA," blog, 2026-11-18. https://blog.everpuredata.com/solutions/squeezing-inference-from-your-gpus-with-pure-kva/ (retrieved 2026-12-23).
+[^41]: Everpure, "Q3 FY27 Earnings: Prepared Remarks," 2026-11-18. https://s21.q4cdn.com/687136699/files/content_files/Everpure-Q3FY27-Prepared-Remarks.pdf (retrieved 2026-12-23).
+[^42]: MLCommons, "storage_results_v3.0" official results repository, 2026-09-01. https://github.com/mlcommons/storage_results_v3.0 (retrieved 2026-12-23).
+[^43]: Blocks & Files, "Breaking the KV cache memory wall using Dynamo and Liqid CXL shared memory," 2026-10-26. https://www.blocksandfiles.com/architecture/2026/10/26/breaking-the-kv-cache-memory-wall-using-dynamo-and-liqid-cxl-shared-memory/5305130 (retrieved 2026-12-23).
+[^44]: Blocks & Files, "High-band memory capacity bottleneck avoidance by Kioxia and Nvidia," 2026-11-30. https://www.blocksandfiles.com/flash/2026/11/30/high-band-memory-capacity-bottleneck-avoidance-by-kioxia-and-nvidia/5313350 (retrieved 2026-12-23).
+[^45]: Blocks & Files, "Sandisk's flash revenue rocket accelerates some more," 2026-10-30. https://www.blocksandfiles.com/flash/2026/10/30/sandisks-flash-revenue-rocket-accelerates-some-more/5306734 (retrieved 2026-12-23).
+[^46]: NVIDIA, "NVIDIA Announces Financial Results for Third Quarter Fiscal 2027," 2026-11-17. https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027 (retrieved 2026-12-23).
