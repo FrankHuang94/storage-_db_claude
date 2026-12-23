@@ -1,15 +1,15 @@
 # 42. VAST Data deep dive
 
-> **Depth:** L2 · **Reading time:** ~20 min · **Last verified:** 2026-11-01
+> **Depth:** L2 · **Reading time:** ~20 min · **Last verified:** 2026-12-23
 > **Prerequisites:** [Disaggregated shared-everything architectures](../03-system-architecture/16-disaggregated-shared-everything.md) · [Data reduction](../01-storage-fundamentals/05-data-reduction.md) · [Data protection and resilience](../01-storage-fundamentals/06-data-protection-and-resilience.md) · [AI factories and neoclouds](../05-ai-storage/35-ai-factories-and-neoclouds.md) · [Why AI-native storage vendors gained traction](41-why-ai-native-vendors-won.md)
 
 ## TL;DR
 
 - **VAST is a software company that built a hardware architecture, then climbed up the stack.** Its base is DASE: stateless compute nodes sharing SCM plus QLC flash over NVMe-oF. On top sit the Element Store (one metadata structure for files, objects, tables and blocks), and then a growing set of "engines" sold together as the VAST AI Operating System.
 - **The economics come from three mechanisms: very wide erasure codes, similarity-based data reduction, and cheap QLC.** At large scale, protection overhead falls to about 3% and data reduction is cluster-wide. That makes all-flash credible for whole datasets, not just hot tiers.
-- **The business numbers are company-stated and large.** VAST cites more than US$500M in committed ARR, more than US$4B in cumulative bookings, positive operating margin and free cash flow, and a US$30B valuation in an April 2026 Series F of about US$1B, roughly half of it secondary (reported by Bloomberg).
-- **The customer base leans heavily on neoclouds and frontier labs.** CoreWeave signed a US$1.17B agreement, and VAST says it is the main data platform for xAI's Colossus, a claim DDN contests. Google Cloud and Microsoft Azure routes were announced in late 2025.
-- **The risks mirror the strengths.** VAST's valuation runs ahead of its disclosed revenue, it depends on partners for hardware during a NAND shortage, its customers are concentrated, NVIDIA is spreading the same architecture to every rival, and a database play takes it into Databricks and Snowflake territory.
+- **The business numbers are company-stated and large.** VAST cites more than US$500M in committed ARR, more than US$4B in cumulative bookings, positive operating margin and free cash flow, and a US$30B valuation in an April 2026 Series F of about US$1B, roughly half of it secondary (reported by Bloomberg). It also cites more than US$10B of customer commitments in nine months. That includes partner hardware and is neither ARR nor revenue[^81].
+- **The customer base leans heavily on neoclouds and frontier labs.** CoreWeave signed a US$1.17B agreement. VAST says 9 of the top 10 frontier AI labs are users[^81] and that it is the main data platform for xAI's Colossus, a claim DDN contests. Google Cloud and Microsoft Azure routes were announced in late 2025.
+- **The risks mirror the strengths.** VAST's valuation runs ahead of its disclosed revenue, it depends on partners for hardware in a volatile NAND market, its customers are concentrated, NVIDIA is spreading the same architecture to every rival, and a database play takes it into Databricks and Snowflake territory.
 
 ## Why this matters for Everpure strategy
 
@@ -38,8 +38,9 @@ VAST has changed what it ships roughly every two years. Each change pushed it fu
 | Second-source SCM | Nov 2021 | Kioxia FL6 SLC qualified alongside Optane[^7] | Insurance before Intel exited Optane in 2022 |
 | Ceres DBox | Mar 2022 | NVIDIA BlueField DPUs replace x86 DNodes. The current DF-3060V2 holds 12 TB SCM and 1,352 TB QLC[^8][^9] | Density and power per PB |
 | EBox | 2024–25 | CNode and DNode software on one standard server[^10] | Fits hyperscaler and cloud fleets that buy one server type |
-| CNode-X | Announced Feb 2026, due later in 2026 | CNodes with NVIDIA GPUs, sold first by Supermicro and Cisco. The Supermicro build carries two RTX PRO 6000 Blackwell GPUs[^11][^12] | GPU-accelerated vector search and SQL inside the cluster |
+| CNode-X | Announced Feb 2026, due later in 2026 | CNodes with two or more NVIDIA RTX PRO 6000 GPUs, sold first by Supermicro and Cisco[^11][^12][^82] | RAG, vector search and SQL run on GPUs inside the cluster |
 | BlueField-4 CNode | Announced Jan 2026, hardware 2H 2026 | CNode software runs on the BlueField-4 DPU *inside GPU servers*, with access to the whole namespace[^13] | Storage controller moves into the GPU server for KV cache |
+| Juno DBox | Dec 2026 | 1U enclosure built with Supermicro: 24 × 122.88 TB QLC plus 8 SCM drives, up to ~2.95 PB raw[^83] | About 2.2× the QLC of a DF-3060V2 per enclosure |
 
 *Table 42.1 — Every VAST hardware generation either lowered VAST's own hardware exposure or moved its software closer to the GPU.*
 
@@ -173,7 +174,7 @@ The bridge is near-memory compute: move the operation to the data when its outpu
 
 Since 2021 VAST has sold software, not hardware. Under **Gemini**, customers buy certified servers and enclosures at cost from a manufacturing partner and pay VAST a subscription priced on capacity, with support included. VAST says customers can renew at the same price for up to ten years (company-stated)[^5][^35]. VAST also sells through OEMs that bundle its software with their hardware (HPE, Cisco, Supermicro) and through cloud marketplaces. Per-TB prices are not public.
 
-Two consequences matter. First, VAST's gross margin should look like a software company's, while the customer's total cost still carries full hardware cost, including NAND, which VAST neither marks up nor controls. Second, "bookings" and "CARR" capture multi-year commitments that GAAP revenue would spread over time, so they are not comparable with Everpure's revenue or subscription ARR.
+Two consequences matter. First, VAST's gross margin should look like a software company's, while the customer's total cost still carries full hardware cost, including NAND, which VAST neither marks up nor controls. Second, "commitments", "bookings" and "CARR" all run ahead of the revenue GAAP would recognise, so none is comparable with Everpure's revenue or subscription ARR.
 
 ### Funding and valuation
 
@@ -186,7 +187,7 @@ timeline
     2021 : Series D 83M dollars at 3.7B dollars led by Tiger Global with NVIDIA
     2023 : Series E 118M dollars at 9.1B dollars led by Fidelity
     2025 : Reuters reports talks with Alphabet and NVIDIA at up to 30B dollars
-    2026 : Feb report of mostly secondary round at 25 to 27B dollars : Apr Series F about 1B dollars at 30B dollars led by Drive Capital and Access Industries
+    2026 : Feb report of mostly secondary round at 25 to 27B dollars : Apr Series F about 1B dollars at 30B dollars led by Drive Capital with Access Industries : Oct Hyundai Motor and Kia invest, amount undisclosed
 ```
 
 *Figure 42.4 — Valuation compounded about 25× from 2020 to 2026 on about US$1.4B of cumulative capital raised, much of the last round going to selling shareholders.*
@@ -203,19 +204,20 @@ The details, with labels:
 - **Series D, May 2021:** US$83M at US$3.7B post-money, led by Tiger Global with NVIDIA participating, for about US$263M raised in total (company-stated)[^37].
 - **Series E, December 2023:** US$118M at US$9.1B, led by Fidelity with NEA, BOND and Drive Capital (company-stated). Part of the proceeds reportedly bought back existing shares (reported by The Information via Crunchbase News)[^38][^39].
 - **2025–early 2026 talks.** Reuters, via Globes, reported talks with Alphabet and NVIDIA at up to US$30B. In February 2026, Globes reported a mostly secondary round at US$25–27B (both reported by press)[^40][^41].
-- **Series F, closed April 2026:** about US$1B of primary and secondary capital at US$30B. Drive Capital and Access Industries co-led, and NVIDIA, Fidelity and NEA participated (company-stated)[^1][^42]. Bloomberg reported that about half went to the company and half to early investors and employees through a tender (reported by Bloomberg)[^43]. Calcalist called it the largest private round in Israeli tech[^44]. Hallak has said an IPO is possible but not needed for funding[^43].
+- **Series F, closed April 2026:** about US$1B of primary and secondary capital at US$30B. Drive Capital led, Access Industries co-led, and NVIDIA, Fidelity and NEA participated (company-stated)[^1][^84]. Bloomberg reported that about half went to the company and half to early investors and employees through a tender (reported by Bloomberg)[^43]. Calcalist called it the largest private round in Israeli tech[^44]. Hallak has said an IPO is possible but not needed for funding[^43]. No filing had been found by 2026-12-23. Hyundai Motor and Kia added a strategic investment in October 2026, amount undisclosed[^85].
 
 ### Revenue, profitability and the "Rule of X"
 
 VAST is private and publishes no audited financials. All of the following is company-stated unless marked otherwise:
 
-- **Committed ARR (CARR) above US$500M** on exiting fiscal year 2026, **cumulative bookings above US$4B**, and **positive operating margin and free cash flow**[^42][^45][^46]. The release does not give the fiscal year-end month; coverage places it in January 2026 [VERIFY: VAST fiscal year-end month].
+- **Committed ARR (CARR) above US$500M** at the end of the fiscal year to 31 January 2026[^81], **cumulative bookings above US$4B**, and **positive operating margin and free cash flow**[^84][^42][^45][^46]. CARR is contracted recurring value, not recognised revenue.
+- **Customer commitments above US$10B** in the nine months to 31 October 2026, from 14 of its 1,000-plus customers[^81]. This is not ARR or revenue, for three reasons. It counts commitments, not necessarily orders placed. It includes partners' hardware, which VAST does not sell under Gemini. And it is a total, not an annual rate. Read it as evidence of demand, not as the base for a multiple.
 - At the Series E in late 2023, VAST cited US$1B of cumulative software bookings, more than US$200M of ARR at the end of its fiscal third quarter, and 12 consecutive quarters of positive cash flow[^38][^39][^47]. Bookings therefore roughly quadrupled in about 2.3 years. ARR (live contracts) and CARR (signed contracts, including those not yet live) are different measures, so the two figures do not give a clean growth rate.
 - A **"Rule of X" score of 228%**[^42]. Bessemer defines Rule of X as revenue growth × a multiplier (about 2× for private companies) + free-cash-flow margin[^48]. VAST did not disclose the components. **Worked inference:** if the FCF margin is between 10% and 30%, 228 = 2g + FCF implies growth of about 99–109%. With a 3× multiplier, which some analysts use[^49], it implies about 66–73%. In other words, the score is consistent with revenue growing by roughly two-thirds to double. That is an inference, not a disclosure.
 - Press and analyst estimates vary widely. Sacra estimated about US$200M ARR in January 2025 (estimated)[^50], which matches VAST's own late-2023 figure and is probably stale. Blocks & Files speculated that run-rate "could even be topping $2 billion" after the CoreWeave deal (speculation, not a disclosure)[^51]. The gap between CARR (>US$0.5B) and that speculation is a definitions problem: multi-year bookings booked up front versus annualised recurring value.
 - **Headcount:** about 1,200, roughly a third in Israel, as of March 2026 (reported)[^52] [VERIFY: headcount].
 
-**Worked valuation multiple.** US$30B ÷ US$0.5B CARR = **60× trailing CARR**. If CARR doubles in FY2027, which is consistent with the Rule of X inference, the forward multiple is about 30×. For scale, Everpure reported US$2.13B of subscription ARR in Q2 FY27[^53]. That is about four times VAST's CARR, though the definitions differ and Everpure also books large product revenue.
+**Worked valuation multiple.** US$30B ÷ US$0.5B CARR = **60× trailing CARR**. If CARR doubles in FY2027, which is consistent with the Rule of X inference, the forward multiple is about 30×. For scale, Everpure reported US$2.2B of subscription ARR in Q3 FY27[^86]. That is roughly four times VAST's CARR, though the definitions differ and Everpure also books large product revenue.
 
 ## Customers & go-to-market
 
@@ -225,12 +227,13 @@ VAST is private and publishes no audited financials. All of the following is com
 |---|---|---|
 | Neoclouds | CoreWeave (US$1.17B multi-year deal)[^54], Lambda, Crusoe, Core42, Nebius[^55], Nscale[^56] | Multi-tenant shared storage behind GPU fleets, resold as a service |
 | Frontier labs | xAI Colossus. VAST says it is the primary platform. DDN also claims a primary role[^57][^58] | Training data, checkpoints, model stores at 100k+ GPU scale |
+| Sovereign AI | Aleria, Abu Dhabi: long-term nine-figure agreement (Dec 2026)[^87]. DDN had published Aleria as a customer in March 2026 | Sovereign AI infrastructure |
 | Hyperscaler channels | Google Cloud managed service (Nov 2025)[^59]; Azure Native ISV Service (announced Nov 2025)[^60] | Hybrid namespace and cloud bursting |
 | Enterprise and research via OEMs | HPE GreenLake for File (since Apr 2023)[^61]; Cisco UCS (Oct 2024)[^62]; Supermicro[^11] | All-flash file and object consolidation, AI pilots |
 
 *Table 42.3 — VAST's revenue concentration is in the top two rows. The OEM and cloud rows are its route to diversification.*
 
-**CoreWeave.** The deal is US$1.17B (reported by Reuters on 2025-11-06, confirmed by VAST). It makes the VAST AI OS CoreWeave's primary data platform. VAST said contracts like this usually run three to five years, without giving terms[^54][^63]. The Next Platform called CoreWeave VAST's "customer number one"[^64]. **Rough concentration arithmetic:** US$1.17B is about 29% of the US$4B cumulative bookings figure, though the timing of when each was booked is undisclosed.
+**CoreWeave.** The deal is US$1.17B (reported by Reuters on 2025-11-06, confirmed by VAST). It makes the VAST AI OS CoreWeave's primary data platform. VAST said contracts like this usually run three to five years, without giving terms[^54][^63]. The Next Platform called CoreWeave VAST's "customer number one"[^64]. **Rough concentration arithmetic:** US$1.17B is about 29% of the US$4B cumulative bookings figure, though the timing of when each was booked is undisclosed. The November figures agree: more than US$10B from 14 customers averages above US$0.7B each (worked), and four passed US$1B[^81].
 
 **xAI: contested.** VAST's co-founder said xAI uses VAST "primarily," while adding that this does not mean exclusively. DDN's president called DDN the "primary and main" provider for Grok 3's first phase[^57][^58]. In October 2025 Blocks & Files reported that xAI was using VAST in its Colossus expansion, while noting that DDN also has a storage role at the site[^56]. xAI has not published a split. The defensible statement is "both supply Colossus; the split is unknown."
 
@@ -240,7 +243,7 @@ VAST is private and publishes no audited financials. All of the following is com
 
 ### How it sells
 
-VAST's direct team chases the largest deals (neoclouds and labs), while OEMs extend reach into enterprise accounts. NVIDIA is a co-seller in all but name: an investor since 2021, it certified VAST for DGX SuperPOD and launched its AI Data Platform and STX designs with VAST as a partner[^67][^34]. VAST has never submitted to MLPerf Storage, in any round from v0.5 (2023) to v3.0 (2026); it sells on reference customers rather than peer-reviewed benchmarks[^68][^69].
+VAST's direct team chases the largest deals (neoclouds and labs), while OEMs extend reach into enterprise accounts. NVIDIA is a co-seller in all but name: an investor since 2021, it launched its AI Data Platform and STX designs with VAST as a partner[^67][^34], and its certified-storage list carries VAST at every level, from Foundation to NCP and DGX SuperPOD[^92]. VAST has never submitted to MLPerf Storage, in any round from v0.5 (2023) to v3.0 (2026); it sells on reference customers rather than peer-reviewed benchmarks[^68][^69]. It does have two entries on the IO500 SC26 Production list, at #31 and #38[^88].
 
 ## Why it gained traction
 
@@ -257,27 +260,27 @@ VAST's direct team chases the largest deals (neoclouds and labs), while OEMs ext
 
 | Risk | Why it matters | What would reduce it |
 |---|---|---|
-| Valuation ahead of revenue | 60× trailing CARR. About half the Series F was secondary, and an IPO would test the number publicly | Audited revenue, an S-1, or CARR well above US$1B |
-| Hardware dependency in a NAND shortage | NAND contract prices rose sharply through 2026 (TrendForce forecast another 15–20% QoQ for 4Q26)[^70]. VAST passes hardware through at cost, so customers bear the spike and deployments can slip. VAST pitches its reduction as a hedge[^71] | Long-term supply agreements via OEMs, or higher reduction ratios on AI data |
-| Customer concentration | One customer equals about 29% of cumulative bookings. Neocloud demand depends on GPU financing cycles | Enterprise and cloud-marketplace growth disclosed separately |
+| Valuation ahead of revenue | 60× trailing CARR. About half the Series F was secondary, and an IPO would test the number publicly | Audited revenue, an S-1, or commitments visibly turning into CARR |
+| Hardware dependency in a volatile NAND market | VAST passes hardware through at cost, so customers bear price swings and deployments can slip. VAST pitches its reduction as a hedge[^71]. The outlook is contested: TrendForce forecasts price declines from 2Q27, Micron sees tightness into 2028[^89][^90] | Falling prices, or proof that the 200+ EB of flash supply agreements VAST claims through 2029 (company-stated)[^81] are firm |
+| Customer concentration | 14 customers make up the >US$10B of commitments[^81]; one equals about 29% of cumulative bookings. Neocloud demand depends on GPU financing cycles | Enterprise and cloud-marketplace growth disclosed separately |
 | NVIDIA commoditising the pattern | STX and BlueField-4 give every partner the same DPU-in-GPU-server design[^34]. NetApp, HPE and Everpure ship disaggregated systems ([Chapter 16](../03-system-architecture/16-disaggregated-shared-everything.md)) | Software features rivals cannot match, such as the single Element Store across tables and files |
 | Moving up-stack | DataBase, AgentEngine and TuningEngine compete with Databricks, Snowflake, vector databases and NVIDIA's own software. Buyers in those categories are different people | Public reference customers for DataBase and AgentEngine |
 | OEM partners as competitors | HPE sells X10000, Cisco and Supermicro sell rivals too, and HPE controls which VAST features ship[^65] | Direct, cloud and neocloud channels outgrowing OEMs |
-| No independent benchmarks | Absent from MLPerf Storage v0.5–v3.0[^68] | Entering a public benchmark round |
+| Few independent benchmarks | Absent from MLPerf Storage v0.5–v3.0[^68]; two IO500 entries[^88] | Entering a public benchmark round |
 
 *Table 42.4 — Most of VAST's risks are the flip side of choices that made it successful: software-only, NVIDIA-aligned, neocloud-first and platform-ambitious.*
 
-Open questions worth tracking: how much of CARR is CoreWeave; whether the BlueField-4 CNode ships in 2H 2026 as announced; whether DataBase wins workloads that do not start as storage; and Jeff Denworth's role: one Israeli outlet questioned it in 2026[^72], though he was still briefing press for VAST in January 2026[^19] [VERIFY: Denworth's current title and remit].
+Open questions worth tracking: how much of CARR is CoreWeave; how fast commitments become orders and revenue; when the BlueField-4 CNode ships (due 2H 2026; no vendor's STX or CMX storage shipment had been found by 2026-12-23, and NVIDIA's November results release mentions neither[^91]); whether DataBase wins workloads that do not start as storage; and Jeff Denworth's role: one Israeli outlet questioned it in 2026[^72], though he was still briefing press for VAST in January 2026[^19] [VERIFY: Denworth's current title and remit].
 
 ## Strategic relevance to Everpure
 
 Options a strategy team might evaluate, based on public information:
 
-1. **Compete head-on at large AI scale with FlashBlade//EXA.** EXA's case against VAST is a shorter data path (client to data node, no CNode hop), standard pNFS, Purity's metadata engine, and peer-reviewed MLPerf v3.0 results in a round VAST skipped ([Chapter 27](../04-everpure/27-flasharray-and-flashblade.md)). The gaps are reference customers at 100k-GPU scale, DFM-based data nodes, and certification badges.
-2. **Turn the NAND shortage into a wedge.** Everpure (NYSE: P, formerly PSTG) designs its own DirectFlash Modules and buys NAND as a large volume buyer ([Chapter 26](../04-everpure/26-purity-and-directflash.md)). VAST's customers buy servers at cost in a tight market. If supply stays constrained into 2027, a vendor that guarantees capacity and price may matter more than one with a lower software fee ([Chapter 48](48-media-suppliers-and-nand-cycle.md)).
+1. **Compete head-on at large AI scale with FlashBlade//EXA.** EXA's case against VAST is a shorter data path (client to data node, no CNode hop), standard pNFS, Purity's metadata engine, and peer-reviewed MLPerf v3.0 results in a round VAST skipped ([Chapter 27](../04-everpure/27-flasharray-and-flashblade.md)). The gaps are reference customers at 100k-GPU scale, DFM-based data nodes, and NVIDIA certification beyond the entry level (Foundation)[^92].
+2. **Use NAND supply as a wedge, with care.** Everpure (NYSE: P, formerly PSTG) designs its own DirectFlash Modules and buys NAND as a large volume buyer ([Chapter 26](../04-everpure/26-purity-and-directflash.md)). If supply stays tight, a vendor that can guarantee delivery may matter more than one with a lower software fee. The counter-case is now stronger. VAST claims its own supply agreements[^81]. And if prices fall from 2Q27, as TrendForce forecasts[^89], hardware at cost gets cheaper while Everpure must take US$5.8–6.7B of components during calendar 2028[^93] ([Chapter 48](48-media-suppliers-and-nand-cycle.md)).
 3. **Match the platform story selectively, not wholesale.** Everpure already has KV-cache work (KVA), Data Stream and Fusion. The open question is which of VAST's up-stack layers buyers actually pay for. The evidence so far points to the storage-native ones (multiprotocol, global namespace, event triggers) rather than agent runtimes.
 4. **Coexist inside neoclouds.** CoreWeave also lists Everpure among its dedicated-storage partners[^73]. Neoclouds multi-source, so a second-source position is a realistic entry point.
-5. **Watch the IPO.** A VAST S-1 would give the first audited view of AI-native storage economics: gross margin, revenue recognition on bookings, and customer concentration. That would reset the benchmark for Everpure's own valuation conversation. Acquiring VAST at a US$30B private mark would be a transformational, likely stock-heavy deal for any storage incumbent, with OEM-channel conflicts attached. Smaller up-stack assets are the more common pattern, as NetApp's 2026 purchase of DataPelago shows[^74] [VERIFY: deal date and terms] ([Chapter 46](46-incumbents.md)).
+5. **Watch the IPO.** A VAST S-1 would give the first audited view of AI-native storage economics: gross margin, how commitments and bookings turn into revenue, and customer concentration. That would reset the benchmark for Everpure's own valuation conversation. Acquiring VAST at a US$30B private mark would be a transformational, likely stock-heavy deal for any storage incumbent, with OEM-channel conflicts attached. Smaller up-stack assets are the more common pattern, as NetApp's 2026 purchase of DataPelago shows[^74] [VERIFY: deal date and terms] ([Chapter 46](46-incumbents.md)).
 
 ## How Everpure approaches it vs. competitors
 
@@ -286,15 +289,16 @@ Options a strategy team might evaluate, based on public information:
 | Architecture | DASE: stateless CNodes share all SSDs over NVMe-oF[^3] | Metadata/data split: Purity//FB metadata core plus data nodes running Purity//DN[^75] |
 | Data path | Client → CNode → DBox (two fabric hops) | Client → data node directly over RDMA after a pNFS layout fetch |
 | Metadata home | Shared SCM, accessed by any CNode | DFM-based FlashBlade blades |
-| Media | SCM/SLC plus commodity QLC SSDs | Metadata on DFMs. Data nodes use third-party NVMe today, with DFM data nodes planned [VERIFY: DFM data-node GA] |
+| Media | SCM/SLC plus commodity QLC SSDs | Metadata on DFMs. Data nodes are third-party NVMe servers; no evidence that planned DFM data nodes had shipped by December 2026[^94] |
 | Protection and reduction | Locally decodable codes to 146+4 (2.7%). Global similarity reduction | Purity reduction on the metadata core. Data-node protection on a separate release train ([Chapter 16](../03-system-architecture/16-disaggregated-shared-everything.md)) |
-| Protocols | NFS/RDMA, SMB, S3, NVMe/TCP block, Kafka, SQL | pNFS (NFSv4.1 metadata over TCP, data over RDMA) |
+| Protocols | NFS/RDMA, SMB, S3, NVMe/TCP block, Kafka, SQL | pNFS (NFSv4.1 metadata over TCP, data over RDMA); S3 over RDMA added with early-release constraints[^96] |
 | Up-stack services | DataBase, DataEngine, InsightEngine, AgentEngine and more | KVA for KV cache, Fusion control plane, Data Stream preview[^76] |
-| Public benchmarks | None in MLPerf Storage | MLPerf v3.0: 877.5 GiB/s checkpoint write, 1,623.4 GiB/s KV-cache read[^68] |
+| Public benchmarks | None in MLPerf Storage; two IO500 entries[^88] | MLPerf v3.0: 877.5 GiB/s checkpoint write (average of two runs), 1,623.4 GiB/s KV-cache read (better of two); no training result[^68][^95] |
+| NVIDIA-Certified Storage list, Dec 2026 | Foundation, Enterprise, NCP and SuperPOD[^92] | Foundation only (up to 256 GPUs)[^92] |
 | Business model | Software subscription. Hardware at cost via partners or OEMs | Everpure metadata hardware plus software. Data nodes customer-sourced with a 160 TiB entitlement each[^77] |
 | Scale proof points | CoreWeave, xAI (contested), neoclouds | Meta hyperscale DFM deal (adjacent)[^78]; first enterprise EXA customer in Q4 FY26[^79] |
 
-*Table 42.5 — VAST leads on breadth of services, data reduction and installed scale. EXA leads on data-path simplicity and has public benchmark results where VAST has none, and Everpure controls its media supply.*
+*Table 42.5 — VAST leads on breadth of services, data reduction and installed scale. EXA leads on data-path simplicity and has peer-reviewed MLPerf results where VAST has none. Everpure contracts for its own media supply.*
 
 The steelman for VAST in this comparison is that breadth compounds. Every new engine runs on the same Element Store, so each one makes the platform harder to remove. The steelman for EXA is that at the 1–10 TB/s frontier the bottleneck is metadata and the data path, not the number of personalities, and EXA removes a hop there. Which matters more depends on the buyer. A neocloud selling storage-as-a-service values breadth. A lab running one giant training job values throughput per dollar and per watt. [Chapter 45](45-head-to-head.md) runs the four-way comparison including WEKA and DDN.
 
@@ -310,20 +314,21 @@ timeline
     2023 : VAST Data Platform with DataBase : HPE GreenLake for File
     2024 : InsightEngine with NVIDIA NIM : Cisco UCS route
     2025 : Block and Kafka : VUA KV cache open-sourced : AI OS and AgentEngine : CoreWeave 1.17B deal : Google Cloud and Azure
-    2026 : BlueField-4 CNode : CNode-X and Polaris : Series F at 30B
+    2026 : BlueField-4 CNode : CNode-X and Polaris : Series F at 30B : Over 10B of customer commitments : Juno DBox
 ```
 
 *Figure 42.6 — VAST added a major layer roughly every year. Since 2023 the additions have been software services more than hardware.*
 
-The trajectory has three phases: a storage architecture (2016–2020), a software business with a data platform (2021–2023), and since 2024 an AI infrastructure company that happens to store data. Signals for 2026–2027 are CNode-X and BlueField-4 shipments in 2H 2026, TuningEngine and PolicyEngine general availability by year-end[^30], a possible IPO[^43], and whether CARR growth broadens beyond neoclouds.
+The trajectory has three phases: a storage architecture (2016–2020), a software business with a data platform (2021–2023), and since 2024 an AI infrastructure company that happens to store data. Signals for 2027 are confirmed CNode-X and BlueField-4 shipments, TuningEngine and PolicyEngine general availability (due by end-2026)[^30], a possible IPO[^43], and whether commitments convert to CARR and broaden beyond neoclouds.
 
 ## Numbers that matter
 
 | Metric | Value | Context | Source / date |
 |---|---|---|---|
 | Valuation | US$30B | Series F, company-stated; ~25× the 2020 round | CNBC / VAST, 2026-04[^1] |
-| Series F size | ~US$1B, ~half secondary | Co-led by Drive Capital and Access Industries | Bloomberg, 2026-04[^43] |
-| Committed ARR | >US$500M | Exiting FY ending Jan 2026, company-stated | VAST via Futurum, 2026-04[^42] |
+| Series F size | ~US$1B, ~half secondary | Led by Drive Capital, Access Industries co-lead | VAST, 2026-04-22[^84]; Bloomberg, 2026-04[^43] |
+| Committed ARR | >US$500M | At FY end, 31 January 2026, company-stated; not revenue | VAST, 2026-04-22[^84] |
+| Customer commitments | >US$10B | Feb–Oct 2026, 14 customers, includes partner hardware, company-stated; not ARR or revenue | Blocks & Files, 2026-11-05[^81] |
 | Cumulative bookings | >US$4B | Up from ~US$1B at end-2023, company-stated | 2026-04[^42]; 2023-12[^38] |
 | Rule of X | 228% | Implies ~100% growth at 10–30% FCF margin (worked inference) | 2026-04[^42]; Bessemer[^48] |
 | CoreWeave agreement | US$1.17B | Multi-year; ~29% of cumulative bookings (worked) | Reuters, 2025-11-06[^54] |
@@ -338,7 +343,7 @@ The trajectory has three phases: a storage architecture (2016–2020), a softwar
 
 1. *"In the last ten EXA deals against VAST, what decided the outcome?"* A strong answer separates neocloud from lab and enterprise deals. It names the deciding factor in each (reference customers, NFS versus pNFS client support, $/TB under NAND inflation, up-stack features), and admits where VAST's breadth won.
 2. *"Which VAST AI OS features show up in RFPs as requirements, not nice-to-haves?"* A strong answer distinguishes multiprotocol on one namespace and event triggers, which appear often, from AgentEngine-style features, which rarely gate deals. It says how Everpure covers the ones that do.
-3. *"How does the NAND shortage change our competitive pitch against a software-only vendor?"* A strong answer quantifies the hardware share of total cost of ownership for a 50 PB deal, explains Everpure's supply position versus at-cost white-box hardware, and avoids overclaiming price guarantees.
+3. *"How does the NAND cycle change our competitive pitch against a software-only vendor?"* A strong answer quantifies the hardware share of total cost of ownership for a 50 PB deal, explains Everpure's supply position versus at-cost white-box hardware, says what happens if prices fall, and avoids overclaiming price guarantees.
 
 **Questions for an engineer**
 
@@ -350,6 +355,7 @@ The trajectory has three phases: a storage architecture (2016–2020), a softwar
 
 - "VAST is a hardware company." It has sold software on partner hardware since 2021.
 - "VAST has US$2B of ARR." That is press speculation. The company-stated figure is more than US$500M of CARR.
+- "VAST has US$10B of revenue." It has more than US$10B of customer commitments, partner hardware included.
 - "VAST powers xAI." Both VAST and DDN claim a primary role at Colossus, and the split is unknown.
 - "VAST's data reduction is 3:1." That is close to its customer *average* (3.4:1); the company-stated median is 1.75:1, and the ratio depends entirely on the data.
 - "FlashBlade//EXA beat VAST in MLPerf." VAST did not enter.
@@ -428,7 +434,6 @@ The trajectory has three phases: a storage architecture (2016–2020), a softwar
 [^50]: Sacra, "VAST Data," 2025. https://sacra.com/c/vast-data/ (retrieved 2026-11-01).
 [^51]: Blocks & Files, "VAST Data raises $1B at $30B valuation as AI storage demand surges," 2026-03-11. https://www.blocksandfiles.com/flash/2026/03/11/vast-data-raises-1b-at-30b-valuation-as-ai-storage-demand-surges/5208106 (retrieved 2026-11-01).
 [^52]: HPCwire, VAST Data headcount report (item p=189419), 2026-03. https://www.hpcwire.com/?p=189419 (retrieved 2026-11-01).
-[^53]: Everpure, "Everpure Announces Second Quarter Fiscal 2027 Financial Results," 2026-08-26. https://investor.everpuredata.com/news-and-events/press-releases/press-release-details/2026/Everpure-Announces-Second-Quarter-Fiscal-2027-Financial-Results/default.aspx (retrieved 2026-11-01).
 [^54]: Reuters (via Yahoo Finance), "Exclusive: Nvidia-backed Vast Data inks $1.17 billion AI deal with CoreWeave," 2025-11-06. https://finance.yahoo.com/news/exclusive-nvidia-backed-vast-data-120456403.html (retrieved 2026-11-01).
 [^55]: VAST Data, "Accelerating Global Enterprise AI Adoption (Nebius customer story)," n.d. https://www.vastdata.com/customers/nebius ; Fierce Network, "Here's why Nvidia-backed startup VAST Data is all the rage," n.d. https://www.fierce-network.com/cloud/heres-why-nvidia-backed-startup-vast-data-all-rage (retrieved 2026-11-01).
 [^56]: Blocks & Files, "VAST Data in xAI's frontier AI factory, Nscale's UK data centers and Williams F1 racing team," 2025-10-30. https://blocksandfiles.com/2025/10/30/vast-data-in-xais-frontier-ai-factory-nscales-uk-data-centers-and-williams-f1-racing-team/ (retrieved 2026-11-01).
@@ -445,7 +450,6 @@ The trajectory has three phases: a storage architecture (2016–2020), a softwar
 [^67]: Blocks & Files, "Storage vendors rally behind Nvidia at GTC 2025," 2025-03-18. https://www.blocksandfiles.com/ai-ml/2025/03/18/storage-vendors-rally-behind-nvidia-at-gtc-2025/1602277 (retrieved 2026-11-01).
 [^68]: StorageReview, "MLPerf Storage v3.0: 877 GiB/s Checkpoints, a Cloud First, and a Leaderboard Turned Over," 2026-09. https://www.storagereview.com/news/mlperf-storage-v3-0-877-gib-s-checkpoints-a-cloud-first-and-a-leaderboard-turned-over (retrieved 2026-11-01).
 [^69]: StorageReview, "Best storage arrays" buyer's guide (MLPerf Storage submitter history, updated 2026-09-01). https://www.storagereview.com/best/storage-arrays (retrieved 2026-11-01).
-[^70]: TrendForce, "AI Server Demand Sustains Memory Contract Price Increases in 4Q26, While Consumer-Side Pressure Persists," 2026-09-30. https://www.trendforce.com/presscenter/news/20260930-13258.html (retrieved 2026-11-01).
 [^71]: HPCwire, "How the memory shortage is impacting AI and HPC projects," 2026-01-15. https://www.hpcwire.com/2026/01/15/how-the-memory-shortage-is-impacting-ai-and-hpc-projects/ (retrieved 2026-11-01).
 [^72]: Calcalist (CTech), article 68ml6rrio, n.d. (2026). https://www.calcalistech.com/ctechnews/article/68ml6rrio (retrieved 2026-11-01).
 [^73]: CoreWeave, "Storage" (product page), n.d. https://coreweave.com/products/storage (retrieved 2026-11-01).
@@ -456,3 +460,19 @@ The trajectory has three phases: a storage architecture (2016–2020), a softwar
 [^78]: Blocks & Files, "Pure knocking it out of the park," 2025-08-29. https://blocksandfiles.com/2025/08/29/pure-knocking-it-out-of-the-park/ (retrieved 2026-11-01).
 [^79]: Futurum, "Everpure Q4 FY 2026 Revenue Passes $1 Billion as Platform Strategy Scales," 2026-02. https://futurumgroup.com/insights/everpure-q4-fy-2026-revenue-passes-1-billion-as-platform-strategy-scales (retrieved 2026-11-01).
 [^80]: G. K. Lockwood et al., "New Challenges of Benchmarking All-Flash Storage for HPC," PDSW'21, 2021. https://pdsw.org/pdsw21/papers/ws_pdsw_paper_S2_P1_paper-lockwood.pdf (retrieved 2026-11-01).
+[^81]: Blocks & Files, "VAST Data gets vast increase in orders for its all-flash storage," 2026-11-05. https://www.blocksandfiles.com/flash/2026/11/05/vast-data-gets-vast-increase-in-orders-for-its-all-flash-storage/5307771 (retrieved 2026-12-23).
+[^82]: Blocks & Files, "VAST Data's GPU-powered storage controllers," 2026-12-04. https://www.blocksandfiles.com/ai-ml/2026/12/04/vast-datas-gpu-powered-storage-controllers/5314600 (retrieved 2026-12-23).
+[^83]: Blocks & Files, "VAST Data and Supermicro's super-dense storage box," 2026-12-03. https://www.blocksandfiles.com/flash/2026/12/03/vast-data-and-supermicros-super-dense-storage-box/5314218 (retrieved 2026-12-23).
+[^84]: VAST Data, "VAST Data Closes Series F Financing at $30 Billion Valuation," 2026-04-22. https://www.vastdata.com/press-releases/vast-series-f-financing-at-30-billion-valuation (retrieved 2026-12-23).
+[^85]: VAST Data, "Hyundai and Kia investment" press release listing, 2026-10-13. https://www.vastdata.com/press-releases/hyundai-kia-investment-vast-data-ai-mobility-infrastructure (retrieved 2026-12-23).
+[^86]: Everpure, "Everpure Announces Third Quarter Fiscal 2027 Financial Results," 2026-11-18. https://www.everpuredata.com/content/dam/pdf/en/quarter-report/q3-2027.pdf (retrieved 2026-12-23).
+[^87]: Blocks & Files, "VAST Data inks mega infrastructure deal with Aleria," 2026-12-08. https://www.blocksandfiles.com/ai-ml/2026/12/08/vast-data-inks-mega-infrastructure-deal-with-aleria/5315310 (retrieved 2026-12-23).
+[^88]: IO500, "SC26 Production List," 2026-11. https://io500.org/ (retrieved 2026-12-23).
+[^89]: TrendForce, "NAND Flash Prices Set to Decline in 2027 as Chinese CSP Order Cuts Outweigh North American Demand Growth," 2026-11-19. https://www.trendforce.com/presscenter/news/20261119-13314.html (retrieved 2026-12-23).
+[^90]: Blocks & Files, "Tight DRAM and NAND supply powers strong Micron Q1," 2026-12-18. https://www.blocksandfiles.com/flash/2026/12/18/tight-dram-and-nand-supply-powers-strong-micron-q1/5317680 (retrieved 2026-12-23).
+[^91]: NVIDIA, "NVIDIA Announces Financial Results for Third Quarter Fiscal 2027," 2026-11-17. https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027 (retrieved 2026-12-23).
+[^92]: NVIDIA, "NVIDIA-Certified Storage: Certified Systems List," undated page. https://docs.nvidia.com/certification-technology/certified-storage/systems-list (retrieved 2026-12-23).
+[^93]: Everpure, Form 10-Q for the quarter ended 2026-11-01, filed 2026-12-09, Note 8. https://www.sec.gov/Archives/edgar/data/0001474432/000147443226000114/pstg-20261101.htm (retrieved 2026-12-23).
+[^94]: Everpure, "Operator's review of VAST DASE architecture," blog, 2026-12-15 (competitive content; vendor view). https://blog.everpuredata.com/purely-technical/operators-review-of-vast-dase-architecture/ (retrieved 2026-12-23).
+[^95]: MLCommons, "storage_results_v3.0" official results repository, 2026-09-01. https://github.com/mlcommons/storage_results_v3.0 (retrieved 2026-12-23).
+[^96]: Everpure, "What production AI demands from the data layer," blog, 2026-11-17. https://blog.everpuredata.com/solutions/what-production-ai-demands-from-the-data-layer/ (retrieved 2026-12-23).
