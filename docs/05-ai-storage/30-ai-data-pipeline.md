@@ -1,6 +1,6 @@
 # 30. The AI data pipeline end to end
 
-> **Depth:** L2 · **Reading time:** ~10 min · **Last verified:** 2026-11-01
+> **Depth:** L2 · **Reading time:** ~10 min · **Last verified:** 2026-12-23
 > **Prerequisites:** [What storage does](../01-storage-fundamentals/01-what-storage-does.md) · [Object storage and S3](../02-protocols-and-networking/09-object-storage-and-s3.md) · [The GPU data path](../02-protocols-and-networking/11-gpu-data-path.md) · [Parallel file systems](../03-system-architecture/17-parallel-file-systems.md)
 
 ## TL;DR
@@ -158,7 +158,7 @@ Each step outward adds capacity and loses bandwidth per GPU; as in CPU design, t
 | Curation | Scan throughput, table formats, GPU pipelines | Data Stream, built on NVIDIA's AI Data Platform design[^4][^20] | Lakehouse platforms on object storage; VAST's database and compute layer | Lakehouse software vendors |
 | Training + checkpoint | GB/s to TB/s, NVIDIA certification | FlashBlade//S500, FlashBlade//EXA; 877.5 GiB/s checkpoint write in MLPerf Storage v3.0 (vendor-submitted; see [Ch 31](31-training-storage.md) for who did not enter)[^21] | DDN EXAScaler, WEKA, VAST, IBM Storage Scale, Dell Lightning FS[^22] | NVIDIA-aligned specialists ([Ch 41](../06-industry-and-competition/41-why-ai-native-vendors-won.md)) |
 | Fine-tuning | Multi-tenancy, QoS, many jobs | FlashBlade//S; FlashBlade//EXA multi-tenancy and QoS (2026)[^23] | NetApp AFX, Dell PowerScale, VAST | Enterprise incumbents |
-| Inference / KV cache | Time to first token, tokens per dollar | PureKVA, claimed up to 20x faster TTFT, test details unpublished[^2] | WEKA Augmented Memory Grid[^24], VAST on BlueField-4[^19], NVIDIA STX/CMX[^18] | Too early to call |
+| Inference / KV cache | Time to first token, tokens per dollar | PureKVA, generally available since June 2026[^31]; up to 20x faster TTFT claimed[^2], 5.4–11.5x against plain vLLM in its own published test[^32] | WEKA Augmented Memory Grid[^24], VAST on BlueField-4[^19], NVIDIA STX/CMX[^18] | Too early to call |
 | RAG | Vectors, freshness, permissions | Data Stream vector DB integration[^4] | Vector databases; AWS S3 Vectors[^25]; NetApp AI Data Engine[^26] | Database vendors + hyperscalers |
 | Agents | Discovery, classification, governance, MCP | Data Intelligence (ex-1touch, US$125M); native MCP support[^3][^2] | NetApp AIDE, Dell AI Data Platform, governance software | Open |
 
@@ -209,7 +209,7 @@ Small image files were the first AI storage problem; LLMs made checkpoints the b
 
 1. *"Which stages does our AI revenue come from today, and which are we betting on?"* Strong: revenue split by stage, where attach happens (does KVA ride on existing FlashBlade deals?), and candour about which wins are still pilots.
 2. *"If the lake is already in S3, how do we win the hot tier, and ever win the lake back?"* Strong: data gravity, egress economics, the caching or tiering mechanism, and the NVIDIA certifications that get Everpure onto the bill of materials.
-3. *"What must PureKVA prove to become a standard tier, not a feature?"* Strong: independent results (MLPerf v3.0 KV cache), integrations (Dynamo, vLLM, llm-d), hit-rate assumptions and tokens per dollar versus no offload.
+3. *"What must PureKVA prove to become a standard tier, not a feature?"* Strong: tests run by someone other than Everpure, integrations (Dynamo, vLLM, llm-d), hit-rate assumptions and tokens per dollar versus no offload.
 
 **Questions for an engineer**
 
@@ -270,3 +270,5 @@ Small image files were the first AI storage problem; LLMs made checkpoints the b
 [^28]: StorageNewsletter, "New MLPerf Storage v2.0 Benchmark Results Demonstrate the Critical Role of Storage Performance in AI Training Systems," 2025-08-08. https://www.storagenewsletter.com/2025/08/08/new-mlperf-storage-v2-0-benchmark-results-demonstrate-the-critical-role-of-storage-performance-in-ai-training-systems/ (retrieved 2026-11-01).
 [^29]: Blocks & Files, "GPUDirect Storage hitting the streets to VAST acclaim," 2021-06-28. https://www.blocksandfiles.com/file/2021/06/28/gpudirect-storage-hitting-the-streets-to-vast-acclaim/1611092 (retrieved 2026-11-01).
 [^30]: TrendForce, "AI Server Demand Sustains Memory Contract Price Increases in 4Q26, While Consumer-Side Pressure Persists," 2026-09-30. https://www.trendforce.com/presscenter/news/20260930-13258.html (retrieved 2026-11-01).
+[^31]: Everpure, "Pure KVA 1.0," blog, 2026-06-26. https://blog.everpuredata.com/perspectives/pure-kva-1-solution/ (retrieved 2026-12-23).
+[^32]: Everpure, "Squeezing inference from your GPUs with Pure KVA," blog, 2026-11-18. https://blog.everpuredata.com/solutions/squeezing-inference-from-your-gpus-with-pure-kva/ (retrieved 2026-12-23).

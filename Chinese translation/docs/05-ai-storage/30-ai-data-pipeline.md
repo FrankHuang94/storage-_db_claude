@@ -2,7 +2,7 @@
 
 > 📄 英文原文：[docs/05-ai-storage/30-ai-data-pipeline.md](../../../docs/05-ai-storage/30-ai-data-pipeline.md) · 本文为简体中文参考译本，如有出入以英文原文为准。
 
-> **深度：** L2 · **阅读时间：** 约 10 分钟 · **最后核实：** 2026-11-01
+> **深度：** L2 · **阅读时间：** 约 10 分钟 · **最后核实：** 2026-12-23
 > **前置阅读：** [存储做什么](../01-storage-fundamentals/01-what-storage-does.md) · [对象存储与 S3](../02-protocols-and-networking/09-object-storage-and-s3.md) · [GPU 数据路径](../02-protocols-and-networking/11-gpu-data-path.md) · [并行文件系统](../03-system-architecture/17-parallel-file-systems.md)
 
 ## 要点速览（TL;DR）
@@ -160,7 +160,7 @@ flowchart LR
 | 整理 | 扫描吞吐量、表格式、GPU 管道 | Data Stream，基于 NVIDIA 的 AI Data Platform 设计[^4][^20] | 构建在对象存储上的湖仓平台；VAST 的数据库与计算层 | 湖仓软件厂商 |
 | 训练 + 检查点 | GB/s 到 TB/s 级带宽、NVIDIA 认证 | FlashBlade//S500、FlashBlade//EXA；MLPerf Storage v3.0 中 877.5 GiB/s 的检查点写入（厂商提交；哪些厂商未参加见[第 31 章](31-training-storage.md)）[^21] | DDN EXAScaler、WEKA、VAST、IBM Storage Scale、Dell Lightning FS[^22] | 与 NVIDIA 深度协同的专业厂商（[第 41 章](../06-industry-and-competition/41-why-ai-native-vendors-won.md)） |
 | 微调 | 多租户、QoS、大量作业 | FlashBlade//S；FlashBlade//EXA 多租户与 QoS（2026）[^23] | NetApp AFX、Dell PowerScale、VAST | 企业级传统厂商 |
-| 推理 / KV 缓存 | 首 token 延迟（TTFT）、每美元 token 数 | PureKVA，宣称 TTFT 最高快 20 倍，测试细节未公布[^2] | WEKA Augmented Memory Grid[^24]、基于 BlueField-4 的 VAST[^19]、NVIDIA STX/CMX[^18] | 尚难定论 |
+| 推理 / KV 缓存 | 首 token 延迟（TTFT）、每美元 token 数 | PureKVA，2026 年 6 月起正式发布[^31]；宣称 TTFT 最高快 20 倍[^2]，在其公布的自测中相对原生 vLLM 为 5.4–11.5 倍[^32] | WEKA Augmented Memory Grid[^24]、基于 BlueField-4 的 VAST[^19]、NVIDIA STX/CMX[^18] | 尚难定论 |
 | RAG | 向量、新鲜度、权限 | Data Stream 向量数据库集成[^4] | 向量数据库；AWS S3 Vectors[^25]；NetApp AI Data Engine[^26] | 数据库厂商 + 超大规模云厂商 |
 | 智能体 | 发现、分类、治理、MCP | Data Intelligence（原 1touch，US$125M）；原生 MCP 支持[^3][^2] | NetApp AIDE、Dell AI Data Platform、治理软件 | 尚无定局 |
 
@@ -211,7 +211,7 @@ timeline
 
 1. *"我们今天的 AI 收入来自哪些阶段？我们又押注在哪些阶段？"* 高质量回答：按阶段拆分收入，说明附加销售发生在哪里（KVA 是否搭载在现有 FlashBlade 交易上），并坦率说明哪些订单仍处于试点阶段。
 2. *"如果数据湖已经在 S3 里，我们如何赢下热层？又是否有可能夺回数据湖？"* 高质量回答：数据引力、出口流量费的经济性、缓存或分层机制，以及让 Everpure 进入物料清单的 NVIDIA 认证。
-3. *"PureKVA 需要证明什么，才能成为标准层级而不只是一项功能？"* 高质量回答：独立测试结果（MLPerf v3.0 KV 缓存）、集成（Dynamo、vLLM、llm-d）、命中率假设，以及与不做卸载相比的每美元 token 数。
+3. *"PureKVA 需要证明什么，才能成为标准层级而不只是一项功能？"* 高质量回答：由 Everpure 以外的机构完成的测试、集成（Dynamo、vLLM、llm-d）、命中率假设，以及与不做卸载相比的每美元 token 数。
 
 **向工程师提的问题**
 
@@ -272,3 +272,5 @@ timeline
 [^28]: StorageNewsletter, "New MLPerf Storage v2.0 Benchmark Results Demonstrate the Critical Role of Storage Performance in AI Training Systems," 2025-08-08. https://www.storagenewsletter.com/2025/08/08/new-mlperf-storage-v2-0-benchmark-results-demonstrate-the-critical-role-of-storage-performance-in-ai-training-systems/ (retrieved 2026-11-01).
 [^29]: Blocks & Files, "GPUDirect Storage hitting the streets to VAST acclaim," 2021-06-28. https://www.blocksandfiles.com/file/2021/06/28/gpudirect-storage-hitting-the-streets-to-vast-acclaim/1611092 (retrieved 2026-11-01).
 [^30]: TrendForce, "AI Server Demand Sustains Memory Contract Price Increases in 4Q26, While Consumer-Side Pressure Persists," 2026-09-30. https://www.trendforce.com/presscenter/news/20260930-13258.html (retrieved 2026-11-01).
+[^31]: Everpure, "Pure KVA 1.0," blog, 2026-06-26. https://blog.everpuredata.com/perspectives/pure-kva-1-solution/ (retrieved 2026-12-23).
+[^32]: Everpure, "Squeezing inference from your GPUs with Pure KVA," blog, 2026-11-18. https://blog.everpuredata.com/solutions/squeezing-inference-from-your-gpus-with-pure-kva/ (retrieved 2026-12-23).
