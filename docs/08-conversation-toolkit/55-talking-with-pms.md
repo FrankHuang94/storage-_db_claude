@@ -1,6 +1,6 @@
 # 55. Talking with product managers
 
-> **Depth:** L2 · **Reading time:** ~8 min · **Last verified:** 2026-11-01
+> **Depth:** L2 · **Reading time:** ~8 min · **Last verified:** 2026-12-23
 > **Prerequisites:** [Product portfolio: FlashArray and FlashBlade](../04-everpure/27-flasharray-and-flashblade.md) · [Platform and software](../04-everpure/28-platform-and-software.md) · [Hyperscaler business, ecosystem and financials](../04-everpure/29-hyperscaler-ecosystem-financials.md) · [Consumption models](../03-system-architecture/23-consumption-models.md)
 
 ## TL;DR
@@ -15,7 +15,7 @@
 
 Corporate development work at Everpure runs through product managers. They own the gap analyses that justify a build, partner or buy decision. They have the win/loss data that tells you whether a target's product would close a real hole. They will also run the integration roadmap after a deal closes. 1touch, closed in May 2026 for $125.0M[^1], is now a PM-owned product line, Everpure Data Intelligence. Whether it was a good acquisition will be judged on metrics that a PM sets and reports.
 
-PMs are also the fastest route to ground truth that is not in filings. The earnings release says subscription ARR was $2.13B, up 20%[^2]. A PM can tell you which SKU, persona and competitive motion produced the growth, and which one is stalling. That conversation works only if you speak their language. You need to understand the workload, respect the trade-offs, and ask questions they cannot answer with a slide. This chapter is the method; [Chapter 57](57-question-bank.md) is the full question bank, and [Chapter 56](56-talking-with-engineering-and-cto.md) covers engineers and the Office of the CTO.
+PMs are also the fastest route to ground truth that is not in filings. The earnings release says subscription ARR was $2.2B, up 20%[^21]. A PM can tell you which SKU, persona and competitive motion produced the growth, and which one is stalling. That conversation works only if you speak their language. You need to understand the workload, respect the trade-offs, and ask questions they cannot answer with a slide. This chapter is the method; [Chapter 57](57-question-bank.md) is the full question bank, and [Chapter 56](56-talking-with-engineering-and-cto.md) covers engineers and the Office of the CTO.
 
 ## Core concepts
 
@@ -23,7 +23,7 @@ PMs are also the fastest route to ground truth that is not in filings. The earni
 
 A storage PM's mental model runs from **persona** to **scorecard**. The persona is who buys and who operates: a VMware admin, an AI platform team, a neocloud's infrastructure lead, a CISO. The persona's **workload** fixes the I/O shape: small random block writes, multi-GB/s sequential checkpoint bursts, billions of small objects, KV-cache reads on every inference request ([Chapter 24](../03-system-architecture/24-architecture-decision-matrix.md)). The workload produces **requirements**, the PM compares them with the product, and the gaps compete for engineering capacity. Every gap ends in one of three answers: build it, get it from a partner, or defer it and accept the losses.
 
-Four inputs constantly reshape the model. **Win/loss reviews** show which gaps actually cost deals. **Pure1 telemetry** shows how the installed base really behaves, for example reduction ratios, fill rates and protocol mix. **Partner calendars** decide when a feature matters: an NVIDIA GPU generation, a VMware licensing change, a Nutanix integration. **Component costs**, above all NAND, feed straight into pricing and packaging ([Chapter 48](../06-industry-and-competition/48-media-suppliers-and-nand-cycle.md)).
+Four inputs constantly reshape the model. **Win/loss reviews** show which gaps actually cost deals. **Pure1 telemetry** shows how the installed base really behaves, for example reduction ratios, fill rates and protocol mix. **Partner calendars** decide when a feature matters: an NVIDIA GPU generation, a VMware licensing change, a Nutanix integration. **Component costs**, above all NAND, feed straight into pricing and packaging. Everpure held prices flat from Q2 to Q3 FY27, then cut average product prices on most models from the start of Q4, crediting value engineering and better data reduction[^23] ([Chapter 48](../06-industry-and-competition/48-media-suppliers-and-nand-cycle.md)).
 
 ```mermaid
 flowchart LR
@@ -45,9 +45,9 @@ flowchart LR
 
 ### What they are measured on
 
-Everpure does not publish PM scorecards, but its disclosures show what the company rewards. Subscription ARR ($2.13B) and remaining performance obligations ($4.1B, up 44%) measure recurring commitment[^2]. Net dollar retention among subscribers was 113% in FY26, down from 117%[^3]. That moves PMs who own Evergreen//One and Portworx expansion. Gross margin differs by line: in Q2 FY27, non-GAAP product margin was 66.2% and subscription margin 74.9%[^4]. A PM who shifts a customer from capex to subscription changes the margin mix, not just the revenue timing.
+Everpure does not publish PM scorecards, but its disclosures show what the company rewards. Subscription ARR ($2.2B) and remaining performance obligations ($4.2B, up 44%) measure recurring commitment[^21]. Net dollar retention among subscribers was 113% in FY26, down from 117%[^3]. That moves PMs who own Evergreen//One and Portworx expansion. Gross margin differs by line: in Q3 FY27, non-GAAP product margin was 67.3% and subscription margin 72.6%[^21]. A PM who shifts a customer from capex to subscription changes the margin mix, not just the revenue timing.
 
-**Attach** is the metric for platform products. Fusion passed 1,200 customers[^5]. *Worked, illustrative:* against a base of roughly 15,000 customers [VERIFY: current Everpure customer count], that is about 8% attach. A good question is not "how many customers?" but "how many run Fusion presets in production via API?" ([Chapter 28](../04-everpure/28-platform-and-software.md)).
+**Attach** is the metric for platform products. Fusion passed 1,200 customers[^5]. *Worked, illustrative:* against a base of just over 14,500 customers at the end of FY26[^22], that is about 8% attach. A good question is not "how many customers?" but "how many run Fusion presets in production via API?" ([Chapter 28](../04-everpure/28-platform-and-software.md)).
 
 | PM phrase | What it usually means | Follow-up that earns respect |
 |---|---|---|
@@ -64,7 +64,7 @@ Everpure does not publish PM scorecards, but its disclosures show what the compa
 
 ### Partner and certification cycles
 
-AI product lines run on NVIDIA's calendar. NVIDIA-Certified Storage launched at GTC in March 2025, with Foundation, Enterprise and NCP levels[^6]. SuperPOD certification is tied to a GPU generation; its B200 "enhanced" storage tier works out to roughly 0.5 GB/s of read per GPU[^7]. FlashBlade//S500 gained SuperPOD certification in November 2024[^8], and FlashBlade added NCP high-performance-storage certification in March 2025 ([Chapter 27](../04-everpure/27-flasharray-and-flashblade.md)). For FlashBlade//EXA, Everpure said in March 2026 that NVIDIA-Certified Storage validation extended to EXA; NCP and SuperPOD certification for EXA were not on the public record as of this writing ([Chapter 34](../05-ai-storage/34-nvidia-ecosystem.md)). For an EXA PM, the certification date is a pipeline gate. For you it is a diligence question: in which deals is the gap used against us, and when does it close?
+AI product lines run on NVIDIA's calendar. NVIDIA-Certified Storage launched at GTC in March 2025, with Foundation, Enterprise and NCP levels[^6]. SuperPOD certification is tied to a GPU generation; its B200 "enhanced" storage tier works out to roughly 0.5 GB/s of read per GPU[^7]. FlashBlade//S500 gained SuperPOD certification in November 2024[^8], and FlashBlade added NCP high-performance-storage certification in March 2025 ([Chapter 27](../04-everpure/27-flasharray-and-flashblade.md)). FlashBlade//EXA was on NVIDIA's list at Foundation level only (up to 256 GPUs) as of December 2026[^24]. Levels are earned in sequence, so Enterprise (up to 4,000 GPUs) comes before NCP (order of 100,000)[^25]; SuperPOD is a separate list ([Chapter 34](../05-ai-storage/34-nvidia-ecosystem.md)). For an EXA PM, the next certification date is a pipeline gate. For you it is a diligence question: in which deals is the gap used against us, and when does it close?
 
 ### Question sets by product line
 
@@ -72,20 +72,20 @@ Each line below has a different scorecard, so the questions differ. The second c
 
 | Product line | What the PM is optimising | Questions to ask | A strong answer sounds like |
 |---|---|---|---|
-| **FlashArray** (//X, //XL, //C, //E, //ST) | Share in VMware-exit and database refreshes; margin under NAND inflation | Where does //ST win that //XL190 with Purity Turbo loses? How much NAND inflation was passed through versus absorbed? | Separates latency-bound from IOPS-bound buyers; gives pass-through on new sales versus absorption in fixed-price contracts |
+| **FlashArray** (//X, //XL, //C, //E, //ST) | Share in VMware-exit and database refreshes; margin while component costs stay high | Where does //ST win that //XL190 with Purity Turbo loses? How much of the Q4 FY27 price cut is lower cost per effective TB, and how much is competition? | Separates latency-bound from IOPS-bound buyers; splits the cut into engineering savings, better reduction and discounting |
 | **FlashBlade** (//S, //E) | Unstructured-data share against PowerScale, ONTAP and HDD object | On what metric do we lose to HDD object, and at what capacity and term does TCO flip? | A $/TB gap, plus power, rack and refresh numbers at a stated capacity |
-| **FlashBlade//EXA** | AI training and neocloud wins; benchmark leadership; certification | What share of pipeline is gated on DFM data nodes or NCP certification? Which deal profiles do we lose to VAST, and why? | Splits enterprise from neocloud, names the gate and a quarter; names an architectural loss, not only price |
+| **FlashBlade//EXA** | AI training and neocloud wins; benchmark leadership; certification | What share of pipeline is gated on DFM data nodes, or on certification above Foundation level? Which deal profiles do we lose to VAST, and why? | Splits enterprise from neocloud, names the gate and a quarter; names an architectural loss, not only price |
 | **Portworx** | Container and KubeVirt attach, including on non-Everpure storage | Where did Portworx win: cloud-native, VM migration, or both? What do customers lose on third-party disks? | Customer counts per motion; candid about reduction and replication gaps off FlashArray |
 | **Fusion / Pure1** | Fleet automation that raises retention and lowers support cost | How many customers automate presets via API or Terraform, and do they renew or expand faster? | "Enabled" separated from "in production", tied to NDR |
 | **Evergreen//Forever, //One** | Recurring revenue and margin under SLAs | What does the 25% buffer cost in deployed capacity? How does margin behave when reduction falls short? | Quantified buffer and reduction risk; the contract lever that recovers it |
 | **Everpure Cloud** (Dedicated, Azure Native) | Hybrid footprint; marketplace consumption | Which workloads run there in production, and is it a land motion or a disaster-recovery add-on? | Named workloads, consumption trend, and the AWS gap versus FSx for ONTAP |
 | **Data Intelligence** (ex-1touch) | A new buyer (CDO, CISO) and separate ARR | What share of bookings cover data not on Everpure? Who carries the quota? | A number, named estates (Oracle, M365, rival NAS), and how it feeds Purview or Collibra |
-| **KV cache** (PureKVA on FlashBlade, EXA) | Inference attach to existing FlashBlade; a recurring workload | What baseline, hit rate and context length sit behind "up to 20×" TTFT? How would we price a KV tier? | Baseline and model stated; price anchored to the customer's recompute cost |
+| **KV cache** (PureKVA on FlashBlade, EXA) | Inference attach to existing FlashBlade; a recurring workload | Our own test shows 1.7–2× over LMCache, not 20×: which customers see the headline? How would we price a KV tier? | Baseline, model and concurrency stated; price anchored to the customer's recompute cost |
 | **Hyperscale / DirectFlash licensing** | Exabytes deployed, licence economics, the next design win | What keeps a licensee from in-sourcing the FTL? How does pricing behave as module capacity doubles? | Software updates and NAND qualification as the dependency; per-TB versus per-module economics |
 
 *Table 55.2 — Ten product lines, ten scorecards; the strong answers share a pattern: a number, a named loss, and a date.*
 
-A few lines deserve extra care. **Data Intelligence** went GA in June 2026[^9], so its PMs are still defining the persona. Questions about who signs and who is paid will be welcome. **KV cache** is new: PureKVA and its "up to 20×" time-to-first-token claim were announced on 2026-09-30 for October availability, and GA had not been confirmed publicly at this writing[^10], so the useful question is the baseline, not the multiple ([Chapter 32](../05-ai-storage/32-inference-and-kv-cache.md)). **Hyperscale** PMs sell a licence. The first customer, Meta, passed 2 EB in FY26[^11], and a second, unnamed top-five hyperscaler signed in August 2026[^12], so their scorecard is exabytes and design wins, not arrays.
+A few lines deserve extra care. **Data Intelligence** went GA in June 2026[^9], so its PMs are still defining the persona. Questions about who signs and who is paid will be welcome. **KV cache** is new: PureKVA 1.0 went GA in June 2026[^26], and the "up to 20×" time-to-first-token release, announced on 2026-09-30[^10], was delivered in Q3 FY27, the company says[^23]. Everpure's own published test shows 5.4–11.5× over vLLM but only 1.7–2× over LMCache[^27], so the useful question is the baseline, not the multiple ([Chapter 32](../05-ai-storage/32-inference-and-kv-cache.md)). **Hyperscale** PMs sell a licence, at a gross margin the company puts at 75–85%[^23]. The first customer, Meta, passed 2 EB in FY26[^11]. A second, unnamed top-five hyperscaler signed in August 2026[^12], with shipments expected around mid-2027[^28], so their scorecard is exabytes and design wins, not arrays.
 
 ### Preparing for a PM meeting
 
@@ -115,8 +115,8 @@ PMs and executives across the industry frame their products publicly in ways tha
 | **Everpure** | One OS (Purity) across arrays and cloud; Evergreen ownership; "Data Primacy" | Simplicity, non-disruptive upgrades, subscription economics | Where does one-OS consistency *cost* you a feature a specialist has? |
 | **VAST Data** | "AI Operating System" since May 2025[^13] | One system for files, objects, tables and agents | Which layers are production-proven, and which are new? |
 | **WEKA** | NeuralMesh microservices (June 2025)[^14]; KV-cache memory grid | Software on any hardware or cloud; GPU-server convergence | What does the customer own operationally when hardware is theirs? |
-| **DDN** | EXAScaler for HPC; Infinia for inference and object (2023)[^15] | Largest-scale AI references, NVIDIA's own clusters | How much code do the two platforms share? |
-| **NetApp** | ONTAP unified, plus AFX and the AI Data Engine[^16] | Installed base, data services, hybrid cloud reach | Is AI Data Engine GA in production, and on which hardware? |
+| **DDN** | EXAScaler for HPC; Infinia for inference and object (2023)[^15]; EXAScaler 7 as software, 1H 2027[^29] | Largest-scale AI references, NVIDIA's own clusters | How much code do the two platforms share, and who supports EXAScaler on someone else's servers? |
+| **NetApp** | ONTAP unified, plus AFX, Novus[^30] and the AI Data Engine[^16] | Installed base, data services, hybrid cloud reach | Is AI Data Engine GA in production? What public proof backs Novus's 100 TB/s design claim? |
 
 *Table 55.3 — Each vendor's public story predicts its PMs' talking points; counter-questions target the edge of the story.*
 
@@ -126,17 +126,17 @@ The steelman for competitors' PMs is real. VAST's PMs can argue that one system 
 
 Storage product management has moved through three scorecards. In the disk era, PMs competed on IOPS, capacity and price per GB, sold in three-to-five-year forklift cycles. Pure Storage changed the commercial axis: Forever Flash (2014) and Evergreen Storage (2015) turned controller refresh into a subscription entitlement[^17], and the 2022 relaunch as //Forever, //Flex and //One made consumption terms a PM-owned product[^18]. Since 2023 the AI cycle has added a third axis, partner certification and benchmark position. EXA's MLPerf Storage v3.0 checkpoint write, 877.52 GiB/s on 30 data nodes (vendor-submitted, peer-reviewed, in a round VAST, WEKA and DDN did not enter), is now part of the sales motion[^19].
 
-The next shift is already visible. Data Intelligence, MCP servers and KV cache all sell to buyers outside the storage team. That requires PMs who can price software separately from arrays and defend a non-storage persona. Watch whether Everpure starts disclosing per-line software metrics ([Chapter 25](../04-everpure/25-company-history-and-strategy.md)).
+The next shift is already visible. Data Intelligence, MCP servers and KV cache all sell to buyers outside the storage team. That requires PMs who can price software separately from arrays and defend a non-storage persona. Everpure now frames results in four areas (Core, Hyperscale Solutions, Scale AI, Modern Data Software) but plans to report the new revenue streams only in aggregate, once a year[^23]. A PM is still the best source on any single software line ([Chapter 25](../04-everpure/25-company-history-and-strategy.md)).
 
 ## Numbers that matter
 
 | Metric | Value | Context | Source / date |
 |---|---|---|---|
-| Subscription ARR | $2.13B (+20%) | Evergreen, Portworx, Pure1, cloud | Q2 FY27 release, 2026-08-26[^2] |
-| Remaining performance obligations | $4.1B (+44%) | Contracted, not yet recognised | Q2 FY27 release, 2026-08-26[^2] |
+| Subscription ARR | $2.2B (+20%) | Evergreen, Portworx, Pure1, cloud | Q3 FY27 release, 2026-11-18[^21] |
+| Remaining performance obligations | $4.2B (+44%) | Contracted, not yet recognised | Q3 FY27 release, 2026-11-18[^21] |
 | Subscription net dollar retention | 113% (FY25: 117%) | Expansion within subscribers | FY26 10-K[^3] |
-| Non-GAAP gross margin, product / subscription | 66.2% / 74.9% | Q2 FY27 | Slides, 2026-08[^4] |
-| Fusion customers | >1,200 | ≈8% attach on ~15,000 base (worked, illustrative) | Q1 FY27 remarks[^5] |
+| Non-GAAP gross margin, product / subscription | 67.3% / 72.6% | Q3 FY27 | Q3 FY27 release, 2026-11-18[^21] |
+| Fusion customers | >1,200 | ≈8% attach on a base of just over 14,500 (worked, illustrative) | Q1 FY27 remarks[^5] |
 | 1touch purchase price | $125.0M | Closed 2026-05-07 | 10-Q Q1 FY27[^1] |
 | Evergreen//One availability SLA | 99.9999%, 25% capacity buffer | Terms PMs must price | SLA brief[^20] |
 | SuperPOD B200 enhanced tier | ≈0.5 GB/s read per GPU | Certification floor, not ranking | NVIDIA RA[^7] |
@@ -158,7 +158,7 @@ The next shift is already visible. Data Intelligence, MCP servers and KV cache a
 **Don't say this:**
 
 - "Which features are on the roadmap?" PMs will not share non-public dates. Ask about trade-offs and gating dependencies instead.
-- "Everpure is NVIDIA-certified, so that's solved." Name the program, level and GPU generation.
+- "Everpure is NVIDIA-certified, so that's solved." Name the program, level and GPU generation; EXA is at Foundation only.
 - "Evergreen means free upgrades." Entitlements depend on subscription terms.
 - "Data Intelligence is a storage feature." It targets a different buyer and data beyond Everpure arrays.
 - Quoting "up to 20×" or "10 TB/s" without the baseline. The PM will know you have read only the headline.
@@ -184,9 +184,7 @@ The next shift is already visible. Data Intelligence, MCP servers and KV cache a
 ## Sources
 
 [^1]: SEC, "Everpure, Inc. Form 10-Q for the quarter ended May 3, 2026," 2026-06. https://www.sec.gov/Archives/edgar/data/0001474432/000147443226000061/pstg-20260503.htm (retrieved 2026-11-01).
-[^2]: Everpure, "Everpure Announces Second Quarter Fiscal 2027 Financial Results," 2026-08-26. https://investor.everpuredata.com/news-and-events/press-releases/press-release-details/2026/Everpure-Announces-Second-Quarter-Fiscal-2027-Financial-Results/default.aspx (retrieved 2026-11-01).
 [^3]: SEC, "Everpure, Inc. Form 10-K for fiscal year ended February 1, 2026," 2026-03-24. https://www.sec.gov/Archives/edgar/data/1474432/000147443226000027/pstg-20260201.htm (retrieved 2026-11-01).
-[^4]: Investing.com, "Everpure Q2 FY27 slides: 38% revenue growth, guidance raised sharply," 2026-08. https://www.investing.com/news/company-news/everpure-q2-fy27-slides-38-revenue-growth-guidance-raised-sharply-93CH-4878054 (retrieved 2026-11-01).
 [^5]: Everpure, "Q1 FY27 Prepared Remarks," 2026-05-27. https://s21.q4cdn.com/687136699/files/doc_financials/2027/q1/Everpure-Q1FY27-Prepared-Remarks.pdf (retrieved 2026-11-01).
 [^6]: NVIDIA Blog, "Full Steam Ahead: NVIDIA-Certified Program Expands to Enterprise Storage for Faster AI Factory Deployment," 2025-03. https://blogs.nvidia.com/blog/nvidia-certified-enterprise-storage/ (retrieved 2026-11-01; search-summary only); NVIDIA Docs, "NVIDIA-Certified Storage," n.d. https://docs.nvidia.com/certification-programs/certified-storage/latest/nvidia-certified-storage.html (retrieved 2026-11-01).
 [^7]: NVIDIA Docs, "Storage Architecture — NVIDIA DGX SuperPOD Reference Architecture featuring DGX B200," Table 6, n.d. https://docs.nvidia.com/dgx-superpod/reference-architecture-scalable-infrastructure-b200/latest/storage-architecture.html (retrieved 2026-11-01; per-GPU figure derived in Chapter 34 from the table).
@@ -203,3 +201,13 @@ The next shift is already visible. Data Intelligence, MCP servers and KV cache a
 [^18]: Blocks & Files, "Pure Storage Evergreen rework," 2022-06-08. https://blocksandfiles.com/2022/06/08/pure-storage-evergreen-rework/ (retrieved 2026-11-01).
 [^19]: HPCwire (Everpure release), "Everpure Leads MLPerf Storage Tests for Large Model Checkpointing and KV Cache," 2026-09-02. https://hpcwire.com/off-the-wire/everpure-leads-mlperf-storage-tests-for-large-model-checkpointing-and-kv-cache (retrieved 2026-11-01).
 [^20]: Everpure, "Evergreen//One Advanced SLAs" (solution brief), n.d. https://www.everpuredata.com/content/dam/pdf/en/solution-briefs/sb-evergreen-one-advanced-slas.pdf (retrieved 2026-11-01).
+[^21]: Everpure, "Everpure Announces Third Quarter Fiscal 2027 Financial Results," 2026-11-18. https://www.everpuredata.com/content/dam/pdf/en/quarter-report/q3-2027.pdf (retrieved 2026-12-23).
+[^22]: Everpure, Form 10-K for fiscal 2026, 2026-03. https://www.everpuredata.com/content/dam/pdf/en/legal/2026-form-10-k.pdf (retrieved 2026-12-23).
+[^23]: Everpure, "Q3 FY27 Earnings: Prepared Remarks," 2026-11-18. https://s21.q4cdn.com/687136699/files/content_files/Everpure-Q3FY27-Prepared-Remarks.pdf (retrieved 2026-12-23).
+[^24]: NVIDIA, "NVIDIA-Certified Storage: Certified Systems List," undated page. https://docs.nvidia.com/certification-technology/certified-storage/systems-list (retrieved 2026-12-23).
+[^25]: NVIDIA, "NVIDIA-Certified Storage" programme documentation, undated page. https://docs.nvidia.com/certification-technology/certified-storage/ (retrieved 2026-12-23).
+[^26]: Everpure, "Pure KVA 1.0," blog, 2026-06-26. https://blog.everpuredata.com/perspectives/pure-kva-1-solution/ (retrieved 2026-12-23).
+[^27]: Everpure, "Squeezing inference from your GPUs with Pure KVA," blog, 2026-11-18. https://blog.everpuredata.com/solutions/squeezing-inference-from-your-gpus-with-pure-kva/ (retrieved 2026-12-23).
+[^28]: The Motley Fool, "Everpure (P) Q3 2027 Earnings Call Transcript," 2026-11-19. https://www.fool.com/earnings/call-transcripts/2026/11/19/everpure-p-q3-2027-earnings-call-transcript/ (retrieved 2026-12-23).
+[^29]: Blocks & Files, "DDN frees EXAScaler from its own hardware lock-in," 2026-11-17. https://www.blocksandfiles.com/file/2026/11/17/ddn-frees-exascaler-from-its-own-hardware-lock-in/5310395 (retrieved 2026-12-23).
+[^30]: Blocks & Files, "Lenovo OEMing latest NetApp EF-Series block arrays as NetApp's Novus hits the ground running," 2026-11-11. https://www.blocksandfiles.com/ai-ml/2026/11/11/lenovo-oeming-latest-netapp-ef-series-block-arrays-as-netapps-novus-hits-the-ground-running/5309159 (retrieved 2026-12-23).
