@@ -2,7 +2,7 @@
 
 > 📄 英文原文：[docs/08-conversation-toolkit/59-self-test-flashcards.md](../../../docs/08-conversation-toolkit/59-self-test-flashcards.md) · 本文为简体中文参考译本，如有出入以英文原文为准。
 
-> **深度：** L1–L2 · **阅读时间：** 约 54 分钟 · **最后核实：** 2026-11-01
+> **深度：** L1–L2 · **阅读时间：** 约 54 分钟 · **最后核实：** 2026-12-23
 > **前置阅读：** 无需前置即可开始，但在通读第 1–7 部分一遍之后使用这套卡片收益最大。建议从[存储的作用](../01-storage-fundamentals/01-what-storage-does.md)开始；配合[问题库](57-question-bank.md)和[30 秒讲清楚](58-explain-in-30-seconds.md)一起使用。
 
 ## 要点速览（TL;DR）
@@ -23,7 +23,7 @@
 
 ### 卡片是如何编写的
 
-每张卡都依据其链接的章节编写：取自该章的要点速览、核心概念讲解和"关键数字"表。没有任何一张卡添加了本图谱中尚不存在的事实。凡章节把某个数字标为*公司自述*、*算例*或*示意*的，卡片都保留该标签。因此，数字的时效性仅以本图谱的最后核实日期（2026-11-01）为准。财务、市场份额和基准测试类卡片过时最快（见"历史与发展轨迹"）。
+每张卡都依据其链接的章节编写：取自该章的要点速览、核心概念讲解和"关键数字"表。没有任何一张卡添加了本图谱中尚不存在的事实。凡章节把某个数字标为*公司自述*、*算例*或*示意*的，卡片都保留该标签。因此，数字的时效性仅以本图谱的最后核实日期（2026-12-23）为准。财务、市场份额和基准测试类卡片过时最快（见"历史与发展轨迹"）。
 
 L1 与 L2 的比例大约为 40% 对 60%。L1 卡只有一个正确答案，通常是一个定义或一份清单。L2 卡问的是*为什么*或*由此会怎样*，好的答案要说出一个机制、一个数字和一个后果。L2 卡要严格评分：机制答对但后果没答出，算作答错。
 
@@ -1148,7 +1148,7 @@ Forever Flash（2014 年）和 Evergreen（2015 年）把控制器升级变成�
 <details>
 <summary><strong>Q132.</strong> Everpure 的 FY2027 收入指引是多少？</summary>
 
-$5.03–5.07B，增长约 +38%，由 2026 年 2 月最初给出的 $4.3–4.4B 指引上调而来。（[第 25 章](../04-everpure/25-company-history-and-strategy.md)）
+$5.20–5.21B，增长约 +42%，由 2026 年 2 月最初给出的 $4.3–4.4B 指引三次上调而来。（[第 25 章](../04-everpure/25-company-history-and-strategy.md)）
 
 </details>
 
@@ -1225,14 +1225,14 @@ FlashArray//XL、//X 和 //ST 是 TLC 性能层；//C 和 //E 是 QLC 容量层�
 <details>
 <summary><strong>Q143.</strong> (L2) 应如何描述 EXA 的 MLPerf Storage v3.0 成绩？</summary>
 
-应表述为参赛者中的最高成绩：51 台主机上检查点写入 877.5 GiB/s（读取较低，为 588 GiB/s）、KV 缓存读取 1,623.4 GiB/s，这一领先部分来自规模。VAST、WEKA、DDN、Dell、IBM 和 NetApp 均未提交，因此"第一"指的是在参赛系统中排名第一。（[第 27 章](../04-everpure/27-flasharray-and-flashblade.md)）
+应表述为参赛者中的最高成绩：检查点写入 877.5 GiB/s（读取较低，为 588 GiB/s），以及 51 台主机上 KV 缓存读取 1,623.4 GiB/s（两轮中较好的一次），这一领先部分来自规模。VAST、WEKA、DDN、Dell、IBM 和 NetApp 均未提交，因此"第一"指的是在参赛系统中排名第一。（[第 27 章](../04-everpure/27-flasharray-and-flashblade.md)）
 
 </details>
 
 <details>
 <summary><strong>Q144.</strong> (L2) Everpure 在 NVIDIA 认证上的缺口在哪里？</summary>
 
-FlashBlade//S 已获得 SuperPOD 和 NCP 高性能存储认证。对于 EXA，Everpure 于 2026 年 3 月宣布通过 NVIDIA-Certified Storage 验证，NCP 认证仍待完成。（[第 27 章](../04-everpure/27-flasharray-and-flashblade.md)）
+缺口在 EXA。截至 2026 年 12 月，NVIDIA 在 Foundation、Enterprise、NCP 和 SuperPOD 上都列出了 FlashBlade//S500，但 EXA 只列在 Foundation（最多 256 块 GPU）。各级别必须依次取得，因此 EXA 距离 NCP 还差两步。（[第 27 章](../04-everpure/27-flasharray-and-flashblade.md)）
 
 </details>
 
@@ -1295,14 +1295,14 @@ NAND 计入 Everpure 账面的阵列业务、按期确认收入的 Evergreen 订
 <details>
 <summary><strong>Q153.</strong> (L2) 超大规模云厂商模式卖的是什么？</summary>
 
-卖的是闪存管理 IP，而不是设备。Meta 在 FY26 已超过 2 EB（原计划为 1–2 EB），第二家前五大超大规模云厂商于 2026-08-10 签约，收入自 FY28 起确认。（[第 29 章](../04-everpure/29-hyperscaler-ecosystem-financials.md)）
+卖的是闪存管理 IP，而不是设备。Meta 在 FY26 已超过 2 EB（原计划为 1–2 EB），第二家前五大超大规模云厂商于 2026-08-10 签约，收入自 FY28 起确认。公司称其毛利率为 75–85%，因为 NAND 由客户采购。（[第 29 章](../04-everpure/29-hyperscaler-ecosystem-financials.md)）
 
 </details>
 
 <details>
-<summary><strong>Q154.</strong> Q2 FY27 的订阅 ARR 和 RPO 分别是多少？</summary>
+<summary><strong>Q154.</strong> Q3 FY27 的订阅 ARR 和 RPO 分别是多少？</summary>
 
-订阅 ARR 为 $2.13B（+20%），RPO 为 $4.1B（+44%）。（[第 29 章](../04-everpure/29-hyperscaler-ecosystem-financials.md)）
+订阅 ARR 为 $2.2B（+20%），RPO 为 $4.2B（+44%）。（[第 29 章](../04-everpure/29-hyperscaler-ecosystem-financials.md)）
 
 </details>
 
@@ -1316,14 +1316,14 @@ NAND 成本的变化以多快的速度传导到客户价格上。（[第 29 章]
 <details>
 <summary><strong>Q156.</strong> (L2) 为什么 Everpure 的产品毛利率在 2026 年下降？</summary>
 
-NAND 价格飙升使非 GAAP 产品毛利率由 Q3 FY26 的 72.9% 降至 Q2 FY27 的 66.2%，而订阅毛利率维持在约 75%。（[第 29 章](../04-everpure/29-hyperscaler-ecosystem-financials.md)）
+NAND 价格飙升使非 GAAP 产品毛利率由 Q3 FY26 的 72.9% 降至 Q2 FY27 的 66.2%。Q3 FY27 小幅回升至 67.3%，同期订阅毛利率为 72.6%。（[第 29 章](../04-everpure/29-hyperscaler-ecosystem-financials.md)）
 
 </details>
 
 <details>
-<summary><strong>Q157.</strong> (L2) 为什么 Q2 FY27 的自由现金流为负？</summary>
+<summary><strong>Q157.</strong> (L2) Everpure 承诺在 2028 日历年采购什么？风险在哪里？</summary>
 
-原因是战略性采购 NAND 和零部件：自由现金流为 –$238M，经营现金流为 –$136M。（[第 29 章](../04-everpure/29-hyperscaler-ecosystem-financials.md)）
+US$5.8–6.7B 的元器件，大部分经由其代工制造商采购；任何缺口都须由 Everpure 补足。在短缺时它保障了供应，但如果 NAND 价格先行下跌，就会增加数量风险。（[第 29 章](../04-everpure/29-hyperscaler-ecosystem-financials.md)）
 
 </details>
 
@@ -1461,7 +1461,7 @@ TTFT 即首 token 延迟。前缀缓存对相同的开头 token 复用已存储�
 <details>
 <summary><strong>Q174.</strong> (L2) 应如何看待"首 token 延迟快 20×"之类的说法？</summary>
 
-要打折扣。Everpure、WEKA、DDN 和 HPE 大多以无缓存为基线进行比较；MLPerf Storage v3.0 才加入了首个中立的 KV 缓存测试。（[第 32 章](../05-ai-storage/32-inference-and-kv-cache.md)）
+要打折扣。Everpure、WEKA、DDN 和 HPE 大多以无缓存为基线进行比较。Everpure 自己的测试显示，相对 vLLM 快 5.4–11.5×，但相对 LMCache 只快 1.7–2×；MLPerf Storage v3.0 才加入了首个中立的 KV 缓存测试。（[第 32 章](../05-ai-storage/32-inference-and-kv-cache.md)）
 
 </details>
 
@@ -1510,7 +1510,7 @@ Parquet 为扫描而设计；Lance 兼顾扫描和随机行读取；Iceberg 则�
 <details>
 <summary><strong>Q181.</strong> 说出 NVIDIA-Certified Storage 的三个级别。</summary>
 
-Foundation（最多 128 块模拟 GPU）、Enterprise（约 1,000 块，该数字尚未确认）和 NCP（最多 10,000 块）。（[第 34 章](../05-ai-storage/34-nvidia-ecosystem.md)）
+Foundation（最多 256 块 GPU）、Enterprise（最多 4,000 块）和 NCP（约 100,000 块量级），须按此顺序依次取得。（[第 34 章](../05-ai-storage/34-nvidia-ecosystem.md)）
 
 </details>
 
@@ -1538,7 +1538,7 @@ DGX SuperPOD 的 32 节点构建模块，在 B200 设计中为 256 块 GPU。（
 <details>
 <summary><strong>Q185.</strong> (L2) NVIDIA 如何进入存储设备内部？</summary>
 
-AI Data Platform（2025 年）把 GPU 和检索软件放进了存储内部；BlueField-4 STX 和 CMX（2026 年）在 NVIDIA 芯片上将 KV 缓存层标准化，并有 12 家存储厂商作为联合设计伙伴。（[第 34 章](../05-ai-storage/34-nvidia-ecosystem.md)）
+AI Data Platform（2025 年）把 GPU 和检索软件放进了存储内部；BlueField-4 STX 和 CMX（2026 年）在 NVIDIA 芯片上将 KV 缓存层标准化，并有 12 家存储厂商作为联合设计伙伴。它在 2026 年 12 月发布的数据处理设计让最重的读取绕开 BlueField-4，改走 GPU 网络。（[第 34 章](../05-ai-storage/34-nvidia-ecosystem.md)）
 
 </details>
 
@@ -1719,21 +1719,21 @@ Model Context Protocol（模型上下文协议），于 2024 年 11 月开源，
 <details>
 <summary><strong>Q208.</strong> IDC 的外部企业存储跟踪报告衡量的是什么？</summary>
 
-以独立系统形式销售给企业的品牌阵列：2025 日历年为 US$33.0B，2Q26 为 US$10.3B（+33.6%）。超大规模云厂商的大部分存储支出不在其统计范围内。（[第 40 章](../06-industry-and-competition/40-market-structure.md)）
+以独立系统形式销售给企业的品牌阵列：2025 日历年为 US$33.0B，3Q26 为 US$11.3B（+39.8%）。超大规模云厂商的大部分存储支出不在其统计范围内。（[第 40 章](../06-industry-and-competition/40-market-structure.md)）
 
 </details>
 
 <details>
 <summary><strong>Q209.</strong> (L2) 为什么要审慎看待 2026 年存储收入 30%+ 的增长？</summary>
 
-这主要是价格因素。2026 年上半年 NAND 合约价格涨了一倍多，IDC 表示客户花了更多的钱却买到了更少的容量。（[第 40 章](../06-industry-and-competition/40-market-structure.md)）
+这主要是价格因素。2026 年上半年 NAND 合约价格涨了一倍多，IDC 表示客户花了更多的钱却买到了更少的容量。它还把部分增长归因于赶在涨价前的提前采购。（[第 40 章](../06-industry-and-competition/40-market-structure.md)）
 
 </details>
 
 <details>
-<summary><strong>Q210.</strong> 2Q26 外部存储市场前五名的份额分别是多少？</summary>
+<summary><strong>Q210.</strong> 3Q26 外部存储市场前五名的份额分别是多少？</summary>
 
-Dell 23.8%、Huawei 11.3%、NetApp 9.6%、Everpure 8.1%、HPE 6.8%，其余厂商合计约 40%。（[第 40 章](../06-industry-and-competition/40-market-structure.md)）
+Dell 23.9%、NetApp 10.5%、Huawei 10.4%、Everpure 8.8%，HPE 和 IBM 以 6.3% 并列，其余厂商合计约 34%。（[第 40 章](../06-industry-and-competition/40-market-structure.md)）
 
 </details>
 
@@ -1782,7 +1782,7 @@ Dell 23.8%、Huawei 11.3%、NetApp 9.6%、Everpure 8.1%、HPE 6.8%，其余厂�
 <details>
 <summary><strong>Q217.</strong> (L2) AI 原生厂商的窗口期已经关闭了吗？</summary>
 
-正在收窄，但尚未关闭。FlashBlade//EXA、NetApp AFX、Dell Lightning 和 HPE X10000 消除了架构差距，但没有消除挑战者的装机基础和 NVIDIA 关系。（[第 41 章](../06-industry-and-competition/41-why-ai-native-vendors-won.md)）
+正在收窄，但尚未关闭。FlashBlade//EXA、NetApp AFX 和 Novus、Dell Lightning 以及 HPE X10000 消除了架构差距，但没有消除挑战者的装机基础和 NVIDIA 关系。（[第 41 章](../06-industry-and-competition/41-why-ai-native-vendors-won.md)）
 
 </details>
 
@@ -1810,7 +1810,7 @@ Dell 23.8%、Huawei 11.3%、NetApp 9.6%、Everpure 8.1%、HPE 6.8%，其余厂�
 <details>
 <summary><strong>Q221.</strong> (L2) 应如何解读 VAST 的财务说法？</summary>
 
-应视为公司自述：已承诺 ARR 超过 US$500M，累计订单超过 US$4B，2026 年 4 月约 US$1B 的 F 轮融资（约一半为老股转让）估值 US$30B。这相当于约 ~60× CARR。（[第 42 章](../06-industry-and-competition/42-vast-data.md)）
+应视为公司自述：已承诺 ARR 超过 US$500M，累计订单超过 US$4B，2026 年 4 月约 US$1B 的 F 轮融资（约一半为老股转让）估值 US$30B。这相当于约 ~60× CARR。它宣称的超过 US$10B 的客户承诺包含合作伙伴硬件，因此不是收入。（[第 42 章](../06-industry-and-competition/42-vast-data.md)）
 
 </details>
 
@@ -1852,7 +1852,7 @@ Dell 23.8%、Huawei 11.3%、NetApp 9.6%、Everpure 8.1%、HPE 6.8%，其余厂�
 <details>
 <summary><strong>Q227.</strong> DDN 的两大引擎是什么？</summary>
 
-EXAScaler——以一体机形式交付的 Lustre，用于训练和 HPC 带宽；以及 Infinia——一个键值存储平台，用于推理、KV 缓存和多租户对象数据。DDN CORE 是覆盖两者的控制平面。（[第 44 章](../06-industry-and-competition/44-ddn.md)）
+EXAScaler——以一体机形式交付的 Lustre，用于训练和 HPC 带宽；以及 Infinia——一个键值存储平台，用于推理、KV 缓存和多租户对象数据。DDN CORE 是覆盖两者的控制平面。EXAScaler 7 计划于 2027 年上半年以软件形式推出，运行在第三方服务器上。（[第 44 章](../06-industry-and-competition/44-ddn.md)）
 
 </details>
 
@@ -1894,7 +1894,7 @@ VAST：多租户、多协议平台，拥有 10,000+ GPU 级别的参考客户。
 <details>
 <summary><strong>Q233.</strong> (L2) FlashBlade//EXA 落后在哪里？</summary>
 
-参考客户、认证徽章、云端覆盖和数据节点成熟度：没有公开的 10,000-GPU 参考客户；SuperPOD 和 NCP 认证属于 FlashBlade//S；没有公有云版 EXA；数据节点的缩减和保护功能还处在年轻的发布周期上。（[第 45 章](../06-industry-and-competition/45-head-to-head.md)）
+参考客户、认证徽章、云端覆盖和数据节点成熟度：没有公开的 10,000-GPU 参考客户；NVIDIA 认证仅到 Foundation 级别（更高级别属于 FlashBlade//S500）；没有公有云版 EXA；数据节点的缩减和保护功能还处在年轻的发布周期上。（[第 45 章](../06-industry-and-competition/45-head-to-head.md)）
 
 </details>
 
@@ -1915,7 +1915,7 @@ VAST：多租户、多协议平台，拥有 10,000+ GPU 级别的参考客户。
 <details>
 <summary><strong>Q236.</strong> Dell、NetApp 和 HPE 打造了哪些面向 AI 时代的新系统？</summary>
 
-Dell 的 Lightning File System、NetApp 的 AFX（分解式 ONTAP）以及 HPE 的 X10000（支持原生 NFS 的分解式对象存储）。（[第 46 章](../06-industry-and-competition/46-incumbents.md)）
+Dell 的 Lightning File System、NetApp 的 AFX（分解式 ONTAP）和 Novus（面向 AI 工厂的存储），以及 HPE 的 X10000（支持原生 NFS 的分解式对象存储）。（[第 46 章](../06-industry-and-competition/46-incumbents.md)）
 
 </details>
 
@@ -1943,7 +1943,7 @@ MinIO 大幅削减了免费版功能，并于 2026 年 4 月将其代码仓库�
 <details>
 <summary><strong>Q240.</strong> NAND 供应的集中度有多高？</summary>
 
-五家公司占据约 88% 的 NAND 收入；2Q26 前五名收入达 $68.87B，单季增长 77%。（[第 48 章](../06-industry-and-competition/48-media-suppliers-and-nand-cycle.md)）
+五家公司占据约 86% 的 NAND 收入；3Q26 前五名收入达 $86.25B，单季增长 25%。（[第 48 章](../06-industry-and-competition/48-media-suppliers-and-nand-cycle.md)）
 
 </details>
 
@@ -1957,7 +1957,7 @@ MinIO 大幅削减了免费版功能，并于 2026 年 4 月将其代码仓库�
 <details>
 <summary><strong>Q242.</strong> (L2) 阵列厂商如何感受 NAND 周期？</summary>
 
-表现为滞后：成本按季度重新定价，而价目表和合同的重新定价更慢。产品毛利率先降后升，收入被推高，现金则流入库存和预付款。（[第 48 章](../06-industry-and-competition/48-media-suppliers-and-nand-cycle.md)）
+表现为滞后：成本按季度重新定价，而价目表和合同的重新定价更慢。产品毛利率先降后升，收入被推高，现金则流入库存和元器件采购。（[第 48 章](../06-industry-and-competition/48-media-suppliers-and-nand-cycle.md)）
 
 </details>
 
@@ -2171,7 +2171,7 @@ CXL 内存池化（Azure 的研究显示可节省约 ~7% 的 DRAM）、存储中
 <details>
 <summary><strong>Q266.</strong> (L2) 为什么 Everpure 2026 年的收入增长可能被美化，而利润率却被低估？</summary>
 
-NAND 成本传导推高了收入（2Q26 阵列市场增长 33.6%，主要来自价格），而产品毛利率滞后于投入成本（Q2 FY27 非 GAAP 为 66.2%）。应结合成本传导的滞后，把增长和利润率放在一起看。（[第 40 章](../06-industry-and-competition/40-market-structure.md)、[第 29 章](../04-everpure/29-hyperscaler-ecosystem-financials.md)、[第 48 章](../06-industry-and-competition/48-media-suppliers-and-nand-cycle.md)）
+NAND 成本传导推高了收入（3Q26 阵列市场增长 39.8%，很大程度上来自价格），而产品毛利率滞后于投入成本（Q3 FY27 非 GAAP 为 67.3%，一年前为 72.9%）。应结合成本传导的滞后，把增长和利润率放在一起看。（[第 40 章](../06-industry-and-competition/40-market-structure.md)、[第 29 章](../04-everpure/29-hyperscaler-ecosystem-financials.md)、[第 48 章](../06-industry-and-competition/48-media-suppliers-and-nand-cycle.md)）
 
 </details>
 
@@ -2234,7 +2234,7 @@ neocloud 要加价转售存储，而存储又可能让所有 GPU 闲置，因此
 <details>
 <summary><strong>Q275.</strong> (L2) 应结合哪些指标来解读 Everpure 公布的增长？</summary>
 
-订阅 ARR（$2.13B）、RPO（$4.1B）和 STaaS TCV——随着按期确认收入的业务占比提升，这些指标会上升，同时压低报告的产品增长；此外还有订阅净美元留存率（FY26 为 113%）和自由现金流。（[第 23 章](../03-system-architecture/23-consumption-models.md)、[第 29 章](../04-everpure/29-hyperscaler-ecosystem-financials.md)）
+订阅 ARR（$2.2B）、RPO（$4.2B）和 STaaS TCV——随着按期确认收入的业务占比提升，这些指标会上升，同时压低报告的产品增长；此外还有订阅净美元留存率（FY26 为 113%）和自由现金流。（[第 23 章](../03-system-architecture/23-consumption-models.md)、[第 29 章](../04-everpure/29-hyperscaler-ecosystem-financials.md)）
 
 </details>
 
@@ -2255,7 +2255,7 @@ neocloud 要加价转售存储，而存储又可能让所有 GPU 闲置，因此
 <details>
 <summary><strong>Q278.</strong> 哪三个数字最能勾勒 Everpure 在 2026 年末的规模？</summary>
 
-FY2027 收入指引 $5.03–5.07B、2Q26 外部存储份额 8.1%（第 4 名），以及 $2.13B 的订阅 ARR。（[第 25 章](../04-everpure/25-company-history-and-strategy.md)、[第 40 章](../06-industry-and-competition/40-market-structure.md)、[第 29 章](../04-everpure/29-hyperscaler-ecosystem-financials.md)）
+FY2027 收入指引 $5.20–5.21B、3Q26 外部存储份额 8.8%（第 4 名），以及 $2.2B 的订阅 ARR。（[第 25 章](../04-everpure/25-company-history-and-strategy.md)、[第 40 章](../06-industry-and-competition/40-market-structure.md)、[第 29 章](../04-everpure/29-hyperscaler-ecosystem-financials.md)）
 
 </details>
 
@@ -2275,7 +2275,7 @@ FY2027 收入指引 $5.03–5.07B、2Q26 外部存储份额 8.1%（第 4 名）�
 | 闪存管理 | 在裸 NAND DirectFlash Module 上运行一个全局 FTL | FDP SSD 和超大规模云厂商自研设计在通用硬盘上缩小差距 | Q18, Q74, Q134, Q137 |
 | AI 规模文件存储 | FlashBlade//EXA：元数据核心加 pNFS 直达数据节点，标准客户端 | VAST DASE 拥有 10,000+ GPU 级参考客户；WEKA 的专有客户端可在任意环境运行；DDN Lustre 部署在 NVIDIA 内部 | Q92, Q142, Q231, Q232 |
 | 基准测试 | MLPerf Storage v3.0 检查点和 KV 缓存成绩第一 | 最强的对手没有参加那一轮 | Q143, Q198 |
-| 与 NVIDIA 的契合 | FlashBlade//S 已全面认证；EXA 的 NCP 认证待定；STX 合作伙伴 | NVIDIA 持有 VAST 和 WEKA 的股权，并在 DDN 上运行自有集群 | Q144, Q183, Q184 |
+| 与 NVIDIA 的契合 | FlashBlade//S500 已获全部级别；EXA 仅处于 Foundation；STX 合作伙伴 | NVIDIA 持有 VAST 和 WEKA 的股权，并在 DDN 上运行自有集群 | Q144, Q183, Q184 |
 | 商业模式 | 自 2015 年起基于无状态控制器的 Evergreen 订阅 | Dell、NetApp 和 HPE 如今已提供同等合同条款 | Q129, Q81, Q123 |
 | 数据智能 | 基于 1touch 的 Data Intelligence，自 2026 年起 | 目录和数据安全厂商能看到所有厂商的存储 | Q149, Q206, Q279 |
 
@@ -2283,7 +2283,7 @@ FY2027 收入指引 $5.03–5.07B、2Q26 外部存储份额 8.1%（第 4 名）�
 
 ## 历史与发展轨迹
 
-本卡组反映的是本图谱截至 2026-11-01 最后核实时的状态，各张卡片过时的速度不同。物理与协议类卡片（NAND 磨损、Little 定律、pNFS 布局、法定人数计算）可以多年不变。产品类卡片（DFM 容量、EXA 认证状态、WEKA 的命名）随每次发布而变化。财务与市场类卡片（ARR、RPO、IDC 份额、NAND 合约价、私募估值）每个季度都会变，基准测试类卡片则随每一轮 MLPerf 而变。
+本卡组反映的是本图谱截至 2026-12-23 最后核实时的状态（当时更新了有关 Q3 FY27、IDC 3Q26 跟踪报告、NVIDIA 认证和 NAND 的卡片），各张卡片过时的速度不同。物理与协议类卡片（NAND 磨损、Little 定律、pNFS 布局、法定人数计算）可以多年不变。产品类卡片（DFM 容量、EXA 认证状态、WEKA 的命名）随每次发布而变化。财务与市场类卡片（ARR、RPO、IDC 份额、NAND 合约价、私募估值）每个季度都会变，基准测试类卡片则随每一轮 MLPerf 而变。
 
 | 卡片类型 | 示例 | 变化频率 | 更新触发事件 |
 |---|---|---|---|
@@ -2319,7 +2319,7 @@ FY2027 收入指引 $5.03–5.07B、2Q26 外部存储份额 8.1%（第 4 名）�
 **借助本卡组，向产品经理提的 3 个问题**
 
 1. *"哪个 Evergreen 层级增长最快？这在 ARR 与报告的产品收入上分别如何体现？"* 高质量回答会区分 //Forever、//Flex 和 //One，解释按期确认收入的 STaaS 占比上升会压低报告增长、同时推高 ARR、RPO 和 TCV，并能主动说出最新数字（Q147、Q122、Q154）。
-2. *"FlashBlade//EXA 目前在哪些场景胜出？怎样才能补上参考客户的缺口？"* 高质量回答会提到经同行评审的基准测试吞吐量、标准客户端和现有客户关系，然后坦承仍缺少 10,000-GPU 参考客户、NCP 认证和公有云版 EXA（Q142、Q144、Q232、Q233）。
+2. *"FlashBlade//EXA 目前在哪些场景胜出？怎样才能补上参考客户的缺口？"* 高质量回答会提到经同行评审的基准测试吞吐量、标准客户端和现有客户关系，然后坦承仍缺少 10,000-GPU 参考客户、高于 Foundation 级别的 NVIDIA 认证和公有云版 EXA（Q142、Q144、Q232、Q233）。
 3. *"Fusion 的采用进展如何？它是否提高了转换成本？"* 高质量回答会给出 >1,200 家客户这一数字，指出它还不到客户总数的十分之一，并解释为什么预设和自动化流程的生命周期比硬件换代更长（Q146）。
 
 **借助本卡组，向工程师提的 3 个问题**

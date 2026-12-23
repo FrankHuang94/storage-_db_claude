@@ -1,6 +1,6 @@
 # 59. Self-test: 279 flashcards
 
-> **Depth:** L1–L2 · **Reading time:** ~54 min · **Last verified:** 2026-11-01
+> **Depth:** L1–L2 · **Reading time:** ~54 min · **Last verified:** 2026-12-23
 > **Prerequisites:** None to start, but the deck pays off most after a first pass through Parts 1–7. Begin with [What storage does](../01-storage-fundamentals/01-what-storage-does.md); pair it with the [Question bank](57-question-bank.md) and [Explain it in 30 seconds](58-explain-in-30-seconds.md).
 
 ## TL;DR
@@ -21,7 +21,7 @@ The deck also guards against the most expensive mistake an outsider can make: re
 
 ### How the deck is built
 
-Every card was written from the chapter it links to: its TL;DR, its core-concept explanations and its "Numbers that matter" table. No card adds a fact the atlas does not already contain. Where a chapter labels a figure *company-stated*, *worked example* or *illustrative*, the card keeps the label. Numbers are therefore only as current as the atlas's last-verified date (2026-11-01). Financial, market-share and benchmark cards go stale fastest (see History and trajectory).
+Every card was written from the chapter it links to: its TL;DR, its core-concept explanations and its "Numbers that matter" table. No card adds a fact the atlas does not already contain. Where a chapter labels a figure *company-stated*, *worked example* or *illustrative*, the card keeps the label. Numbers are therefore only as current as the atlas's last-verified date (2026-12-23). Financial, market-share and benchmark cards go stale fastest (see History and trajectory).
 
 The split is roughly 40% L1 and 60% L2. An L1 card has one right answer, usually a definition or a list. An L2 card asks *why* or *what follows*, and a good answer names a mechanism, a number and a consequence. Score yourself strictly on L2: an answer that gets the mechanism right but not the consequence counts as a miss.
 
@@ -1142,7 +1142,7 @@ A data-platform valuation (NYSE: P, formerly PSTG) while revenue is still mostly
 <details>
 <summary><strong>Q132.</strong> What is Everpure's FY2027 revenue guidance?</summary>
 
-$5.03–5.07B, about +38%, raised from an initial $4.3–4.4B guide in February 2026. ([Ch 25](../04-everpure/25-company-history-and-strategy.md))
+$5.20–5.21B, about +42%, raised three times from an initial $4.3–4.4B guide in February 2026. ([Ch 25](../04-everpure/25-company-history-and-strategy.md))
 
 </details>
 
@@ -1219,14 +1219,14 @@ A Purity//FB metadata core on DFM blades sits beside separate third-party Linux/
 <details>
 <summary><strong>Q143.</strong> (L2) How should you describe EXA's MLPerf Storage v3.0 results?</summary>
 
-As the top numbers among entrants: 877.5 GiB/s checkpoint write (read trailed at 588 GiB/s) and 1,623.4 GiB/s KV-cache read on 51 hosts, a lead that is partly scale. VAST, WEKA, DDN, Dell, IBM and NetApp did not submit, so "#1" means first among the systems that entered. ([Ch 27](../04-everpure/27-flasharray-and-flashblade.md))
+As the top numbers among entrants: 877.5 GiB/s checkpoint write (read trailed at 588 GiB/s) and 1,623.4 GiB/s KV-cache read on 51 hosts, the better of two runs, and a lead that is partly scale. VAST, WEKA, DDN, Dell, IBM and NetApp did not submit, so "#1" means first among the systems that entered. ([Ch 27](../04-everpure/27-flasharray-and-flashblade.md))
 
 </details>
 
 <details>
 <summary><strong>Q144.</strong> (L2) Where is Everpure's NVIDIA certification gap?</summary>
 
-FlashBlade//S holds SuperPOD and NCP high-performance-storage certification. For EXA, Everpure claimed NVIDIA-Certified Storage validation in March 2026, with NCP certification still pending. ([Ch 27](../04-everpure/27-flasharray-and-flashblade.md))
+At EXA. As of December 2026 NVIDIA lists FlashBlade//S500 at Foundation, Enterprise, NCP and SuperPOD, but EXA at Foundation only (up to 256 GPUs). Levels are earned in sequence, so EXA is two steps from NCP. ([Ch 27](../04-everpure/27-flasharray-and-flashblade.md))
 
 </details>
 
@@ -1289,14 +1289,14 @@ Arrays with NAND on Everpure's books, Evergreen subscriptions recognised ratably
 <details>
 <summary><strong>Q153.</strong> (L2) What does the hyperscaler model sell?</summary>
 
-Flash-management IP, not boxes. Meta passed 2 EB in FY26 against a 1–2 EB plan, and a second top-five hyperscaler signed on 2026-08-10 with revenue from FY28. ([Ch 29](../04-everpure/29-hyperscaler-ecosystem-financials.md))
+Flash-management IP, not boxes. Meta passed 2 EB in FY26 against a 1–2 EB plan, and a second top-five hyperscaler signed on 2026-08-10 with revenue from FY28. The company puts gross margin at 75–85%, because the customer buys the NAND. ([Ch 29](../04-everpure/29-hyperscaler-ecosystem-financials.md))
 
 </details>
 
 <details>
-<summary><strong>Q154.</strong> What were subscription ARR and RPO at Q2 FY27?</summary>
+<summary><strong>Q154.</strong> What were subscription ARR and RPO at Q3 FY27?</summary>
 
-Subscription ARR was $2.13B (+20%) and RPO $4.1B (+44%). ([Ch 29](../04-everpure/29-hyperscaler-ecosystem-financials.md))
+Subscription ARR was $2.2B (+20%) and RPO $4.2B (+44%). ([Ch 29](../04-everpure/29-hyperscaler-ecosystem-financials.md))
 
 </details>
 
@@ -1310,14 +1310,14 @@ How quickly changes in NAND cost reach customer prices. ([Ch 29](../04-everpure/
 <details>
 <summary><strong>Q156.</strong> (L2) Why did Everpure's product gross margin fall in 2026?</summary>
 
-The NAND price spike pushed non-GAAP product gross margin to 66.2% in Q2 FY27, down from 72.9% in Q3 FY26, while subscription gross margin ran about 75%. ([Ch 29](../04-everpure/29-hyperscaler-ecosystem-financials.md))
+The NAND price spike pushed non-GAAP product gross margin to 66.2% in Q2 FY27, down from 72.9% in Q3 FY26. It edged up to 67.3% in Q3 FY27, against 72.6% for subscriptions. ([Ch 29](../04-everpure/29-hyperscaler-ecosystem-financials.md))
 
 </details>
 
 <details>
-<summary><strong>Q157.</strong> (L2) Why was Q2 FY27 free cash flow negative?</summary>
+<summary><strong>Q157.</strong> (L2) What did Everpure commit to buy in calendar 2028, and what is the risk?</summary>
 
-Strategic NAND and component purchases: free cash flow was –$238M and operating cash flow –$136M. ([Ch 29](../04-everpure/29-hyperscaler-ecosystem-financials.md))
+US$5.8–6.7B of components, mostly through its contract manufacturers; Everpure must buy any shortfall. It secures supply in a shortage, but adds volume risk if NAND prices fall first. ([Ch 29](../04-everpure/29-hyperscaler-ecosystem-financials.md))
 
 </details>
 
@@ -1455,7 +1455,7 @@ TTFT is time to first token. Prefix caching reuses stored KV for identical leadi
 <details>
 <summary><strong>Q174.</strong> (L2) How should you treat "20× faster time to first token" claims?</summary>
 
-Discount them. Everpure, WEKA, DDN and HPE mostly measure against a no-cache baseline; MLPerf Storage v3.0 added the first neutral KV-cache test. ([Ch 32](../05-ai-storage/32-inference-and-kv-cache.md))
+Discount them. Everpure, WEKA, DDN and HPE mostly measure against a no-cache baseline. Everpure's own test shows 5.4–11.5× over vLLM but only 1.7–2× over LMCache; MLPerf Storage v3.0 added the first neutral KV-cache test. ([Ch 32](../05-ai-storage/32-inference-and-kv-cache.md))
 
 </details>
 
@@ -1504,7 +1504,7 @@ To whoever owns the metadata and the query: catalogs and governance are sticky, 
 <details>
 <summary><strong>Q181.</strong> Name the three NVIDIA-Certified Storage levels.</summary>
 
-Foundation (up to 128 simulated GPUs), Enterprise (about 1,000, a figure not yet confirmed) and NCP (up to 10,000). ([Ch 34](../05-ai-storage/34-nvidia-ecosystem.md))
+Foundation (up to 256 GPUs), Enterprise (up to 4,000) and NCP (order of 100,000), earned in that sequence. ([Ch 34](../05-ai-storage/34-nvidia-ecosystem.md))
 
 </details>
 
@@ -1532,7 +1532,7 @@ It runs the approved-vendor list yet holds equity in VAST and WEKA, and its own 
 <details>
 <summary><strong>Q185.</strong> (L2) How is NVIDIA moving into the storage box?</summary>
 
-The AI Data Platform (2025) put GPUs and retrieval software inside storage; BlueField-4 STX and CMX (2026) standardise the KV-cache tier on NVIDIA silicon, with 12 storage vendors as co-design partners. ([Ch 34](../05-ai-storage/34-nvidia-ecosystem.md))
+The AI Data Platform (2025) put GPUs and retrieval software inside storage; BlueField-4 STX and CMX (2026) standardise the KV-cache tier on NVIDIA silicon, with 12 storage vendors as co-design partners. Its December 2026 data-processing design sends the heaviest reads around BlueField-4, over the GPU fabric. ([Ch 34](../05-ai-storage/34-nvidia-ecosystem.md))
 
 </details>
 
@@ -1713,21 +1713,21 @@ Part 6 cards cover the market and every major competitor. Most answers carry a *
 <details>
 <summary><strong>Q208.</strong> What does IDC's external enterprise storage tracker measure?</summary>
 
-Branded arrays sold to enterprises as standalone systems: US$33.0B in calendar 2025 and US$10.3B in 2Q26 (+33.6%). Most hyperscaler storage spend sits outside it. ([Ch 40](../06-industry-and-competition/40-market-structure.md))
+Branded arrays sold to enterprises as standalone systems: US$33.0B in calendar 2025 and US$11.3B in 3Q26 (+39.8%). Most hyperscaler storage spend sits outside it. ([Ch 40](../06-industry-and-competition/40-market-structure.md))
 
 </details>
 
 <details>
 <summary><strong>Q209.</strong> (L2) Why treat 2026's 30%+ storage revenue growth with caution?</summary>
 
-It is mostly price. NAND contract prices more than doubled in the first half of 2026, and IDC says customers paid more for less capacity. ([Ch 40](../06-industry-and-competition/40-market-structure.md))
+It is mostly price. NAND contract prices more than doubled in the first half of 2026, and IDC says customers paid more for less capacity. It also credits purchases pulled forward ahead of price rises. ([Ch 40](../06-industry-and-competition/40-market-structure.md))
 
 </details>
 
 <details>
-<summary><strong>Q210.</strong> What were the top-five external storage shares in 2Q26?</summary>
+<summary><strong>Q210.</strong> What were the top-five external storage shares in 3Q26?</summary>
 
-Dell 23.8%, Huawei 11.3%, NetApp 9.6%, Everpure 8.1% and HPE 6.8%, with about 40% for everyone else. ([Ch 40](../06-industry-and-competition/40-market-structure.md))
+Dell 23.9%, NetApp 10.5%, Huawei 10.4%, Everpure 8.8%, and HPE and IBM tied at 6.3%, with about 34% for everyone else. ([Ch 40](../06-industry-and-competition/40-market-structure.md))
 
 </details>
 
@@ -1776,7 +1776,7 @@ The annualised value of signed recurring contracts, including those not yet live
 <details>
 <summary><strong>Q217.</strong> (L2) Is the AI-native window closed?</summary>
 
-Closing, not closed. FlashBlade//EXA, NetApp AFX, Dell Lightning and HPE X10000 remove the architecture gap, but not the challengers' installed base or NVIDIA relationships. ([Ch 41](../06-industry-and-competition/41-why-ai-native-vendors-won.md))
+Closing, not closed. FlashBlade//EXA, NetApp AFX and Novus, Dell Lightning and HPE X10000 remove the architecture gap, but not the challengers' installed base or NVIDIA relationships. ([Ch 41](../06-industry-and-competition/41-why-ai-native-vendors-won.md))
 
 </details>
 
@@ -1804,7 +1804,7 @@ Hardware sold at cost plus a capacity-priced software subscription. ([Ch 42](../
 <details>
 <summary><strong>Q221.</strong> (L2) How should you read VAST's financial claims?</summary>
 
-As company-stated: more than US$500M committed ARR, more than US$4B cumulative bookings, and a US$30B valuation in an April 2026 Series F of about US$1B, roughly half secondary. That is ~60× CARR. ([Ch 42](../06-industry-and-competition/42-vast-data.md))
+As company-stated: more than US$500M committed ARR, more than US$4B cumulative bookings, and a US$30B valuation in an April 2026 Series F of about US$1B, roughly half secondary. That is ~60× CARR. Its more than US$10B of customer commitments includes partner hardware, so it is not revenue. ([Ch 42](../06-industry-and-competition/42-vast-data.md))
 
 </details>
 
@@ -1846,7 +1846,7 @@ More than US$100M ARR in 2024 (company-stated), about US$415M raised, and a last
 <details>
 <summary><strong>Q227.</strong> What are DDN's two engines?</summary>
 
-EXAScaler, Lustre in appliances, for training and HPC bandwidth; and Infinia, a key-value-store platform for inference, KV cache and multi-tenant object data. DDN CORE is the control plane over both. ([Ch 44](../06-industry-and-competition/44-ddn.md))
+EXAScaler, Lustre in appliances, for training and HPC bandwidth; and Infinia, a key-value-store platform for inference, KV cache and multi-tenant object data. DDN CORE is the control plane over both. EXAScaler 7 is planned as software on third-party servers in 1H 2027. ([Ch 44](../06-industry-and-competition/44-ddn.md))
 
 </details>
 
@@ -1888,7 +1888,7 @@ VAST: multi-tenant, multiprotocol platforms with 10,000+ GPU references. DDN: Lu
 <details>
 <summary><strong>Q233.</strong> (L2) Where is FlashBlade//EXA behind?</summary>
 
-References, badges, cloud reach and data-node maturity: no public 10,000-GPU reference, SuperPOD and NCP badges that belong to FlashBlade//S, no public-cloud EXA, and data-node reduction and protection on a young release train. ([Ch 45](../06-industry-and-competition/45-head-to-head.md))
+References, badges, cloud reach and data-node maturity: no public 10,000-GPU reference, Foundation-only NVIDIA certification (the higher badges belong to FlashBlade//S500), no public-cloud EXA, and data-node reduction and protection on a young release train. ([Ch 45](../06-industry-and-competition/45-head-to-head.md))
 
 </details>
 
@@ -1909,7 +1909,7 @@ Roughly Dell > NetApp > HPE > Huawei (outside the US) > IBM > Hitachi. Dell wins
 <details>
 <summary><strong>Q236.</strong> Which new AI-era systems did Dell, NetApp and HPE build?</summary>
 
-Dell's Lightning File System, NetApp's AFX (disaggregated ONTAP) and HPE's X10000 (disaggregated object with native NFS). ([Ch 46](../06-industry-and-competition/46-incumbents.md))
+Dell's Lightning File System, NetApp's AFX (disaggregated ONTAP) and Novus (AI-factory storage), and HPE's X10000 (disaggregated object with native NFS). ([Ch 46](../06-industry-and-competition/46-incumbents.md))
 
 </details>
 
@@ -1937,7 +1937,7 @@ MinIO gutted its free edition and archived its repository in April 2026, pushing
 <details>
 <summary><strong>Q240.</strong> How concentrated is NAND supply?</summary>
 
-Five companies take about 88% of NAND revenue; top-five revenue hit $68.87B in 2Q26, up 77% in a quarter. ([Ch 48](../06-industry-and-competition/48-media-suppliers-and-nand-cycle.md))
+Five companies take about 86% of NAND revenue; top-five revenue hit $86.25B in 3Q26, up 25% in a quarter. ([Ch 48](../06-industry-and-competition/48-media-suppliers-and-nand-cycle.md))
 
 </details>
 
@@ -1951,7 +1951,7 @@ A contract price is the negotiated quarterly or monthly price large buyers pay, 
 <details>
 <summary><strong>Q242.</strong> (L2) How do array vendors feel the NAND cycle?</summary>
 
-As a lag: costs reprice quarterly while price lists and contracts reprice more slowly. Product gross margin dips then recovers, revenue inflates, and cash goes into inventory and prepayments. ([Ch 48](../06-industry-and-competition/48-media-suppliers-and-nand-cycle.md))
+As a lag: costs reprice quarterly while price lists and contracts reprice more slowly. Product gross margin dips then recovers, revenue inflates, and cash goes into inventory and component purchases. ([Ch 48](../06-industry-and-competition/48-media-suppliers-and-nand-cycle.md))
 
 </details>
 
@@ -2165,7 +2165,7 @@ The strategy cards join facts from different Parts. They have no single right se
 <details>
 <summary><strong>Q266.</strong> (L2) Why can Everpure's 2026 revenue growth flatter while its margins understate?</summary>
 
-NAND pass-through inflates revenue (the array market grew 33.6% in 2Q26, mostly on price) while product gross margin lags input costs (66.2% non-GAAP in Q2 FY27). Read growth and margin together, through the pass-through lag. ([Ch 40](../06-industry-and-competition/40-market-structure.md), [Ch 29](../04-everpure/29-hyperscaler-ecosystem-financials.md), [Ch 48](../06-industry-and-competition/48-media-suppliers-and-nand-cycle.md))
+NAND pass-through inflates revenue (the array market grew 39.8% in 3Q26, largely on price) while product gross margin lags input costs (67.3% non-GAAP in Q3 FY27, against 72.9% a year earlier). Read growth and margin together, through the pass-through lag. ([Ch 40](../06-industry-and-competition/40-market-structure.md), [Ch 29](../04-everpure/29-hyperscaler-ecosystem-financials.md), [Ch 48](../06-industry-and-competition/48-media-suppliers-and-nand-cycle.md))
 
 </details>
 
@@ -2228,7 +2228,7 @@ Not on purchase price in 2026 (~18.6× per TB, enterprise SSD versus nearline HD
 <details>
 <summary><strong>Q275.</strong> (L2) Which metrics should be read alongside Everpure's reported growth?</summary>
 
-Subscription ARR ($2.13B), RPO ($4.1B) and STaaS TCV, which rise with a ratable mix shift that depresses reported product growth, plus subscription net dollar retention (113% in FY26) and free cash flow. ([Ch 23](../03-system-architecture/23-consumption-models.md), [Ch 29](../04-everpure/29-hyperscaler-ecosystem-financials.md))
+Subscription ARR ($2.2B), RPO ($4.2B) and STaaS TCV, which rise with a ratable mix shift that depresses reported product growth, plus subscription net dollar retention (113% in FY26) and free cash flow. ([Ch 23](../03-system-architecture/23-consumption-models.md), [Ch 29](../04-everpure/29-hyperscaler-ecosystem-financials.md))
 
 </details>
 
@@ -2249,7 +2249,7 @@ Stock pNFS client and DirectFlash-based metadata core versus WEKA's proprietary 
 <details>
 <summary><strong>Q278.</strong> Which three numbers best frame Everpure's scale in late 2026?</summary>
 
-FY2027 revenue guidance of $5.03–5.07B, an 8.1% external-storage share (#4) in 2Q26, and $2.13B of subscription ARR. ([Ch 25](../04-everpure/25-company-history-and-strategy.md), [Ch 40](../06-industry-and-competition/40-market-structure.md), [Ch 29](../04-everpure/29-hyperscaler-ecosystem-financials.md))
+FY2027 revenue guidance of $5.20–5.21B, an 8.8% external-storage share (#4) in 3Q26, and $2.2B of subscription ARR. ([Ch 25](../04-everpure/25-company-history-and-strategy.md), [Ch 40](../06-industry-and-competition/40-market-structure.md), [Ch 29](../04-everpure/29-hyperscaler-ecosystem-financials.md))
 
 </details>
 
@@ -2269,7 +2269,7 @@ Read this section as an answer key for the comparison cards. The same topic usua
 | Flash management | One global FTL across raw-NAND DirectFlash Modules | FDP SSDs and hyperscaler DIY designs close the gap on commodity drives | Q18, Q74, Q134, Q137 |
 | AI-scale file | FlashBlade//EXA: metadata core plus pNFS to data nodes, stock client | VAST DASE with 10,000+ GPU references; WEKA's proprietary client anywhere; DDN Lustre inside NVIDIA | Q92, Q142, Q231, Q232 |
 | Benchmarks | Top MLPerf Storage v3.0 checkpoint and KV-cache results | The strongest rivals did not enter that round | Q143, Q198 |
-| NVIDIA alignment | FlashBlade//S fully certified; EXA NCP pending; STX partner | NVIDIA holds equity in VAST and WEKA and runs its own clusters on DDN | Q144, Q183, Q184 |
+| NVIDIA alignment | FlashBlade//S500 at every level; EXA at Foundation only; STX partner | NVIDIA holds equity in VAST and WEKA and runs its own clusters on DDN | Q144, Q183, Q184 |
 | Business model | Evergreen subscriptions on stateless controllers since 2015 | Dell, NetApp and HPE now match the contract terms | Q129, Q81, Q123 |
 | Data intelligence | 1touch-based Data Intelligence, from 2026 | Catalog and data-security vendors see every vendor's storage | Q149, Q206, Q279 |
 
@@ -2277,7 +2277,7 @@ Read this section as an answer key for the comparison cards. The same topic usua
 
 ## History and trajectory
 
-This deck reflects the atlas as last verified on 2026-11-01, and its cards age at different rates. Physics and protocol cards (NAND wear, Little's law, pNFS layouts, quorum maths) will hold for years. Product cards (DFM capacity, EXA certification status, WEKA's naming) change with each launch. Financial and market cards (ARR, RPO, IDC shares, NAND contract prices, private valuations) change every quarter, and benchmark cards change with each MLPerf round.
+This deck reflects the atlas as last verified on 2026-12-23, when the cards on Q3 FY27, IDC's 3Q26 tracker, NVIDIA certification and NAND were refreshed, and its cards age at different rates. Physics and protocol cards (NAND wear, Little's law, pNFS layouts, quorum maths) will hold for years. Product cards (DFM capacity, EXA certification status, WEKA's naming) change with each launch. Financial and market cards (ARR, RPO, IDC shares, NAND contract prices, private valuations) change every quarter, and benchmark cards change with each MLPerf round.
 
 | Card type | Examples | Changes with | Refresh trigger |
 |---|---|---|---|
@@ -2313,7 +2313,7 @@ A practical rule: after each Everpure earnings release, each IDC quarterly track
 **Three questions for a PM, using the deck**
 
 1. *"Which Evergreen tier is growing fastest, and how does that show up in ARR versus reported product revenue?"* A strong answer separates //Forever, //Flex and //One, explains that a ratable STaaS mix depresses reported growth while lifting ARR, RPO and TCV, and names the latest figures without prompting (Q147, Q122, Q154).
-2. *"Where does FlashBlade//EXA win today, and what would close the reference gap?"* A strong answer cites peer-reviewed benchmark throughput, the stock client and existing relationships, then admits the missing 10,000-GPU reference, NCP certification and public-cloud EXA (Q142, Q144, Q232, Q233).
+2. *"Where does FlashBlade//EXA win today, and what would close the reference gap?"* A strong answer cites peer-reviewed benchmark throughput, the stock client and existing relationships, then admits the missing 10,000-GPU reference, NVIDIA certification above Foundation and public-cloud EXA (Q142, Q144, Q232, Q233).
 3. *"How is Fusion adoption tracking, and does it raise switching costs?"* A strong answer gives the >1,200-customer figure, notes it is under a tenth of the base, and explains why presets and automation outlast a hardware refresh (Q146).
 
 **Three questions for an engineer, using the deck**
