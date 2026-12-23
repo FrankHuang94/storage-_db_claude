@@ -2,7 +2,7 @@
 
 > 📄 英文原文：[docs/08-conversation-toolkit/57-question-bank.md](../../../docs/08-conversation-toolkit/57-question-bank.md) · 本文为简体中文参考译本，如有出入以英文原文为准。
 
-> **深度：** L2 · **阅读时间：** 约 11 分钟 · **最后核实：** 2026-11-01
+> **深度：** L2 · **阅读时间：** 约 11 分钟 · **最后核实：** 2026-12-23
 > **前置阅读：** [与产品经理对话](55-talking-with-pms.md) · [与工程负责人及 CTO 办公室对话](56-talking-with-engineering-and-cto.md)
 
 ## 要点速览（TL;DR）
@@ -10,7 +10,7 @@
 - **14 个主题、150 个问题，每个问题都标注了受众，** 提炼自各章的对话手册和预备的 ASK 问题。
 - **每次会议带五到七个问题：** 一类受众，一个目标（图 57.4）。
 - **高质量回答包含一个数字、其前提条件和基线。** 41 条"留意"注释说明应期待听到什么。
-- **最能拉开差距的问题**集中在 DirectFlash 与 FDP 之争、EXA 与共享介质之争，以及 NVIDIA 的上下文层。
+- **最能拉开差距的问题**集中在 DirectFlash 与 FDP 之争、EXA 与共享介质之争、NVIDIA 的上下文层，以及 2028 日历年的元器件采购承诺。
 - **这些问题是给同事用的。** 许多问题涉及内部遥测数据；绝不可用来套取竞争对手的非公开数据。
 
 ## 对 Everpure 战略的意义
@@ -86,14 +86,14 @@ flowchart TD
 
 1. [PM] 以目前闪存相对磁盘的溢价，哪些工作负载仍会从磁盘转向闪存？
    ↳ *留意：* 每个细分市场的约束条件、盈亏平衡溢价（[第 52 章](../07-history-and-future/52-history-of-flash.md)）。
-2. [PM] NAND 涨价中有多少转嫁给了客户，多少自行消化？
+2. [PM] Q4 FY27 的降价中，有多少来自成本下降，多少来自竞争？[^8]
 3. [CTO] 自行管理裸 NAND，能否让我们率先采用 PLC？
 4. [Eng] 在以读为主的 AI 数据上，如何管理读干扰（read disturb）？
 5. [Eng] PLC 会让写路径和耐久度预算付出什么代价？
 6. [Eng] 认证一款新的 NAND die 需要多长时间？
 7. [CTO] 哪些元器件是单一来源的，Optane 给了我们什么教训？
-8. [PM] 战略性 NAND 采购能覆盖多少个季度？
-   ↳ *留意：* 预付款与库存的拆分、合同价格假设（[第 48 章](../06-industry-and-competition/48-media-suppliers-and-nand-cycle.md)）。
+8. [PM] 为 2028 日历年承诺采购 US$5.8–6.7B 元器件，背后是什么样的需求和价格假设？[^9]
+   ↳ *留意：* 最低采购量、价格如何确定、缺口由谁承担、退出选项（[第 48 章](../06-industry-and-competition/48-media-suppliers-and-nand-cycle.md)）。
 9. [SE] 在磁盘缺货的地方，QLC 是否凭供货能力赢单？
 10. [Eng] NAND 层数跃升对 DFM 每 TB 成本有何影响？
 
@@ -124,7 +124,7 @@ flowchart TD
     ↳ *留意：* 无需内核模块；对共享文件写入的坦率说明（[第 8 章](../02-protocols-and-networking/08-file-protocols.md)）。
 26. [SE] EXA 客户端支持哪些发行版和内核？
 27. [Eng] 一个数据节点在写入中途故障：在途 I/O 会怎样？
-28. [PM] S3 over RDMA 是否已全面上市，是否兼容 cuObject？
+28. [PM] 哪些客户在生产环境中运行 S3 over RDMA，它是否兼容 cuObject？
 29. [Eng] 在 S3 over RDMA 中，没有 TLS 时令牌的作用域如何限定？
 30. [SE] 在没有 PFC 的有损网络上，RoCE 会怎样？
 31. [Eng] 我们的存储端口如何吸收同步检查点带来的 incast？
@@ -170,7 +170,7 @@ flowchart TD
 #### 6. Everpure 产品
 
 56. [PM] //ST 在哪些交易中能赢，而 //XL190 会输？
-57. [PM] EXA 销售管线中有多大比例在等待 DFM 节点或认证？
+57. [PM] EXA 销售管线中有多大比例在等待 DFM 节点，或高于 Foundation 级别的认证？
     ↳ *留意：* 企业客户和新兴 GPU 云客户各自的卡点，各附一个日期（[第 27 章](../04-everpure/27-flasharray-and-flashblade.md)）。
 58. [Eng] 目前 EXA 数据节点如何保护？
 59. [SE] 谁能击败 FlashBlade//E，在哪个指标上？
@@ -218,7 +218,7 @@ flowchart TD
 
 #### 9. 推理与 KV 缓存
 
-87. [PM] PureKVA "20 倍 TTFT" 宣称背后的基线是什么？[^2]
+87. [PM] PureKVA 宣称 "20 倍 TTFT"，但我们自己的测试显示相对 LMCache 为 1.7–2 倍：两者各适用于什么情况？[^2][^10]
     ↳ *留意：* 模型、上下文长度、并发数；对比的是重算还是本地 NVMe（[第 32 章](../05-ai-storage/32-inference-and-kv-cache.md)）。
 88. [Eng] 在 1,000 个会话下，每 GPU 的 GB/s 和每块的 p99 是多少？
 89. [Eng] 我们的 NIXL 后端是否已合入上游，走的是哪条插件路径？
@@ -249,11 +249,11 @@ flowchart TD
 
 #### 11. NVIDIA 与生态系统
 
-107. [PM] 在 NVCS 验证之外，EXA 获得 NCP 和 SuperPOD 认证的卡点是什么？
+107. [PM] EXA 处于 NVIDIA 的 Foundation 级别：先 Enterprise、后 NCP，以及 SuperPOD，各自的卡点是什么？[^11]
      ↳ *留意：* 级别、GPU 代际、卡点测试、等待中的交易（[第 34 章](../05-ai-storage/34-nvidia-ecosystem.md)）。
 108. [SE] 相对 SuperPOD 存储规格要求，我们有多少余量，受什么限制？
 109. [Eng] 认证跳过了哪些生产环境会遇到的情况？
-110. [CTO] 哪些 Purity 服务能放到 BlueField-4 DPU 上？
+110. [CTO] NVIDIA 让重度读取绕开 BlueField-4 之后，哪些 Purity 服务仍适合放在它上面？[^12]
      ↳ *留意：* 数据路径与元数据、去重的区别；内存限制（[第 53 章](../07-history-and-future/53-future-trends.md)）。
 111. [PM] 我们如何进入由 Dell 或 HPE 主导的 AI 工厂项目？
 112. [PM] AI 销售管线中由 NVIDIA 主导、OEM 主导和直销的比例各是多少？
@@ -261,7 +261,7 @@ flowchart TD
 114. [SE] 在新兴 GPU 云的比拼测试中，哪些多租户能力缺口阻碍了 EXA？
      ↳ *留意：* 密钥、VRF、QoS 下限、计量，每项都附日期（[第 35 章](../05-ai-storage/35-ai-factories-and-neoclouds.md)）。
 115. [SE] 如何防止一个租户的检查点挤占另一个租户的资源？
-116. [CTO] 我们如何成为指定的 NCP 设计方案，而不仅仅是通过认证？
+116. [CTO] //S500 的 NCP 条目只链接到 HGX：怎样才能进入 NVL72 设计？[^11]
 
 #### 12. 竞争：VAST、WEKA、DDN 与传统厂商
 
@@ -278,7 +278,7 @@ flowchart TD
      ↳ *留意：* 一个具体的触发因素；Lustre 管理员的异议（[第 44 章](../06-industry-and-competition/44-ddn.md)）。
 125. [Eng] 在共享文件写入上，pNFS 相对 Lustre 让步了什么？
 126. [SE] 按每 U 和每 kW，将 EXA 与一个 DDN AI400X3 机架进行对比估算。
-127. [PM] 我们如何针对 NetApp AFX 和 Dell Lightning 定位？
+127. [PM] 我们如何针对 NetApp AFX 和 Novus，以及 Dell Lightning 定位？
 128. [PM] 哪些传统厂商的装机基础带来的替换最多？
 129. [CTO] 挑战者的哪些优势可以复制，哪些是结构性的？
      ↳ *留意：* 认证可以复制；NVIDIA 的股权关系和锚定新兴 GPU 云客户则不能（[第 41 章](../06-industry-and-competition/41-why-ai-native-vendors-won.md)）。
@@ -290,12 +290,12 @@ flowchart TD
 132. [PM] 当我们宣称份额提升时，依据的是哪个追踪机构、什么口径？
      ↳ *留意：* 指明 IDC；公开份额还是调整后份额；统计期间（[第 40 章](../06-industry-and-competition/40-market-structure.md)）。
 133. [PM] 增长中有多少来自每 TB 价格，多少来自容量？
-134. [PM] 如果 NAND 价格下跌 30%，增长会怎样？
+134. [PM] 如果 NAND 合约价如 TrendForce 预测的那样从 2Q27 起下跌，增长和利润率会怎样？[^13]
 135. [CTO] 在一座 AI 工厂的账单中，共享存储占多大比例？
 136. [PM] 超大规模业务收入是按 TB、按模块还是按授权定价？
-137. [PM] 超大规模云厂商的设计导入如何改变毛利率结构？[^5]
+137. [PM] 以 75–85% 的毛利率计，超大规模云厂商的设计导入能在多大程度上改变公司的毛利率结构？[^5][^8]
 138. [PM] 我们的 AI 存储 TAM 是否包含超大规模云厂商自建的部分？
-139. [PM] 哪个指标能体现 Data Intelligence 的市场牵引力？
+139. [PM] 新收入来源只会合并披露：哪个指标能体现 Data Intelligence 的市场牵引力？[^8]
 140. [CTO] 超大规模云厂商的哪些存储功能可以授权？
 141. [PM] 与纯软件竞争对手相比，每笔交易的毛利润如何？
      ↳ *留意：* 硬件和软件的金额，以及 NAND 风险（[第 19 章](../03-system-architecture/19-software-defined-and-hci.md)）。
@@ -313,7 +313,7 @@ flowchart TD
 148. [PM] 在主权 AI 交易中，我们输在哪里？
      ↳ *留意：* 支持、物理隔离、认证还是合作伙伴；说出赢家（[第 53 章](../07-history-and-future/53-future-trends.md)）。
 149. [CTO] 第一方 Purity 云服务是否可行？
-150. [CTO] NetApp 收购 DataPelago 是否改变了自建与收购的权衡？[^6]
+150. [CTO] NetApp 收购 DataPelago 和 PEAK:AIO 是否改变了自建与收购的权衡？[^6][^14]
 
 ## Everpure 的做法与竞争对手对比
 
@@ -382,3 +382,10 @@ flowchart TD
 [^5]: Everpure, "Everpure Lands New Design Win with Second Top-Five Hyperscaler," 2026-08-10. https://www.everpuredata.com/company/newsroom/press-releases/everpure-lands-new-design-win-with-second-top-five-hyperscaler.html (retrieved 2026-11-01).
 [^6]: NetApp, "NetApp Acquires DataPelago, Making Data AI-Ready at the Infrastructure Layer," 2026-07-16. https://www.netapp.com/en/newsroom/press-releases/news-rel-20260716-210092/ (retrieved 2026-11-01).
 [^7]: MLCommons via GlobeNewswire, "MLCommons Releases New MLPerf Storage v3.0 Benchmark Results," 2026-09-01. https://www.globenewswire.com/news-release/2026/09/01/3354412/0/en/mlcommons-releases-new-mlperf-storage-v3-0-benchmark-results.html (retrieved 2026-11-01).
+[^8]: Everpure, "Q3 FY27 Earnings: Prepared Remarks," 2026-11-18. https://s21.q4cdn.com/687136699/files/content_files/Everpure-Q3FY27-Prepared-Remarks.pdf (retrieved 2026-12-23).
+[^9]: Everpure, Form 10-Q for the quarter ended 2026-11-01, filed 2026-12-09, Note 8. https://www.sec.gov/Archives/edgar/data/0001474432/000147443226000114/pstg-20261101.htm (retrieved 2026-12-23).
+[^10]: Everpure, "Squeezing inference from your GPUs with Pure KVA," blog, 2026-11-18. https://blog.everpuredata.com/solutions/squeezing-inference-from-your-gpus-with-pure-kva/ (retrieved 2026-12-23).
+[^11]: NVIDIA, "NVIDIA-Certified Storage: Certified Systems List," undated page. https://docs.nvidia.com/certification-technology/certified-storage/systems-list (retrieved 2026-12-23).
+[^12]: Blocks & Files, "Nvidia abandons BlueField-4 for heavy agentic AI storage read workloads," 2026-12-02. https://www.blocksandfiles.com/flash/2026/12/02/nvidia-abandons-bluefield-4-for-heavy-agentic-ai-storage-read-workloads/5313998 (retrieved 2026-12-23).
+[^13]: TrendForce, "NAND Flash Prices Set to Decline in 2027 as Chinese CSP Order Cuts Outweigh North American Demand Growth," 2026-11-19. https://www.trendforce.com/presscenter/news/20261119-13314.html (retrieved 2026-12-23).
+[^14]: Blocks & Files, "Rising AI tide lifting NetApp's flash and hybrid boats," 2026-12-02. https://www.blocksandfiles.com/flash/2026/12/02/rising-ai-tide-lifting-netapps-flash-and-hybrid-boats/5313963 (retrieved 2026-12-23).

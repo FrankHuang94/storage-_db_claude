@@ -1,6 +1,6 @@
 # 57. Question bank: 150 questions
 
-> **Depth:** L2 · **Reading time:** ~11 min · **Last verified:** 2026-11-01
+> **Depth:** L2 · **Reading time:** ~11 min · **Last verified:** 2026-12-23
 > **Prerequisites:** [Talking with product managers](55-talking-with-pms.md) · [Talking with engineering leaders and the CTO office](56-talking-with-engineering-and-cto.md)
 
 ## TL;DR
@@ -8,7 +8,7 @@
 - **150 questions in 14 topics, each tagged by audience,** distilled from every chapter's playbook and the staged ASK lines.
 - **Bring five to seven to a meeting:** one audience, one goal (Figure 57.4).
 - **Strong answers carry a number, its conditions and its baseline.** Forty-one "Listen for" notes show what to expect.
-- **Differentiating questions** sit on DirectFlash versus FDP, EXA versus shared media, and NVIDIA's context tier.
+- **Differentiating questions** sit on DirectFlash versus FDP, EXA versus shared media, NVIDIA's context tier, and the calendar-2028 component commitment.
 - **These are for colleagues.** Many ask for internal telemetry; never use them to fish for competitors' non-public data.
 
 ## Why this matters for Everpure strategy
@@ -84,14 +84,14 @@ flowchart TD
 
 1. [PM] At today's flash premium, which workloads still convert from disk?
    ↳ *Listen for:* binding constraint per segment, break-even premium ([Ch 52](../07-history-and-future/52-history-of-flash.md)).
-2. [PM] How much NAND inflation is passed through versus absorbed?
+2. [PM] How much of the Q4 FY27 price cut is lower cost, and how much is competition?[^8]
 3. [CTO] Does owning raw NAND management let us adopt PLC first?
 4. [Eng] How do you manage read disturb on read-mostly AI data?
 5. [Eng] What does PLC cost the write path and endurance budget?
 6. [Eng] How long does qualifying a new NAND die take?
 7. [CTO] Which components are single-sourced, and what did Optane teach?
-8. [PM] How many quarters does the strategic NAND buy cover?
-   ↳ *Listen for:* prepaid-versus-inventory split, contract-price assumption ([Ch 48](../06-industry-and-competition/48-media-suppliers-and-nand-cycle.md)).
+8. [PM] What demand and price assumptions sit behind the US$5.8–6.7B of components committed for calendar 2028?[^9]
+   ↳ *Listen for:* volume floor, how price is set, who carries a shortfall, exit options ([Ch 48](../06-industry-and-competition/48-media-suppliers-and-nand-cycle.md)).
 9. [SE] Where disk was unavailable, did QLC win on availability?
 10. [Eng] What does a layer jump do to DFM cost per TB?
 
@@ -122,7 +122,7 @@ flowchart TD
     ↳ *Listen for:* no kernel module; candour on shared-file writes ([Ch 8](../02-protocols-and-networking/08-file-protocols.md)).
 26. [SE] Which distros and kernels does the EXA client support?
 27. [Eng] A data node fails mid-write: what happens to in-flight I/O?
-28. [PM] Is S3 over RDMA generally available, and cuObject-compatible?
+28. [PM] Who runs S3 over RDMA in production, and is it cuObject-compatible?
 29. [Eng] In S3 over RDMA, how are tokens scoped without TLS?
 30. [SE] What happens to RoCE on a lossy fabric without PFC?
 31. [Eng] How do our storage ports absorb synchronized checkpoint incast?
@@ -168,7 +168,7 @@ flowchart TD
 #### 6. Everpure products
 
 56. [PM] Where does //ST win deals that //XL190 would lose?
-57. [PM] What share of EXA pipeline awaits DFM nodes or certification?
+57. [PM] What share of EXA pipeline awaits DFM nodes or certification above Foundation?
     ↳ *Listen for:* enterprise and neocloud gates, each with a date ([Ch 27](../04-everpure/27-flasharray-and-flashblade.md)).
 58. [Eng] How are EXA data nodes protected today?
 59. [SE] Who beats FlashBlade//E, and on what metric?
@@ -216,7 +216,7 @@ flowchart TD
 
 #### 9. Inference and KV cache
 
-87. [PM] What baseline sits behind PureKVA's 20× TTFT claim?[^2]
+87. [PM] PureKVA claims 20× TTFT, but our own test shows 1.7–2× over LMCache: when does each apply?[^2][^10]
     ↳ *Listen for:* model, context, concurrency; recompute or local NVMe ([Ch 32](../05-ai-storage/32-inference-and-kv-cache.md)).
 88. [Eng] What GB/s per GPU and p99 per block at 1,000 sessions?
 89. [Eng] Is our NIXL backend upstream, and which plugin path?
@@ -247,11 +247,11 @@ flowchart TD
 
 #### 11. NVIDIA and ecosystem
 
-107. [PM] Beyond NVCS validation, what gates EXA's NCP and SuperPOD certification?
+107. [PM] EXA is at NVIDIA's Foundation level: what gates Enterprise, then NCP, and SuperPOD?[^11]
      ↳ *Listen for:* level, GPU generation, gating tests, waiting deals ([Ch 34](../05-ai-storage/34-nvidia-ecosystem.md)).
 108. [SE] What headroom over SuperPOD storage sizing, and what limits it?
 109. [Eng] What did certification skip that production hits?
-110. [CTO] Which Purity services fit on a BlueField-4 DPU?
+110. [CTO] With NVIDIA routing heavy reads around BlueField-4, which Purity services still fit on it?[^12]
      ↳ *Listen for:* data path versus metadata and dedupe; memory limits ([Ch 53](../07-history-and-future/53-future-trends.md)).
 111. [PM] How do we enter a Dell- or HPE-led AI factory?
 112. [PM] What share of AI pipeline is NVIDIA-led, OEM-led or direct?
@@ -259,7 +259,7 @@ flowchart TD
 114. [SE] Which tenancy gaps block EXA in neocloud bake-offs?
      ↳ *Listen for:* keys, VRF, QoS floors, metering, each dated ([Ch 35](../05-ai-storage/35-ai-factories-and-neoclouds.md)).
 115. [SE] How do we stop one tenant's checkpoint starving another?
-116. [CTO] How do we become a named NCP design, not just certified?
+116. [CTO] //S500's NCP listing links HGX only: what gets us onto NVL72 designs?[^11]
 
 #### 12. Competition: VAST, WEKA, DDN and incumbents
 
@@ -276,7 +276,7 @@ flowchart TD
      ↳ *Listen for:* a named trigger; the Lustre-admin objection ([Ch 44](../06-industry-and-competition/44-ddn.md)).
 125. [Eng] What does pNFS concede to Lustre on shared-file writes?
 126. [SE] Size EXA against a DDN AI400X3 rack per U and kW.
-127. [PM] How do we position against NetApp AFX and Dell Lightning?
+127. [PM] How do we position against NetApp AFX and Novus, and Dell Lightning?
 128. [PM] Which incumbent bases yield the most displacements?
 129. [CTO] Which challenger advantages are copyable, which structural?
      ↳ *Listen for:* certification copyable; NVIDIA equity and anchor neoclouds not ([Ch 41](../06-industry-and-competition/41-why-ai-native-vendors-won.md)).
@@ -288,12 +288,12 @@ flowchart TD
 132. [PM] When we claim share gains, which tracker and definition?
      ↳ *Listen for:* IDC named; published versus modified share; period ([Ch 40](../06-industry-and-competition/40-market-structure.md)).
 133. [PM] How much growth is price per TB versus capacity?
-134. [PM] What happens to growth if NAND falls 30%?
+134. [PM] What happens to growth and margin if NAND contract prices fall from 2Q27, as TrendForce forecasts?[^13]
 135. [CTO] What share of an AI-factory bill is shared storage?
 136. [PM] Is hyperscale revenue priced per TB, module or licence?
-137. [PM] How do hyperscaler design wins shift gross-margin mix?[^5]
+137. [PM] At 75–85% gross margin, how far do hyperscaler design wins move the company's mix?[^5][^8]
 138. [PM] Does our AI-storage TAM include hyperscaler self-build?
-139. [PM] Which metric will show Data Intelligence traction?
+139. [PM] New revenue streams will be reported only in aggregate: which metric would show Data Intelligence traction?[^8]
 140. [CTO] Which hyperscaler storage functions are licensable?
 141. [PM] Gross profit per deal versus a software-only rival?
      ↳ *Listen for:* hardware and software dollars, plus NAND risk ([Ch 19](../03-system-architecture/19-software-defined-and-hci.md)).
@@ -311,7 +311,7 @@ flowchart TD
 148. [PM] In sovereign AI deals, what do we lose on?
      ↳ *Listen for:* support, air-gap, certification or partner; winner named ([Ch 53](../07-history-and-future/53-future-trends.md)).
 149. [CTO] Is a first-party Purity cloud service feasible?
-150. [CTO] Does NetApp buying DataPelago change build-versus-buy?[^6]
+150. [CTO] Do NetApp's DataPelago and PEAK:AIO deals change build-versus-buy?[^6][^14]
 
 ## How Everpure approaches it vs. competitors
 
@@ -380,3 +380,10 @@ The source playbooks date from 2026, so they skew to NAND inflation, NVIDIA's Bl
 [^5]: Everpure, "Everpure Lands New Design Win with Second Top-Five Hyperscaler," 2026-08-10. https://www.everpuredata.com/company/newsroom/press-releases/everpure-lands-new-design-win-with-second-top-five-hyperscaler.html (retrieved 2026-11-01).
 [^6]: NetApp, "NetApp Acquires DataPelago, Making Data AI-Ready at the Infrastructure Layer," 2026-07-16. https://www.netapp.com/en/newsroom/press-releases/news-rel-20260716-210092/ (retrieved 2026-11-01).
 [^7]: MLCommons via GlobeNewswire, "MLCommons Releases New MLPerf Storage v3.0 Benchmark Results," 2026-09-01. https://www.globenewswire.com/news-release/2026/09/01/3354412/0/en/mlcommons-releases-new-mlperf-storage-v3-0-benchmark-results.html (retrieved 2026-11-01).
+[^8]: Everpure, "Q3 FY27 Earnings: Prepared Remarks," 2026-11-18. https://s21.q4cdn.com/687136699/files/content_files/Everpure-Q3FY27-Prepared-Remarks.pdf (retrieved 2026-12-23).
+[^9]: Everpure, Form 10-Q for the quarter ended 2026-11-01, filed 2026-12-09, Note 8. https://www.sec.gov/Archives/edgar/data/0001474432/000147443226000114/pstg-20261101.htm (retrieved 2026-12-23).
+[^10]: Everpure, "Squeezing inference from your GPUs with Pure KVA," blog, 2026-11-18. https://blog.everpuredata.com/solutions/squeezing-inference-from-your-gpus-with-pure-kva/ (retrieved 2026-12-23).
+[^11]: NVIDIA, "NVIDIA-Certified Storage: Certified Systems List," undated page. https://docs.nvidia.com/certification-technology/certified-storage/systems-list (retrieved 2026-12-23).
+[^12]: Blocks & Files, "Nvidia abandons BlueField-4 for heavy agentic AI storage read workloads," 2026-12-02. https://www.blocksandfiles.com/flash/2026/12/02/nvidia-abandons-bluefield-4-for-heavy-agentic-ai-storage-read-workloads/5313998 (retrieved 2026-12-23).
+[^13]: TrendForce, "NAND Flash Prices Set to Decline in 2027 as Chinese CSP Order Cuts Outweigh North American Demand Growth," 2026-11-19. https://www.trendforce.com/presscenter/news/20261119-13314.html (retrieved 2026-12-23).
+[^14]: Blocks & Files, "Rising AI tide lifting NetApp's flash and hybrid boats," 2026-12-02. https://www.blocksandfiles.com/flash/2026/12/02/rising-ai-tide-lifting-netapps-flash-and-hybrid-boats/5313963 (retrieved 2026-12-23).
