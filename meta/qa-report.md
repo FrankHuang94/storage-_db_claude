@@ -46,7 +46,7 @@
 | 40 | Market structure and sizing | 2,496 / 2,000 | 9 (3/2/4) / 4 | 6 | 39 | PASS |
 | 41 | Why AI-native storage vendors gained traction | 3,124 / 2,500 | 8 (3/1/4) / 5 | 2 | 56 | PASS |
 | 42 | VAST Data deep dive | 4,957 / 4,000 | 12 (4/2/6) / 8 | 8 | 94 | PASS |
-| 43 | WEKA deep dive | 4,296 / 3,500 | 9 (3/2/4) / 7 | 6 | 67 | PASS |
+| 43 | WEKA deep dive | 4,303 / 3,500 | 9 (3/2/4) / 7 | 6 | 67 | PASS |
 | 44 | DDN deep dive | 4,281 / 3,500 | 8 (3/2/3) / 7 | 5 | 67 | PASS |
 | 45 | Head-to-head: FlashBlade//EXA vs. VAST vs. WEKA vs. DDN | 2,895 / 2,500 | 8 (2/2/4) / 5 | 3 | 73 | PASS |
 | 46 | Incumbents | 3,566 / 3,000 | 8 (4/1/3) / 6 | 2 | 63 | PASS |
@@ -65,4 +65,4 @@
 | 59 | Self-test: 279 flashcards | 12,560 / 1,500 | 19 (5/0/14) / 18 | 0 | 0 | PASS |
 | 60 | Cheat sheets | 1,167 / 1,000 | 9 (0/3/6) / 3 | 1 | 40 | PASS |
 
-**Totals (written chapters):** 161,442 words · 502 visuals · 156 VERIFY markers · 0 failing chapter(s)
+**Totals (written chapters):** 161,449 words · 502 visuals · 156 VERIFY markers · 0 failing chapter(s)

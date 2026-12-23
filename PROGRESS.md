@@ -21,10 +21,10 @@ The atlas, first completed on 2026-11-01, was brought up to 2026-12-23 in all fo
 
 | Definition-of-Done item | Target | Result |
 |---|---|---|
-| Substantive prose | ≥ 100,000 words | **161,442** prose words (148,882 excluding the Ch 59 flashcard deck) — counted by `scripts/wordcount.py` (excludes code, Mermaid, tables, footnotes, Sources) |
+| Substantive prose | ≥ 100,000 words | **161,449** prose words (148,889 excluding the Ch 59 flashcard deck) — counted by `scripts/wordcount.py` (excludes code, Mermaid, tables, footnotes, Sources) |
 | Part 3 | ≥ 15,000 | **20,823** |
 | Part 4 | ~10,000 ±10% | **10,940** |
-| Part 6 | ≥ 25,000; VAST/WEKA/DDN ≥ 3,000 each | **35,076**; VAST 4,957 · WEKA 4,296 · DDN 4,281 |
+| Part 6 | ≥ 25,000; VAST/WEKA/DDN ≥ 3,000 each | **35,083**; VAST 4,957 · WEKA 4,303 · DDN 4,281 |
 | Visuals | ≥ 150; every chapter ≥ 3; Mermaid renders | **502** (189 Mermaid, 75 images = 31 hand-authored SVG diagrams + 40 generated charts + reused embeds, 238 comparison tables); minimum per chapter 5; full `lint_mermaid.sh` pass |
 | Template incl. Conversation Playbook | every chapter | `qa_report.py`: 62/62 PASS |
 | Sourcing | every number sourced/dated; private figures labelled; VERIFY listed | 1,322 unique sources in `meta/sources.md`; 156 inline `[VERIFY]` markers listed in `meta/open-questions.md` |
@@ -129,7 +129,7 @@ The atlas, first completed on 2026-11-01, was brought up to 2026-12-23 in all fo
 | 6 | 40 | Market structure and sizing | ✅ drafted | 2,496 / 2,000 | 9 | 6 |
 | 6 | 41 | Why AI-native storage vendors gained traction | ✅ drafted | 3,124 / 2,500 | 8 | 2 |
 | 6 | 42 | VAST Data deep dive | ✅ drafted | 4,957 / 4,000 | 12 | 8 |
-| 6 | 43 | WEKA deep dive | ✅ drafted | 4,296 / 3,500 | 9 | 6 |
+| 6 | 43 | WEKA deep dive | ✅ drafted | 4,303 / 3,500 | 9 | 6 |
 | 6 | 44 | DDN deep dive | ✅ drafted | 4,281 / 3,500 | 8 | 5 |
 | 6 | 45 | Head-to-head: FlashBlade//EXA vs. VAST vs. WEKA vs. DDN | ✅ drafted | 2,895 / 2,500 | 8 | 3 |
 | 6 | 46 | Incumbents | ✅ drafted | 3,566 / 3,000 | 8 | 2 |
@@ -147,5 +147,5 @@ The atlas, first completed on 2026-11-01, was brought up to 2026-12-23 in all fo
 | 8 | 58 | Explain it in 30 seconds | ✅ drafted | 1,946 / 1,500 | 6 | 0 |
 | 8 | 59 | Self-test: 279 flashcards | ✅ drafted | 12,560 / 1,500 | 19 | 0 |
 | 8 | 60 | Cheat sheets | ✅ drafted | 1,167 / 1,000 | 9 | 1 |
-| | | **Total** | **62/62** | **161,442** | **502** | **156** |
+| | | **Total** | **62/62** | **161,449** | **502** | **156** |
 <!-- /TRACKER -->
