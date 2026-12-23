@@ -2,7 +2,7 @@
 
 > 📄 英文原文：[docs/05-ai-storage/37-reading-benchmarks.md](../../../docs/05-ai-storage/37-reading-benchmarks.md) · 本文为简体中文参考译本，如有出入以英文原文为准。
 
-> **深度：** L2 · **阅读时间：** 约 11 分钟 · **最后核实：** 2026-11-01
+> **深度：** L2 · **阅读时间：** 约 11 分钟 · **最后核实：** 2026-12-23
 > **前置阅读：** [性能与经济性指标](../01-storage-fundamentals/04-performance-and-economics-metrics.md) · [训练存储](31-training-storage.md) · [推理与 KV 缓存](32-inference-and-kv-cache.md) · [FlashArray 与 FlashBlade](../04-everpure/27-flasharray-and-flashblade.md)
 
 ## 要点速览（TL;DR）
@@ -10,7 +10,7 @@
 - **存储基准测试衡量的主要是提交了多少硬件。** 横向扩展系统本身就能扩展，因此最大的配置胜出。一个数字在按买方容量点除以机架单元（RU）、千瓦或美元之前，几乎没有意义。
 - **MLPerf Storage 不使用真实 GPU。** 模拟加速器以休眠代替"计算"；得分是存储能让多少个加速器保持在利用率阈值之上。这本质上是带宽除以单个加速器的需求，因此不同版本之间的结果不可比较。
 - **每个基准测试都有盲区。** SPECstorage AI_IMAGE 竞争者寡；IO500 混用单位，并把生产系统与研究系统分榜；STAC-M3 以"Y 项中赢得 X 项"报告；厂商自跑的 fio 结果的可信度完全取决于其作业文件。
-- **缺席本身就是数据。** VAST、WEKA 和 DDN 均未参加 MLPerf Storage v3.0（2026 年 9 月）。Everpure 在检查点和 KV 缓存上的第一名成绩经同行评审、真实可信，但取得于最强对手缺席的赛场。
+- **缺席本身就是数据。** VAST、WEKA 和 DDN 均未参加 MLPerf Storage v3.0（2026 年 9 月）。Everpure 在检查点和 KV 缓存上的第一名成绩经同行评审、真实可信，但取得于最强对手缺席的赛场，而且 EXA 没有参加任何训练测试[^39]。
 - **基准测试用于入围筛选，概念验证（POC）才决定胜负。** 下文的十个问题可把工程结果与营销区分开来。
 
 ## 对 Everpure 战略的意义
@@ -70,7 +70,7 @@ flowchart TD
 
 **SPECstorage Solution 2020** 于 2020 年末取代 SPEC SFS 2014[^14]。每个工作负载不断增加"业务单元"，直到响应时间崩溃，从而得到负载-延迟曲线，这比单一峰值更能说明问题。AI_IMAGE 的参赛者很少。2025 年 2 月，运行在 HPE 硬件上的 WEKA 在全部五个工作负载上登顶，其中包括 5,000 AI_Jobs[^15]。2026 年 2 月，FlashBlade//EXA 以 0.97 ms ORT 取得 6,300 AI_Jobs，使用了 30 个刀片、60 个数据节点和 80 台客户端主机[^16][^17]。
 
-**IO500** 以 GiB/s 为带宽测试计分、以 kIOPS 为元数据测试计分，再取几何平均。混合单位没有物理意义，强劲的元数据成绩可以掩盖疲弱的带宽[^12]。写入阶段必须至少运行 300 秒[^18]。自 ISC23 起，一份可复现性问卷把 **Production（生产**）榜与 **Research（研究**）榜分开[^11]。这一规则在 ISC26 上发挥了作用：曙光（Sugon）的 ParaStor F9000 以 79,110 分（500 个客户端节点）对比 Aurora 的 32,166 分，但因缺乏可广泛获得的架构细节而被移入研究榜[^19][^20]。曙光的新闻稿曾宣称在两个生产榜上均排名第一；因此务必追问是哪个榜单、什么时间。DDN 在 ISC25 宣称的"#1"针对的是 10 节点生产榜，而该榜前两名实际上是 Argonne 的 DAOS 系统，DDN EXAScaler 系统排第三；WEKA 对此主张提出了异议[^21]。
+**IO500** 以 GiB/s 为带宽测试计分、以 kIOPS 为元数据测试计分，再取几何平均。混合单位没有物理意义，强劲的元数据成绩可以掩盖疲弱的带宽[^12]。写入阶段必须至少运行 300 秒[^18]。自 ISC23 起，一份可复现性问卷把 **Production（生产**）榜与 **Research（研究**）榜分开[^11]。这一规则在 ISC26 上发挥了作用：曙光（Sugon）的 ParaStor F9000 以 79,110 分（500 个客户端节点）对比 Aurora 的 32,166 分，但因缺乏可广泛获得的架构细节而被移入研究榜[^19][^20]。曙光的新闻稿曾宣称在两个生产榜上均排名第一；因此务必追问是哪个榜单、什么时间。DDN 在 ISC25 宣称的"#1"针对的是 10 节点生产榜，而该榜前两名实际上是 Argonne 的 DAOS 系统，DDN EXAScaler 系统排第三；WEKA 对此主张提出了异议[^21]。在 SC26（2026 年 11 月）上，Aurora 再次以 46,192 分领跑 Production 榜；Everpure 在该榜没有条目[^40]。Hammerspace 在 10 节点 *Research* 榜上以 688 分超过 Dell Lightning 的 569 分，但在 10 节点 Production 榜上只排第 21 位，落后于 WEKA、IBM 和 DDN[^41]。
 
 **STAC-M3** 经过审核，但结果以子集上的胜出来表述，例如"24 项 Kanaga 基准测试中赢得 19 项"，以及在某一项指标上"比基于 Pure Storage 的 SUT 快 1.77 倍"[^13]；又如 Dell PowerScale 的"17 项 Antuco 中赢得 12 项"[^22]。要追问输掉了哪些测试。
 
@@ -152,10 +152,10 @@ flowchart TD
 
 | 厂商 | MLPerf Storage | SPECstorage 2020 | IO500 | STAC-M3 | 解读 |
 |---|---|---|---|---|---|
-| **Everpure** | v3.0 首次提交：检查点写入和 KV 缓存成绩居首[^23][^7]；v2.0 仅有白皮书[^29] | AI_IMAGE 第一，6,300 AI_Jobs（2026 年 2 月）[^16] | 未发现 | 基于 Pure Storage 的 SUT 被作为比较对象引用[^13] | 经审核的强劲数字，但出自对手缺席的轮次 |
-| **VAST** | 从未提交[^30] | 未发现 | 未发现 | 未发现 | 依靠客户案例、POC 和与 NVIDIA 的协同来销售 |
-| **WEKA** | v0.5 和 v1.0；未参加 v2.0 或 v3.0[^31][^32] | 2025 年 2 月五个工作负载均第一；AI_IMAGE 此后被 EXA 超越[^15][^17] | 客户提交，例如某癌症研究中心的 665.49（公司自述）[^33] | AWS 上的 kdb+（2021）[^34] | 偏好能大范围获胜的基准测试 |
-| **DDN** | v0.5、v1.0 和 v2.0；跳过 v3.0[^31][^6][^35][^7] | 未发现 | 频繁参加；在 10 节点榜上宣称"#1"[^21] | EXAScaler AI400X（2020）[^36] | HPC 原生的基准测试文化 |
+| **Everpure** | v3.0 首次提交：检查点写入和 KV 缓存成绩居首[^23][^7]；v2.0 仅有白皮书[^29] | AI_IMAGE 第一，6,300 AI_Jobs（2026 年 2 月）[^16] | SC26 Production 榜上没有[^40] | 基于 Pure Storage 的 SUT 被作为比较对象引用[^13] | 经同行评审的强劲数字，但出自对手缺席的轮次 |
+| **VAST** | 从未提交[^30] | 未发现 | SC26 Production 榜上有两项（第 31、38 位）[^40] | 未发现 | 依靠客户案例、POC 和与 NVIDIA 的协同来销售 |
+| **WEKA** | v0.5 和 v1.0；未参加 v2.0 或 v3.0[^31][^32] | 2025 年 2 月五个工作负载均第一；AI_IMAGE 此后被 EXA 超越[^15][^17] | 客户提交，例如 Samsung SSC-24 在 SC26 Production 榜上的 827[^40]；某癌症研究中心的 665.49（公司自述）[^33] | AWS 上的 kdb+（2021）[^34] | 偏好能大范围获胜的基准测试 |
+| **DDN** | v0.5、v1.0 和 v2.0；跳过 v3.0[^31][^6][^35][^7] | 未发现 | SC26 Production 榜上条目最多（17 项，最好第 10 位；本图谱统计）[^40]；在 10 节点榜上宣称"#1"[^21] | EXAScaler AI400X（2020）[^36] | HPC 原生的基准测试文化 |
 | **Azure、NVIDIA、Nebius** | v3.0 首次参赛[^8] | n/a | n/a | n/a | 云厂商如今也对托管存储做基准测试 |
 
 *表 37.3 — 谁参加哪个基准测试，本身就是一种定位信号。*
@@ -164,11 +164,11 @@ flowchart TD
 
 - 数据节点是第三方 Linux/NVMe 服务器，因此该结果几乎不能说明 DirectFlash 的经济性。
 - 未披露价格。
-- 根据 Everpure 的新闻稿和 Blocks & Files，检查点*读取*为 588.3 GiB/s，低于 877.5 GiB/s 的写入；StorageReview 的某一段落给出 833.0 GiB/s，似属错误[^23][^9]。以恢复为主的买方应以读取数字为准。
-- KV 缓存是首轮推出的工作负载，参赛者很少。
-- 报道中未见 EXA 的训练工作负载成绩：YanRong（3D U-Net 上 543.9 GiB/s）和 HPE 领跑训练榜[^7] [VERIFY: 在 MLCommons 结果表中确认 EXA 未参加任何训练工作负载]。
+- 检查点*读取*为 588.3 GiB/s，低于 877.5 GiB/s 的写入。MLCommons 的原始文件证实了这两个数字，均为两次运行的平均值[^39]；某篇媒体报道中的 833.0 GiB/s 是错误的。以恢复为主的买方应以读取数字为准。
+- KV 缓存是首轮推出的工作负载，参赛者很少；而且 1,623 GiB/s 是两次运行中较好的一次，另一次为 1,191[^39]。
+- EXA 没有提交训练成绩，只提交了检查点和 KV 缓存[^39]。YanRong（3D U-Net 上 543.9 GiB/s）和 HPE 领跑训练榜[^7]。
 
-缺席者的最强版本论证（steelman）确有道理：neocloud 规模的买方自行做验收测试，一次运行耗费数个工程人周，而一次落败会永久公开。反方观点同样成立：没有测试实验室的企业买方依赖经审核的结果。
+缺席者的最强版本论证（steelman）确有道理：neocloud 规模的买方自行做验收测试，一次运行耗费数个工程人周，而一次落败会永久公开。反方观点同样成立：没有测试实验室的企业买方依赖经同行评审的结果。
 
 ## 历史与发展轨迹
 
@@ -192,12 +192,13 @@ IO500 的首份榜单于 2017 年 11 月在 SC17 上发布[^37]；MLPerf Storage
 | 指标 | 数值 | 背景 | 来源 / 日期 |
 |---|---|---|---|
 | MLPerf v3.0 参与情况 | 19 家组织、143 项结果、11 家首次参加 | 低于 v2.0 的 26 家组织 | MLCommons / StorageReview，2026-09[^8][^7] |
-| v3.0 检查点写入第一 | 877.5 GiB/s（EXA，30 个数据节点） | 10 个节点时为 327.6 GiB/s | Everpure 新闻稿，2026-09-02[^23] |
+| v3.0 检查点写入第一 | 877.5 GiB/s（EXA，30 个数据节点） | 两次运行的平均值；10 个节点时为 327.6 GiB/s | Everpure 新闻稿，2026-09-02[^23]；MLCommons 原始文件[^39] |
 | v3.0 检查点写入第二 | 642.2 GiB/s（Azure Managed Lustre） | 4,096 TiB、128 个客户端；首个超大规模云参赛者 | Microsoft；StorageReview，2026-09[^26][^7] |
 | 单加速器带宽，H100 上的 3D U-Net | ≈2.7–2.9 GB/s | 根据华为和 DDN 的 v1.0 结果推算 | HPCwire 2024-10；B&F 2024-09[^1][^6] |
 | MLPerf 数据集规模规则 | ≥ 客户端内存总量的 5 倍 | 限制页缓存带来的虚高 | MLCommons 规则[^2] |
 | AU 阈值（v3.0 封闭组） | U-Net 90%，RetinaNet 85% | v2.0 中 CosmoFlow 为 70% | MLCommons；Nebius[^4][^3][^2] |
 | SPEC AI_IMAGE 最高成绩 | 6,300 AI_Jobs，ORT 0.97 ms（EXA） | 此前领先者 WEKA/HPE 为 5,000 | SPEC，2026-02-17[^16][^15] |
+| IO500 Production 榜最高分 | 46,192（Argonne Aurora，DAOS） | SC26；第二名 LRZ 为 3,470 | IO500，2026-11[^40] |
 | 归一化带来的摆动 | 成本最多可逆转 2 倍 | 算例：A 对 B，4 PB 对 1 PB | 算例（表 37.2） |
 
 ## 对话手册
@@ -277,3 +278,6 @@ IO500 的首份榜单于 2017 年 11 月在 SC17 上发布[^37]；MLPerf Storage
 [^36]: StorageNewsletter, "STAC Report: kdb+ 3.6 with DDN EXAScaler and AI400X flash appliances under STAC-M3," 2020-10-20. https://storagenewsletter.com/2020/10/20/securities-technology-analysis-center-report-kdb-3-6-with-ddn-exascaler-and-ai400x-flash-appliances-under-stack-m3 (retrieved 2026-11-01; via search summary).
 [^37]: VI4IO, "IO-500 BoF at SC17," 2017-11-15. https://www.vi4io.org/io500/bofs/sc17/start (retrieved 2026-11-01; read via search summary).
 [^38]: MLCommons via GlobeNewswire, "New MLPerf Storage v2.0 Benchmark Results Demonstrate the Critical Role of Storage Performance in AI Training Systems," 2025-08-04. https://www.globenewswire.com/news-release/2025/08/04/3126718/0/en/new-mlperf-storage-v2-0-benchmark-results-demonstrate-the-critical-role-of-storage-performance-in-ai-training-systems.html (retrieved 2026-11-01).
+[^39]: MLCommons, "storage_results_v3.0" official results repository, 2026-09-01. https://github.com/mlcommons/storage_results_v3.0 (retrieved 2026-12-23).
+[^40]: IO500, "SC26 Production List," 2026-11. https://io500.org/ (retrieved 2026-12-23).
+[^41]: Blocks & Files, "Hammerspace outpaces Dell, DDN, IBM and WEKA on IO500 10-node Research List," 2026-11-24. https://www.blocksandfiles.com/ai-ml/2026/11/24/hammerspace-outpaces-dell-ddn-ibm-and-weka-on-io500-10-node-research-list/5311907 (retrieved 2026-12-23).

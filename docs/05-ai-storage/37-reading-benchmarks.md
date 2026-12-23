@@ -1,6 +1,6 @@
 # 37. Reading benchmarks critically
 
-> **Depth:** L2 · **Reading time:** ~11 min · **Last verified:** 2026-11-01
+> **Depth:** L2 · **Reading time:** ~11 min · **Last verified:** 2026-12-23
 > **Prerequisites:** [Performance and economics metrics](../01-storage-fundamentals/04-performance-and-economics-metrics.md) · [Training storage](31-training-storage.md) · [Inference and KV cache](32-inference-and-kv-cache.md) · [FlashArray and FlashBlade](../04-everpure/27-flasharray-and-flashblade.md)
 
 ## TL;DR
@@ -8,7 +8,7 @@
 - **Storage benchmarks mostly measure how much hardware was submitted.** Scale-out systems scale, so the biggest configuration wins. A number means little until divided by rack units, kilowatts or dollars at the buyer's capacity point.
 - **MLPerf Storage uses no real GPUs.** Simulated accelerators "compute" by sleeping; the score is how many the storage keeps above a utilisation threshold. That is bandwidth divided by per-accelerator demand, so results do not compare across versions.
 - **Each benchmark has a blind spot.** SPECstorage AI_IMAGE has few contenders; IO500 mixes units and splits production from research systems; STAC-M3 reports "X of Y" wins; vendor fio runs are only as honest as their job files.
-- **Absence is data.** VAST, WEKA and DDN skipped MLPerf Storage v3.0 (September 2026). Everpure's first-place checkpoint and KV-cache results are peer-reviewed and real, and they came in a field without its strongest rivals.
+- **Absence is data.** VAST, WEKA and DDN skipped MLPerf Storage v3.0 (September 2026). Everpure's first-place checkpoint and KV-cache results are peer-reviewed and real. They came in a field without its strongest rivals, and EXA entered no training test[^39].
 - **Benchmarks shortlist; proofs of concept decide.** Ten questions (below) separate engineering results from marketing.
 
 ## Why this matters for Everpure strategy
@@ -68,7 +68,7 @@ flowchart TD
 
 **SPECstorage Solution 2020** replaced SPEC SFS 2014 in late 2020[^14]. Each workload scales "business units" until response time collapses, yielding a load-latency curve, which says more than a single peak. The AI_IMAGE field is thin. WEKA on HPE hardware topped all five workloads in February 2025, including 5,000 AI_Jobs[^15]. FlashBlade//EXA posted 6,300 AI_Jobs at 0.97 ms ORT in February 2026, using 30 blades, 60 data nodes and 80 client hosts[^16][^17].
 
-**IO500** scores bandwidth tests in GiB/s and metadata tests in kIOPS, then takes a geometric mean. The mixed units have no physical meaning, and strong metadata can carry weak bandwidth[^12]. Write phases must run at least 300 seconds[^18]. Since ISC23 a reproducibility questionnaire splits a **Production** list from a **Research** list[^11]. That rule bit at ISC26. Sugon's ParaStor F9000 entry, scoring 79,110 (on 500 client nodes) against Aurora's 32,166, was moved to the Research list for lack of widely available architecture details[^19][^20]. Sugon's press release had claimed No. 1 on both production lists; always ask which list, and when. DDN's ISC25 "#1" claim concerned the 10-node production list, where Argonne's DAOS systems actually held the top two places and a DDN EXAScaler system was third; WEKA disputed the claim[^21].
+**IO500** scores bandwidth tests in GiB/s and metadata tests in kIOPS, then takes a geometric mean. The mixed units have no physical meaning, and strong metadata can carry weak bandwidth[^12]. Write phases must run at least 300 seconds[^18]. Since ISC23 a reproducibility questionnaire splits a **Production** list from a **Research** list[^11]. That rule bit at ISC26. Sugon's ParaStor F9000 entry, scoring 79,110 (on 500 client nodes) against Aurora's 32,166, was moved to the Research list for lack of widely available architecture details[^19][^20]. Sugon's press release had claimed No. 1 on both production lists; always ask which list, and when. DDN's ISC25 "#1" claim concerned the 10-node production list, where Argonne's DAOS systems actually held the top two places and a DDN EXAScaler system was third; WEKA disputed the claim[^21]. At SC26 (November 2026) Aurora led the Production list again, at 46,192; Everpure has no entry there[^40]. Hammerspace's 688 on the 10-node *Research* list beat Dell Lightning's 569, yet on the 10-node Production list it sits at #21, behind WEKA, IBM and DDN[^41].
 
 **STAC-M3** is audited, but results are framed as wins on subsets, for example "19 of 24 Kanaga benchmarks" and "1.77× faster than a Pure Storage based SUT" on one metric[^13], or "12 of 17 Antuco" for Dell PowerScale[^22]. Ask which tests were lost.
 
@@ -150,10 +150,10 @@ The semiconductor parallel is perf-per-watt at a fixed workload versus peak TOPS
 
 | Vendor | MLPerf Storage | SPECstorage 2020 | IO500 | STAC-M3 | Reading |
 |---|---|---|---|---|---|
-| **Everpure** | v3.0 first submission: top checkpoint write and KV-cache results[^23][^7]; v2.0 white paper only[^29] | AI_IMAGE #1, 6,300 AI_Jobs (Feb 2026)[^16] | None found | Pure Storage-based SUT cited as a comparison point[^13] | Strong, audited numbers in rounds rivals skipped |
-| **VAST** | Never submitted[^30] | None found | None found | None found | Sells on references, POCs and NVIDIA alignment |
-| **WEKA** | v0.5 and v1.0; not v2.0 or v3.0[^31][^32] | All five workloads #1 (Feb 2025); AI_IMAGE since passed by EXA[^15][^17] | Customer submissions, e.g., 665.49 at a cancer research centre (company-stated)[^33] | kdb+ on AWS (2021)[^34] | Prefers benchmarks it can win broadly |
-| **DDN** | v0.5, v1.0 and v2.0; skipped v3.0[^31][^6][^35][^7] | None found | Frequent; "#1" claims on the 10-node list[^21] | EXAScaler AI400X (2020)[^36] | HPC-native benchmark culture |
+| **Everpure** | v3.0 first submission: top checkpoint write and KV-cache results[^23][^7]; v2.0 white paper only[^29] | AI_IMAGE #1, 6,300 AI_Jobs (Feb 2026)[^16] | None on the SC26 Production list[^40] | Pure Storage-based SUT cited as a comparison point[^13] | Strong, peer-reviewed numbers in rounds rivals skipped |
+| **VAST** | Never submitted[^30] | None found | Two on the SC26 Production list (#31, #38)[^40] | None found | Sells on references, POCs and NVIDIA alignment |
+| **WEKA** | v0.5 and v1.0; not v2.0 or v3.0[^31][^32] | All five workloads #1 (Feb 2025); AI_IMAGE since passed by EXA[^15][^17] | Customer submissions, e.g., Samsung SSC-24 at 827 on the SC26 Production list[^40]; 665.49 at a cancer research centre (company-stated)[^33] | kdb+ on AWS (2021)[^34] | Prefers benchmarks it can win broadly |
+| **DDN** | v0.5, v1.0 and v2.0; skipped v3.0[^31][^6][^35][^7] | None found | Most entries on the SC26 Production list (17, best #10; atlas tally)[^40]; "#1" claims on the 10-node list[^21] | EXAScaler AI400X (2020)[^36] | HPC-native benchmark culture |
 | **Azure, NVIDIA, Nebius** | First-time v3.0 entrants[^8] | n/a | n/a | n/a | Clouds now benchmark managed storage too |
 
 *Table 37.3 — Who enters which benchmark is itself a positioning signal.*
@@ -162,11 +162,11 @@ Apply the same scrutiny to Everpure. The case *for* its v3.0 result is strong: p
 
 - The data nodes were third-party Linux/NVMe servers, so the result says little about DirectFlash economics.
 - No price was disclosed.
-- Checkpoint *read* was 588.3 GiB/s, below the 877.5 GiB/s write, per Everpure's release and Blocks & Files; one StorageReview passage gives 833.0 GiB/s, apparently in error[^23][^9]. A restore-heavy buyer should anchor on the read figure.
-- KV cache is a first-round workload with few entrants.
-- Coverage shows no EXA training-workload result: YanRong (543.9 GiB/s on 3D U-Net) and HPE led the training tables[^7] [VERIFY: confirm on the MLCommons results table that EXA entered no training workload].
+- Checkpoint *read* was 588.3 GiB/s, below the 877.5 GiB/s write. MLCommons' raw files confirm both, each the average of two runs[^39]; the 833.0 GiB/s in one press report is wrong. A restore-heavy buyer should anchor on the read figure.
+- KV cache is a first-round workload with few entrants, and the 1,623 GiB/s is the better of two runs; the other gave 1,191[^39].
+- EXA submitted no training result, only checkpointing and KV cache[^39]. YanRong (543.9 GiB/s on 3D U-Net) and HPE led the training tables[^7].
 
-The abstainers' steelman is real: neocloud-scale buyers run their own acceptance tests, a run costs engineering weeks, and a loss is public forever. So is the counter: enterprise buyers without test labs lean on audited results.
+The abstainers' steelman is real: neocloud-scale buyers run their own acceptance tests, a run costs engineering weeks, and a loss is public forever. So is the counter: enterprise buyers without test labs lean on peer-reviewed results.
 
 ## History and trajectory
 
@@ -190,12 +190,13 @@ IO500's first list was released at SC17 in November 2017[^37], and MLPerf Storag
 | Metric | Value | Context | Source / date |
 |---|---|---|---|
 | MLPerf v3.0 participation | 19 orgs, 143 results, 11 first-time | Down from 26 orgs in v2.0 | MLCommons / StorageReview, 2026-09[^8][^7] |
-| Top v3.0 checkpoint write | 877.5 GiB/s (EXA, 30 data nodes) | 327.6 GiB/s at 10 nodes | Everpure release, 2026-09-02[^23] |
+| Top v3.0 checkpoint write | 877.5 GiB/s (EXA, 30 data nodes) | Average of two runs; 327.6 GiB/s at 10 nodes | Everpure release, 2026-09-02[^23]; MLCommons raw files[^39] |
 | Second v3.0 checkpoint write | 642.2 GiB/s (Azure Managed Lustre) | 4,096 TiB, 128 clients; first hyperscale cloud entrant | Microsoft; StorageReview, 2026-09[^26][^7] |
 | Per-accelerator bandwidth, 3D U-Net on H100 | ≈2.7–2.9 GB/s | Worked from Huawei and DDN v1.0 results | HPCwire 2024-10; B&F 2024-09[^1][^6] |
 | MLPerf dataset-size rule | ≥5× total client memory | Limits page-cache inflation | MLCommons rules[^2] |
 | AU thresholds (v3.0 closed) | 90% U-Net, 85% RetinaNet | Was 70% for CosmoFlow in v2.0 | MLCommons; Nebius[^4][^3][^2] |
 | SPEC AI_IMAGE top result | 6,300 AI_Jobs at 0.97 ms ORT (EXA) | Prior leader WEKA/HPE at 5,000 | SPEC, 2026-02-17[^16][^15] |
+| Top IO500 Production score | 46,192 (Argonne Aurora, DAOS) | SC26; second place, LRZ, scored 3,470 | IO500, 2026-11[^40] |
 | Normalisation swing | Up to 2× cost reversal | Worked example: A vs B at 4 PB vs 1 PB | Worked example (Table 37.2) |
 
 ## Conversation playbook
@@ -275,3 +276,6 @@ IO500's first list was released at SC17 in November 2017[^37], and MLPerf Storag
 [^36]: StorageNewsletter, "STAC Report: kdb+ 3.6 with DDN EXAScaler and AI400X flash appliances under STAC-M3," 2020-10-20. https://storagenewsletter.com/2020/10/20/securities-technology-analysis-center-report-kdb-3-6-with-ddn-exascaler-and-ai400x-flash-appliances-under-stack-m3 (retrieved 2026-11-01; via search summary).
 [^37]: VI4IO, "IO-500 BoF at SC17," 2017-11-15. https://www.vi4io.org/io500/bofs/sc17/start (retrieved 2026-11-01; read via search summary).
 [^38]: MLCommons via GlobeNewswire, "New MLPerf Storage v2.0 Benchmark Results Demonstrate the Critical Role of Storage Performance in AI Training Systems," 2025-08-04. https://www.globenewswire.com/news-release/2025/08/04/3126718/0/en/new-mlperf-storage-v2-0-benchmark-results-demonstrate-the-critical-role-of-storage-performance-in-ai-training-systems.html (retrieved 2026-11-01).
+[^39]: MLCommons, "storage_results_v3.0" official results repository, 2026-09-01. https://github.com/mlcommons/storage_results_v3.0 (retrieved 2026-12-23).
+[^40]: IO500, "SC26 Production List," 2026-11. https://io500.org/ (retrieved 2026-12-23).
+[^41]: Blocks & Files, "Hammerspace outpaces Dell, DDN, IBM and WEKA on IO500 10-node Research List," 2026-11-24. https://www.blocksandfiles.com/ai-ml/2026/11/24/hammerspace-outpaces-dell-ddn-ibm-and-weka-on-io500-10-node-research-list/5311907 (retrieved 2026-12-23).
