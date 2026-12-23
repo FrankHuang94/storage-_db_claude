@@ -1,6 +1,6 @@
 # 54. Strategic option map
 
-> **Depth:** L2 · **Reading time:** ~11 min · **Last verified:** 2026-11-01
+> **Depth:** L2 · **Reading time:** ~11 min · **Last verified:** 2026-12-23
 > **Prerequisites:** [The storage stack](../03-system-architecture/13-storage-stack.md) · [Company history and strategy](../04-everpure/25-company-history-and-strategy.md) · [Platform and software](../04-everpure/28-platform-and-software.md) · [Hyperscaler business and financials](../04-everpure/29-hyperscaler-ecosystem-financials.md) · [Technical diligence framework](../06-industry-and-competition/50-diligence-framework.md)
 
 ## TL;DR
@@ -9,7 +9,7 @@
 - **Each layer has a natural mode.** Media is hedged, modules and array software are built, and buy and partner options cluster in the AI-data layers, where the scarce assets and neutral buyers sit.
 - **Prices rise steeply up the stack.** Everpure's largest deal was Portworx, at about $370M. Recent data-management and AI-data deals ran from $28M to $11B. A Securiti-sized deal ($1.725B) would cost almost three years of Everpure's FY26 free cash flow.
 - **A good option clears five gates, not one:** strategic fit, fit with Purity and Fusion, valuation against ARR and margin, integration risk (above all, a second operating system), and antitrust or foreign-investment review. Most options fail the second or fourth gate, not the first.
-- **"Do nothing new" is a serious option.** Revenue guidance implies ~38% growth, NAND is consuming cash, and Everpure's record favours small tuck-ins. The case against it is neutrality: whoever owns the catalog above the array owns the customer.
+- **"Do nothing new" is a serious option.** Revenue guidance implies ~42% growth, $5.8–6.7B of component purchases are already committed for calendar 2028, and Everpure's record favours small tuck-ins. The case against it is neutrality: whoever owns the catalog above the array owns the customer.
 
 ## Why this matters for Everpure strategy
 
@@ -31,9 +31,9 @@ This chapter is a synthesis. It contains **options a strategy team might evaluat
 
 ### Where Everpure stands, zone by zone
 
-**The owned core (layers 1–3).** Everpure does not make NAND. It buys raw flash, with qualified parts from Micron and Kioxia[^2][^3], and turns it into DFMs reaching 300 TB per module in 2026[^4]. The middle layers are also licensable on their own: Meta and, from August 2026, a second top-five hyperscaler license DirectFlash technology while buying their own NAND[^5]. Everpure was fourth in IDC's 2Q26 external-storage tracker with 8.1% share, the fastest grower in the top five[^6]. Nobody is likely to sell Everpure a better FTL, so the open question for layers 2–3 is how far to *license* them. Layer 1 is a supply-chain question: strategic NAND buying turned Q2 FY27 free cash flow to –$238M[^7].
+**The owned core (layers 1–3).** Everpure does not make NAND. It buys raw flash, with qualified parts from Micron and Kioxia[^2][^3], and turns it into DFMs reaching 300 TB per module by 2026[^4]. The middle layers are also licensable on their own: Meta and, from August 2026, a second top-five hyperscaler license DirectFlash technology while buying their own NAND[^5]. Everpure was fourth in IDC's 3Q26 external-storage tracker with 8.8% share, up from 7.9% a year earlier[^48]. Nobody is likely to sell Everpure a better FTL, so the open question for layers 2–3 is how far to *license* them. Layer 1 now carries Everpure's largest commitment. In Q3 FY27 it signed an agreement requiring $5.8–6.7B of component purchases in calendar 2028, on top of about $1.1B through calendar 2027. It expects its contract manufacturers to buy substantially all of it, but must cover any shortfall[^47].
 
-**The contested middle (layers 4–6).** FlashBlade//EXA is Everpure's entry into GPU-cluster file storage. It posted the top results among MLPerf Storage v3.0 entrants[^8], but VAST, WEKA and DDN sat that round out, and EXA still lacks DFM-based data nodes, NCP certification and very-large-cluster references ([Chapter 27](../04-everpure/27-flasharray-and-flashblade.md)). For KV cache, PureKVA (September 2026)[^9] and a named role in NVIDIA's BlueField-4 STX architecture[^10] put Everpure in a tier that NVIDIA itself defines ([Chapter 32](../05-ai-storage/32-inference-and-kv-cache.md)). In the control plane, Pure1 and Fusion manage the fleet; Fusion users passed 1,200 in Q1 FY27, still under a tenth of the base[^11]. Portworx, bought in 2020, carries Everpure into Kubernetes and VMware-exit projects.
+**The contested middle (layers 4–6).** FlashBlade//EXA is Everpure's entry into GPU-cluster file storage. It posted the top results among MLPerf Storage v3.0 entrants[^8], but VAST, WEKA and DDN sat that round out, and EXA still lacks DFM-based data nodes, any NVIDIA storage certification above Foundation level[^51], and very-large-cluster references ([Chapter 27](../04-everpure/27-flasharray-and-flashblade.md)). For KV cache, PureKVA (1.0 in June 2026[^52], a faster release announced that September[^9]) and a named role in NVIDIA's BlueField-4 STX architecture[^10] put Everpure in a tier that NVIDIA itself defines ([Chapter 32](../05-ai-storage/32-inference-and-kv-cache.md)). In the control plane, Pure1 and Fusion manage the fleet; Fusion users passed 1,200 in Q1 FY27, still under a tenth of the base[^11]. Portworx, bought in 2020, carries Everpure into Kubernetes and VMware-exit projects.
 
 **The frontier (layers 7–8).** Data Intelligence (ex-1touch) classifies content and entities. Data Stream, generally available in June 2026, feeds GPU pipelines on NVIDIA's AI Data Platform design[^12]. Both are early, mostly sold with arrays, and face much larger catalog, data-security and lakehouse vendors ([Chapter 39](../05-ai-storage/39-agentic-ai-and-data-intelligence.md)).
 
@@ -45,10 +45,10 @@ This chapter is a synthesis. It contains **options a strategy team might evaluat
 | 7. Data management | Early: Data Intelligence (1touch); strong snapshot immutability (SafeMode) | Index write-path metadata; cover non-Everpure storage; price DI separately | Lineage, semantic-layer, DSPM and classification companies; Veeam bought Securiti AI and Everpure bought 1touch in this category (Table 54.2) | Backup ISVs (Veeam, Rubrik, Cohesity); catalogs (Purview, Unity Catalog, Polaris) | Category assets cost 10–100× the 1touch price (Securiti ≈14×, Informatica ≈64×; private marks reach $12B[^13]); partners own the buyer |
 | 6. Control plane / fleet / AIOps | Present: Pure1 (agentic), Fusion, Portworx | Fusion over third-party arrays; agentic operations | Automation, observability and Kubernetes-data software; IBM bought HashiCorp and Palo Alto Networks bought Chronosphere in this category | Red Hat OpenShift[^14]; Nutanix AHV[^15] | Control-plane stickiness is real, but buyers resist single-vendor consoles |
 | 5. KV cache / context memory | Early: PureKVA; STX partner; MLPerf v3.0 KV results | Upstream NIXL and LMCache connectors; GB-hour or per-token pricing | Memory-tiering and inference-cache software (AMD bought MEXT in this category[^16]) | NVIDIA Dynamo/KVBM and STX; inference-serving stacks | NVIDIA sets the interfaces; owning the tier may be impossible, being the best backend is not |
-| 4. File / object / parallel | Present, contested: FlashBlade //S, //E, //EXA | DFM data nodes, tenancy, NCP and SuperPOD badges | Parallel-metadata and global-namespace software; NetApp agreed to buy PEAK:AIO in this category (Table 54.2) | Neoclouds as second source (CoreWeave stake, 2024[^19]); coexist with Lustre scratch | Buying a second file system duplicates EXA, and private marks in the category are high ($1.6B in 2024[^17]; >$500M *reported* in 2025[^18]); building costs time in a fast market |
+| 4. File / object / parallel | Present, contested: FlashBlade //S, //E, //EXA | DFM data nodes, tenancy, Enterprise then NCP certification | Parallel-metadata and global-namespace software; NetApp bought PEAK:AIO in this category (Table 54.2) | Neoclouds as second source (CoreWeave stake, 2024[^19]); coexist with Lustre scratch | Buying a second file system duplicates EXA, and private marks in the category are high ($1.6B in 2024[^17]; >$500M *reported* in 2025[^18]); building costs time in a fast market, and DDN plans to sell EXAScaler 7 as software from 1H 2027[^53] |
 | 3. Array / storage software | Owns: Purity, one OS; IDC #4 | Core competence | Array vendors with installed bases (Lenovo bought Infinidat in this category[^20]) | Converged and OEM: Cisco FlashStack[^21]; Everpure Cloud on Azure[^22] | Installed base comes with a second OS, the thing Everpure's model avoids |
 | 2. Flash modules / FTL | Owns: DirectFlash, global FTL; licensed to two hyperscalers | Larger DFMs; stay ahead of FDP commodity SSDs | Controller and FTL engineering teams (rarely for sale) | License to more hyperscalers or OEMs | Licensing scales IP, but customers can learn and insource |
-| 1. Media (NAND) | Depends: buys raw NAND; no fabs | Not viable | NAND makers (SK hynix paid $9B for Intel's NAND business[^23]) | Long-term agreements with collars; a third NAND source | Capex cliffs and cycles; hyperscale model already shifts NAND to the customer |
+| 1. Media (NAND) | Depends: buys raw NAND; no fabs; $5.8–6.7B of component purchases committed for calendar 2028[^47] | Not viable | NAND makers (SK hynix paid $9B for Intel's NAND business[^23]) | Long-term agreements with collars; a third NAND source | Capex cliffs and cycles; hyperscale model already shifts NAND to the customer |
 
 *Table 54.1 — Build dominates the owned core; buy and partner options cluster at the top, where targets are expensive and partners own the buyer.*
 
@@ -80,7 +80,7 @@ flowchart TD
 
 **Gate 2, fit with Purity and Fusion.** Everpure's distinctive claim is one OS and one subscription model across products ([Chapter 28](../04-everpure/28-platform-and-software.md)). An asset that brings a second data path or OS breaks that claim; Dell's five-plus storage operating systems are the cautionary example ([Chapter 46](../06-industry-and-competition/46-incumbents.md)). Ask whether the asset can run *on* Purity, *beside* it under Fusion, or only *instead of* it.
 
-**Gate 3, financial.** FY26 free cash flow was $616M[^24], year-end cash and marketable securities $1.5B[^25], and management guides FY27 free cash flow to $600–800M after the NAND build[^7]. **Worked example (illustrative):** a target with $50M ARR at 15× costs $750M. For a five-year payback from gross profit alone, it must add $150M of gross profit a year; at the ~75% subscription gross margin Everpure reports[^26], that is about $200M of revenue a year, roughly 9% of Q2 FY27 subscription ARR of $2.13B[^26]. The bar is high because private AI-data marks are high: WEKA's last round valued it at ~16× ARR, and VAST's at ~60× committed ARR, both on company-stated figures ([Chapter 43](../06-industry-and-competition/43-weka.md)).
+**Gate 3, financial.** FY26 free cash flow was $616M[^24]. Cash and marketable securities stood at $1.1B at the end of Q3 FY27, and management still guides FY27 free cash flow to $600–800M, after about $139M in the first nine months (derived)[^46]. **Worked example (illustrative):** a target with $50M ARR at 15× costs $750M. For a five-year payback from gross profit alone, it must add $150M of gross profit a year; at the ~73% non-GAAP subscription gross margin Everpure reports, that is about $207M of revenue a year, roughly 9% of Q3 FY27 subscription ARR of $2.2B[^46]. The bar is high because private AI-data marks are high: WEKA's last round valued it at ~16× ARR, and VAST's at ~60× committed ARR, both on company-stated figures ([Chapter 43](../06-industry-and-competition/43-weka.md)).
 
 **Gate 4, integration risk.** Everpure's record is mixed. Compuverde became FlashArray file services within about a year. StorReduce's ObjectEngine was quietly withdrawn ([Chapter 25](../04-everpure/25-company-history-and-strategy.md)). Risk rises with channel conflict (a target selling through rivals) and with client software on every GPU node.
 
@@ -109,7 +109,7 @@ flowchart TD
 | Lenovo | Infinidat | 2025 → 2026 | Undisclosed; >$500M (*estimated*)[^20][^40] | 3 | High-end block installed base |
 | AMD | MEXT | 2026 | Undisclosed[^16] | 5 | Flash as memory extension |
 | NetApp | DataPelago | 2026 | Undisclosed[^41] | 8 | GPU-accelerated data processing |
-| NetApp | PEAK:AIO | 2026 (announced) | Undisclosed[^42] | 4 | Parallel file and metadata |
+| NetApp | PEAK:AIO | 2026 | Undisclosed[^42][^54] | 4 | Parallel file and metadata |
 
 *Table 54.2 — The money has moved up the stack: 2024–2026 deals in data management and AI data dwarf the array and file deals of the same period.*
 
@@ -117,9 +117,11 @@ Four lessons follow. **Storage incumbents are buying small and specific:** NetAp
 
 ### Steelmanning "do nothing new"
 
-The strongest option may be to stay focused. **Growth is already high.** FY27 guidance of $5.03–5.07B implies ~38% growth[^26]. **Cash is committed:** strategic NAND purchases pushed Q2 FY27 free cash flow negative[^7], and that hedge is a bigger bet than any tuck-in. **The record favours restraint.** Four deals in 17 years cost about $594M in total[^29][^1], and the smallest one failed ([Chapter 25](../04-everpure/25-company-history-and-strategy.md)). **Neutrality is an asset.** A storage vendor that partners with every catalog, backup and lakehouse vendor gets carried into deals by all of them. One that buys into those layers becomes their competitor. **Single-OS discipline is the moat**, and most targets would dilute it.
+The strongest option may be to stay focused. **Growth is already high.** FY27 guidance of $5.20–5.21B implies ~42% growth[^46]. **The balance sheet already carries a big bet.** The calendar-2028 purchase commitment[^47] is roughly ten times everything Everpure has spent on acquisitions. **The record favours restraint.** Four deals in 17 years cost about $594M in total[^29][^1], and the smallest one failed ([Chapter 25](../04-everpure/25-company-history-and-strategy.md)). **Neutrality is an asset.** A storage vendor that partners with every catalog, backup and lakehouse vendor gets carried into deals by all of them. One that buys into those layers becomes their competitor. **Single-OS discipline is the moat**, and most targets would dilute it.
 
 The counter-argument is the one [Chapter 39](../05-ai-storage/39-agentic-ai-and-data-intelligence.md) makes. In an agentic enterprise, whoever answers "what is this data, and who may use it?" owns the customer relationship. If that is a catalog vendor, Everpure risks becoming a fast S3 endpoint under someone else's control plane. "Do nothing new" is defensible only if Data Intelligence and Fusion can reach non-Everpure data organically, quickly enough to matter.
+
+**The supply bet cuts both ways, and the cycle is contested.** TrendForce expects NAND contract prices to fall through 2027[^49]. Micron expects tightness into 2028[^50], and IDC sees no meaningful relief before then[^55]. If supply stays short, the commitment is an advantage smaller rivals lack; if prices fall first, it is volume Everpure must place. The atlas has not seen its pricing terms. Options a strategy team might evaluate: collars or volume bands on later agreements, a third NAND source, and more hyperscale licensing, where the customer buys the NAND.
 
 ### How to use this map in conversation
 
@@ -134,7 +136,7 @@ The counter-argument is the one [Chapter 39](../05-ai-storage/39-agentic-ai-and-
 | Company | Dominant mode, 2024–2026 | Public evidence | What it signals |
 |---|---|---|---|
 | Everpure | Build the core; small buys at the top; partner for distribution | 1touch $125.0M[^1]; Data Stream on NVIDIA design[^12]; Cisco FlashStack[^21] | Capability tuck-ins, funded from free cash flow |
-| NetApp | Buy specialist software | DataPelago (July 2026)[^41]; PEAK:AIO (announced September 2026)[^42] | Fill AI gaps in ONTAP fast |
+| NetApp | Buy specialist software | DataPelago (July 2026)[^41]; PEAK:AIO (announced September 2026, since completed)[^42][^54] | Fill AI gaps in ONTAP fast |
 | Dell | Build plus small buys, bundled with servers | Lightning FS and AI Data Platform[^43]; Dataloop[^37] | Portfolio breadth over a single OS |
 | HPE | Partner, then buy adjacent | VAST-based GreenLake for File (2023)[^44]; Juniper ~$14B[^27] | Win the AI-factory purchase order, not the storage layer |
 | Lenovo | Buy installed base | Infinidat[^20] | Enterprise storage via acquisition |
@@ -143,7 +145,7 @@ The counter-argument is the one [Chapter 39](../05-ai-storage/39-agentic-ai-and-
 
 *Table 54.3 — Peers have chosen different modes: NetApp buys, VAST builds, HPE partners and IBM buys at platform prices; Everpure's record is build-centric with small tuck-ins.*
 
-The steelmen differ. **NetApp's two 2026 deals** are the strongest argument for speed. Two AI-software deals in about ten weeks (DataPelago in July, PEAK:AIO announced in September 2026) put GPU data processing and parallel metadata beside ONTAP while Everpure builds EXA's equivalents. **VAST** is the strongest argument for building. One codebase that reaches from DASE to agent runtimes avoids every gate-2 problem. **HPE** shows that partnering can carry a vendor into AI deals while it builds, but HPE's AI file still depends on a partner that also competes with it. Everpure sits between them: more integration discipline than NetApp, far less capital than VAST, so tuck-ins plus deep partnering is its revealed preference to date.
+The steelmen differ. **NetApp's two 2026 deals** are the strongest argument for speed. Two AI-software deals in about ten weeks (DataPelago in July, PEAK:AIO announced in September 2026 and since closed) put GPU data processing and parallel metadata beside ONTAP while Everpure builds EXA's equivalents. **VAST** is the strongest argument for building. One codebase that reaches from DASE to agent runtimes avoids every gate-2 problem. **HPE** shows that partnering can carry a vendor into AI deals while it builds, but HPE's AI file still depends on a partner that also competes with it. Everpure sits between them: more integration discipline than NetApp, far less capital than VAST, so tuck-ins plus deep partnering is its revealed preference to date.
 
 ## History and trajectory
 
@@ -154,12 +156,12 @@ timeline
     2020 : Pure Storage buys Portworx : SK hynix agrees to buy Intel NAND
     2024 : Databricks buys Tabular : Cohesity combines with Veritas
     2025 : IBM closes HashiCorp : Databricks buys Neon : HPE closes Juniper : Salesforce closes Informatica : Veeam closes Securiti AI
-    2026 : IBM closes Confluent : Lenovo closes Infinidat : Everpure closes 1touch : NetApp buys DataPelago and agrees to buy PEAK AIO
+    2026 : IBM closes Confluent : Lenovo closes Infinidat : Everpure closes 1touch : NetApp buys DataPelago and PEAK AIO
 ```
 
 *Figure 54.3 — Between 2019 and 2026 the centre of gravity of deal activity moved from storage plumbing (file systems, NAND) to data management and AI data platforms.*
 
-In 2019–2020 Pure Storage bought capabilities (file, then Kubernetes) to widen what Purity could serve. From 2024 the largest deals moved to table formats, databases, streaming and governance, bought by data-platform and security companies, not storage vendors. Storage vendors responded with small AI-data buys in 2025–2026. The signals to watch next: a VAST S-1, which would give audited AI-native storage economics ([Chapter 42](../06-industry-and-competition/42-vast-data.md)); the outcome of DDN's reported search for strategic investors ([Chapter 44](../06-industry-and-competition/44-ddn.md)); whether NVIDIA's STX turns the KV-cache tier into a commodity shelf; and whether Data Intelligence wins standalone, non-Everpure deployments.
+In 2019–2020 Pure Storage bought capabilities (file, then Kubernetes) to widen what Purity could serve. From 2024 the largest deals moved to table formats, databases, streaming and governance, bought by data-platform and security companies, not storage vendors. Storage vendors responded with small AI-data buys in 2025–2026. The signals to watch next: a VAST S-1, which would give audited AI-native storage economics ([Chapter 42](../06-industry-and-competition/42-vast-data.md)); DDN's reported search for strategic investors and its EXAScaler 7 software launch ([Chapter 44](../06-industry-and-competition/44-ddn.md)); whether NVIDIA's STX turns the KV-cache tier into a commodity shelf; continuity at NVIDIA, whose certifications gate AI deals and which named its CFO interim CEO in November 2026[^56]; and whether Data Intelligence wins standalone, non-Everpure deployments.
 
 ## Numbers that matter
 
@@ -168,12 +170,13 @@ In 2019–2020 Pure Storage bought capabilities (file, then Kubernetes) to widen
 | Everpure's largest acquisition | Portworx, $352.9M + $32.2M retention | Every other deal has been ≤$125M | FY2021 10-K[^29] |
 | 1touch price | $125.0M cash | ≈20% of FY26 free cash flow (125 ÷ 616) | 10-Q Q1 FY27[^1] |
 | FY26 free cash flow | $616M | Funding ceiling for cash tuck-ins | Q4 FY26 release[^24] |
-| Q2 FY27 free cash flow | –$238M | NAND prepayments; FY27 guided $600–800M | Yahoo Finance, 2026-08[^7] |
-| Subscription ARR | $2.13B (+20%) | Base against which up-stack deals are judged | Q2 FY27 release[^26] |
+| Q3 FY27 free cash flow | $264.8M | ≈$139M over nine months (derived); FY27 guided $600–800M | Q3 FY27 release[^46] |
+| Component purchases committed, calendar 2028 | $5.8–6.7B | ≈10× all acquisition spending to date (~$594M) | 10-Q Q3 FY27[^47] |
+| Subscription ARR | $2.2B (+20%) | Base against which up-stack deals are judged | Q3 FY27 release[^46] |
 | Veeam–Securiti price | $1.725B | ≈2.8 years of Everpure FY26 FCF (1,725 ÷ 616) | Business Wire, 2025-12-11[^36] |
 | Salesforce–Informatica | $8B | ≈13 years of FY26 FCF; governance at platform prices | Salesforce, 2025-11-18[^35] |
 | VAST valuation | ~$30B (*reported*) | Rules out a whole-company acquisition for most incumbents | CNBC, 2026-04-22[^45] |
-| Everpure external-storage share | 8.1%, #4 | Leader Dell holds 23.8%; Everpure is the fastest grower in the top five | IDC via StorageReview, 2Q26[^6] |
+| Everpure external-storage share | 8.8%, #4 | Leader Dell holds 23.9%; Everpure had 7.9% a year earlier | IDC via IT-Online, 3Q26[^48] |
 
 ## Conversation playbook
 
@@ -226,8 +229,6 @@ In 2019–2020 Pure Storage bought capabilities (file, then Kubernetes) to widen
 [^3]: Blocks & Files, "Kioxia 2 terabit NAND," 2024-07-03. https://blocksandfiles.com/2024/07/03/kioxia-2-terabit-nand/ (retrieved 2026-11-01).
 [^4]: Blocks & Files, "Second hyperscaler plumps for Everpure's flash technology," 2026-08-11. https://www.blocksandfiles.com/flash/2026/08/11/second-hyperscaler-plumps-for-everpures-flash-technology/5285903 (retrieved 2026-11-01).
 [^5]: Everpure, "Everpure Lands New Design Win with Second Top-Five Hyperscaler," 2026-08-10. https://www.everpuredata.com/company/newsroom/press-releases/everpure-lands-new-design-win-with-second-top-five-hyperscaler.html (retrieved 2026-11-01).
-[^6]: StorageReview, "IDC External Storage Tracker: $10.3 Billion in Q2 2026 as Server Market Tops $166 Billion on AI Demand," 2026-09. https://www.storagereview.com/news/idc-external-storage-tracker-q2-2026-10-3-billion-as-server-market-tops-166-billion (retrieved 2026-11-01).
-[^7]: Yahoo Finance, "Everpure (P) Grew Revenue 38% but Free Cash Flow Was Negative," 2026-08. https://finance.yahoo.com/markets/stocks/articles/everpure-p-grew-revenue-38-023544268.html (retrieved 2026-11-01).
 [^8]: Everpure Blog, "Everpure FlashBlade//EXA Tops MLPerf Storage v3.0 Checkpointing and KV cache Benchmarks," 2026-09. https://blog.everpuredata.com/purely-technical/everpure-flashblade-exa-tops-mlperf-storage-v3-benchmarks/ (retrieved 2026-11-01).
 [^9]: Blocks & Files, "Everpure bulks up AI offer," 2026-09-30. https://blocksandfiles.com/flash/2026/09/30/everpure-bulks-up-ai-offer/5300162 (retrieved 2026-11-01).
 [^10]: NVIDIA Investor Relations, "NVIDIA Launches BlueField-4 STX Storage Architecture With Broad Industry Adoption," 2026-03-16. https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Launches-BlueField-4-STX-Storage-Architecture-With-Broad-Industry-Adoption/default.aspx (retrieved 2026-11-01).
@@ -245,8 +246,6 @@ In 2019–2020 Pure Storage bought capabilities (file, then Kubernetes) to widen
 [^22]: Microsoft Learn, "Pure Storage Cloud overview," n.d. https://learn.microsoft.com/en-us/azure/partner-solutions/pure-storage/overview (retrieved 2026-11-01).
 [^23]: StorageReview, "Intel will sell its NAND memory business to SK hynix," 2020-10. https://www.storagereview.com/news/intel-will-sell-its-nand-memory-business-to-sk-hynix ; Intel Newsroom, "NAND memory news highlights," n.d. https://www.intel.com/content/www/us/en/newsroom/news/nand-memory-news.html ; Tiger Brokers, "Intel Completes $9B NAND Memory Sale to SK hynix, Receives $1.9B," 2025-03. https://www.itiger.com/news/2523926685 (all retrieved 2026-11-01; final closing date via search summary).
 [^24]: SEC, "Everpure Q4 FY2026 press release (Exhibit 99.1)," 2026-02-25. https://www.sec.gov/Archives/edgar/data/1474432/000147443226000015/pstg-ex991q4fy2026.htm (retrieved 2026-11-01).
-[^25]: SEC, "Everpure, Inc. Form 10-K for fiscal year ended February 1, 2026," 2026-03-24. https://www.sec.gov/Archives/edgar/data/1474432/000147443226000027/pstg-20260201.htm (retrieved 2026-11-01).
-[^26]: Everpure, "Everpure Announces Second Quarter Fiscal 2027 Financial Results," 2026-08-26. https://investor.everpuredata.com/news-and-events/press-releases/press-release-details/2026/Everpure-Announces-Second-Quarter-Fiscal-2027-Financial-Results/default.aspx ; Investing.com, "Everpure Q2 FY27 slides: 38% revenue growth, guidance raised sharply," 2026-08. https://www.investing.com/news/company-news/everpure-q2-fy27-slides-38-revenue-growth-guidance-raised-sharply-93CH-4878054 (both retrieved 2026-11-01).
 [^27]: HPE Newsroom, "HPE and Juniper Networks reach settlement with U.S. Department of Justice," 2025-06-28. https://www.hpe.com/us/en/newsroom/press-release/2025/06/hpe-and-juniper-networks-reach-settlement-with-us-department-of-justice.html (retrieved 2026-11-01; via search summary); HPE Newsroom, "Hewlett Packard Enterprise closes acquisition of Juniper Networks to offer industry-leading comprehensive, cloud-native, AI-driven portfolio," 2025-07. https://www.hpe.com/us/en/newsroom/press-release/2025/07/hewlett-packard-enterprise-closes-acquisition-of-juniper-networks-to-offer-industry-leading-comprehensive-cloud-native-ai-driven-portfolio.html (retrieved 2026-11-01).
 [^28]: TechRepublic, "IBM Completes HashiCorp Acquisition for $6.4 Billion, Expanding Hybrid Cloud Offerings," 2025-02-27. https://www.techrepublic.com/article/ibm-hashicorp-acquisition-completed/ (retrieved 2026-11-01).
 [^29]: SEC, "Pure Storage, Inc. Form 10-K for fiscal 2021," 2021-03. https://www.sec.gov/Archives/edgar/data/1474432/000162828021005538/pstg-20210131.htm (retrieved 2026-11-01).
@@ -266,3 +265,14 @@ In 2019–2020 Pure Storage bought capabilities (file, then Kubernetes) to widen
 [^43]: Dell Technologies, "Dell AI Data Platform with NVIDIA Supercharges Enterprise AI with Breakthrough Data Orchestration and Storage Innovations," 2026-03-16. https://www.dell.com/en-us/dt/corporate/newsroom/announcements/detailpage.press-releases~usa~2026~03~dell-ai-data-platform-with-nvidia-supercharges-enterprise-ai-with-breakthrough-data (retrieved 2026-11-01).
 [^44]: HPCwire, "HPE taps VAST Data for fast file storage on GreenLake," 2023-04-04. https://www.hpcwire.com/2023/04/04/hpe-taps-vast-data-for-fast-file-storage-on-greenlake/ (retrieved 2026-11-01).
 [^45]: CNBC, "Nvidia backs AI company Vast Data at $30 billion valuation," 2026-04-22. https://www.cnbc.com/2026/04/22/nvidia-backs-ai-company-vast-data.html (retrieved 2026-11-01).
+[^46]: Everpure, "Everpure Announces Third Quarter Fiscal 2027 Financial Results," 2026-11-18. https://www.everpuredata.com/content/dam/pdf/en/quarter-report/q3-2027.pdf (retrieved 2026-12-23).
+[^47]: Everpure, Form 10-Q for the quarter ended 2026-11-01, filed 2026-12-09, Note 8. https://www.sec.gov/Archives/edgar/data/0001474432/000147443226000114/pstg-20261101.htm (retrieved 2026-12-23).
+[^48]: IDC, Worldwide Quarterly Enterprise Storage Systems Tracker, 3Q26, 2026-12-10, as reprinted in IT-Online, "Massive growth for external enterprise storage," 2026-12-14. https://it-online.co.za/2026/12/14/massive-growth-for-external-enterprise-storage/ (retrieved 2026-12-23).
+[^49]: TrendForce, "NAND Flash Prices Set to Decline in 2027 as Chinese CSP Order Cuts Outweigh North American Demand Growth," 2026-11-19. https://www.trendforce.com/presscenter/news/20261119-13314.html (retrieved 2026-12-23).
+[^50]: Blocks & Files, "Tight DRAM and NAND supply powers strong Micron Q1," 2026-12-18. https://www.blocksandfiles.com/flash/2026/12/18/tight-dram-and-nand-supply-powers-strong-micron-q1/5317680 (retrieved 2026-12-23).
+[^51]: NVIDIA, "NVIDIA-Certified Storage: Certified Systems List," undated page. https://docs.nvidia.com/certification-technology/certified-storage/systems-list (retrieved 2026-12-23).
+[^52]: Everpure, "Pure KVA 1.0," blog, 2026-06-26. https://blog.everpuredata.com/perspectives/pure-kva-1-solution/ (retrieved 2026-12-23).
+[^53]: Blocks & Files, "DDN frees EXAScaler from its own hardware lock-in," 2026-11-17. https://www.blocksandfiles.com/file/2026/11/17/ddn-frees-exascaler-from-its-own-hardware-lock-in/5310395 (retrieved 2026-12-23).
+[^54]: Blocks & Files, "Rising AI tide lifting NetApp's flash and hybrid boats," 2026-12-02. https://www.blocksandfiles.com/flash/2026/12/02/rising-ai-tide-lifting-netapps-flash-and-hybrid-boats/5313963 (retrieved 2026-12-23).
+[^55]: Blocks & Files, "IDC says enterprise storage is booming atop an AI surge," 2026-12-11. https://www.blocksandfiles.com/flash/2026/12/11/idc-says-enterprise-storage-is-booming-atop-an-ai-surge/5316121 (retrieved 2026-12-23).
+[^56]: NVIDIA, "NVIDIA Announces Financial Results for Third Quarter Fiscal 2027," 2026-11-17. https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027 (retrieved 2026-12-23).
