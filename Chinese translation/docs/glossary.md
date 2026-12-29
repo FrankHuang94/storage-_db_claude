@@ -21,7 +21,7 @@
 - **Active/passive**（主备模式） — 一种控制器配置：一台控制器承担全部 I/O，另一台待命接管。 ([第 14 章](03-system-architecture/14-scale-up-dual-controller.md))
 - **Adam optimizer**（Adam 优化器） — 大模型的标准优化器，为每个参数的梯度保存滑动均值（一阶矩）和滑动方差（二阶矩）。 ([第 31 章](05-ai-storage/31-training-storage.md))
 - **AFR (annualized failure rate)**（年化故障率） — 每运行一年预计发生故障的设备比例。 ([第 20 章](03-system-architecture/20-distributed-systems-fundamentals.md))
-- **AFX** — NetApp 的分解式全闪存 ONTAP 系统，其控制器通过网络架构（fabric）共享 NVMe 存储机柜。 ([第 46 章](06-industry-and-competition/46-incumbents.md))
+- **AFX** — NetApp 的分解式全闪存 ONTAP 系统，其控制器通过网络架构（fabric）共享 NVMe 存储机箱。 ([第 46 章](06-industry-and-competition/46-incumbents.md))
 - **Agent rollback**（智能体回滚） — 撤销 AI 智能体对文件、数据库或配置所做的更改，通常通过从快照或备份恢复来实现。 ([第 39 章](05-ai-storage/39-agentic-ai-and-data-intelligence.md))
 - **Agentic AI**（智能体 AI） — 通过调用工具和数据源来规划并执行多步骤任务的 AI 系统，而不仅仅是回答单个提示词。 ([第 39 章](05-ai-storage/39-agentic-ai-and-data-intelligence.md))
 - **Agentic operations**（智能体运维） — 由 AI 智能体诊断系统问题，并在限定范围内直接对系统采取行动（而不仅是给出建议）的基础设施管理方式。 ([第 53 章](07-history-and-future/53-future-trends.md))
@@ -119,7 +119,7 @@
 - **CBox** — VAST 的服务器机箱，内含多个 CNode。 ([第 16 章](03-system-architecture/16-disaggregated-shared-everything.md))
 - **Ceph RGW** — RADOS Gateway，Ceph 的 S3 兼容对象接口。 ([第 47 章](06-industry-and-competition/47-other-challengers.md))
 - **CephFS** — Ceph 的 POSIX 文件系统接口。 ([第 47 章](06-industry-and-competition/47-other-challengers.md))
-- **Ceres** — VAST 2022 年推出的存储机柜（DBox）设计，以 NVIDIA BlueField DPU 作为网络端点。 ([第 42 章](06-industry-and-competition/42-vast-data.md))
+- **Ceres** — VAST 2022 年推出的存储机箱（DBox）设计，以 NVIDIA BlueField DPU 作为网络端点。 ([第 42 章](06-industry-and-competition/42-vast-data.md))
 - **Chain replication**（链式复制） — 一种复制方案：写入沿一条有序的服务器链（从主副本到各副本）依次传递，待整条链都持久化后才确认。 ([第 19 章](03-system-architecture/19-software-defined-and-hci.md))
 - **Charge-trap cell**（电荷陷阱单元） — 3D NAND 的单元设计，将电子存储在环绕垂直沟道的氮化硅层中，而不是浮栅中。 ([第 2 章](01-storage-fundamentals/02-media-physics.md))
 - **Checkpoint**（检查点） — 训练期间定期写入的模型权重和优化器状态快照，使作业在故障后能够重新启动。 ([第 30 章](05-ai-storage/30-ai-data-pipeline.md), [第 31 章](05-ai-storage/31-training-storage.md))
@@ -195,7 +195,7 @@
 - **Dark site**（暗站点） — 出于安全等原因不向厂商回传数据（phone home）的客户部署，因此无法使用云端分析。 ([第 22 章](03-system-architecture/22-control-planes.md))
 - **DAS (direct-attached storage)**（直连存储） — 位于单台服务器内部或直接通过线缆连接到该服务器的存储，中间没有存储网络。 ([第 13 章](03-system-architecture/13-storage-stack.md))
 - **DASD (direct-access storage device)**（直接存取存储设备） — IBM 对大型机磁盘存储的称谓，与顺序访问的磁带相对。 ([第 51 章](07-history-and-future/51-history-of-storage.md))
-- **DASE (disaggregated shared-everything)**（分解式全共享架构） — 一种存储架构：无状态计算节点通过 NVMe-oF 网络共享访问位于独立机柜中的全部介质，因此没有任何节点独占任何数据。 ([第 16 章](03-system-architecture/16-disaggregated-shared-everything.md))
+- **DASE (disaggregated shared-everything)**（分解式全共享架构） — 一种存储架构：无状态计算节点通过 NVMe-oF 网络共享访问位于独立机箱中的全部介质，因此没有任何节点独占任何数据。 ([第 16 章](03-system-architecture/16-disaggregated-shared-everything.md))
 - **Data catalog**（数据目录） — 组织数据集的清单，记录其模式（schema）、所有者、分类和血缘。 ([第 39 章](05-ai-storage/39-agentic-ai-and-data-intelligence.md))
 - **Data catalog (table catalog)**（数据目录 / 表目录） — 将表名映射到其当前元数据指针并执行访问控制的服务，例如 Unity Catalog 或 Apache Polaris。 ([第 33 章](05-ai-storage/33-rag-vector-lakehouse.md))
 - **Data curation**（数据整理） — 对原始数据进行过滤、去重、清洗和分词（tokenize），形成可直接用于训练的数据集。 ([第 30 章](05-ai-storage/30-ai-data-pipeline.md))
@@ -221,8 +221,8 @@
 - **Data-reduction ratio (DRR)**（数据缩减比） — 存储的逻辑数据量除以经去重和压缩后实际消耗的物理容量。 ([第 4 章](01-storage-fundamentals/04-performance-and-economics-metrics.md), [第 5 章](01-storage-fundamentals/05-data-reduction.md))
 - **Data-services breadth**（数据服务广度） — 直接在存储上提供的企业数据服务范围（协议、复制、勒索软件恢复、云版本、消费模式、编目）。 ([第 49 章](06-industry-and-competition/49-competitive-matrices.md))
 - **Datasheet sum vs. system result**（规格表加总与系统实测） — 将厂商单机额定指标简单相加，与在基准测试下实测整套已配置系统之间的差异。 ([第 45 章](06-industry-and-competition/45-head-to-head.md))
-- **DBox** — VAST 的存储机柜，在冗余 DNode 之后容纳 SCM 和 QLC SSD。 ([第 16 章](03-system-architecture/16-disaggregated-shared-everything.md))
-- **DBox-HA** — VAST 的一项选项，限制每个机柜中的条带数量，使集群能够承受整个 DBox 的失效。 ([第 16 章](03-system-architecture/16-disaggregated-shared-everything.md))
+- **DBox** — VAST 的存储机箱，在冗余 DNode 之后容纳 SCM 和 QLC SSD。 ([第 16 章](03-system-architecture/16-disaggregated-shared-everything.md))
+- **DBox-HA** — VAST 的一项选项，限制每个机箱中的条带数量，使集群能够承受整个 DBox 的失效。 ([第 16 章](03-system-architecture/16-disaggregated-shared-everything.md))
 - **DCQCN** — RoCEv2 基于 ECN 的标准拥塞控制算法，发送端网卡在收到拥塞通知时降低速率。 ([第 10 章](02-protocols-and-networking/10-datacenter-networking.md))
 - **DDN CORE** — DDN 于 2025 年 11 月推出的控制平面和数据网络，覆盖本地和云端的 EXAScaler 与 Infinia。 ([第 44 章](06-industry-and-competition/44-ddn.md))
 - **Deal archetype**（交易原型） — 反复出现的买方画像，例如新兴 GPU 云训练集群或主权 HPC 站点，其主导需求可预测哪家厂商胜出。 ([第 45 章](06-industry-and-competition/45-head-to-head.md))
@@ -253,7 +253,7 @@
 - **DNA data storage**（DNA 数据存储） — 将数字数据编码到人工合成的 DNA 链中；密度和耐久性极高，但写入缓慢且成本高昂。 ([第 53 章](07-history-and-future/53-future-trends.md))
 - **DNE (Distributed Namespace Environment)**（分布式命名空间环境） — Lustre 将命名空间分散到多个元数据目标上、以减轻单一元数据服务器压力的机制。 ([第 45 章](06-industry-and-competition/45-head-to-head.md))
 - **DNE (Distributed Namespace)**（分布式命名空间） — Lustre 通过远程目录或条带化目录将命名空间分散到多个 MDT 上的机制。 ([第 17 章](03-system-architecture/17-parallel-file-systems.md))
-- **DNode** — VAST 机柜的网络端点（通常是 DPU），将机柜内的 SSD 暴露给 NVMe-oF 网络。 ([第 16 章](03-system-architecture/16-disaggregated-shared-everything.md))
+- **DNode** — VAST 机箱的网络端点（通常是 DPU），将机箱内的 SSD 暴露给 NVMe-oF 网络。 ([第 16 章](03-system-architecture/16-disaggregated-shared-everything.md))
 - **Do-nothing option**（维持现状选项） — 在不进行新收购或重大合作的情况下继续执行当前计划；应将其作为一个真实的备选方案来评估，而非默认选项。 ([第 54 章](07-history-and-future/54-strategic-option-map.md))
 - **Doorbell register**（门铃寄存器） — 主机写入的一个设备寄存器，用于告知 NVMe 控制器有新的队列条目就绪或已被消费。 ([第 7 章](02-protocols-and-networking/07-block-protocols.md))
 - **DPDK (Data Plane Development Kit)**（数据平面开发套件） — 一个用户态网络库，使软件可以绕过操作系统网络协议栈直接驱动网卡。 ([第 43 章](06-industry-and-competition/43-weka.md))
@@ -280,7 +280,7 @@
 - **Element Store** — VAST 统一的元数据与数据结构，在所有协议之下将文件、对象、块卷和表都表示为同一种"元素"（element）。 ([第 42 章](06-industry-and-competition/42-vast-data.md))
 - **Embedding**（嵌入向量） — 表示一段内容含义的定长数值向量，使相似内容可以通过向量搜索找到。 ([第 30 章](05-ai-storage/30-ai-data-pipeline.md), [第 33 章](05-ai-storage/33-rag-vector-lakehouse.md))
 - **Embodied carbon**（隐含碳） — 硬件制造和运输过程中的温室气体排放，有别于为其供电所产生的排放。 ([第 38 章](05-ai-storage/38-power-and-density.md))
-- **Enclosure blast radius**（机柜爆炸半径） — 整个存储机柜失效时受影响的数据量和服务范围。 ([第 16 章](03-system-architecture/16-disaggregated-shared-everything.md))
+- **Enclosure blast radius**（机箱爆炸半径） — 整个存储机箱失效时受影响的数据量和服务范围。 ([第 16 章](03-system-architecture/16-disaggregated-shared-everything.md))
 - **Enterprise Data Cloud (EDC)**（企业数据云） — Everpure 2025 年推出的架构，利用 Pure Fusion 将整个本地与云端设备群作为一个由策略驱动的资源池来管理。 ([第 25 章](04-everpure/25-company-history-and-strategy.md), [第 28 章](04-everpure/28-platform-and-software.md))
 - **Enterprise level**（企业级） — NVIDIA-Certified Storage 的中间层级，验证存储在最多 4,000 个 GPU 的部署中的表现；须先取得该级别，才能申请 NCP 级别。 ([第 34 章](05-ai-storage/34-nvidia-ecosystem.md))
 - **Enterprise storage platform**（企业存储平台） — Gartner 于 2025 年设立的类别，涵盖同时服务块、文件和对象工作负载的产品。 ([第 24 章](03-system-architecture/24-architecture-decision-matrix.md))
@@ -313,7 +313,7 @@
 
 - **Fabric amplification**（网络放大） — 后端网络流量与客户端流量之比，会因镜像和数据迁移而升高。 ([第 16 章](03-system-architecture/16-disaggregated-shared-everything.md))
 - **Failover pair**（故障切换对） — 连接到同一双端口存储的两台服务器，任一台故障时另一台可接管其目标（target）。 ([第 17 章](03-system-architecture/17-parallel-file-systems.md))
-- **Failure domain**（故障域） — 可能同时失效的一组组件，例如硬盘、节点、机柜、机架、供电区、站点或区域。 ([第 20 章](03-system-architecture/20-distributed-systems-fundamentals.md))
+- **Failure domain**（故障域） — 可能同时失效的一组组件，例如硬盘、节点、机箱、机架、供电区、站点或区域。 ([第 20 章](03-system-architecture/20-distributed-systems-fundamentals.md))
 - **Fan-out**（扇出） — 将一个请求拆分为许多并行子请求，因此最慢的子请求决定整体延迟。 ([第 4 章](01-storage-fundamentals/04-performance-and-economics-metrics.md))
 - **FC-NVMe (NVMe/FC)** — 通过 Fibre Channel 承载 NVMe 的 NVMe-oF 传输方式，由 INCITS T11 于 2017 年标准化。 ([第 7 章](02-protocols-and-networking/07-block-protocols.md))
 - **Federation**（联邦） — 将多台阵列或多个控制器对作为一个支持卷迁移的集群来管理，而不将其合并为单一系统。 ([第 14 章](03-system-architecture/14-scale-up-dual-controller.md))
@@ -390,7 +390,7 @@
 - **Hashed (striped) directory**（哈希/条带化目录） — 通过对名称哈希将目录项分散到多个元数据服务器上的目录。 ([第 21 章](03-system-architecture/21-metadata.md))
 - **HBM (high-bandwidth memory)**（高带宽内存） — 与 GPU 或加速器封装在同一封装内的堆叠 DRAM，是存储器层级中最快也最昂贵的一层。 ([第 2 章](01-storage-fundamentals/02-media-physics.md))
 - **HCI (hyperconverged infrastructure)**（超融合基础设施） — 在运行虚拟机的同一批服务器上运行存储软件，将其本地硬盘池化。 ([第 51 章](07-history-and-future/51-history-of-storage.md))
-- **Head server**（机头服务器） — 在一个或多个 JBOD 机柜前端运行存储软件的服务器。 ([第 38 章](05-ai-storage/38-power-and-density.md))
+- **Head server**（机头服务器） — 在一个或多个 JBOD 机箱前端运行存储软件的服务器。 ([第 38 章](05-ai-storage/38-power-and-density.md))
 - **Headline valuation multiple**（表观估值倍数） — 私营公司最近一次估值除以其最新自报的收入或 ARR 数字；由于口径不同，仅具参考意义。 ([第 41 章](06-industry-and-competition/41-why-ai-native-vendors-won.md))
 - **Headroom tax**（余量税） — 冗余控制器对为保证单台存活控制器能承担全部负载而闲置的容量。 ([第 14 章](03-system-architecture/14-scale-up-dual-controller.md))
 - **Hedged read**（对冲读取） — 请求多于所需数量的分片或副本，采用最先到达者，以降低尾延迟。 ([第 18 章](03-system-architecture/18-object-storage-architecture.md), [第 36 章](05-ai-storage/36-hyperscaler-ai-storage.md))
@@ -454,7 +454,7 @@
 
 ## J
 
-- **JBOD** — "Just a bunch of disks"（简单磁盘捆绑）：不含存储控制器逻辑的硬盘机柜，连接到独立的机头服务器。 ([第 38 章](05-ai-storage/38-power-and-density.md))
+- **JBOD** — "Just a bunch of disks"（简单磁盘捆绑）：不含存储控制器逻辑的硬盘机箱，连接到独立的机头服务器。 ([第 38 章](05-ai-storage/38-power-and-density.md))
 
 ## K
 

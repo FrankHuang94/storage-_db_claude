@@ -9,6 +9,8 @@ It is written for a corporate-development / strategy professional with a semicon
 >
 > **Interactive learning guide (EN / 中文):** [`learning/everpure-storage-learning-guide.html`](https://github.com/FrankHuang94/storage-_db_claude/blob/claude/affectionate-gates-srw7gi/learning/everpure-storage-learning-guide.html) is a single offline HTML file with architecture walkthroughs, calculators and a competitor explorer, focused on architectures, Everpure's technology and its competitors. Download it and open it in a browser (see [`learning/README.md`](https://github.com/FrankHuang94/storage-_db_claude/blob/claude/affectionate-gates-srw7gi/learning/README.md)).
 >
+> **中文高管速读 / Chinese executive overview (PDF, 55 pages):** [`Everpure-Executive-Overview-zh-CN.pdf`](https://github.com/FrankHuang94/storage-_db_claude/blob/claude/affectionate-gates-srw7gi/Chinese%20translation/pdf/Everpure-Executive-Overview-zh-CN.pdf) condenses the whole atlas to one takeaway per page, with Chinese-labelled diagrams and chapter references. Built by `scripts/build_zh_exec.py`.
+>
 > **简体中文参考译本 / Simplified Chinese reference edition:** the whole atlas (all 62 chapters, glossary, README/PROGRESS/CLAUDE and the `meta/` documents) is mirrored in Simplified Chinese under [`Chinese translation/`](https://github.com/FrankHuang94/storage-_db_claude/blob/claude/affectionate-gates-srw7gi/Chinese%20translation/README.md). It is for reference; the English text is authoritative.
 >
 > **Current to 23 December 2026.** What changed in the latest refresh, and what was corrected, is at the top of [`PROGRESS.md`](https://github.com/FrankHuang94/storage-_db_claude/blob/claude/affectionate-gates-srw7gi/PROGRESS.md).

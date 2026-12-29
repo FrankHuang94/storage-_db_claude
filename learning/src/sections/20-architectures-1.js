@@ -264,8 +264,8 @@
     { key: 'write', label: { en: 'Write', zh: '写入' }, steps: [
       { title: { en: 'Client writes to any CNode', zh: '客户端写入任一 CNode' }, token: 'dase-n-client', hl: ['dase-n-client', 'dase-e-f1', 'dase-n-c1'],
         text: { en: 'A client writes 1 MB to a file. It can land on any CNode — here CNode 1. The CNode runs the protocol (NFS, SMB or S3), but it will keep nothing that matters.', zh: '客户端向一个文件写入 1 MB。请求可以落到任意 CNode 上——这里是 CNode 1。CNode 负责运行协议（NFS、SMB 或 S3），但不会保留任何关键状态。' } },
-      { title: { en: 'Mirror into SCM in two enclosures', zh: '镜像写入两个机柜的 SCM' }, token: 'dase-n-s2', hl: ['dase-n-c1', 'dase-e-cf1', 'dase-n-fab', 'dase-e-fd1', 'dase-e-fd2', 'dase-n-s1', 'dase-n-s2'],
-        text: { en: 'Over the RDMA fabric, CNode 1 writes the data and the metadata update into SCM in DBox 1, and a mirror copy into DBox 2. The two copies sit in different enclosures and DNodes, so losing one box cannot take both.', zh: 'CNode 1 通过 RDMA 网络把数据和元数据更新写入 DBox 1 的 SCM，并把镜像副本写入 DBox 2。两份副本位于不同的机柜和 DNode 中，因此坏掉一个机柜不会同时丢掉两份。' } },
+      { title: { en: 'Mirror into SCM in two enclosures', zh: '镜像写入两个机箱的 SCM' }, token: 'dase-n-s2', hl: ['dase-n-c1', 'dase-e-cf1', 'dase-n-fab', 'dase-e-fd1', 'dase-e-fd2', 'dase-n-s1', 'dase-n-s2'],
+        text: { en: 'Over the RDMA fabric, CNode 1 writes the data and the metadata update into SCM in DBox 1, and a mirror copy into DBox 2. The two copies sit in different enclosures and DNodes, so losing one box cannot take both.', zh: 'CNode 1 通过 RDMA 网络把数据和元数据更新写入 DBox 1 的 SCM，并把镜像副本写入 DBox 2。两份副本位于不同的机箱和 DNode 中，因此坏掉一个机箱不会同时丢掉两份。' } },
       { title: { en: 'ACK after two persistent copies', zh: '两份持久副本完成后确认' }, token: 'dase-n-client', hl: ['dase-n-client', 'dase-e-f1', 'dase-n-c1', 'dase-n-s1', 'dase-n-s2'],
         text: { en: '<p>The persistence point is the mirrored SCM copy, so the client gets “done”. If CNode 1 died this instant, nothing would be lost: it holds no authoritative state.</p>', zh: '<p>持久化点是镜像的 SCM 副本，客户端随即收到“完成”。即使 CNode 1 此刻宕机，也不会丢任何东西：它不持有权威状态。</p>' } },
       { title: { en: 'Later: reduce, then lay wide stripes on QLC', zh: '稍后：缩减，再以宽条带写入 QLC' }, token: 'dase-n-q3', hl: ['dase-n-c2', 'dase-e-cf2', 'dase-n-fab', 'dase-n-s1', 'dase-n-q1', 'dase-n-q2', 'dase-n-q3'],
@@ -291,7 +291,7 @@
       { title: { en: 'The cost: 1/N of compute', zh: '代价：1/N 的计算能力' }, hl: ['dase-n-c2', 'dase-n-c3', 'dase-n-c4'],
         text: { en: '<p>The cluster loses 1/N of its protocol and reduction horsepower until the node is replaced — cheap, not free. Compare a shared-nothing node loss: hours to days of rebuild (82 hours in the Ch 15 example).</p>', zh: '<p>在更换节点之前，集群损失 1/N 的协议处理和数据缩减算力——代价低，但不是零。对比无共享集群丢失一个节点：要花数小时到数天重建（第 15 章算例中为 82 小时）。</p>' } },
       { title: { en: 'Where the risk moved', zh: '风险转移到了哪里' }, hl: ['dase-n-fab', 'dase-g1', 'dase-n-s1', 'dase-n-q1'],
-        text: { en: '<p>DASE makes compute failures trivial and moves the risk to the <strong>enclosure</strong> and the <strong>fabric</strong>. A DBox holds hundreds of TB: surviving its loss needs ≤ 2 strips of any stripe per DBox (VAST’s “DBox-HA”, ≥ 8 DBoxes). A partition between compute and media halts I/O on the affected side — the switch pair is a shared dependency for everything.</p>', zh: '<p>DASE 让计算故障变得无足轻重，同时把风险转移到<strong>机柜</strong>和<strong>网络</strong>上。一个 DBox 容纳数百 TB：要承受其丢失，每个条带在每个 DBox 中最多只能有 2 个分片（VAST 的“DBox-HA”，≥ 8 个 DBox）。计算与介质之间一旦发生网络分区，受影响一侧的 I/O 就会停止——那一对交换机是所有组件的共同依赖。</p>' } },
+        text: { en: '<p>DASE makes compute failures trivial and moves the risk to the <strong>enclosure</strong> and the <strong>fabric</strong>. A DBox holds hundreds of TB: surviving its loss needs ≤ 2 strips of any stripe per DBox (VAST’s “DBox-HA”, ≥ 8 DBoxes). A partition between compute and media halts I/O on the affected side — the switch pair is a shared dependency for everything.</p>', zh: '<p>DASE 让计算故障变得无足轻重，同时把风险转移到<strong>机箱</strong>和<strong>网络</strong>上。一个 DBox 容纳数百 TB：要承受其丢失，每个条带在每个 DBox 中最多只能有 2 个分片（VAST 的“DBox-HA”，≥ 8 个 DBox）。计算与介质之间一旦发生网络分区，受影响一侧的 I/O 就会停止——那一对交换机是所有组件的共同依赖。</p>' } },
     ] },
     { key: 'scale', label: { en: 'Scale', zh: '扩展' }, steps: [
       { title: { en: 'More throughput? Add CNodes', zh: '要更多吞吐？加 CNode' }, token: 'dase-n-c5', hl: DASE_NEW_C, dim: DASE_NEW_D,
@@ -299,9 +299,9 @@
       { title: { en: 'More capacity? Add a DBox', zh: '要更多容量？加 DBox' }, token: 'dase-n-q4', hl: DASE_NEW_D,
         text: { en: 'A new DBox adds capacity, media bandwidth and more SCM. It is the only kind of growth that touches media — and it also makes erasure coding cheaper.', zh: '新 DBox 带来容量、介质带宽和更多 SCM。这是唯一涉及介质的扩展方式——同时还能让纠删码更省。' } },
       { title: { en: 'Wider stripes as DBoxes grow', zh: 'DBox 越多，条带越宽' }, hl: ['dase-n-q1', 'dase-n-q2', 'dase-n-q3', 'dase-n-q4'],
-        text: { en: '<p>With enclosure protection on, VAST caps a stripe at twice the number of DBoxes: 20 DBoxes → 36+4 (10% overhead); 75+ DBoxes → 146+4 (2.7%). A shared-nothing 8+2 costs 20%.</p><p>For 10 PB usable: 12.5 PB raw at 8+2 versus ≈ 10.3 PB at 146+4 — <strong>~18% fewer drives</strong>.</p>', zh: '<p>启用机柜级保护时，VAST 把条带宽度上限设为 DBox 数量的两倍：20 个 DBox → 36+4（10% 开销）；75 个以上 DBox → 146+4（2.7%）。无共享常见的 8+2 要花 20%。</p><p>10 PB 可用容量：8+2 需要 12.5 PB 原始容量，146+4 只需约 10.3 PB——<strong>驱动器少约 18%</strong>。</p>' } },
+        text: { en: '<p>With enclosure protection on, VAST caps a stripe at twice the number of DBoxes: 20 DBoxes → 36+4 (10% overhead); 75+ DBoxes → 146+4 (2.7%). A shared-nothing 8+2 costs 20%.</p><p>For 10 PB usable: 12.5 PB raw at 8+2 versus ≈ 10.3 PB at 146+4 — <strong>~18% fewer drives</strong>.</p>', zh: '<p>启用机箱级保护时，VAST 把条带宽度上限设为 DBox 数量的两倍：20 个 DBox → 36+4（10% 开销）；75 个以上 DBox → 146+4（2.7%）。无共享常见的 8+2 要花 20%。</p><p>10 PB 可用容量：8+2 需要 12.5 PB 原始容量，146+4 只需约 10.3 PB——<strong>驱动器少约 18%</strong>。</p>' } },
       { title: { en: 'But there is a floor', zh: '但存在成本下限' }, hl: ['dase-n-fab'],
-        text: { en: '<p>The fabric is a fixed cost, and wide stripes plus enclosure protection need many DBoxes (≥ 8 for DBox-HA). Small systems pay more overhead or accept less resilience — the atlas rates deployments under ~1 PB a poor fit.</p>', zh: '<p>网络是固定成本，而宽条带加机柜级保护需要大量 DBox（DBox-HA 至少 8 个）。小系统要么承担更高开销，要么接受更低韧性——图谱认为约 1 PB 以下的部署不适合 DASE。</p>' } },
+        text: { en: '<p>The fabric is a fixed cost, and wide stripes plus enclosure protection need many DBoxes (≥ 8 for DBox-HA). Small systems pay more overhead or accept less resilience — the atlas rates deployments under ~1 PB a poor fit.</p>', zh: '<p>网络是固定成本，而宽条带加机箱级保护需要大量 DBox（DBox-HA 至少 8 个）。小系统要么承担更高开销，要么接受更低韧性——图谱认为约 1 PB 以下的部署不适合 DASE。</p>' } },
     ] },
   ];
   daseModes.forEach(m => { if (m.key !== 'scale') m.steps.forEach(st => { st.dim = (st.dim || []).concat(DASE_NEW_C, DASE_NEW_D); }); });
@@ -359,11 +359,11 @@
         zh = `<strong>容量密集</strong>（仅为节点内置配比的 ${Fmt.num(k, 2)} 倍）。无共享为容量购买 ${r.sn} 个节点，闲置约 ${Fmt.num(idleT)} GB/s 的吞吐。在这个模型中，DASE 此时的优势主要来自纠删码效率（每个 DBox 约 6% 开销，而 8+2 为 20%），而不是闲置的 CPU。`;
       } else {
         en = `<strong>Near the node’s built-in ratio</strong> (${Fmt.num(k, 2)}×). A shared-nothing node’s CPUs and drives are both put to work, so decoupling buys little — and DASE’s fixed fabric cost and enclosure granularity can make it the dearer option.`;
-        zh = `<strong>接近节点内置配比</strong>（${Fmt.num(k, 2)} 倍）。无共享节点的 CPU 和驱动器都得到充分利用，解耦几乎带不来好处——而 DASE 的固定网络成本和机柜颗粒度反而可能让它更贵。`;
+        zh = `<strong>接近节点内置配比</strong>（${Fmt.num(k, 2)} 倍）。无共享节点的 CPU 和驱动器都得到充分利用，解耦几乎带不来好处——而 DASE 的固定网络成本和机箱颗粒度反而可能让它更贵。`;
       }
       if (r.db <= 2 || r.sn <= 3) {
         en += ' Both designs are near their minimum configurations here; in practice enclosure protection (≥ 8 DBoxes for DBox-HA) raises DASE’s real floor, and the atlas rates DASE a poor fit below ~1 PB.';
-        zh += ' 此时两种设计都接近最小配置；实际中机柜级保护（DBox-HA 至少 8 个 DBox）会抬高 DASE 的真实下限，图谱也认为约 1 PB 以下不适合 DASE。';
+        zh += ' 此时两种设计都接近最小配置；实际中机箱级保护（DBox-HA 至少 8 个 DBox）会抬高 DASE 的真实下限，图谱也认为约 1 PB 以下不适合 DASE。';
       }
       const f = (a, b) => `<div class="formula">${a}\n${b}</div>`;
       const formEn = f(
@@ -395,9 +395,9 @@
     Svg.edge('a1w-e1', [[166, 74], [166, 98]]) +
     Svg.box('a1w-cn', 66, 98, 200, 38, { en: 'Stateless compute nodes', zh: '无状态计算节点' }, { kind: 'compute' }) +
     Svg.edge('a1w-e2', [[166, 136], [166, 162]], { label: 'NVMe-oF', lx: 210, ly: 149 }) +
-    Svg.box('a1w-en', 28, 162, 276, 38, { en: 'Shared enclosures: SCM + QLC', zh: '共享机柜：SCM + QLC' }, { kind: 'media' }) +
+    Svg.box('a1w-en', 28, 162, 276, 38, { en: 'Shared enclosures: SCM + QLC', zh: '共享机箱：SCM + QLC' }, { kind: 'media' }) +
     Svg.text(166, 216, 'VAST · NetApp AFX · HPE X10000', 'note', 'middle') +
-    Svg.text(166, 234, { en: 'path: client → compute node → enclosure', zh: '路径：客户端 → 计算节点 → 机柜' }, 'note', 'middle') +
+    Svg.text(166, 234, { en: 'path: client → compute node → enclosure', zh: '路径：客户端 → 计算节点 → 机箱' }, 'note', 'middle') +
     Svg.group(336, 8, 316, 236, { en: 'Metadata/data split (parallel FS)', zh: '元数据/数据分离（并行文件系统）' }) +
     Svg.box('a1x-cl', 350, 44, 100, 34, { en: 'Client', zh: '客户端' }, { kind: 'client' }) +
     Svg.box('a1x-md', 512, 38, 128, 48, { en: 'Metadata core', zh: '元数据核心' }, { kind: 'compute', sub: 'Purity//FB' }) +
@@ -413,7 +413,7 @@
   function daseHTML() {
     return TB(
       `<p>Disaggregated shared-everything (DASE) splits the system in two: a pool of <strong>stateless compute nodes</strong> and shared <strong>enclosures of flash</strong>, joined by an ${G('arch1_nvmeof', 'NVMe-oF')} fabric. Every compute node can read and write every SSD, so no node “owns” any data. VAST Data built the category and coined the acronym: compute nodes are “CNodes”; enclosures are “DBoxes”, each fronted by at least two small fabric endpoints (“DNodes” — in the Ceres DBox, four NVIDIA BlueField DPUs).</p><p><strong>The trick is where state lives.</strong> Data and <em>all</em> metadata sit on media everyone shares: a small ${G('arch1_scm', 'storage-class memory (SCM)')} tier holds the write buffer and the metadata (file tree, block maps, locks); QLC flash holds everything else. The SCM tier is tiny — a DF-3060V2 DBox pairs 12 TB of SCM with 1,352 TB of QLC, so SCM is 12 ÷ 1,364 ≈ <strong>0.9% of raw capacity</strong>. CNodes coordinate through that shared media (a lock is a write into SCM), not by talking to each other.</p>`,
-      `<p>分解式全共享架构（DASE）把系统一分为二：一组<strong>无状态计算节点</strong>，以及共享的<strong>闪存机柜</strong>，两者通过 ${G('arch1_nvmeof', 'NVMe-oF')} 网络连接。每个计算节点都能读写每块 SSD，因此没有任何节点“拥有”任何数据。VAST Data 开创了这一品类并创造了这个缩略语：计算节点叫“CNode”；机柜叫“DBox”，每个 DBox 前面至少有两个小型网络端点（“DNode”——在 Ceres DBox 中是四个 NVIDIA BlueField DPU）。</p><p><strong>诀窍在于状态存放在哪里。</strong>数据和<em>全部</em>元数据都位于所有节点共享的介质上：一个小容量的${G('arch1_scm', '存储级内存（SCM）')}层存放写缓冲和元数据（文件系统树、块映射、锁）；其余一切都放在 QLC 闪存上。SCM 层非常小——DF-3060V2 DBox 配置 12 TB SCM 和 1,352 TB QLC，因此 SCM 只占 12 ÷ 1,364 ≈ <strong>原始容量的 0.9%</strong>。CNode 通过共享介质来协调（一把锁就是一次对 SCM 的写入），而不是彼此直接通信。</p>`) +
+      `<p>分解式全共享架构（DASE）把系统一分为二：一组<strong>无状态计算节点</strong>，以及共享的<strong>闪存机箱</strong>，两者通过 ${G('arch1_nvmeof', 'NVMe-oF')} 网络连接。每个计算节点都能读写每块 SSD，因此没有任何节点“拥有”任何数据。VAST Data 开创了这一品类并创造了这个缩略语：计算节点叫“CNode”；机箱叫“DBox”，每个 DBox 前面至少有两个小型网络端点（“DNode”——在 Ceres DBox 中是四个 NVIDIA BlueField DPU）。</p><p><strong>诀窍在于状态存放在哪里。</strong>数据和<em>全部</em>元数据都位于所有节点共享的介质上：一个小容量的${G('arch1_scm', '存储级内存（SCM）')}层存放写缓冲和元数据（文件系统树、块映射、锁）；其余一切都放在 QLC 闪存上。SCM 层非常小——DF-3060V2 DBox 配置 12 TB SCM 和 1,352 TB QLC，因此 SCM 只占 12 ÷ 1,364 ≈ <strong>原始容量的 0.9%</strong>。CNode 通过共享介质来协调（一把锁就是一次对 SCM 的写入），而不是彼此直接通信。</p>`) +
       `<div id="${SID}-wt-dase"></div>` +
       UI.callout('bridge',
         `<p>If shared-nothing is NUMA, DASE is <strong>UMA</strong>: every core equidistant from every memory bank, at the price of never being local — and, as with UMA, the interconnect becomes the critical resource. Locks in shared SCM work like atomics on a shared last-level cache, with no CNode-to-CNode coherence traffic to scale. The chiplet parallel is just as apt: AMD split compute dies from the I/O die so each could scale and refresh on its own cadence and process; DASE does the same with CPUs (which follow Intel/AMD roadmaps) and NAND (which follows the flash cost curve).</p>`,
@@ -424,7 +424,7 @@
       `<div id="${SID}-calc-scale"></div>` +
       `<h3>${T('Where it hits walls', '瓶颈在哪里')}</h3>` +
       TB('<ul><li><strong>Fabric.</strong> All traffic is back-end and writes cost ~4×; a 1 TB/s read target needs ≥ 1 TB/s of back-end bisection bandwidth too — dozens of 400 GbE ports, usually vendor-specified (NetApp supports only approved switches for the AFX back-end).</li><li><strong>Enclosure blast radius and minimum size.</strong> Surviving a DBox loss needs ≥ 8 DBoxes (rack-level protection, ≥ 7 racks); below ~1 PB the design is a poor fit.</li><li><strong>SCM write ceiling.</strong> The persistent tier is a shared write funnel, and its supply broke once: VAST began on Intel Optane and qualified Kioxia’s SLC-based FL6 as a second source in 2021, a year before Intel announced the Optane wind-down.</li></ul>',
-        '<ul><li><strong>网络。</strong>所有流量都在后端，写入还要放大约 4 倍；1 TB/s 的读取目标同样需要 ≥ 1 TB/s 的后端对分带宽——数十个 400 GbE 端口，通常由厂商指定（NetApp 的 AFX 后端只支持经批准的交换机）。</li><li><strong>机柜爆炸半径与最小规模。</strong>要承受一个 DBox 丢失，至少需要 8 个 DBox（机架级保护需 ≥ 7 个机架）；约 1 PB 以下不适合这一设计。</li><li><strong>SCM 写入上限。</strong>持久化层是一个共享的写入漏斗，其供应还中断过一次：VAST 最初使用 Intel Optane，2021 年认证 Kioxia 基于 SLC 的 FL6 作为第二供应来源，一年后 Intel 宣布逐步停产 Optane。</li></ul>') +
+        '<ul><li><strong>网络。</strong>所有流量都在后端，写入还要放大约 4 倍；1 TB/s 的读取目标同样需要 ≥ 1 TB/s 的后端对分带宽——数十个 400 GbE 端口，通常由厂商指定（NetApp 的 AFX 后端只支持经批准的交换机）。</li><li><strong>机箱爆炸半径与最小规模。</strong>要承受一个 DBox 丢失，至少需要 8 个 DBox（机架级保护需 ≥ 7 个机架）；约 1 PB 以下不适合这一设计。</li><li><strong>SCM 写入上限。</strong>持久化层是一个共享的写入漏斗，其供应还中断过一次：VAST 最初使用 Intel Optane，2021 年认证 Kioxia 基于 SLC 的 FL6 作为第二供应来源，一年后 Intel 宣布逐步停产 Optane。</li></ul>') +
       `<h3>${T('Two ways to disaggregate — and why FlashBlade//EXA is not DASE', '两种分解方式——以及 FlashBlade//EXA 为何不是 DASE')}</h3>` +
       TB(`<p>Since 2025 “disaggregated” has become table stakes, but the word covers two different designs. <strong>Shared media</strong> puts a compute tier in front of a pool that every compute node can reach: VAST, NetApp AFX and HPE Alletra MP X10000 (which HPE calls “shared-everything”). <strong>Metadata/data split</strong> separates the metadata service from the data nodes and lets clients go to the data nodes directly — the parallel-file-system pattern.</p>`,
         `<p>自 2025 年起，“分解式”已成为基本门槛，但这个词涵盖两种不同的设计。<strong>共享介质</strong>在一个所有计算节点都能访问的介质池前面放置计算层：VAST、NetApp AFX 和 HPE Alletra MP X10000（HPE 称之为“shared-everything”）。<strong>元数据/数据分离</strong>则把元数据服务与数据节点分开，让客户端直接访问数据节点——这是并行文件系统的模式。</p>`) +
@@ -542,7 +542,7 @@
     ['<strong>Shared-nothing clusters</strong> (PowerScale, WEKA, Ceph) compute placement by hashing, so adding a node moves only ~1/(N+1) of the data — but most reads and every rebuild cross the back-end, scaling is bundled, and a lost 590 TB node can take ~82 hours to rebuild on 10 nodes.',
       '<strong>无共享集群</strong>（PowerScale、WEKA、Ceph）靠哈希计算数据放置，新增节点只迁移约 1/(N+1) 的数据——但大多数读取和每次重建都要穿越后端，扩展是捆绑式的，在 10 节点集群上重建一个 590 TB 的丢失节点约需 82 小时。'],
     ['<strong>DASE</strong> (VAST; also NetApp AFX and HPE X10000) puts all state in shared SCM (~0.9% of raw) and QLC behind an NVMe-oF fabric: compute failures are trivial, compute and capacity scale separately, and stripes reach 146+4 (2.7%). The price: ~4× back-end traffic on writes, enclosure blast radius and a minimum size — and it only pays off far from a server’s built-in ratio.',
-      '<strong>DASE</strong>（VAST；以及 NetApp AFX 和 HPE X10000）把全部状态放在 NVMe-oF 网络后面的共享 SCM（约占原始容量 0.9%）和 QLC 上：计算故障无足轻重，计算与容量可独立扩展，条带可达 146+4（2.7%）。代价是：写入时后端流量约 4 倍、机柜爆炸半径和最小规模门槛——而且只有远离服务器内置配比时才划算。'],
+      '<strong>DASE</strong>（VAST；以及 NetApp AFX 和 HPE X10000）把全部状态放在 NVMe-oF 网络后面的共享 SCM（约占原始容量 0.9%）和 QLC 上：计算故障无足轻重，计算与容量可独立扩展，条带可达 146+4（2.7%）。代价是：写入时后端流量约 4 倍、机箱爆炸半径和最小规模门槛——而且只有远离服务器内置配比时才划算。'],
     ['<strong>Place Everpure precisely:</strong> FlashArray is dual-controller; FlashBlade//S is “partitioned-writer” scale-out, not shared-everything; FlashBlade//EXA is a metadata/data split with direct pNFS to third-party data nodes, not DASE. Owning layers 6–8 through DirectFlash is a deliberate bet — and the basis of the hyperscaler licensing deals.',
       '<strong>准确定位 Everpure：</strong>FlashArray 是双控制器架构；FlashBlade//S 是“partitioned-writer”横向扩展，不是全共享；FlashBlade//EXA 是元数据/数据分离、经 pNFS 直连第三方数据节点，不是 DASE。借助 DirectFlash 掌控第 6–8 层是一项有意的押注——也是超大规模云厂商授权订单的基础。'],
   ];

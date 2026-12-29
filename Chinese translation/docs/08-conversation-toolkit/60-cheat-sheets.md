@@ -178,7 +178,7 @@
 |---|---|---|---|
 | 纵向扩展双控制器 | 跳数最少，块存储亚毫秒级；更换控制器是一次计划内故障切换 | 单个控制器对的 CPU 和内存 | **FlashArray**；Dell PowerStore、PowerMax；NetApp AFF/ASA；HPE Alletra MP B10000；IBM FlashSystem |
 | 横向扩展无共享 | 容量和带宽随节点增长；通过计算确定数据放置；自愈 | 捆绑式扩展、东西向流量、重建风暴 | Dell PowerScale、WEKA、Ceph、Qumulo、Nutanix；**FlashBlade//S、//E**（分区写入者） |
-| DASE | 计算与介质独立扩展；任意节点可访问任意字节 | 后端网络多一跳、机柜级故障域、最小规模大 | VAST Data、NetApp AFX、HPE Alletra MP X10000；Everpure **无** |
+| DASE | 计算与介质独立扩展；任意节点可访问任意字节 | 后端网络多一跳、机箱级故障域、最小规模大 | VAST Data、NetApp AFX、HPE Alletra MP X10000；Everpure **无** |
 | 并行文件系统（含 pNFS） | 客户端直接条带化访问：以 TB/s 写入单一命名空间 | 元数据、小文件、客户端生命周期管理 | Lustre（DDN EXAScaler、HPE Cray）、IBM Storage Scale、BeeGFS；**FlashBlade//EXA**、Hammerspace |
 | 对象 | 每 TB 成本最低、规模巨大、跨地域纠删码 | 对象数量、小对象、LIST 操作、不支持 POSIX | AWS S3、MinIO、Cloudian、Scality、Dell ObjectScale、NetApp StorageGRID；**FlashBlade 与 FlashArray S3** |
 | SDS / HCI | 通用服务器或云；统一的 IT 资产 | 耦合扩展导致计算或容量闲置 | Nutanix、VMware vSAN、Ceph；**Portworx**；Nutanix AHV 背后的 **FlashArray** |

@@ -227,7 +227,7 @@ WEKA 通过直销和合作伙伴两条路径销售。硬件合作伙伴包括 Su
 
 | 维度 | WEKA NeuralMesh | VAST Data AI OS | Everpure FlashBlade//EXA |
 |---|---|---|---|
-| 架构类别 | 无共享并行文件系统；元数据经哈希分配到所有节点上的桶中[^8] | 分解式全共享架构：无状态 CNode 位于共享 SCM + QLC 机柜之上（[第 16 章](../03-system-architecture/16-disaggregated-shared-everything.md)） | 元数据/数据分离：位于 DFM 刀片上的 Purity//FB 元数据核心，加上 Linux/NVMe 数据节点[^53] |
+| 架构类别 | 无共享并行文件系统；元数据经哈希分配到所有节点上的桶中[^8] | 分解式全共享架构：无状态 CNode 位于共享 SCM + QLC 机箱之上（[第 16 章](../03-system-architecture/16-disaggregated-shared-everything.md)） | 元数据/数据分离：位于 DFM 刀片上的 Purity//FB 元数据核心，加上 Linux/NVMe 数据节点[^53] |
 | 硬件模式 | 运行于认证服务器、GPU 服务器、云或 WEKApod 上的软件 | 运行于认证合作伙伴硬件和 OEM 上的软件 | Everpure 元数据刀片加第三方 NVMe 数据节点，截至 2026 年 12 月仍是如此[^65] |
 | 客户端访问 | 基于 DPDK 的 WEKA POSIX 客户端；NFS/SMB/S3 网关 | 标准 NFS（包括基于 RDMA）、SMB、S3 | 标准 pNFS（NFSv4.1）；数据经 RDMA 传输[^53]；S3 over RDMA 有早期版本限制[^68] |
 | 数据缩减 | NeuralMesh 6 新增（声称最高 6 倍，并提供保证）[^6] | 核心设计特性（基于相似性、全局） | 非 EXA 的主打宣称；PureKVA 压缩 KV 缓存[^54] |

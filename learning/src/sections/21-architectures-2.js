@@ -15,7 +15,7 @@
     arch2_hci: { name: { en: 'HCI (hyperconverged infrastructure)', zh: 'HCI（超融合基础设施）' }, def: { en: 'Storage software running on the same nodes as the VMs (Nutanix, VMware vSAN): one building block that adds compute and capacity together.', zh: '存储软件与虚拟机运行在同一批节点上（Nutanix、VMware vSAN）：一个同时增加计算与容量的构建模块。' } },
     arch2_strand: { name: { en: 'Stranded resources', zh: '闲置资源（stranded resources）' }, def: { en: 'Capacity or compute bought only because a node bundles it — for example, idle cores in an HCI cluster sized for storage.', zh: '仅因节点捆绑而被迫购买的容量或计算资源——例如按存储容量配置的 HCI 集群中闲置的 CPU 核心。' } },
     arch2_mttdl: { name: { en: 'MTTDL / durability nines', zh: 'MTTDL / 持久性的 9' }, def: { en: 'Mean time to data loss: a model of how often enough overlapping failures lose data, driven by parity, rebuild time and drive failure rate (AFR). “Eleven nines” of durability is a model output, not a measurement.', zh: '平均数据丢失时间：一种模型，估算足够多的故障在时间上重叠从而丢失数据的频率，由校验冗余、重建时间和硬盘年故障率（AFR）决定。“11 个 9”的持久性是模型输出，而非实测结果。' } },
-    arch2_fd: { name: { en: 'Failure domain', zh: '故障域' }, def: { en: 'Everything one fault can take down together — a drive, node, enclosure, rack, power zone or site. Protection is only as good as the highest domain a stripe or replica set spans.', zh: '一次故障可能同时拖垮的全部范围——硬盘、节点、机柜、机架、供电区或站点。保护能力取决于条带或副本集所跨越的最高一级故障域。' } },
+    arch2_fd: { name: { en: 'Failure domain', zh: '故障域' }, def: { en: 'Everything one fault can take down together — a drive, node, enclosure, rack, power zone or site. Protection is only as good as the highest domain a stripe or replica set spans.', zh: '一次故障可能同时拖垮的全部范围——硬盘、节点、机箱、机架、供电区或站点。保护能力取决于条带或副本集所跨越的最高一级故障域。' } },
   });
 
   // ====================================================================== 1. PARALLEL FILE SYSTEMS
@@ -45,10 +45,10 @@
     Svg.edge(P('o2a'), [[357, 220], [357, 256]], { arrow: 'both' }) +
     Svg.edge(P('o3b'), [[467, 220], [467, 256]], { arrow: 'both' }) +
     Svg.edge(P('o4b'), [[577, 220], [577, 256]], { arrow: 'both' }) +
-    Svg.box(P('encA'), 198, 256, 208, 54, { en: 'Shared enclosure A', zh: '共享机柜 A' }, { kind: 'media', sub: { en: 'OST0–3 on RAID, dual-ported', zh: 'OST0–3：RAID、双端口' } }) +
-    Svg.box(P('encB'), 418, 256, 208, 54, { en: 'Shared enclosure B', zh: '共享机柜 B' }, { kind: 'media', sub: { en: 'OST4–7 on RAID, dual-ported', zh: 'OST4–7：RAID、双端口' } }) +
+    Svg.box(P('encA'), 198, 256, 208, 54, { en: 'Shared enclosure A', zh: '共享机箱 A' }, { kind: 'media', sub: { en: 'OST0–3 on RAID, dual-ported', zh: 'OST0–3：RAID、双端口' } }) +
+    Svg.box(P('encB'), 418, 256, 208, 54, { en: 'Shared enclosure B', zh: '共享机箱 B' }, { kind: 'media', sub: { en: 'OST4–7 on RAID, dual-ported', zh: 'OST4–7：RAID、双端口' } }) +
     Svg.text(96, 340, { en: 'Metadata tier', zh: '元数据层' }, 'note', 'middle') +
-    Svg.text(409, 340, { en: 'Data tier: OSS pairs share an enclosure (failover pairs)', zh: '数据层：每对 OSS 共享一个机柜（故障切换对）' }, 'note', 'middle')
+    Svg.text(409, 340, { en: 'Data tier: OSS pairs share an enclosure (failover pairs)', zh: '数据层：每对 OSS 共享一个机箱（故障切换对）' }, 'note', 'middle')
   );
 
   const pfsModes = [
@@ -86,9 +86,9 @@
     ] },
     { key: 'ossfail', label: { en: 'Data server fails', zh: '数据服务器故障' }, fail: true, failIds: [P('oss1'), P('eo1'), P('o1a')], steps: [
       { title: { en: 'OSS 1 crashes', zh: 'OSS 1 崩溃' }, hl: [],
-        text: { en: 'OSS 1 served OST0 and OST1. The data is not lost: those OSTs live on RAID-protected, dual-ported storage in shared enclosure A. (A failed drive would be rebuilt by that RAID locally; Lustre itself would not even see it.)', zh: 'OSS 1 原本服务 OST0 和 OST1。数据并未丢失：这些 OST 位于共享机柜 A 中受 RAID 保护的双端口存储上。（若只是一块硬盘故障，由该 RAID 在本地重建即可；Lustre 本身甚至感知不到。）' } },
+        text: { en: 'OSS 1 served OST0 and OST1. The data is not lost: those OSTs live on RAID-protected, dual-ported storage in shared enclosure A. (A failed drive would be rebuilt by that RAID locally; Lustre itself would not even see it.)', zh: 'OSS 1 原本服务 OST0 和 OST1。数据并未丢失：这些 OST 位于共享机箱 A 中受 RAID 保护的双端口存储上。（若只是一块硬盘故障，由该 RAID 在本地重建即可；Lustre 本身甚至感知不到。）' } },
       { title: { en: 'Its partner mounts the OSTs', zh: '伙伴服务器挂载这些 OST' }, token: P('oss2'), hl: [P('oss2'), P('o2a'), P('encA')],
-        text: { en: 'OSS 2, its failover partner, mounts OST0 and OST1 from the shared enclosure. Pairs need shared enclosures and fencing so the two servers never write at once.', zh: 'OSS 2 作为故障切换伙伴，从共享机柜中挂载 OST0 和 OST1。服务器对需要共享机柜和隔离（fencing）机制，确保两台服务器绝不同时写入。' } },
+        text: { en: 'OSS 2, its failover partner, mounts OST0 and OST1 from the shared enclosure. Pairs need shared enclosures and fencing so the two servers never write at once.', zh: 'OSS 2 作为故障切换伙伴，从共享机箱中挂载 OST0 和 OST1。服务器对需要共享机箱和隔离（fencing）机制，确保两台服务器绝不同时写入。' } },
       { title: { en: 'Clients reconnect and replay', zh: '客户端重连并重放' }, token: P('c1'), hl: [P('c1'), P('ec1'), P('fab'), P('eo2'), P('oss2')],
         text: { en: 'Clients reconnect and replay requests that were not yet committed. I/O to those OSTs pauses for the recovery window. Protection is per server pair — not cross-server erasure coding as in shared-nothing clusters.', zh: '客户端重新连接，并重放尚未提交的请求。恢复窗口期间，对这些 OST 的 I/O 暂停。保护是按服务器对进行的——而不是像无共享集群那样跨服务器做纠删码。' } },
       { title: { en: 'The weakest link is the client', zh: '最薄弱的环节是客户端' }, token: P('c3'), fail: [P('c3')],
@@ -405,14 +405,14 @@
     },
   };
 
-  const fdLabels = [{ en: 'Drive', zh: '硬盘' }, { en: 'Node', zh: '节点' }, { en: 'Enclosure', zh: '机柜' }, { en: 'Rack', zh: '机架' }, { en: 'Power zone', zh: '供电区' }, { en: 'Site / AZ', zh: '站点/可用区' }, { en: 'Region', zh: '区域' }];
+  const fdLabels = [{ en: 'Drive', zh: '硬盘' }, { en: 'Node', zh: '节点' }, { en: 'Enclosure', zh: '机箱' }, { en: 'Rack', zh: '机架' }, { en: 'Power zone', zh: '供电区' }, { en: 'Site / AZ', zh: '站点/可用区' }, { en: 'Region', zh: '区域' }];
   let fdInner = Svg.text(10, 10, { en: 'Each step right is rarer — and takes out everything to its left', zh: '越往右越少发生——但一旦发生，会拖垮其左侧的一切' }, 'note', 'start');
   fdLabels.forEach((lab, i) => {
     fdInner += Svg.box(`${SID}-fd-${i}`, 10 + 90 * i, 24, 80, 40, lab, { kind: i === 0 ? 'media' : i === 1 ? 'compute' : 'net' });
     if (i < 6) fdInner += Svg.edge(`${SID}-fd-e${i}`, [[90 + 90 * i, 44], [100 + 90 * i, 44]]);
   });
   fdInner += Svg.edge(`${SID}-fd-a0`, [[50, 64], [50, 82]], { arrow: false }) + Svg.text(10, 94, { en: 'parity within a group', zh: '组内校验冗余' }, 'note', 'start') +
-    Svg.edge(`${SID}-fd-a2`, [[230, 64], [230, 82]], { arrow: false }) + Svg.text(230, 94, { en: 'stripe across enclosures', zh: '跨机柜分布条带' }, 'note', 'middle') +
+    Svg.edge(`${SID}-fd-a2`, [[230, 64], [230, 82]], { arrow: false }) + Svg.text(230, 94, { en: 'stripe across enclosures', zh: '跨机箱分布条带' }, 'note', 'middle') +
     Svg.edge(`${SID}-fd-a5`, [[500, 64], [500, 82]], { arrow: false }) + Svg.text(500, 94, { en: 'sync metro or async DR', zh: '同步城域或异步容灾' }, 'note', 'middle') +
     Svg.text(10, 120, { en: 'Rule: at most m strips of a stripe in any domain you intend to survive.', zh: '规则：在任何希望扛住的故障域中，同一条带最多只放 m 个条块。' }, 'note', 'start');
   const fdSvg = Svg.wrap(640, 132, fdInner);
@@ -631,7 +631,7 @@
       path: [NOLAT, ['TB/s into one namespace? Yes', 'TB/s 写入同一命名空间？是'], ['Shared-file writes + HPC team? No', '共享文件写入 + HPC 团队？否'], ['DASE or pNFS split', 'DASE 或 pNFS 分离式', 'good']],
       pick: { en: 'DASE or pNFS-style split', zh: 'DASE 或 pNFS 式分离' }, cell: { en: 'Training, checkpoints, KV cache: DASE ●', zh: '训练、检查点、KV 缓存：DASE 均为 ●' },
       en: `<p><strong>Why:</strong> a kernel module on thousands of tenant GPU nodes is a security and change-control burden neoclouds dislike, and multi-tenancy came late to Lustre. DASE (VAST) and pNFS splits (FlashBlade//EXA, Hammerspace) keep standard clients. CoreWeave’s reported US$1.17B agreement with VAST shows the one-platform model at work.</p><p><strong>Then test:</strong> failure domain — a failed DASE enclosure puts a slice of a giant namespace into rebuild, and EXA’s data-node protection is not yet publicly documented; operating model — EXA customers still run an RDMA data fabric and source and operate the data-node servers.</p><p><strong>Note:</strong> EXA is a pNFS metadata/data split, not DASE; Everpure sells no DASE system.</p>`,
-      zh: `<p><strong>原因：</strong>在数千个租户 GPU 节点上部署内核模块，是新兴 GPU 云所厌恶的安全与变更管控负担，而 Lustre 的多租户能力来得较晚。DASE（VAST）和 pNFS 分离式设计（FlashBlade//EXA、Hammerspace）都使用标准客户端。据报道 CoreWeave 与 VAST 签订的 US$1.17B 协议，展示了“单一平台”模式的实际运作。</p><p><strong>随后检验：</strong>故障域——一个 DASE 机柜故障会让巨型命名空间的一部分进入重建，而 EXA 的数据节点保护机制尚未公开记录；运维模式——EXA 客户仍需运行 RDMA 数据网络，并自行采购和运维数据节点服务器。</p><p><strong>注意：</strong>EXA 是 pNFS 元数据/数据分离式设计，而非 DASE；Everpure 不销售 DASE 系统。</p>` }) },
+      zh: `<p><strong>原因：</strong>在数千个租户 GPU 节点上部署内核模块，是新兴 GPU 云所厌恶的安全与变更管控负担，而 Lustre 的多租户能力来得较晚。DASE（VAST）和 pNFS 分离式设计（FlashBlade//EXA、Hammerspace）都使用标准客户端。据报道 CoreWeave 与 VAST 签订的 US$1.17B 协议，展示了“单一平台”模式的实际运作。</p><p><strong>随后检验：</strong>故障域——一个 DASE 机箱故障会让巨型命名空间的一部分进入重建，而 EXA 的数据节点保护机制尚未公开记录；运维模式——EXA 客户仍需运行 RDMA 数据网络，并自行采购和运维数据节点服务器。</p><p><strong>注意：</strong>EXA 是 pNFS 元数据/数据分离式设计，而非 DASE；Everpure 不销售 DASE 系统。</p>` }) },
     { key: 'kv', label: { en: 'Inference KV-cache tier', zh: '推理 KV 缓存层' }, card: scnCard({
       path: [NOLAT, ['TB/s into one namespace? Yes', 'TB/s 写入同一命名空间？是'], ['Shared-file writes + HPC team? No', '共享文件写入 + HPC 团队？否'], ['DASE or pNFS split', 'DASE 或 pNFS 分离式', 'good']],
       pick: { en: 'DASE first; parallel FS and object as tiers', zh: '首选 DASE；并行文件系统与对象存储作为分层' }, cell: { en: 'KV cache: DASE ●; scale-up, scale-out, parallel FS, object ◐', zh: 'KV 缓存：DASE ●；纵向扩展、横向扩展、并行文件系统、对象 ◐' },
