@@ -1,0 +1,45 @@
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: "Noto Serif CJK SC", serif; font-size: 11.6pt; line-height: 1.74; color: #1b2430;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; font-variant-numeric: lining-nums; }
+.pg { position: relative; width: 210mm; height: 297mm; padding: 22mm 18mm 18mm; break-after: page; overflow: hidden; }
+.top { position: absolute; top: 10mm; left: 18mm; right: 18mm; display: flex; justify-content: space-between;
+  font: 500 7.6pt "Noto Sans CJK SC", sans-serif; color: #7a8592; border-bottom: .3mm solid #d9dfe6; padding-bottom: 1.6mm; }
+.foot { position: absolute; bottom: 8.5mm; left: 18mm; right: 18mm; display: flex; justify-content: space-between; gap: 8mm; align-items: flex-end;
+  font: 400 7.6pt/1.45 "Noto Sans CJK SC", sans-serif; color: #7a8592; }
+.foot .pn { white-space: nowrap; font-weight: 600; color: #0b3a5c; font-size: 8pt; }
+h1.bm { position: absolute; width: 1px; height: 1px; overflow: hidden; font-size: 1px; margin: 0; color: transparent; }
+h2, h3, th, .tile, .box .bt, figcaption, .tag, .lead, .toc, .cover, svg text { font-family: "Noto Sans CJK SC", sans-serif; }
+h2 { font-size: 20.5pt; line-height: 1.32; font-weight: 700; color: #0b3a5c; margin: 0 0 2.4mm; }
+h3 { font-size: 12.2pt; font-weight: 700; color: #0b3a5c; margin: 4.4mm 0 1.4mm; }
+.lead { font-size: 12.2pt; line-height: 1.66; font-weight: 500; color: #2c3946; margin: 0 0 3.6mm; padding-left: 3.2mm; border-left: 1mm solid #257de0; }
+p { margin: 0 0 3mm; text-align: justify; }
+b { font-weight: 700; color: #0f2e47; }
+ul, ol { margin: 0 0 3mm; padding-left: 5.4mm; } li { margin-bottom: 1.4mm; }
+figure { margin: 3mm 0 4mm; } figure svg { width: 100%; height: auto; display: block; }
+figcaption { font-size: 9pt; line-height: 1.5; color: #46525f; margin-top: 1.4mm; }
+.fnote { display: block; font-size: 8pt; color: #7a8592; }
+table { width: 100%; border-collapse: collapse; margin: 2mm 0 3mm; font-size: 9.9pt; line-height: 1.54; font-family: "Noto Sans CJK SC", sans-serif; }
+th { text-align: left; background: #0b3a5c; color: #fff; font-weight: 600; padding: 1.5mm 2mm; font-size: 9pt; }
+td { padding: 1.5mm 2mm; border-bottom: .25mm solid #d9dfe6; vertical-align: top; }
+tbody tr:nth-child(even) td { background: #f7f9fb; }
+td b { color: #0b3a5c; }
+table.big { font-size: 10.2pt; } table.big td { padding: 1.9mm 2mm; } table.small { font-size: 9pt; line-height: 1.46; } table.small td { padding: 1.2mm 1.6mm; }
+ol.ten { font-size: 12.2pt; line-height: 1.72; padding-left: 7.5mm; } ol.ten li { margin-bottom: 3.4mm; }
+.box { font-size: 10.9pt; line-height: 1.66; padding: 2.8mm 3.8mm; margin: 3.2mm 0; border-radius: 1.2mm; background: #f3f6f9; }
+.box .bt { font-weight: 700; font-size: 9.5pt; margin-right: 2.2mm; color: #0b3a5c; }
+.box.key { background: #e3effc; } .box.semi { background: #eef1f4; } .box.warn { background: #fdeadd; } .box.warn .bt { color: #a6430c; }
+.box.ask { background: #dcf5ef; } .box.ask .bt { color: #006b56; }
+.tag { font-size: 7.6pt; font-weight: 500; color: #5a6572; background: #e9edf1; border-radius: .7mm; padding: .1mm 1mm; margin: 0 .5mm; white-space: nowrap; }
+.tiles { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 3mm; margin: 2.4mm 0 3.2mm; }
+.tile { background: #f3f6f9; border-radius: 1.2mm; padding: 2.2mm 2.8mm; }
+.tile .n { font-size: 16.5pt; font-weight: 700; color: #0b3a5c; line-height: 1.25; } .tile .l { font-size: 9.2pt; font-weight: 600; line-height: 1.45; }
+.tile .s { font-size: 8.2pt; color: #5a6572; line-height: 1.45; }
+.cols { display: grid; gap: 6mm; } .cols > div > :first-child { margin-top: 0; }
+.dots { letter-spacing: .4mm; color: #257de0; white-space: nowrap; } .dots i { color: #cfd7df; font-style: normal; }
+.cover { padding: 0; background: #0b3a5c; color: #fff; }
+.toc .tgs { column-count: 3; column-gap: 7mm; margin-top: 2mm; }
+.tg { break-inside: avoid; margin-bottom: 3mm; } .tp { font-weight: 700; font-size: 10.2pt; color: #0b3a5c; border-bottom: .3mm solid #0b3a5c; padding-bottom: .7mm; margin-bottom: .9mm; }
+.ti { display: flex; justify-content: space-between; gap: 3mm; font: 400 8.9pt/1.7 "Noto Sans CJK SC", sans-serif; color: #1b2430; text-decoration: none; }
+.ti .tn { color: #5a6572; }
