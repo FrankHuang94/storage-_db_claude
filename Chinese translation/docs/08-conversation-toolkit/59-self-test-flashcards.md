@@ -847,7 +847,7 @@ Ceph 中数据放置和再平衡的单位，由 CRUSH 函数映射到硬盘。�
 <details>
 <summary><strong>Q91.</strong> (L2) DASE 的瓶颈墙有哪些？</summary>
 
-网络，因为每次 I/O 都要穿过后端；机箱，它是一个完整的故障域；以及最小规模，因为最宽的 146+4 条带至少需要 75 个 DBox。（[第 16 章](../03-system-architecture/16-disaggregated-shared-everything.md)）
+网络，因为每次 I/O 都要穿过后端；机箱，它是一个完整的故障域；以及最小规模，因为既用最宽的 146+4 条带、又丢得起一个 DBox，至少需要 75 个 DBox。（[第 16 章](../03-system-architecture/16-disaggregated-shared-everything.md)）
 
 </details>
 

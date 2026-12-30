@@ -67,7 +67,7 @@ sequenceDiagram
 
 持久化点是镜像的 SCM 副本，两份副本分别放在不同的 DBox 和 DNode 中[^8][^10]。高开销的工作发生在**迁移**阶段：CNode 对数据进行缩减，并以大条带写入 QLC[^11]。大的顺序条带与 QLC 较大的编程和擦除单元相匹配，从而保持较低的写放大（参见[第 3 章](../01-storage-fundamentals/03-inside-an-ssd.md)）。这相当于存储版的写合并缓冲区（write-combining buffer）。
 
-**算例（网络放大）。** 客户端以 1 GB/s 写入。前端网络承载 1 GB/s。后端承载：为两份镜像副本写入 SCM 的 2 GB/s，迁移时读出的约 1 GB/s，以及加上 146+4 条带校验后写入 QLC 的约 1.03 GB/s。合计约为**每 1 GB/s 客户端写入产生 4 GB/s 后端流量**，这还是在数据缩减之前，而数据缩减只能减少写入 QLC 的那一段。因此，持续写入的上限取决于 SCM 写带宽和网络容量，而不是 QLC。
+**算例（网络放大）。** 客户端以 1 GB/s 写入。前端网络承载 1 GB/s。后端承载：为两份镜像副本写入 SCM 的 2 GB/s，迁移时读出的约 1 GB/s，以及加上 146+4 条带校验后写入 QLC 的约 1.03 GB/s。合计约为**每 1 GB/s 客户端写入产生 4 GB/s 后端流量**，这还是在数据缩减之前，而数据缩减只能减少写入 QLC 的那一段。因此，持续写入的上限取决于 SCM 写带宽和网络容量，而不是 QLC。 较新的版本用双校验纠删码（最多横跨 12 块 SCM SSD）代替镜像来保护写缓冲区，SCM 这一段从 2 GB/s 降到约 1.2 GB/s，合计约 3.2 GB/s[^28]。
 
 ### 追踪一次读取
 
@@ -94,7 +94,7 @@ sequenceDiagram
 
 ### 扩展方式与瓶颈所在
 
-增加 CNode 可以在不迁移数据的情况下获得更多协议处理和数据缩减算力。增加 DBox 可以获得更多容量和介质带宽，同时使纠删码更省。启用机箱级保护时，VAST 将条带宽度上限设为 DBox 数量的两倍。因此，20 个 DBox 的集群运行 36+4 条带（10% 开销），达到 75 个以上 DBox 时可达 146+4（2.7%）[^10][^12]。对比典型无共享系统的 8+2（20%）。若要 10 PB 可用容量，8+2 需要 10 ÷ 0.8 = 12.5 PB 原始容量，而 146+4 只需 10 ÷ 0.973 ≈ 10.3 PB。这意味着**驱动器数量减少约 18%**，是容量侧最大的单项节省。
+增加 CNode 可以在不迁移数据的情况下获得更多协议处理和数据缩减算力。增加 DBox 可以获得更多容量和介质带宽，同时使纠删码更省。启用机箱级保护时，VAST 将条带宽度上限设为 DBox 数量的两倍。因此，20 个 DBox 的集群运行 36+4 条带（10% 开销），达到 75 个以上 DBox 时可达 146+4（2.7%）[^10][^12]。不启用机箱级保护时（“经典”布局），SSD 超过约 150 块、即约十个 DBox 的集群就能用上 146+4，但任何一个 DBox 掉线都会让整个集群停止服务[^28]。对比典型无共享系统的 8+2（20%）。若要 10 PB 可用容量，8+2 需要 10 ÷ 0.8 = 12.5 PB 原始容量，而 146+4 只需 10 ÷ 0.973 ≈ 10.3 PB。这意味着**驱动器数量减少约 18%**，是容量侧最大的单项节省。
 
 ![双栏示意折线图，纵轴为硬件成本指数。A 栏将容量固定为 5 PB 并提高所需吞吐：超过约 180 GB/s 后，无共享的成本急剧上升，而 DASE 上升缓慢。B 栏将吞吐固定为 200 GB/s 并提高容量：两条线在 6 PB 附近接近，到 30 PB 时适度分开。](../assets/charts/ch16-scaling.svg)
 
@@ -180,7 +180,7 @@ timeline
 | 指标 | 数值 | 背景 | 来源 / 日期 |
 |---|---|---|---|
 | SCM 占 DBox 原始容量的比例 | 约 0.9%（12 TB vs 1,352 TB） | VAST DF-3060V2 | VAST KB[^9]，retrieved 2026-11 |
-| VAST 最宽条带 / 开销 | 146+4 / 2.7% | 启用 DBox-HA 时需 ≥75 个 DBox | VAST 博客[^10] |
+| VAST 最宽条带 / 开销 | 146+4 / 2.7% | 启用 DBox-HA 时需 ≥75 个 DBox；不启用时约 10 个即可，但丢一个 DBox 就会全集群离线 | VAST 博客[^10] |
 | DBox-HA 最低要求 | 8 个 DBox | 条带 ≤ 2× DBox 数量 | VAST KB[^12] |
 | RDMA NVMe-oF 延迟增量 | 约 5–15 µs | 每次访问，相对于本地 NVMe | SNIA 2016[^5] |
 | FlashBlade//EXA 测试吞吐 | 60 个数据节点 >5 TB/s | 公司自述；每节点 ≥83 GB/s | Everpure 技术简报[^3] |
@@ -255,3 +255,4 @@ timeline
 [^25]: World Wide Technology, "Hands-on with Everpure's FlashBlade//EXA," n.d. https://www.wwt.com/blog/hands-on-with-everpures-flashblade-exa (retrieved 2026-11-01).
 [^26]: Blocks & Files, "VAST Data's universal filesystem," 2019-02-26. https://blocksandfiles.com/2019/02/26/vast-datas-universal-filesystem/ (retrieved 2026-11-01).
 [^27]: StorageNewsletter, "Scale your AI ambitions with Dell storage and NVIDIA," 2026-03-27. https://www.storagenewsletter.com/2026/03/27/scale-your-ai-ambitions-with-dell-storage-and-nvidia/ (retrieved 2026-11-01).
+[^28]: VAST Data, "The VAST AI Operating System White Paper," n.d. (© 2026). https://www.vastdata.com/whitepaper (retrieved 2026-12-30).

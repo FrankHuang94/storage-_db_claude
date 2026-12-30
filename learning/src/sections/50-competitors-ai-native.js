@@ -232,13 +232,13 @@
       TB(ul([
         `<strong>One Element Store.</strong> Files, objects, block volumes and tables are all “elements” in one metadata structure in SCM. Multiprotocol is native, not gatewayed: an object written over S3 is the same element an NFS client sees as a file.`,
         `<strong>Similarity-based reduction.</strong> Near-duplicate chunks are stored as small deltas against a reference block. VAST’s co-founder put the average across about 1,000 customers at 3.4:1 but the <strong>median at 1.75:1</strong>${cl('company')} (Jan 2026) — plan on the median.`,
-        `<strong>Locally decodable erasure codes.</strong> A 146+4 stripe (on clusters of 75 or more DBoxes) costs 4 ÷ 150 = <strong>2.7%</strong> overhead, versus 20% for a classic 8+2; a lost strip is rebuilt from about a quarter of the stripe (~37 reads, not 146).`,
+        `<strong>Locally decodable erasure codes.</strong> A 146+4 stripe (from about ten DBoxes, or 75 or more if the cluster must survive losing one) costs 4 ÷ 150 = <strong>2.7%</strong> overhead, versus 20% for a classic 8+2; a lost strip is rebuilt from about a quarter of the stripe (~37 reads, not 146).`,
         `<strong>Standard clients.</strong> NFS (including over RDMA), SMB and S3 — no proprietary driver on GPU nodes, which matters to neoclouds running locked-down images. FlashBlade//EXA makes the same choice with standard pNFS.`,
         `<strong>Denser enclosures.</strong> The Juno DBox, built with Supermicro (Dec 2026), fits 24 × 122.88 TB QLC drives and 8 SCM drives in 1U: up to ~2.95 PB raw${cl('vendor')}.`,
       ]), ul([
         `<strong>统一的 Element Store。</strong>文件、对象、块卷和表都是 SCM 中同一元数据结构里的“元素”。多协议是原生的，而不是靠网关：通过 S3 写入的对象，就是 NFS 客户端看到的同一个文件。`,
         `<strong>基于相似性的数据缩减。</strong>近似重复的数据块以相对参考块的小增量形式存储。VAST 联合创始人称约 1,000 家客户的平均缩减比为 3.4:1，但<strong>中位数为 1.75:1</strong>${cl('company')}（2026 年 1 月）——规划时应按中位数。`,
-        `<strong>可局部解码的纠删码。</strong>146+4 条带（用于 75 个及以上 DBox 的集群）开销为 4 ÷ 150 = <strong>2.7%</strong>，而经典 8+2 为 20%；丢失的一个分片只需读取约四分之一的条带即可重建（约 37 次读取，而非 146 次）。`,
+        `<strong>可局部解码的纠删码。</strong>146+4 条带（约十个 DBox 即可用上；若要丢得起一个 DBox，则需 75 个及以上）开销为 4 ÷ 150 = <strong>2.7%</strong>，而经典 8+2 为 20%；丢失的一个分片只需读取约四分之一的条带即可重建（约 37 次读取，而非 146 次）。`,
         `<strong>标准客户端。</strong>NFS（包括 RDMA 上的 NFS）、SMB 和 S3——GPU 节点上无需专有驱动，这对运行锁定镜像的新兴 GPU 云很重要。FlashBlade//EXA 也做了同样的选择，采用标准 pNFS。`,
         `<strong>更高密度的机箱。</strong>与 Supermicro 合作的 Juno DBox（2026 年 12 月）在 1U 内装入 24 块 122.88 TB QLC 盘和 8 块 SCM 盘：原始容量最高约 2.95 PB${cl('vendor')}。`,
       ])) +

@@ -10,7 +10,7 @@
 - **KV 缓存是一段对话的工作内存**：即迄今为止每个 token 的注意力键（key）和值（value）。一个 Llama 3.1 70B 级模型需要**每 token 320 KiB**，因此一次 128K token 的会话约为 **43 GB**；一个保留会话的集群可达 PB 级。
 - **预填充（prefill）受算力限制；解码（decode）受内存限制。** 解码每生成一个新 token 都要重读整个缓存，因此活跃的 KV 必须驻留在 HBM 中。存储只能保存*当前未在解码*的 KV。
 - **这是一道"重算还是读取"的权衡题。** 重建一个 128K 上下文需要一台 8-GPU 节点约 2.6 s 的计算；经 8 × 400 Gb/s 网卡读取只需约 0.13 s。当每 GPU 带宽高于约 2–5 GB/s 时读取胜出，因此命中率和带宽决定经济性。
-- **NVIDIA 已将这一层级体系标准化。** Dynamo 的 KV Block Manager（KVBM）定义了从 G1（HBM）到 G4（网络化存储）的层级，NIXL 负责搬运字节，BlueField-4 STX/CMX 增加了一个机柜组（pod）级的"G3.5"闪存层。包括 Everpure 在内的存储供应商竞相成为 G3.5/G4 的后端。
+- **NVIDIA 已将这一层级体系标准化。** 其文档定义了从 G1（HBM）到 G4（网络化存储）的层级，NIXL 负责搬运字节，BlueField-4 STX/CMX 增加了一个机柜组（pod）级的"G3.5"闪存层。包括 Everpure 在内的存储供应商竞相成为 G3.5/G4 的后端。
 - **对倍数打折看待。** Everpure、WEKA、DDN 和 HPE 都宣称首 token 延迟加快 20 倍或更多，但大多以无缓存为基线；VAST 和 NVIDIA 则宣称功耗与吞吐量的提升。Everpure 自己 2026 年 11 月的测试显示，比普通 vLLM 快 5.4–11.5×，但只比 LMCache 快 1.7–2×[^40]。MLPerf Storage v3.0（2026 年 9 月）加入了首个中立的 KV 缓存测试[^1]。
 
 ## 对 Everpure 战略的意义
@@ -63,7 +63,7 @@ flowchart LR
 
 ### 重算还是读取：盈亏平衡点
 
-**算例（128K token 上下文，Llama 3.1 70B，8-GPU B200 级节点）。** 重算的线性层约需 2 × 70.6×10⁹ × 131,072 ≈ 1.85×10¹⁶ FLOPs，因果注意力另需约 2.25×10¹⁶（2 × n² × 8,192 × 80 层），合计 ≈ 4.1×10¹⁶ FLOPs。假设节点*实际交付* 16 PFLOPS（每 GPU 2 PFLOPS，这一假设远低于峰值）。则重算需要 **≈ 2.6 s 和 ≈ 21 GPU 秒**。经八块 400 Gb/s 网卡以约 80% 效率（320 GB/s）读取 43 GB 需要 **≈ 0.13 s**，且期间 GPU 空闲可用。70B 模型重建每字节 KV 要花费 50 万至 100 万 FLOPs，因此在每 GPU 2 PFLOPS 下，带宽高于**每 GPU ~2–5 GB/s** 时读取胜出：对 RDMA 闪存而言门槛很低，这也正是 KV 卸载之所以可行的原因。
+**算例（128K token 上下文，Llama 3.1 70B，8-GPU B200 级节点）。** 重算的线性层约需 2 × 70.6×10⁹ × 131,072 ≈ 1.85×10¹⁶ FLOPs，因果注意力另需约 2.25×10¹⁶（2 × n² × 8,192 × 80 层），合计 ≈ 4.1×10¹⁶ FLOPs。假设节点*实际交付* 16 PFLOPS（每 GPU 2 PFLOPS，这一假设远低于峰值）。则重算需要 **≈ 2.6 s 和 ≈ 21 GPU 秒**。经八块 400 Gb/s 网卡以约 80% 效率（320 GB/s）读取 43 GB 需要 **≈ 0.13 s**，且期间 GPU 空闲可用。这八个端口属于节点的*集群*网络；若走存储网络，按 NVIDIA 参考设计给出的每节点 40 GB/s 下限计[^48]，同样的读取约需 1.1 s，只比重算快约 2.4 倍，而不是 20 倍。70B 模型重建每字节 KV 要花费 50 万至 100 万 FLOPs，因此在每 GPU 2 PFLOPS 下，带宽高于**每 GPU ~2–5 GB/s** 时读取胜出：对 RDMA 闪存而言门槛很低，这也正是 KV 卸载之所以可行的原因。
 
 ![KV 缓存六个层级的堆叠示意图，包含延迟、到 GPU 的带宽和容量三列：G1 GPU HBM、G2 主机 DRAM、扩展 G2 的可选 CXL 内存、G3 本地 NVMe、G3.5 机柜组上下文内存（CMX）以及 G4 网络化共享存储；左侧箭头表示向下卸载/淘汰，右侧箭头表示向上加载/预取，CXL 下方的虚线标出内存到 I/O 的延迟断崖，G3 下方的点线标出 KV 在此之下变为跨服务器共享并可在重启后保留。](../assets/diagrams/ch32-kv-tiering.svg)
 
@@ -87,7 +87,7 @@ flowchart LR
 
 ### 软件栈：Dynamo、KVBM、NIXL、LMCache、llm-d
 
-NVIDIA 于 2025-03-18 在 GTC 上发布了开源分布式推理框架 **Dynamo**[^19]，并于 2026-03-16 宣布其达到生产就绪（1.0）[^20]。它在 TensorRT-LLM、vLLM 和 SGLang 之上实现 KV 感知路由和分离式推理服务。其 **KVBM** 将 KV 块分层存放在 G1（HBM）、G2（主机 DRAM）、G3（本地 SSD）和 G4（远程存储，被视为不透明的 blob 存储）中，在可用时通过 NIXL 和 GPUDirect Storage 完成磁盘 I/O[^21]。为节省 SSD 耐久度，近期版本只有在某个块被复用至少两次之后才把它从 DRAM 写到磁盘（这一默认值随版本而异）[^22]。底层的传输库 **NIXL** 具有插件式后端（UCX/RDMA、POSIX、GDS、对象存储、供应商自有）；这个插槽就是存储供应商进行集成的位置[^23]。
+NVIDIA 于 2025-03-18 在 GTC 上发布了开源分布式推理框架 **Dynamo**[^19]，并于 2026-03-16 宣布其达到生产就绪（1.0）[^20]。它在 TensorRT-LLM、vLLM 和 SGLang 之上实现 KV 感知路由和分离式推理服务。其 **KVBM** 将 KV 块分层存放在 G1（HBM）、G2（主机 DRAM）、G3（本地 SSD）和 G4（远程存储，被视为不透明的 blob 存储）中，在可用时通过 NIXL 和 GPUDirect Storage 完成磁盘 I/O[^21]。为节省 SSD 耐久度，近期版本只有在某个块被复用至少两次之后才把它从 DRAM 写到磁盘（这一默认值随版本而异）[^22]。KVBM 已在 Dynamo v1.8.0 中移除，用户改用推理引擎自带的卸载功能，或 Dynamo 的外部缓存管理器 KVCR[^47]。底层的传输库 **NIXL** 具有插件式后端（UCX/RDMA、POSIX、GDS、对象存储、供应商自有）；这个插槽就是存储供应商进行集成的位置[^23]。
 
 ```mermaid
 sequenceDiagram
@@ -253,3 +253,5 @@ timeline
 [^44]: Blocks & Files, "High-band memory capacity bottleneck avoidance by Kioxia and Nvidia," 2026-11-30. https://www.blocksandfiles.com/flash/2026/11/30/high-band-memory-capacity-bottleneck-avoidance-by-kioxia-and-nvidia/5313350 (retrieved 2026-12-23).
 [^45]: Blocks & Files, "Sandisk's flash revenue rocket accelerates some more," 2026-10-30. https://www.blocksandfiles.com/flash/2026/10/30/sandisks-flash-revenue-rocket-accelerates-some-more/5306734 (retrieved 2026-12-23).
 [^46]: NVIDIA, "NVIDIA Announces Financial Results for Third Quarter Fiscal 2027," 2026-11-17. https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027 (retrieved 2026-12-23).
+[^47]: NVIDIA, "KV Cache Management Overview," Dynamo documentation v1.8.0, n.d. ("KVBM was removed in v1.8.0"). https://docs.nvidia.com/dynamo/latest/kv-offload.md (retrieved 2026-12-30).
+[^48]: NVIDIA, "Network Fabrics," DGX SuperPOD reference architecture (B200), n.d. (storage I/O per node must exceed 40 GBps). https://docs.nvidia.com/dgx-superpod/reference-architecture-scalable-infrastructure-b200/latest/network-fabrics.html (retrieved 2026-12-30).

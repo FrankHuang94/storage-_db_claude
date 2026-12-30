@@ -78,7 +78,7 @@ VAST 在其专利和工程博客中描述的方法分三步[^16][^17][^15]：
 
 宽条带能降低开销，但传统上会让重建代价高昂。在 Reed-Solomon k+m 方案中，重建一个丢失的条带单元需要读取 k 个幸存单元。VAST 的局部可解码码增加了结构，使单个丢失单元只需约四分之一的条带即可重建[^20]。
 
-**算例数字**：VAST 在 75 个及以上 DBox 的集群上使用 146+4 条带，其开销为 4 ÷ 150 = 2.7%[^21]。普通 Reed-Solomon 重建一个单元需读取 146 个单元；读取约四分之一即约 37 个。对比经典的 8+2 布局：开销 20%，每次重建读取 8 个单元。VAST 以每单元约 4.6× 的重建读取量，换来了低 7× 的开销。重建分散到集群中的每个 CNode 和 SSD 上，因此实际重建耗时仍然很短。在一个 50 PB 可用容量的集群上，开销差距约值 50 ÷ 0.8 − 50 ÷ 0.973 ≈ 11 PB 的原始闪存。
+**算例数字**：VAST 的 146+4 条带在经典布局下约十个 DBox 即可用上；若还要丢得起一整个 DBox，则需 75 个及以上[^97]。其开销为 4 ÷ 150 = 2.7%[^21]。普通 Reed-Solomon 重建一个单元需读取 146 个单元；读取约四分之一即约 37 个。对比经典的 8+2 布局：开销 20%，每次重建读取 8 个单元。VAST 以每单元约 4.6× 的重建读取量，换来了低 7× 的开销。重建分散到集群中的每个 CNode 和 SSD 上，因此实际重建耗时仍然很短。在一个 50 PB 可用容量的集群上，开销差距约值 50 ÷ 0.8 − 50 ÷ 0.973 ≈ 11 PB 的原始闪存。
 
 **类比**：这类似于云存储的局部重建码（local reconstruction codes），或 HBM 中廉价的片上局部 ECC 与更强的系统级 ECC 之间的分工：大多数修复留在局部完成，只有罕见的多重故障才回退到宽码。
 
@@ -335,7 +335,7 @@ timeline
 | Rule of X | 228% | 在 10–30% FCF 利润率下意味着约 100% 增长（推算） | 2026-04[^42]；Bessemer[^48] |
 | CoreWeave 协议 | US$1.17B | 多年期；约占累计订单额的 29%（推算） | Reuters，2025-11-06[^54] |
 | 估值 ÷ CARR | 约 60× | 算例 | 算例 |
-| 最宽条带开销 | 2.7%（146+4） | 需 ≥75 个 DBox | VAST 博客[^21] |
+| 最宽条带开销 | 2.7%（146+4） | 要丢得起一个 DBox 需 ≥75 个；否则约 10 个 | VAST 博客[^21] |
 | SCM 占原始容量比例 | 约 0.9% | DF-3060V2 DBox | VAST 知识库[^9] |
 | 员工人数 | 约 1,200 | 约 1/3 在以色列，报道 | HPCwire，2026-03[^52] |
 
@@ -478,3 +478,4 @@ timeline
 [^94]: Everpure, "Operator's review of VAST DASE architecture," blog, 2026-12-15 (competitive content; vendor view). https://blog.everpuredata.com/purely-technical/operators-review-of-vast-dase-architecture/ (retrieved 2026-12-23).
 [^95]: MLCommons, "storage_results_v3.0" official results repository, 2026-09-01. https://github.com/mlcommons/storage_results_v3.0 (retrieved 2026-12-23).
 [^96]: Everpure, "What production AI demands from the data layer," blog, 2026-11-17. https://blog.everpuredata.com/solutions/what-production-ai-demands-from-the-data-layer/ (retrieved 2026-12-23).
+[^97]: VAST Data, "The VAST AI Operating System White Paper," n.d. (© 2026). https://www.vastdata.com/whitepaper (retrieved 2026-12-30).

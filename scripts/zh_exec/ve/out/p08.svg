@@ -1,0 +1,209 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 800" role="img" aria-label="左右两列对比：没有见证者时，两地在断网后都继续写，同一个账户出现两个余额；有见证者时，先抢到票的一方继续，另一方停止，数据只有一个版本。" font-family="&quot;Noto Sans CJK SC&quot;, sans-serif"><title>断网时谁说了算</title><defs></defs><rect width="960" height="800" fill="#fff"/><path d="M480 12V640" stroke="#CBD2D9" stroke-width="1.3"/>
+<text x="24" y="32" font-size="20" font-weight="700" text-anchor="start" fill="#0b3a5c">左</text>
+<text x="56" y="32" font-size="20" font-weight="600" text-anchor="start" fill="#20262D">只有两票：都以为对方死了</text>
+<text x="504" y="32" font-size="20" font-weight="700" text-anchor="start" fill="#0b3a5c">右</text>
+<text x="536" y="32" font-size="20" font-weight="600" text-anchor="start" fill="#20262D">加第三票：抢到票的才能写</text>
+<text x="24" y="78" font-size="16" font-weight="650" text-anchor="start" fill="#20262D">1  平时</text>
+<path d="M0 224H480" stroke="#CBD2D9" stroke-width="1"/>
+<text x="24" y="246" font-size="16" font-weight="650" text-anchor="start" fill="#20262D">2  两地之间的网络断了</text>
+<path d="M0 410H480" stroke="#CBD2D9" stroke-width="1"/>
+<text x="24" y="432" font-size="16" font-weight="650" text-anchor="start" fill="#20262D">3  接下来</text>
+<rect x="34" y="92" width="128" height="88" rx="5" fill="#F3F5F7" stroke="#20262D" stroke-width="1.5" />
+<rect x="42" y="100" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="56.2" y="100" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="70.4" y="100" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="84.6" y="100" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="98.8" y="100" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="113" y="100" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="127.2" y="100" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="141.4" y="100" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<text x="98" y="142" font-size="14" font-weight="500" text-anchor="middle" fill="#46505B">甲地阵列</text>
+<text x="98" y="168" font-size="21" font-weight="700" text-anchor="middle" fill="#20262D">余额 100</text>
+<rect x="318" y="92" width="128" height="88" rx="5" fill="#F3F5F7" stroke="#20262D" stroke-width="1.5" />
+<rect x="326" y="100" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="340.2" y="100" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="354.4" y="100" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="368.6" y="100" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="382.8" y="100" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="397" y="100" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="411.2" y="100" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="425.4" y="100" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<text x="382" y="142" font-size="14" font-weight="500" text-anchor="middle" fill="#46505B">乙地阵列</text>
+<text x="382" y="168" font-size="21" font-weight="700" text-anchor="middle" fill="#20262D">余额 100</text>
+<path d="M162 154H318" stroke="#6B7580" stroke-width="6"/>
+<rect x="34" y="262" width="128" height="88" rx="5" fill="#F3F5F7" stroke="#20262D" stroke-width="1.5" />
+<rect x="42" y="270" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="56.2" y="270" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="70.4" y="270" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="84.6" y="270" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="98.8" y="270" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="113" y="270" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="127.2" y="270" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="141.4" y="270" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<text x="98" y="312" font-size="14" font-weight="500" text-anchor="middle" fill="#46505B">甲地阵列</text>
+<text x="98" y="338" font-size="21" font-weight="700" text-anchor="middle" fill="#20262D">余额 100</text>
+<rect x="318" y="262" width="128" height="88" rx="5" fill="#F3F5F7" stroke="#20262D" stroke-width="1.5" />
+<rect x="326" y="270" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="340.2" y="270" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="354.4" y="270" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="368.6" y="270" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="382.8" y="270" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="397" y="270" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="411.2" y="270" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="425.4" y="270" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<text x="382" y="312" font-size="14" font-weight="500" text-anchor="middle" fill="#46505B">乙地阵列</text>
+<text x="382" y="338" font-size="21" font-weight="700" text-anchor="middle" fill="#20262D">余额 100</text>
+<path d="M162 332H226.0M254.0 332H318" stroke="#B9C1CA" stroke-width="6"/>
+<path d="M229 321L251 343M251 321L229 343" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M229 321L251 343M251 321L229 343" stroke="#C81E2B" stroke-width="4" stroke-linecap="round"/>
+<rect x="44" y="444" width="108" height="28" rx="3" fill="#DDE3E9" stroke="#20262D" stroke-width="1.1" />
+<text x="98" y="463" font-size="14.5" font-weight="600" text-anchor="middle" fill="#20262D">取走 30</text>
+<rect x="328" y="444" width="108" height="28" rx="3" fill="#DDE3E9" stroke="#20262D" stroke-width="1.1" />
+<text x="382" y="463" font-size="14.5" font-weight="600" text-anchor="middle" fill="#20262D">取走 50</text>
+<path d="M97 473L97 477.4L94.3 477.4L98 484L101.7 477.4L99 477.4L99 473Z" fill="#20262D" />
+<path d="M381 473L381 477.4L378.3 477.4L382 484L385.7 477.4L383 477.4L383 473Z" fill="#20262D" />
+<rect x="34" y="484" width="128" height="88" rx="5" fill="#F3F5F7" stroke="#20262D" stroke-width="1.5" />
+<rect x="42" y="492" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="56.2" y="492" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="70.4" y="492" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="84.6" y="492" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="98.8" y="492" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="113" y="492" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="127.2" y="492" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="141.4" y="492" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<text x="98" y="534" font-size="14" font-weight="500" text-anchor="middle" fill="#46505B">甲地阵列</text>
+<text x="98" y="560" font-size="21" font-weight="700" text-anchor="middle" fill="#C81E2B">余额 70</text>
+<rect x="318" y="484" width="128" height="88" rx="5" fill="#F3F5F7" stroke="#20262D" stroke-width="1.5" />
+<rect x="326" y="492" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="340.2" y="492" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="354.4" y="492" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="368.6" y="492" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="382.8" y="492" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="397" y="492" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="411.2" y="492" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="425.4" y="492" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<text x="382" y="534" font-size="14" font-weight="500" text-anchor="middle" fill="#46505B">乙地阵列</text>
+<text x="382" y="560" font-size="21" font-weight="700" text-anchor="middle" fill="#C81E2B">余额 50</text>
+<text x="240" y="520" font-size="18" font-weight="700" text-anchor="middle" fill="#C81E2B">两个真相</text>
+<text x="240" y="544" font-size="14" font-weight="400" text-anchor="middle" fill="#46505B">都对客户说“已写完”</text>
+<text x="24" y="606" font-size="15" font-weight="600" text-anchor="start" fill="#C81E2B">网络恢复后，没有任何程序知道该信哪个。正确答案是 20。</text>
+<text x="504" y="78" font-size="16" font-weight="650" text-anchor="start" fill="#20262D">1  平时</text>
+<path d="M480 224H960" stroke="#CBD2D9" stroke-width="1"/>
+<text x="504" y="246" font-size="16" font-weight="650" text-anchor="start" fill="#20262D">2  两地之间的网络断了</text>
+<path d="M480 410H960" stroke="#CBD2D9" stroke-width="1"/>
+<text x="504" y="432" font-size="16" font-weight="650" text-anchor="start" fill="#20262D">3  接下来</text>
+<rect x="514" y="92" width="128" height="88" rx="5" fill="#F3F5F7" stroke="#20262D" stroke-width="1.5" />
+<rect x="522" y="100" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="536.2" y="100" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="550.4" y="100" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="564.6" y="100" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="578.8" y="100" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="593" y="100" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="607.2" y="100" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="621.4" y="100" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<text x="578" y="142" font-size="14" font-weight="500" text-anchor="middle" fill="#46505B">甲地阵列</text>
+<text x="578" y="168" font-size="21" font-weight="700" text-anchor="middle" fill="#20262D">余额 100</text>
+<rect x="798" y="92" width="128" height="88" rx="5" fill="#F3F5F7" stroke="#20262D" stroke-width="1.5" />
+<rect x="806" y="100" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="820.2" y="100" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="834.4" y="100" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="848.6" y="100" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="862.8" y="100" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="877" y="100" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="891.2" y="100" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="905.4" y="100" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<text x="862" y="142" font-size="14" font-weight="500" text-anchor="middle" fill="#46505B">乙地阵列</text>
+<text x="862" y="168" font-size="21" font-weight="700" text-anchor="middle" fill="#20262D">余额 100</text>
+<path d="M642 154H798" stroke="#6B7580" stroke-width="6"/>
+<rect x="514" y="262" width="128" height="88" rx="5" fill="#F3F5F7" stroke="#20262D" stroke-width="1.5" />
+<rect x="522" y="270" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="536.2" y="270" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="550.4" y="270" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="564.6" y="270" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="578.8" y="270" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="593" y="270" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="607.2" y="270" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="621.4" y="270" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<text x="578" y="312" font-size="14" font-weight="500" text-anchor="middle" fill="#46505B">甲地阵列</text>
+<text x="578" y="338" font-size="21" font-weight="700" text-anchor="middle" fill="#20262D">余额 100</text>
+<rect x="798" y="262" width="128" height="88" rx="5" fill="#F3F5F7" stroke="#20262D" stroke-width="1.5" />
+<rect x="806" y="270" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="820.2" y="270" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="834.4" y="270" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="848.6" y="270" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="862.8" y="270" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="877" y="270" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="891.2" y="270" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="905.4" y="270" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<text x="862" y="312" font-size="14" font-weight="500" text-anchor="middle" fill="#46505B">乙地阵列</text>
+<text x="862" y="338" font-size="21" font-weight="700" text-anchor="middle" fill="#20262D">余额 100</text>
+<path d="M642 332H706.0M734.0 332H798" stroke="#B9C1CA" stroke-width="6"/>
+<path d="M709 321L731 343M731 321L709 343" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M709 321L731 343M731 321L709 343" stroke="#C81E2B" stroke-width="4" stroke-linecap="round"/>
+<polygon points="720,100 740.8,112 740.8,136 720,148 699.2,136 699.2,112" fill="#FFD3A1" stroke="#A85400" stroke-width="1.6"/>
+<text x="720" y="130" font-size="16" font-weight="700" text-anchor="middle" fill="#B45A00">票</text>
+<polygon points="720,252 740.8,264 740.8,288 720,300 699.2,288 699.2,264" fill="#FFD3A1" stroke="#A85400" stroke-width="1.6"/>
+<text x="720" y="282" font-size="16" font-weight="700" text-anchor="middle" fill="#B45A00">票</text>
+<path d="M642 276L692 276" fill="none" stroke="#fff" stroke-width="7"/><path d="M692 281.4L701 276L692 270.6Z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M642 276L692 276" fill="none" stroke="#A85400" stroke-width="3"/><path d="M692 281.4L701 276L692 270.6Z" fill="#A85400"/>
+<path d="M798 276L750 276" fill="none" stroke="#fff" stroke-width="7"/><path d="M750 270.6L741 276L750 281.4Z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M798 276L750 276" fill="none" stroke="#FFD3A1" stroke-width="3"/><path d="M750 270.6L741 276L750 281.4Z" fill="#FFD3A1"/>
+<text x="652" y="266" font-size="14" font-weight="600" text-anchor="start" fill="#B45A00">先到</text>
+<text x="756" y="266" font-size="14" font-weight="400" text-anchor="start" fill="#46505B">后到</text>
+<rect x="524" y="444" width="108" height="28" rx="3" fill="#DDE3E9" stroke="#20262D" stroke-width="1.1" />
+<text x="578" y="463" font-size="14.5" font-weight="600" text-anchor="middle" fill="#20262D">取走 30</text>
+<rect x="808" y="444" width="108" height="28" rx="3" fill="#DDE3E9" stroke="#20262D" stroke-width="1.1" />
+<text x="862" y="463" font-size="14.5" font-weight="600" text-anchor="middle" fill="#20262D">取走 50</text>
+<path d="M577 473L577 477.4L574.3 477.4L578 484L581.7 477.4L579 477.4L579 473Z" fill="#20262D" />
+<path d="M855 472L869 486M869 472L855 486" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M855 472L869 486M869 472L855 486" stroke="#C81E2B" stroke-width="3" stroke-linecap="round"/>
+<rect x="514" y="484" width="128" height="88" rx="5" fill="#F3F5F7" stroke="#20262D" stroke-width="1.5" />
+<rect x="522" y="492" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="536.2" y="492" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="550.4" y="492" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="564.6" y="492" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="578.8" y="492" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="593" y="492" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="607.2" y="492" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="621.4" y="492" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<text x="578" y="534" font-size="14" font-weight="500" text-anchor="middle" fill="#46505B">甲地阵列</text>
+<text x="578" y="560" font-size="21" font-weight="700" text-anchor="middle" fill="#20262D">余额 70</text>
+<rect x="798" y="484" width="128" height="88" rx="5" fill="#F3F5F7" stroke="#9AA4AE" stroke-width="1.5" />
+<rect x="806" y="492" width="11.6" height="24" rx="1.5" fill="#DDE3E9" stroke="#9AA4AE" stroke-width="0.8" />
+<rect x="820.2" y="492" width="11.6" height="24" rx="1.5" fill="#DDE3E9" stroke="#9AA4AE" stroke-width="0.8" />
+<rect x="834.4" y="492" width="11.6" height="24" rx="1.5" fill="#DDE3E9" stroke="#9AA4AE" stroke-width="0.8" />
+<rect x="848.6" y="492" width="11.6" height="24" rx="1.5" fill="#DDE3E9" stroke="#9AA4AE" stroke-width="0.8" />
+<rect x="862.8" y="492" width="11.6" height="24" rx="1.5" fill="#DDE3E9" stroke="#9AA4AE" stroke-width="0.8" />
+<rect x="877" y="492" width="11.6" height="24" rx="1.5" fill="#DDE3E9" stroke="#9AA4AE" stroke-width="0.8" />
+<rect x="891.2" y="492" width="11.6" height="24" rx="1.5" fill="#DDE3E9" stroke="#9AA4AE" stroke-width="0.8" />
+<rect x="905.4" y="492" width="11.6" height="24" rx="1.5" fill="#DDE3E9" stroke="#9AA4AE" stroke-width="0.8" />
+<text x="862" y="534" font-size="14" font-weight="500" text-anchor="middle" fill="#46505B">乙地：停止服务</text>
+<text x="862" y="560" font-size="21" font-weight="700" text-anchor="middle" fill="#20262D">拒绝写入</text>
+<polygon points="720,496 740.8,508 740.8,532 720,544 699.2,532 699.2,508" fill="#F2902F" stroke="#A85400" stroke-width="1.6"/>
+<text x="720" y="526" font-size="16" font-weight="700" text-anchor="middle" fill="#fff">票</text>
+<path d="M692 520L646 520" fill="none" stroke="#fff" stroke-width="7"/><path d="M646 514.6L637 520L646 525.4Z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M692 520L646 520" fill="none" stroke="#A85400" stroke-width="3"/><path d="M646 514.6L637 520L646 525.4Z" fill="#A85400"/>
+<text x="504" y="606" font-size="15" font-weight="600" text-anchor="start" fill="#20262D">乙地的业务改连甲地。网络恢复后，乙地补上差额即可。</text>
+<path d="M746.1 94.7L738 112" fill="none" stroke="#fff" stroke-width="4" stroke-opacity=".85"/><path class="lead" data-n="30" d="M746.1 94.7L738 112" fill="none" stroke="#20262D" stroke-width="1.3"/>
+<circle cx="738" cy="112" r="3.4" fill="#20262D" stroke="#fff" stroke-width="1.2"/>
+<rect x="738" y="68" width="28" height="28" rx="14" fill="#B45A00" stroke="#fff" stroke-width="1.5"/><text x="752" y="87.6" font-size="16" font-weight="700" text-anchor="middle" fill="#fff">30</text>
+<text x="773" y="87.4" font-size="15" font-weight="500" text-anchor="start" fill="#20262D" stroke="#fff" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">见证者</text>
+<path d="M0 640H960" stroke="#CBD2D9" stroke-width="1.3"/>
+<text x="24" y="670" font-size="18" font-weight="650" text-anchor="start" fill="#20262D">为什么票数要是奇数？</text>
+<rect x="24" y="688" width="20" height="20" rx="3" fill="#F2902F" stroke="#A85400" stroke-width="1" />
+<rect x="49" y="688" width="20" height="20" rx="3" fill="#F2902F" stroke="#A85400" stroke-width="1" />
+<text x="24" y="732" font-size="15" font-weight="500" text-anchor="start" fill="#20262D">2 票：过半要 2 票</text>
+<text x="24" y="754" font-size="16" font-weight="700" text-anchor="start" fill="#C81E2B">能坏 0 个</text>
+<rect x="256" y="688" width="20" height="20" rx="3" fill="#F2902F" stroke="#A85400" stroke-width="1" />
+<rect x="281" y="688" width="20" height="20" rx="3" fill="#F2902F" stroke="#A85400" stroke-width="1" />
+<rect x="306" y="688" width="20" height="20" rx="3" fill="#FFD3A1" stroke="#A85400" stroke-width="1" />
+<text x="256" y="732" font-size="15" font-weight="500" text-anchor="start" fill="#20262D">3 票：过半要 2 票</text>
+<text x="256" y="754" font-size="16" font-weight="700" text-anchor="start" fill="#20262D">能坏 1 个</text>
+<rect x="488" y="688" width="20" height="20" rx="3" fill="#F2902F" stroke="#A85400" stroke-width="1" />
+<rect x="513" y="688" width="20" height="20" rx="3" fill="#F2902F" stroke="#A85400" stroke-width="1" />
+<rect x="538" y="688" width="20" height="20" rx="3" fill="#F2902F" stroke="#A85400" stroke-width="1" />
+<rect x="563" y="688" width="20" height="20" rx="3" fill="#FFD3A1" stroke="#A85400" stroke-width="1" />
+<text x="488" y="732" font-size="15" font-weight="500" text-anchor="start" fill="#20262D">4 票：过半要 3 票</text>
+<text x="488" y="754" font-size="16" font-weight="700" text-anchor="start" fill="#20262D">能坏 1 个</text>
+<rect x="720" y="688" width="20" height="20" rx="3" fill="#F2902F" stroke="#A85400" stroke-width="1" />
+<rect x="745" y="688" width="20" height="20" rx="3" fill="#F2902F" stroke="#A85400" stroke-width="1" />
+<rect x="770" y="688" width="20" height="20" rx="3" fill="#F2902F" stroke="#A85400" stroke-width="1" />
+<rect x="795" y="688" width="20" height="20" rx="3" fill="#FFD3A1" stroke="#A85400" stroke-width="1" />
+<rect x="820" y="688" width="20" height="20" rx="3" fill="#FFD3A1" stroke="#A85400" stroke-width="1" />
+<text x="720" y="732" font-size="15" font-weight="500" text-anchor="start" fill="#20262D">5 票：过半要 3 票</text>
+<text x="720" y="754" font-size="16" font-weight="700" text-anchor="start" fill="#20262D">能坏 2 个</text>
+<text x="24" y="786" font-size="14" font-weight="400" text-anchor="start" fill="#6B7580">余额数字为示意。见证者不存数据，只投票，应放在两地之外。阵列自身损坏、或见证者也失联时，各家处理方式不同。</text></svg>

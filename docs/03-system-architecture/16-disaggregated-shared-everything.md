@@ -65,7 +65,7 @@ sequenceDiagram
 
 The persistence point is the mirrored SCM copy, with the two copies placed in different DBoxes and DNodes[^8][^10]. The expensive work happens during **migration**, when a CNode reduces data and lays it onto QLC in large stripes[^11]. Big sequential stripes match QLC's large program and erase units and keep write amplification low (see [Chapter 3](../01-storage-fundamentals/03-inside-an-ssd.md)). This is the storage version of a write-combining buffer.
 
-**Worked example (fabric amplification).** A client writes 1 GB/s. The front-end network carries 1 GB/s. The back-end carries 2 GB/s into SCM for the two mirror copies, about 1 GB/s back out during migration, and about 1.03 GB/s into QLC once a 146+4 stripe is added. That is roughly **4 GB/s of back-end traffic per 1 GB/s of client writes**, before data reduction, which shrinks only the QLC leg. Sustained writes are therefore bounded by SCM write bandwidth and fabric capacity, not by QLC.
+**Worked example (fabric amplification).** A client writes 1 GB/s. The front-end network carries 1 GB/s. The back-end carries 2 GB/s into SCM for the two mirror copies, about 1 GB/s back out during migration, and about 1.03 GB/s into QLC once a 146+4 stripe is added. That is roughly **4 GB/s of back-end traffic per 1 GB/s of client writes**, before data reduction, which shrinks only the QLC leg. Sustained writes are therefore bounded by SCM write bandwidth and fabric capacity, not by QLC. Newer releases protect the write buffer with double-parity erasure coding across up to 12 SCM SSDs instead of mirroring it, which cuts the SCM leg from 2 GB/s to about 1.2 and the total to roughly 3.2[^28].
 
 ### Tracing a read
 
@@ -92,7 +92,7 @@ sequenceDiagram
 
 ### How it scales and where it hits walls
 
-Adding CNodes buys protocol and reduction horsepower without moving data. Adding DBoxes buys capacity and media bandwidth, and also makes erasure coding cheaper. VAST caps a stripe at twice the number of DBoxes when enclosure-level protection is on. A 20-DBox cluster therefore runs 36+4 stripes (10% overhead), and at 75+ DBoxes it reaches 146+4 (2.7%)[^10][^12]. Compare a typical shared-nothing 8+2 (20%). For 10 PB usable, 8+2 needs 10 ÷ 0.8 = 12.5 PB raw, while 146+4 needs 10 ÷ 0.973 ≈ 10.3 PB. That is **~18% fewer drives**, the largest single capacity-side saving.
+Adding CNodes buys protocol and reduction horsepower without moving data. Adding DBoxes buys capacity and media bandwidth, and also makes erasure coding cheaper. VAST caps a stripe at twice the number of DBoxes when enclosure-level protection is on. A 20-DBox cluster therefore runs 36+4 stripes (10% overhead), and at 75+ DBoxes it reaches 146+4 (2.7%)[^10][^12]. Without enclosure protection (the "classic" layout) a cluster with more than about 150 SSDs, roughly ten DBoxes, already runs 146+4, but it then goes offline if any one DBox does[^28]. Compare a typical shared-nothing 8+2 (20%). For 10 PB usable, 8+2 needs 10 ÷ 0.8 = 12.5 PB raw, while 146+4 needs 10 ÷ 0.973 ≈ 10.3 PB. That is **~18% fewer drives**, the largest single capacity-side saving.
 
 ![Two-panel illustrative line chart of hardware cost index. Panel A holds capacity at 5 PB and raises required throughput: shared-nothing cost rises steeply past about 180 GB/s while DASE rises slowly. Panel B holds throughput at 200 GB/s and raises capacity: the two lines are close near 6 PB and diverge modestly at 30 PB.](../assets/charts/ch16-scaling.svg)
 
@@ -178,7 +178,7 @@ The roots are older: VAXclusters and Oracle RAC were "shared-disk" designs that 
 | Metric | Value | Context | Source / date |
 |---|---|---|---|
 | SCM share of DBox raw capacity | ~0.9% (12 TB vs 1,352 TB) | VAST DF-3060V2 | VAST KB[^9], retrieved 2026-11 |
-| Widest VAST stripe / overhead | 146+4 / 2.7% | Needs ≥75 DBoxes with DBox-HA | VAST blog[^10] |
+| Widest VAST stripe / overhead | 146+4 / 2.7% | ≥75 DBoxes with DBox-HA; ~10 DBoxes without it, but then one lost DBox takes the cluster offline | VAST blog[^10] |
 | DBox-HA minimum | 8 DBoxes | Stripe ≤ 2× DBox count | VAST KB[^12] |
 | RDMA NVMe-oF latency adder | ~5–15 µs | Per access vs local NVMe | SNIA 2016[^5] |
 | FlashBlade//EXA tested throughput | >5 TB/s with 60 data nodes | Company-stated; ≥83 GB/s per node | Everpure tech brief[^3] |
@@ -253,3 +253,4 @@ The roots are older: VAXclusters and Oracle RAC were "shared-disk" designs that 
 [^25]: World Wide Technology, "Hands-on with Everpure's FlashBlade//EXA," n.d. https://www.wwt.com/blog/hands-on-with-everpures-flashblade-exa (retrieved 2026-11-01).
 [^26]: Blocks & Files, "VAST Data's universal filesystem," 2019-02-26. https://blocksandfiles.com/2019/02/26/vast-datas-universal-filesystem/ (retrieved 2026-11-01).
 [^27]: StorageNewsletter, "Scale your AI ambitions with Dell storage and NVIDIA," 2026-03-27. https://www.storagenewsletter.com/2026/03/27/scale-your-ai-ambitions-with-dell-storage-and-nvidia/ (retrieved 2026-11-01).
+[^28]: VAST Data, "The VAST AI Operating System White Paper," n.d. (© 2026). https://www.vastdata.com/whitepaper (retrieved 2026-12-30).

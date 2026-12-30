@@ -40,6 +40,18 @@ ol.ten { font-size: 12.2pt; line-height: 1.72; padding-left: 7.5mm; } ol.ten li 
 .dots { letter-spacing: .4mm; color: #257de0; white-space: nowrap; } .dots i { color: #cfd7df; font-style: normal; }
 .cover { padding: 0; background: #0b3a5c; color: #fff; }
 .toc .tgs { column-count: 3; column-gap: 7mm; margin-top: 2mm; }
-.tg { break-inside: avoid; margin-bottom: 3mm; } .tp { font-weight: 700; font-size: 10.2pt; color: #0b3a5c; border-bottom: .3mm solid #0b3a5c; padding-bottom: .7mm; margin-bottom: .9mm; }
+.tg { margin-bottom: 3mm; } .tp { break-after: avoid; } .ti { break-inside: avoid; } .tp { font-weight: 700; font-size: 10.2pt; color: #0b3a5c; border-bottom: .3mm solid #0b3a5c; padding-bottom: .7mm; margin-bottom: .9mm; }
 .ti { display: flex; justify-content: space-between; gap: 3mm; font: 400 8.9pt/1.7 "Noto Sans CJK SC", sans-serif; color: #1b2430; text-decoration: none; }
 .ti .tn { color: #5a6572; }
+
+/* explainer drawings */
+.plate .lead { margin-bottom: 1.5mm; } figure.plate { margin: 1mm 0 2.5mm; } figure.plate svg { width: 100%; }
+.px { display: grid; grid-template-columns: 1fr 1.12fr; gap: 6mm; font-family: "Noto Sans CJK SC", sans-serif; font-size: 9.1pt; line-height: 1.5; }
+.px p { margin: 0 0 1.2mm; font-size: 9.1pt; line-height: 1.5; text-align: left; text-indent: 0; }
+.parts { margin: 0; font-size: 9.1pt; line-height: 1.45; } .parts td { padding: .7mm 1mm; border-bottom: .2mm solid #dfe5ea; vertical-align: top; border-top: 0; }
+.parts td:first-child { width: 6mm; } .parts td:nth-child(2) { width: 24mm; }
+.parts i { display: inline-block; min-width: 4.4mm; height: 4.4mm; border-radius: 2.2mm; color: #fff; font: 700 7.6pt/4.4mm "Noto Sans CJK SC"; text-align: center; } .parts i.sq { min-width: 3.4mm; height: 3.4mm; border-radius: .6mm; margin: .5mm; }
+ul.sts { list-style: none; margin: 0; padding: 0; } ul.sts li { margin: 0 0 .8mm; font-size: 9.1pt; line-height: 1.5; padding-left: 0; } ul.sts li::before { content: none; }
+.st { font-weight: 700; font-size: 7.6pt; padding: .2mm 1.2mm; border-radius: .7mm; margin-right: 1.4mm; } .st.有 { background: #d8f0e2; color: #155c30; } .st.简 { background: #e6ebf0; color: #42505d; } .st.推 { background: #fde3cc; color: #8a4200; }
+.lk { font: 8.4pt/1.5 "Noto Sans CJK SC", sans-serif; color: #5a6572; margin: 1.5mm 0 0; text-indent: 0; text-align: left; } .lk a { color: #1e57c4; text-decoration: none; border-bottom: .15mm solid #b5c9ee; }
+.tg.pt .tp { color: #b45a00; border-color: #b45a00; }

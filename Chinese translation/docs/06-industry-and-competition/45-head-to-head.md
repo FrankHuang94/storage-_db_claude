@@ -50,7 +50,7 @@ FlashBlade//EXA 是 Everpure 进入由 VAST、WEKA 和 DDN 开拓的 GPU 集群�
 | 协议 | pNFS（NFSv4.1 元数据，RDMA 数据）；新增 S3 over RDMA，但有早期版本限制[^73] | NFS、SMB、S3、NVMe/TCP 块、Kafka API、SQL[^3] | POSIX、NFS、SMB、S3 | POSIX（Lustre）；S3、SDK、KV、有限 POSIX（Infinia 2.4）[^8] |
 | 数据保护 / 数据缩减 | 元数据核心上使用 Purity 缩减；数据节点方案随 Purity//DN 版本线发布 [VERIFY: 数据节点纠删码与缩减的具体细节] | 局部可解码码（locally decodable codes）最高 146+4（2.7%）；全局相似性缩减，中位数约 2:1（公司自述）[^10][^11] | 纠删码 3–16 数据 + 2 或 4 校验[^12]；数据缩减为 NeuralMesh 6 新增，宣称最高 6 倍并提供保证；GA 尚未确认[^13] | OST 之下使用 RAID，EXAScaler 基本无缩减；Infinia 宣称最高 10 倍[^8] |
 | 介质 / 硬件模式 | 元数据使用 Everpure DFM 刀片；数据节点为客户自购的第三方 NVMe 服务器[^14]；截至 2026 年 12 月未发现 DFM 数据节点出货[^65] | 软件运行在经认证的合作伙伴硬件上，硬件按成本价供应（Gemini）或通过 OEM 提供[^15] | 软件运行在经认证的服务器、WEKApod 设备、GPU 服务器或云上 | DDN 自制的 AI400X 系列设备；EXAScaler 7 计划于 2027 年上半年登陆第三方服务器[^61]；Infinia 运行在通用服务器上 |
-| 规模声明 | >10 TB/s 读取，单一命名空间（厂商初步数据，2025-03）[^16] | 2.7% 开销需要 ≥75 个 DBox[^10]；TACC Horizon 高速层，400 PB 全闪存（TACC 自述）[^17] | WEKApod 3 Prime Max：每机架 441.5 PB 原始容量、1.1 EB"有效"容量（假设约 2.5:1）[^18] | Eos：48 台 AI400X2，约 4 TB/s[^19]；xAI 的 350 PB Infinia 集群（公司自述）[^20] |
+| 规模声明 | >10 TB/s 读取，单一命名空间（厂商初步数据，2025-03）[^16] | 2.7% 开销：要丢得起一个 DBox 需 ≥75 个，否则约 10 个[^10][^75]；TACC Horizon 高速层，400 PB 全闪存（TACC 自述）[^17] | WEKApod 3 Prime Max：每机架 441.5 PB 原始容量、1.1 EB"有效"容量（假设约 2.5:1）[^18] | Eos：48 台 AI400X2，约 4 TB/s[^19]；xAI 的 350 PB Infinia 集群（公司自述）[^20] |
 | 性能声明（基准测试，日期） | MLPerf Storage v3.0：检查点写入 877.5 GiB/s，KV 读取 1,623.4 GiB/s（2026-09）[^21]，无训练成绩[^63]；SPEC AI_IMAGE 6,300 AI_Jobs（2026-02）[^22]；IO500 SC26 无条目[^64] | 任何一轮都没有 MLPerf 或 SPEC 提交[^21]；IO500 SC26 有两个条目，分列第 31 和第 38[^64] | 在 HPE 硬件上取得 SPECstorage 2020 全部五项负载第一（2025-02）[^23]，AI_IMAGE 此后被 EXA 超越；仅参加过 MLPerf v0.5/v1.0；Samsung 基于 WEKA 的系统在 IO500 SC26 得分 827[^64] | MLPerf v2.0：单台 AI400X3 读取 >110 GiB/s（2025-08）[^24]；AI400X3M 数据手册每 2U 190/110 GB/s（2026-06）[^25]；IO500 SC26 条目最多（17 个，本图谱统计），最高排名第十[^64] |
 | KV 缓存产品 | FlashBlade（含 EXA）上的 PureKVA：1.0 版于 2026-06-26 GA[^66]；TTFT"最高 20 倍"版本[^26]已于 Q3 FY27 交付[^68]；自测比 vLLM 快 5.4–11.5 倍，比 LMCache 快 1.7–2 倍[^67] | VUA 开源 KV 软件（2025 年 4 月）[^27]；GPU 服务器内的 BlueField-4 CNode，硬件 2026 年下半年[^28]，截至 2026-12-23 未发现出货 | Augmented Memory Grid，2025-11-18 商用（OCI）[^29] | Infinia 与 EXAScaler 通过 Dynamo/NIXL 接入（2026-06）[^25]；厂商测试 27 倍[^30] |
 | NVIDIA-Certified Storage 名单，2026 年 12 月[^60]：Foundation ≤256 块 GPU，Enterprise ≤4,000 块，NCP 约 100,000 块，须依次取得；SuperPOD 单独列名 | EXA：仅 Foundation。FlashBlade//S500：三级齐全并列入 SuperPOD，但 NCP 仅有 HGX 设计；SuperPOD 始于 2024 年[^31][^32] | 三级齐全并列入 SuperPOD（2023 年首次认证[^34]）；NVIDIA 是其投资方 | 三级齐全并列入 SuperPOD（WEKApod，始于 2024 年[^35]）；NVIDIA 是其投资方 | 三级齐全并列入 SuperPOD（AI400X3；NCP 始于 2024 年[^36]）；为 NVIDIA 的 Selene 和 Eos 提供存储[^19] |
@@ -170,7 +170,7 @@ timeline
 | EXA KV 缓存读取 | 1,623.4 GiB/s | 20 个数据节点、51 台主机，两次运行中较好的一次；约每秒 41 个 128K token 的 70B 上下文（算例） | StorageReview, 2026-09[^21]；MLCommons[^63] |
 | EXA 在 NVIDIA 认证名单上的级别 | Foundation（≤256 块 GPU） | 距 NCP 还差两级；三家对手在每一级都有列名 | NVIDIA 名单，2026-12-23 读取[^60] |
 | DDN Eos | 48 台 AI400X2，约 4 TB/s | NVIDIA 自有的 576 节点 DGX H100 集群 | DDN, 2024-03[^19] |
-| VAST 最宽条带 | 146+4，2.7% 开销 | 需要 ≥75 个 DBox | VAST blog[^10] |
+| VAST 最宽条带 | 146+4，2.7% 开销 | 要丢得起一个 DBox 需 ≥75 个；否则约 10 个 | VAST blog[^10] |
 | WEKA 纠删码 | 16+4 保留原始容量的 80% | 3–16 数据 + 2 或 4 校验 | WEKA docs[^12] |
 | 50 PB 可用容量所需原始闪存 | 51.4 PB（VAST）vs 62.5 PB（16+4 或 8+2） | 缩减前相差约 11 PB | 算例 |
 | VAST 与 CoreWeave 的交易 | US$1.17B | 多年期，Reuters 报道 | Reuters, 2025-11-06[^49] |
@@ -290,3 +290,4 @@ timeline
 [^72]: Everpure, Form 10-Q for the quarter ended 2026-11-01, filed 2026-12-09, Note 8. https://www.sec.gov/Archives/edgar/data/0001474432/000147443226000114/pstg-20261101.htm (retrieved 2026-12-23).
 [^73]: Everpure, "What production AI demands from the data layer," blog, 2026-11-17. https://blog.everpuredata.com/solutions/what-production-ai-demands-from-the-data-layer/ (retrieved 2026-12-23).
 [^74]: NVIDIA, "NVIDIA Announces Financial Results for Third Quarter Fiscal 2027," 2026-11-17. https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027 (retrieved 2026-12-23).
+[^75]: VAST Data, "The VAST AI Operating System White Paper," n.d. (© 2026). https://www.vastdata.com/whitepaper (retrieved 2026-12-30).

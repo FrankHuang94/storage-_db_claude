@@ -76,7 +76,7 @@ VAST's approach, described in its patent and engineering blog, works in three st
 
 Wide stripes cut overhead but traditionally made rebuilds expensive. With Reed-Solomon k+m, rebuilding one lost strip means reading k surviving strips. VAST's locally decodable codes add structure so that a single lost strip can be rebuilt from about a quarter of the stripe[^20].
 
-**Worked numbers.** A 146+4 stripe, which VAST uses on clusters of 75 or more DBoxes, has an overhead of 4 ÷ 150 = 2.7%[^21]. Plain Reed-Solomon would read 146 strips to rebuild one. Reading about a quarter means roughly 37. Compare a classic 8+2 layout, at 20% overhead and 8 reads per rebuild. VAST gets 7× lower overhead for about 4.6× more rebuild reads per strip. The rebuild is spread across every CNode and SSD in the cluster, so wall-clock rebuild time stays short. On a 50 PB usable cluster the overhead gap is worth about 50 ÷ 0.8 − 50 ÷ 0.973 ≈ 11 PB of raw flash.
+**Worked numbers.** A 146+4 stripe, which VAST reaches at about ten DBoxes in its classic layout, or at 75 or more when the cluster must also survive losing a whole DBox[^97], has an overhead of 4 ÷ 150 = 2.7%[^21]. Plain Reed-Solomon would read 146 strips to rebuild one. Reading about a quarter means roughly 37. Compare a classic 8+2 layout, at 20% overhead and 8 reads per rebuild. VAST gets 7× lower overhead for about 4.6× more rebuild reads per strip. The rebuild is spread across every CNode and SSD in the cluster, so wall-clock rebuild time stays short. On a 50 PB usable cluster the overhead gap is worth about 50 ÷ 0.8 − 50 ÷ 0.973 ≈ 11 PB of raw flash.
 
 **Bridge.** This resembles cloud storage's local reconstruction codes, or HBM's split between cheap local on-die ECC and stronger system-level ECC: most repairs stay local, and only rare multi-failure cases fall back to the wide code.
 
@@ -333,7 +333,7 @@ The trajectory has three phases: a storage architecture (2016–2020), a softwar
 | Rule of X | 228% | Implies ~100% growth at 10–30% FCF margin (worked inference) | 2026-04[^42]; Bessemer[^48] |
 | CoreWeave agreement | US$1.17B | Multi-year; ~29% of cumulative bookings (worked) | Reuters, 2025-11-06[^54] |
 | Valuation ÷ CARR | ~60× | Worked example | Worked example |
-| Widest stripe overhead | 2.7% (146+4) | Needs ≥75 DBoxes | VAST blog[^21] |
+| Widest stripe overhead | 2.7% (146+4) | ≥75 DBoxes if one may fail; ~10 if not | VAST blog[^21] |
 | SCM share of raw | ~0.9% | DF-3060V2 DBox | VAST KB[^9] |
 | Headcount | ~1,200 | ~1/3 in Israel, reported | HPCwire, 2026-03[^52] |
 
@@ -476,3 +476,4 @@ The trajectory has three phases: a storage architecture (2016–2020), a softwar
 [^94]: Everpure, "Operator's review of VAST DASE architecture," blog, 2026-12-15 (competitive content; vendor view). https://blog.everpuredata.com/purely-technical/operators-review-of-vast-dase-architecture/ (retrieved 2026-12-23).
 [^95]: MLCommons, "storage_results_v3.0" official results repository, 2026-09-01. https://github.com/mlcommons/storage_results_v3.0 (retrieved 2026-12-23).
 [^96]: Everpure, "What production AI demands from the data layer," blog, 2026-11-17. https://blog.everpuredata.com/solutions/what-production-ai-demands-from-the-data-layer/ (retrieved 2026-12-23).
+[^97]: VAST Data, "The VAST AI Operating System White Paper," n.d. (© 2026). https://www.vastdata.com/whitepaper (retrieved 2026-12-30).

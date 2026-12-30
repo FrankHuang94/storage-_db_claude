@@ -12,7 +12,7 @@ def cover():
         y += 48
     return (f'<div style="padding:34mm 20mm 0"><div style="font-size:11pt;color:#a9c4dc;font-weight:500">EVERPURE TECH ATLAS · 中文高管速读版</div>'
             f'<div style="font-size:35pt;line-height:1.28;font-weight:700;margin-top:7mm">Everpure<br>与 AI 存储</div>'
-            f'<div style="font-size:14.5pt;line-height:1.7;margin-top:6mm;color:#dbe7f1">用五十余页读懂存储技术、Everpure 的护城河、<br>竞争对手，以及背后的战略含义</div>'
+            f'<div style="font-size:14.5pt;line-height:1.7;margin-top:6mm;color:#dbe7f1">用近七十页和十四张图解读懂存储技术、Everpure 的护城河、<br>竞争对手，以及背后的战略含义</div>'
             f'<div style="margin-top:20mm;width:170mm">{svg(y, s)}</div>'
             f'<div style="font-size:8.6pt;color:#a9c4dc;margin-top:3.5mm">存储价值栈的八层。高亮两层是 Everpure 真正自有的核心：阵列软件与闪存管理。</div>'
             f'<div style="position:absolute;bottom:17mm;left:20mm;right:20mm;font-size:8.6pt;line-height:1.75;color:#a9c4dc;border-top:.25mm solid #3c6485;padding-top:3.5mm">'
@@ -54,7 +54,7 @@ PAGES = [
     Page(0, "封面", "", cover(), cls="cover"),
     Page(0, "怎么用这份速读", "",
          COLS(P("读者设定：懂芯片、NAND 基础、数据中心经济性和交易，但不熟悉存储系统。目标不是会做，而是**能在白板上讲清原理、说出取舍、问出好问题**。") +
-              P("每页标题就是结论，页脚注明出处。想深入，就按页脚去读全书。"),
+              P("每页标题就是结论，页脚注明出处。十四张**图解**把最难用文字讲清的机制画了出来，并标明哪些有据可查，哪些是简化或推断。"),
               TBL(["时间", "怎么读"], [["10 分钟", "第 @@ten@@–@@nums@@ 页：十句话、全景图、十个数字"], ["1 小时", "再读第二、三部分：架构与 Everpure"], ["半天", "通读，最后用第 @@dont@@–@@glos@@ 页自测"], ["会前一晚", "第 @@ask@@–@@dont@@ 页的提问与避坑清单"]], [26, 74]), "1.05fr 1fr"),
          P("**数字标签：**{公司自述} 来自厂商、未经独立核实；{媒体报道} 来自媒体；{算例} 是按注明假设推算；{本图谱判断} 是分析意见。{推算} 与 {示意} 分别是由公开数字推出和仅供说明。没有标签的数字，来源见页脚；量级范围为图谱综合估计。引用数字时，请连同日期和标签一起说。"),
          '<div class="tgs">%%TOC%%</div>', src="图谱第 0.1 章", cls="toc"),

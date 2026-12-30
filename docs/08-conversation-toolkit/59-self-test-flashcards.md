@@ -841,7 +841,7 @@ When a workload's throughput-to-capacity mix is far from what a fixed server bun
 <details>
 <summary><strong>Q91.</strong> (L2) What are DASE's walls?</summary>
 
-The fabric, because every I/O crosses the back end; the enclosure, a whole failure domain; and minimum size, because the widest 146+4 stripe needs at least 75 DBoxes. ([Ch 16](../03-system-architecture/16-disaggregated-shared-everything.md))
+The fabric, because every I/O crosses the back end; the enclosure, a whole failure domain; and minimum size, because running the widest 146+4 stripe and still surviving the loss of a DBox needs at least 75 of them. ([Ch 16](../03-system-architecture/16-disaggregated-shared-everything.md))
 
 </details>
 

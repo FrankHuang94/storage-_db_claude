@@ -63,19 +63,24 @@ def load():
             pages += importlib.import_module(f"zh_exec.part{n}").PAGES
         except ModuleNotFoundError as e:
             print("skip", e)
-    return pages
+    from zh_exec.plates import insert
+    return insert(pages)
 
 
 def toc(pages) -> str:
-    out, cur = "", None
+    out, cur, plates = "", None, ""
     for i, pg in enumerate(pages, 1):
         if pg.cls in ("cover", "toc"):
+            continue
+        item = f'<a class="ti" href="#p{i}"><span class="tt">{inline(pg.short)}</span><span class="tn">{i}</span></a>'
+        if pg.cls == "plate":
+            plates += item.replace("图解 ", "")
             continue
         if pg.part != cur:
             out += ("</div>" if cur is not None else "") + f'<div class="tg"><div class="tp">{PARTS[pg.part]}</div>'
             cur = pg.part
-        out += f'<a class="ti" href="#p{i}"><span class="tt">{inline(pg.short)}</span><span class="tn">{i}</span></a>'
-    return out + "</div>"
+        out += item
+    return out + f'</div><div class="tg pt"><div class="tp">图解 · 十四张原理图</div>{plates}</div>'
 
 
 def render(pages, only=None) -> str:
@@ -106,11 +111,14 @@ def render(pages, only=None) -> str:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default=str(OUT)); ap.add_argument("--html"); ap.add_argument("--only")
+    ap.add_argument("--out", default=str(OUT)); ap.add_argument("--html"); ap.add_argument("--only"); ap.add_argument("--draw", action="store_true", help="redraw the explainer drawings first")
     a = ap.parse_args()
     only = None
     if a.only:
         only = {n for part in a.only.split(",") for n in (range(int(part.split("-")[0]), int(part.split("-")[-1]) + 1))}
+    if a.draw:
+        for f in sorted((Path(__file__).parent / "zh_exec" / "ve").glob("p[0-9]*.py")):
+            subprocess.run([sys.executable, str(f)], check=True, stdout=subprocess.DEVNULL)
     pages = load()
     with tempfile.TemporaryDirectory() as d:
         h = Path(a.html or f"{d}/exec.html").resolve(); h.write_text(render(pages, only))
