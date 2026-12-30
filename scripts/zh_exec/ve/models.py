@@ -75,10 +75,15 @@ def cell(bits, window=6.0, sigma=0.075):
     return n, gap, 2 * (n - 1) / n * q(gap / 2 / sigma)
 
 
-def checkpoint(M, C):
-    """Young/Daly: best interval between saves, and share of time lost to saving plus redoing work."""
+def checkpoint(M, C, background=False):
+    """Young/Daly: best interval between saves, and share of time lost to saving plus redoing work.
+
+    background=True: the save drains to shared storage until the next one starts. Until it has landed, a failure
+    falls back to the save before it, so the work to redo is half an interval plus the time of the drain.
+    """
     tau = math.sqrt(2 * C * M)
-    return tau, C / tau, tau / 2 / M
+    drain = tau - C if background else 0
+    return tau, C / tau, (tau / 2 + drain) / M
 
 
 def stripe(boxes, per_box, max_data=146, parity=4, ssd_per_box=22):
@@ -109,9 +114,9 @@ def reduction(seed=7):
 if __name__ == "__main__":
     print("WAF (report: 7.8 at 7%, 2.1 at 37%)", {op: round(gc_waf(op), 2) for op in (.07, .145, .2, .28, .37)})
     for b in (1, 2, 3, 4, 5):
-        print("cell", b, "bit", [round(x, 6) for x in cell(b)], "worn", round(cell(b, sigma=.12)[2], 6))
-    for n, M, C in (("16K sync", 3.1 * 3600, 60), ("16K async", 3.1 * 3600, 2), ("100K sync", 1800, 60), ("100K async", 1800, 2)):
-        t, a, b = checkpoint(M, C); print("ckpt", n, f"tau {t / 60:.1f} min, saving {a:.1%} + redo {b:.1%} = {a + b:.1%}; drain {6480 / t:.0f} GB/s")
+        print("cell", b, "bit", [round(x, 6) for x in cell(b)], "worn", round(cell(b, sigma=.10)[2], 6))
+    for n, M, C in (("16K sync", 3.1 * 3600, 60), ("16K async", 3.1 * 3600, 2), ("100K sync", 3.1 * 3600 * 16384 / 1e5, 60), ("100K async", 3.1 * 3600 * 16384 / 1e5, 2)):
+        t, a, b = checkpoint(M, C, C < 10); print("ckpt", n, f"tau {t / 60:.1f} min, saving {a:.1%} + redo {b:.1%} = {a + b:.1%}; drain {6480 / t:.0f} GB/s")
     for k in (8, 10, 20, 75):
         print("stripe", k, "classic", stripe(k, None), "HA", stripe(k, 2))
     r, diff = reduction(); print("reduction", r, "changed bytes", diff, {k: f"{sum(v) / 1024:.1f}KB {131072 / sum(v):.2f}:1" for k, v in r.items()})

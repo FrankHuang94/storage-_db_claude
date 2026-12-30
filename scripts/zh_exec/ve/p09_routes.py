@@ -1,7 +1,7 @@
 """图解 9: the same 1 MB read through four architectures, drawn on the actual boxes."""
 from common import *
 
-H = 806
+H = 834
 S = new(H, "p9", tr("同一次读取，走四条路", "The same read, four routes"), tr("四个并排的机房示意图：双控制器阵列、无共享集群、DASE、pNFS 并行文件系统。红线画出 1 MB 数据从闪存到 GPU 服务器经过的每一台设备，并标出跨越网络的次数。", "Four machine rooms side by side: a dual-controller array, a shared-nothing cluster, DASE and a pNFS parallel file system. The red line shows every device that 1 MB of data passes on its way from flash to the GPU server, with a count of the network crossings."))
 PW = 240
 TOPS = dict(cl=92, sw=196, a=282, b=422)
@@ -53,7 +53,7 @@ names = [(tr("甲", "A"), tr("双控制器阵列", "Dual controller")), (tr("乙
 for i, (a, b) in enumerate(names):
     x0 = i * PW
     if i:
-        S.raw(f'<path d="M{x0} 12V{H-70}" stroke="{LINE}" stroke-width="1.3"/>')
+        S.raw(f'<path d="M{x0} 12V{H-106}" stroke="{LINE}" stroke-width="1.3"/>')
     S.text(x0 + 14, 32, a, 20, 700, fill="#0b3a5c"); S.text(x0 + 42, 32, b, 18, 600)
     gpu(x0 + 62, TOPS["cl"] - 24); switch(x0 + 22, TOPS["sw"])
 
@@ -62,7 +62,7 @@ x = 0
 R(S, x + 22, 282, 196, 178, "#F3F5F7", INK, 1.4, 5)
 for k, cx in enumerate((x + 34, x + 124)):
     R(S, cx, 294, 82, 48, C["ctrl"][0] if k else C["ctrl"][1], C["ctrl"][2], 1.1, 3)
-    S.text(cx + 41, 323, tr("控制器 ", "Contr. ") + "AB"[k], 14, 600, "middle", "#fff" if not k else C["ctrl"][3])
+    S.text(cx + 41, 323, tr("控制器 ", "Ctrl ") + "AB"[k], 14, 600, "middle", "#fff" if not k else C["ctrl"][3])
 drives(x + 34, 376, 172, 70, 12, (4,))
 path([(x + 34 + 4.5 * 14.1, 384), (x + 34 + 4.5 * 14.1, 344)]); 
 path([(x + 74, 292), (x + 74, 208), (x + 110, 208), (x + 110, 118)])
@@ -115,21 +115,22 @@ S.label(20, tr("元数据|服务", "metadata|service"), (3 * PW + 50, 332), (3 *
 # --- result table under each panel
 y0 = 520
 S.raw(f'<path d="M0 {y0-8}H{W}" stroke="{LINE}" stroke-width="1.3"/>')
-MB, NET, FL = 1e6, 50e9, 130.0          # 1 MB, 400 Gb/s, one QLC page-group read
+MB, NET, FL = 1e6, 50e9, 130.0 + 1e6 / 7e9 * 1e6   # 1 MB, 400 Gb/s, flash read plus 1 MB off one 7 GB/s drive
 rows = [(1, tr("一对控制器的 CPU", "CPUs of one controller pair"), tr("伙伴接管，暂停数秒", "Partner takes over in seconds"), tr("全部读写都挤过这里", "All reads and writes squeeze in here")), (2, tr("节点之间的网络", "The network between nodes"), tr("其余节点重建它的数据", "The other nodes rebuild its data"), tr("16 个节点时 94% 的读取要转手", "16 nodes: 94% of reads are relayed")),
-        (2, tr("后端网络", "The back-end network"), tr("计算节点：几乎无感", "Compute node: hardly noticed"), tr("换一个计算节点就行，不搬数据", "Just use another; no data is moved")), (1, tr("元数据服务（只在开头）", "Metadata service (at the start)"), tr("伙伴接手，或重建那台", "A partner steps in, or a rebuild"), tr("大块数据不经过它", "Bulk data does not pass through it"))]
+        (2, tr("后端网络", "The back-end network"), tr("计算节点：几乎无感", "Compute node: hardly noticed"), tr("丢一整箱的后果，见图解 7", "Losing an enclosure: see Drawing 7")), (1, tr("元数据服务（只在开头）", "Metadata service (at the start)"), tr("伙伴接手，或重建那台", "A partner steps in, or a rebuild"), tr("大块数据不经过它", "Bulk data does not pass through it"))]
 for i, (h, neck, dead, why) in enumerate(rows):
     x = i * PW + 14
     t = FL + h * MB / NET * 1e6
     S.text(x, y0 + 26, tr(f"跨网 {h} 次", f"network hops: {h}"), 20, 700, fill=FORCE)
-    S.text(x, y0 + 52, tr(f"约 {t:.0f} 微秒", f"about {t:.0f} µs"), 16, 600)
-    for k, (a, b) in enumerate(((tr("必经之路", "The unavoidable stop"), neck), (tr("坏一台会怎样", "If one of them fails"), dead))):
+    S.text(x, y0 + 52, tr(f"约 {round(t, -1):.0f} 微秒", f"about {round(t, -1):.0f} µs"), 16, 600)
+    for k, (a, b) in enumerate(((tr("必经之路", "The unavoidable stop"), neck), (tr("坏一台会怎样", "If one machine fails"), dead))):
         S.text(x, y0 + 84 + k * 50, a, 14, 400, fill="#6B7580"); S.text(x, y0 + 105 + k * 50, b, 15, 600)
     S.text(x, y0 + 184, why, 14, 400, fill=SOFT)
-y = H - 78
+y = H - 106
 S.raw(f'<path d="M0 {y}H{W}" stroke="{LINE}" stroke-width="1.3"/>')
-S.text(24, y + 28, tr("多走一跳，1 MB 读取只慢约一成。四种架构真正的差别，在于谁挡在路上、坏了谁跟着停。", "One more hop makes a 1 MB read only ~10% slower. What matters is who is in the way, and who stops when it fails."), 17, 650)
-foot(S, y + 54, tr("示意计算：闪存读取 130 微秒，400 Gb/s 网络每次搬运 1 MB 约 20 微秒，未计排队与软件开销。乙为普通客户端，智能客户端路径不同。", "Illustrative: flash read 130 µs; 1 MB takes about 20 µs per hop at 400 Gb/s; no queueing or software. B is an ordinary client; smart ones differ."))
+S.text(24, y + 28, tr("多走一跳，1 MB 读取只慢约 7%；真正的代价，是同一份数据要在网络上走两遍。", "One more hop makes a 1 MB read only ~7% slower. The real cost: the data crosses the network twice."), 17, 650)
+S.text(24, y + 53, tr("四种架构最该比的，是谁站在必经之路上、坏了谁跟着停。", "What to compare above all: which part everything has to pass, and who stops when it fails."), 15, 400)
+foot(S, y + 80, tr("示意计算：闪存读取 130 微秒，从一块盘搬出 1 MB 约 140 微秒，400 Gb/s 网络每跳约 20 微秒，未计排队与软件开销。乙为普通客户端。", "Illustrative: flash read 130 µs, 1 MB off one drive 140 µs, 20 µs per hop at 400 Gb/s; no queueing or software. B: an ordinary client."))
 
 if __name__ == "__main__":
     save(S, "p09")

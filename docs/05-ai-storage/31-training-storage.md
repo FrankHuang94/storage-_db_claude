@@ -97,7 +97,7 @@ The costs: a node lost mid-drain falls back to the previous checkpoint; host DRA
 
 ### Frequency vs failure rate
 
-Checkpoint frequency trades time spent saving against work redone after a failure. Young's approximation gives the optimal interval as **τ ≈ √(2 × C × M)**, where *C* is the GPU stall per checkpoint and *M* is the mean time between job-killing failures[^8]. Overhead is then roughly C/τ + τ/(2M), plus restart time per failure.
+Checkpoint frequency trades time spent saving against work redone after a failure. Young's approximation gives the optimal interval as **τ ≈ √(2 × C × M)**, where *C* is the GPU stall per checkpoint and *M* is the mean time between job-killing failures[^8]. Overhead is then roughly C/τ + τ/(2M), plus restart time per failure. An asynchronous save adds its drain time *D* to the work at risk, because a checkpoint counts only once it has landed on shared storage: overhead ≈ C/τ + (τ/2 + D)/M[^7].
 
 During a 54-day snapshot of Llama 3 405B pre-training on 16,384 H100s, Meta logged 466 interruptions: 47 planned and **419 unexpected**. About 78% of these were attributed to confirmed or suspected hardware, led by faulty GPUs and HBM3[^4][^9]. That is one unexpected stop every 54 × 24 ÷ 419 ≈ **3.1 hours**. In Meta's research clusters a 1,024-GPU job's mean time to failure was 7.9 hours, against 47.7 days for an 8-GPU job[^10]. Scaling that linearly predicts about 30 minutes at 16K GPUs; the authors' own model projects about 1.8 hours (as summarized in secondary sources), and Llama 3's production fleet managed 3.1 hours.
 
@@ -105,13 +105,13 @@ During a 54-day snapshot of Llama 3 405B pre-training on 16,384 H100s, Meta logg
 |---|---|---|---|---|---|
 | 16K GPUs, sync at 108 GB/s | 3.1 h | 60 s | 19 min | **10.4%** | 108 GB/s burst |
 | 16K GPUs, sync at ~1 TB/s | 3.1 h | 6.5 s | 6.3 min | 3.4% | ~1 TB/s burst |
-| 16K GPUs, async | 3.1 h | 2 s | 3.5 min | 1.9% | 31 GB/s sustained |
+| 16K GPUs, async | 3.1 h | 2 s | 3.5 min | 3.8% | 31 GB/s sustained |
 | 100K GPUs, sync at 108 GB/s | 30 min* | 60 s | 7.8 min | **25.6%** | 108 GB/s burst |
-| 100K GPUs, async | 30 min* | 2 s | 1.4 min | 4.7% | 76 GB/s sustained |
+| 100K GPUs, async | 30 min* | 2 s | 1.4 min | 9.2% | 76 GB/s sustained |
 
-*Table 31.3 — Worked example using Young's formula: at 100K GPUs synchronous checkpointing wastes a quarter of the cluster, while asynchronous saves keep overhead under 5% but demand steady drain bandwidth. \*Assumes failures scale linearly with GPU count from the Llama 3 rate.*
+*Table 31.3 — Worked example using Young's formula: at 100K GPUs synchronous checkpointing wastes a quarter of the cluster, while asynchronous saves cut that to about 9% but demand steady drain bandwidth. The async rows let the drain fill the whole interval; with a replica in a peer node's memory they fall to 1.9% and 4.7%. \*Assumes failures scale linearly with GPU count from the Llama 3 rate.*
 
-At 16K GPUs, 10.4% overhead idles ~1,700 GPUs, tens of millions of dollars a year at the rental rates in [Chapter 11](../02-protocols-and-networking/11-gpu-data-path.md). The trap: restart time is paid per failure however checkpoints are written. A 5-minute restart costs 2.7% at 16K GPUs and 16% at 100K.
+At 16K GPUs, 10.4% overhead idles ~1,700 GPUs, tens of millions of dollars a year at the rental rates in [Chapter 11](../02-protocols-and-networking/11-gpu-data-path.md). The trap: restart time is paid per failure however checkpoints are written. A 5-minute restart costs 2.7% at 16K GPUs and 16% at 100K. Drain speed pays too: at 108 GB/s instead of 31 GB/s, the 16K async figure falls from 3.8% to 2.4%, because each checkpoint is safe sooner.
 
 ### Restore storms
 

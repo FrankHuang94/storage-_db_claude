@@ -6,7 +6,7 @@
 <rect x="46" y="182.6" width="164" height="7.8" rx="1" fill="#FFD3A1" stroke="#A85400" stroke-width="0.7" />
 <rect x="46" y="173.5" width="164" height="7.8" rx="1" fill="#FFD3A1" stroke="#A85400" stroke-width="0.7" />
 <rect x="46" y="164.5" width="164" height="7.8" rx="1" fill="#FFD3A1" stroke="#A85400" stroke-width="0.7" />
-<text x="128" y="124.2" font-size="14.8" font-weight="400" text-anchor="middle" fill="#6B7580">empty: switches, power</text>
+<text x="128" y="124.2" font-size="14.8" font-weight="400" text-anchor="middle" fill="#6B7580">free for switches, power</text>
 <rect x="46" y="417.8" width="164" height="34.2" rx="2" fill="#DDE3E9" stroke="#20262D" stroke-width="0.9" />
 <rect x="49" y="419.8" width="7.6" height="4.4" rx="0.6" fill="#B9C1CA" stroke="#6B7580" stroke-width="0.35" />
 <rect x="57.8" y="419.8" width="7.6" height="4.4" rx="0.6" fill="#B9C1CA" stroke="#6B7580" stroke-width="0.35" />
@@ -759,6 +759,7 @@
 <text x="40" y="480" font-size="15.9" font-weight="500" text-anchor="start" fill="#20262D">742 slots</text>
 <text x="40" y="510" font-size="26" font-weight="700" text-anchor="start" fill="#0b3a5c">32.6 PB</text>
 <text x="140" y="480" font-size="15.9" font-weight="500" text-anchor="start" fill="#46505B">~11 kW</text>
+<text x="152" y="510" font-size="14.8" font-weight="500" text-anchor="start" fill="#46505B">0.34 kW/PB</text>
 <text x="272" y="32" font-size="18" font-weight="650" text-anchor="start" fill="#20262D">Hard disk</text>
 <text x="355.8" y="32" font-size="18" font-weight="700" text-anchor="start" fill="#56606B">100 TB</text>
 <text x="272" y="56" font-size="14.8" font-weight="400" text-anchor="start" fill="#46505B">100 TB per slot, 2029 roadmap</text>
@@ -767,7 +768,7 @@
 <rect x="278" y="182.6" width="164" height="7.8" rx="1" fill="#FFD3A1" stroke="#A85400" stroke-width="0.7" />
 <rect x="278" y="173.5" width="164" height="7.8" rx="1" fill="#FFD3A1" stroke="#A85400" stroke-width="0.7" />
 <rect x="278" y="164.5" width="164" height="7.8" rx="1" fill="#FFD3A1" stroke="#A85400" stroke-width="0.7" />
-<text x="360" y="124.2" font-size="14.8" font-weight="400" text-anchor="middle" fill="#6B7580">empty: switches, power</text>
+<text x="360" y="124.2" font-size="14.8" font-weight="400" text-anchor="middle" fill="#6B7580">free for switches, power</text>
 <rect x="278" y="417.8" width="164" height="34.2" rx="2" fill="#DDE3E9" stroke="#20262D" stroke-width="0.9" />
 <rect x="281" y="419.8" width="7.6" height="4.4" rx="0.6" fill="#B9C1CA" stroke="#6B7580" stroke-width="0.35" />
 <rect x="289.8" y="419.8" width="7.6" height="4.4" rx="0.6" fill="#B9C1CA" stroke="#6B7580" stroke-width="0.35" />
@@ -1520,11 +1521,12 @@
 <text x="272" y="480" font-size="15.9" font-weight="500" text-anchor="start" fill="#20262D">742 slots</text>
 <text x="272" y="510" font-size="26" font-weight="700" text-anchor="start" fill="#0b3a5c">74.2 PB</text>
 <text x="372" y="480" font-size="15.9" font-weight="500" text-anchor="start" fill="#46505B">~11 kW</text>
+<text x="384" y="510" font-size="14.8" font-weight="500" text-anchor="start" fill="#46505B">0.15 kW/PB</text>
 <text x="504" y="32" font-size="18" font-weight="650" text-anchor="start" fill="#20262D">Flash</text>
 <text x="554.3" y="32" font-size="18" font-weight="700" text-anchor="start" fill="#1F57B8">122.88 TB</text>
 <text x="504" y="56" font-size="14.8" font-weight="400" text-anchor="start" fill="#46505B">122.88 TB per slot, today</text>
 <rect x="504" y="74" width="176" height="380" rx="3" fill="#F7F8FA" stroke="#20262D" stroke-width="1.6" />
-<text x="592" y="133.3" font-size="14.8" font-weight="400" text-anchor="middle" fill="#6B7580">empty: switches, power</text>
+<text x="592" y="133.3" font-size="14.8" font-weight="400" text-anchor="middle" fill="#6B7580">free for switches, power</text>
 <rect x="510" y="445" width="164" height="7.8" rx="1" fill="#DDE3E9" stroke="#20262D" stroke-width="0.6" />
 <rect x="512.5" y="446.4" width="5.6" height="5" rx="0.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.35" />
 <rect x="519.1" y="446.4" width="5.6" height="5" rx="0.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.35" />
@@ -2278,11 +2280,12 @@
 <text x="504" y="480" font-size="15.9" font-weight="500" text-anchor="start" fill="#20262D">720 slots</text>
 <text x="504" y="510" font-size="26" font-weight="700" text-anchor="start" fill="#0b3a5c">88.5 PB</text>
 <text x="604" y="480" font-size="15.9" font-weight="500" text-anchor="start" fill="#46505B">~32 kW</text>
+<text x="616" y="510" font-size="14.8" font-weight="500" text-anchor="start" fill="#46505B">0.36 kW/PB</text>
 <text x="736" y="32" font-size="18" font-weight="650" text-anchor="start" fill="#20262D">Flash</text>
 <text x="786.3" y="32" font-size="18" font-weight="700" text-anchor="start" fill="#1F57B8">245.76 TB</text>
 <text x="736" y="56" font-size="14.8" font-weight="400" text-anchor="start" fill="#46505B">245.76 TB per slot, today</text>
 <rect x="736" y="74" width="176" height="380" rx="3" fill="#F7F8FA" stroke="#20262D" stroke-width="1.6" />
-<text x="824" y="133.3" font-size="14.8" font-weight="400" text-anchor="middle" fill="#6B7580">empty: switches, power</text>
+<text x="824" y="133.3" font-size="14.8" font-weight="400" text-anchor="middle" fill="#6B7580">free for switches, power</text>
 <rect x="742" y="445" width="164" height="7.8" rx="1" fill="#DDE3E9" stroke="#20262D" stroke-width="0.6" />
 <rect x="744.5" y="446.4" width="5.6" height="5" rx="0.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.35" />
 <rect x="751.1" y="446.4" width="5.6" height="5" rx="0.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.35" />
@@ -3036,7 +3039,8 @@
 <text x="736" y="480" font-size="15.9" font-weight="500" text-anchor="start" fill="#20262D">720 slots</text>
 <text x="736" y="510" font-size="26" font-weight="700" text-anchor="start" fill="#0b3a5c">176.9 PB</text>
 <text x="836" y="480" font-size="15.9" font-weight="500" text-anchor="start" fill="#46505B">~32 kW</text>
+<text x="848" y="510" font-size="14.8" font-weight="500" text-anchor="start" fill="#46505B">0.18 kW/PB</text>
 <path d="M0 548H960" stroke="#CBD2D9" stroke-width="1.3"/>
 <text x="24" y="578" font-size="18" font-weight="650" text-anchor="start" fill="#20262D">All four racks have almost the same number of slots. The whole difference is how many TB each slot holds.</text>
 <text x="24" y="606" font-size="14.8" font-weight="400" text-anchor="start" fill="#6B7580">42U racks, to scale. Hard disk: 7 enclosures of 4U × 106 drives (seen from above) plus 4 servers (orange). Flash: 30 servers of 1U × 24 drives.</text>
-<text x="24" y="626" font-size="14.8" font-weight="400" text-anchor="start" fill="#6B7580">Raw capacity. Power is a worked example: 15 W per disk slot; for flash, 25 W per drive plus 450 W per server.</text></svg>
+<text x="24" y="626" font-size="14.8" font-weight="400" text-anchor="start" fill="#6B7580">Raw capacity. Power is a worked example: 15 W per disk slot, enclosure and servers included; for flash, 25 W per drive plus 450 W per server.</text></svg>

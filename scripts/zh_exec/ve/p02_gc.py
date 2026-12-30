@@ -83,7 +83,7 @@ S.text(X1 + 8, Y0 + 20, tr("备用空间", "spare space"), 14, 400, fill=SOFT)
 S.text(X0 + 150, Y1 + 8, tr("纵轴：写放大", "vertical axis: write amplification"), 14, 400, fill=SOFT)
 S.text(626, y0 + 100, tr(f"上面四步的账", "The bill for the four steps above"), 16, 650)
 S.text(626, y0 + 126, tr(f"搬走 {len(live)} 页，腾出 {freed} 页的净空间。", f"Moved {len(live)} pages for a net gain of {freed}."), 15, 400)
-S.text(626, y0 + 150, tr(f"以后主机每写 {freed} 页，闪存实际写 {NP} 页：", f"For every {freed} pages from the host, flash writes {NP}:"), 15, 400)
+S.text(626, y0 + 150, tr(f"以后主机每写 {freed} 页，闪存实际写 {NP} 页：", f"From now on, {freed} pages from the host cost {NP}:"), 15, 400)
 S.text(626, y0 + 180, tr(f"写放大 = {NP} ÷ {freed} = {WAF:.1f}", f"write amplification = {NP} ÷ {freed} = {WAF:.1f}"), 18, 700, fill=C["ctrl"][3])
 for i, line in enumerate(("Small random writes are the worst case;", "large sequential writes get close to 1.") if EN else ("随机小写是最坏情况，顺序大写接近 1。",)):
     S.text(626, y0 + 212 + i * 19, line, 14.5, 400, fill=SOFT)

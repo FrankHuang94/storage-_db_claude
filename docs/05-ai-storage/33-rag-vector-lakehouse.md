@@ -87,13 +87,13 @@ flowchart LR
     P --> B["Pick best W = 4<br/>unvisited frontier nodes"]
     B --> S["Read 4 nodes from SSD in parallel<br/>vector + neighbour list, ~8 KB each"]
     S --> X["Exact distances on full vectors<br/>push neighbours onto frontier"]
-    X -->|"repeat ~30 rounds"| B
+    X -->|"repeat (~30 rounds assumed)"| B
     X --> T["Top-k chunk IDs"]
 ```
 
 *Figure 33.3 — DiskANN hides SSD latency by issuing a small batch of reads per hop, the same trick an out-of-order core uses to keep several cache misses in flight.*
 
-**Semiconductor bridge.** An HNSW walk is a linked-list traversal: the next address depends on data not yet loaded, so prefetchers cannot help and the walk is bound by *latency*. It is the irregular-access profile of graph analytics that caches handle badly. DiskANN's beam width W is memory-level parallelism. With ~30 dependent rounds at ~100 µs per NVMe read, a query takes ~3 ms, consistent with the paper. At 5,000 queries/s, 30 × 4 nodes × two 4 KB sectors is ~1.2 million random reads per second, within reach of a few data-centre NVMe SSDs. Behind a networked array adding ~0.5 ms per round trip, a query takes ~15–18 ms; behind a 20 ms object GET, ~600 ms. That is why object-storage-native engines (turbopuffer, Pinecone serverless) prefer **clustered** IVF/SPANN-style layouts, which need a few large reads instead of dozens of dependent small ones[^12][^17].
+**Semiconductor bridge.** An HNSW walk is a linked-list traversal: the next address depends on data not yet loaded, so prefetchers cannot help and the walk is bound by *latency*. It is the irregular-access profile of graph analytics that caches handle badly. DiskANN's beam width W is memory-level parallelism. Assume ~30 dependent rounds at ~100 µs per NVMe read: a query takes ~3 ms, in line with the paper's measured mean, although its design goal was fewer than ten rounds, each fetching more[^14]. At 5,000 queries/s, 30 × 4 nodes × two 4 KB sectors is ~1.2 million random reads per second, within reach of a few data-centre NVMe SSDs. Behind a networked array adding ~0.5 ms per round trip, a query takes ~15–18 ms; behind a 20 ms object GET, ~600 ms. That is why object-storage-native engines (turbopuffer, Pinecone serverless) prefer **clustered** IVF/SPANN-style layouts, which need a few large reads instead of dozens of dependent small ones[^12][^17].
 
 **PQ is weight quantization for vectors.** Product quantization splits a 1,024-dim vector into 64 sub-vectors and replaces each with a 1-byte codebook index: 4,096 bytes → 64 bytes. Distances come from table look-ups, as palettized or INT4 weights trade accuracy for memory in inference. The fix for lost accuracy is re-ranking top candidates with full-precision vectors from SSD. Elastic's "BBQ" pushes this to 1 bit per dimension and claims ~95% memory reduction[^18].
 

@@ -759,6 +759,7 @@
 <text x="40" y="480" font-size="15" font-weight="500" text-anchor="start" fill="#20262D">742 个盘位</text>
 <text x="40" y="510" font-size="26" font-weight="700" text-anchor="start" fill="#0b3a5c">32.6 PB</text>
 <text x="140" y="480" font-size="15" font-weight="500" text-anchor="start" fill="#46505B">约 11 kW</text>
+<text x="166" y="510" font-size="14" font-weight="500" text-anchor="start" fill="#46505B">0.34 kW/PB</text>
 <text x="272" y="32" font-size="18" font-weight="650" text-anchor="start" fill="#20262D">机械硬盘</text>
 <text x="352" y="32" font-size="18" font-weight="700" text-anchor="start" fill="#56606B">100 TB</text>
 <text x="272" y="56" font-size="14" font-weight="400" text-anchor="start" fill="#46505B">每个盘位 100 TB，2029 路线图</text>
@@ -1520,6 +1521,7 @@
 <text x="272" y="480" font-size="15" font-weight="500" text-anchor="start" fill="#20262D">742 个盘位</text>
 <text x="272" y="510" font-size="26" font-weight="700" text-anchor="start" fill="#0b3a5c">74.2 PB</text>
 <text x="372" y="480" font-size="15" font-weight="500" text-anchor="start" fill="#46505B">约 11 kW</text>
+<text x="398" y="510" font-size="14" font-weight="500" text-anchor="start" fill="#46505B">0.15 kW/PB</text>
 <text x="504" y="32" font-size="18" font-weight="650" text-anchor="start" fill="#20262D">闪存</text>
 <text x="548" y="32" font-size="18" font-weight="700" text-anchor="start" fill="#1F57B8">122.88 TB</text>
 <text x="504" y="56" font-size="14" font-weight="400" text-anchor="start" fill="#46505B">每个盘位 122.88 TB，今天</text>
@@ -2278,6 +2280,7 @@
 <text x="504" y="480" font-size="15" font-weight="500" text-anchor="start" fill="#20262D">720 个盘位</text>
 <text x="504" y="510" font-size="26" font-weight="700" text-anchor="start" fill="#0b3a5c">88.5 PB</text>
 <text x="604" y="480" font-size="15" font-weight="500" text-anchor="start" fill="#46505B">约 32 kW</text>
+<text x="630" y="510" font-size="14" font-weight="500" text-anchor="start" fill="#46505B">0.36 kW/PB</text>
 <text x="736" y="32" font-size="18" font-weight="650" text-anchor="start" fill="#20262D">闪存</text>
 <text x="780" y="32" font-size="18" font-weight="700" text-anchor="start" fill="#1F57B8">245.76 TB</text>
 <text x="736" y="56" font-size="14" font-weight="400" text-anchor="start" fill="#46505B">每个盘位 245.76 TB，今天</text>
@@ -3036,7 +3039,8 @@
 <text x="736" y="480" font-size="15" font-weight="500" text-anchor="start" fill="#20262D">720 个盘位</text>
 <text x="736" y="510" font-size="26" font-weight="700" text-anchor="start" fill="#0b3a5c">176.9 PB</text>
 <text x="836" y="480" font-size="15" font-weight="500" text-anchor="start" fill="#46505B">约 32 kW</text>
+<text x="862" y="510" font-size="14" font-weight="500" text-anchor="start" fill="#46505B">0.18 kW/PB</text>
 <path d="M0 548H960" stroke="#CBD2D9" stroke-width="1.3"/>
 <text x="24" y="578" font-size="18" font-weight="650" text-anchor="start" fill="#20262D">四个机架的盘位几乎一样多。密度差距全部来自每个盘位装多少 TB。</text>
 <text x="24" y="606" font-size="14" font-weight="400" text-anchor="start" fill="#6B7580">机架高 42U，按真实高度画。机械硬盘：7 个 4U 机箱 × 106 块（俯视），外加 4 台服务器（橙色）；闪存：30 台 1U 服务器 × 24 块。</text>
-<text x="24" y="626" font-size="14" font-weight="400" text-anchor="start" fill="#6B7580">原始容量。功率为算例：磁盘每盘位 15 W；闪存每盘 25 W 加每台服务器 450 W。</text></svg>
+<text x="24" y="626" font-size="14" font-weight="400" text-anchor="start" fill="#6B7580">原始容量。功率为算例：磁盘每盘位 15 W（含机箱与服务器）；闪存每盘 25 W 加每台服务器 450 W。</text></svg>

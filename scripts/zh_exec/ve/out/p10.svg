@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 830" role="img" aria-label="十个闪存机箱各装二十二块盘。上图按盘摆放：一百五十片的条带每箱十五片，丢一箱就丢十五片，超过能修复的四片。下图每箱最多两片：条带只有二十片宽，丢一箱丢两片，仍可读。" font-family="&quot;Noto Sans CJK SC&quot;, sans-serif"><title>条带多宽，和丢不丢得起一整箱</title><defs></defs><rect width="960" height="830" fill="#fff"/><text x="24" y="32" font-size="20" font-weight="700" text-anchor="start" fill="#0b3a5c">一</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 868" role="img" aria-label="十个闪存机箱各装二十二块盘。上图按盘摆放：一百五十片的条带每箱十五片，丢一箱就丢十五片，超过能修复的四片。下图每箱最多两片：条带只有二十片宽，丢一箱丢两片，仍可读。" font-family="&quot;Noto Sans CJK SC&quot;, sans-serif"><title>条带多宽，和丢不丢得起一整箱</title><defs></defs><rect width="960" height="868" fill="#fff"/><text x="24" y="32" font-size="20" font-weight="700" text-anchor="start" fill="#0b3a5c">一</text>
 <text x="56" y="32" font-size="20" font-weight="600" text-anchor="start" fill="#20262D">按盘摆放（经典布局）：越宽越省</text>
 <text x="24" y="56" font-size="14.5" font-weight="400" text-anchor="start" fill="#46505B">一条 146+4 的条带共 150 片，散在 220 块盘上，不管哪块盘属于哪个机箱。</text>
 <rect x="24" y="74" width="84" height="74" rx="4" fill="#F3F5F7" stroke="#20262D" stroke-width="1.2" />
@@ -501,5 +501,6 @@
 <text x="435.7" y="728" font-size="15" font-weight="600" text-anchor="start" fill="#1F57B8" stroke="#fff" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">按盘摆放：一直是 2.7%，但丢不起一整箱</text>
 <text x="248" y="617.2" font-size="15" font-weight="600" text-anchor="start" fill="#1A7176">每箱最多两片：75 箱才降到 2.7%</text>
 <text x="24" y="526" font-size="14" font-weight="400" text-anchor="start" fill="#46505B">校验开销</text>
-<text x="24" y="796" font-size="14" font-weight="400" text-anchor="start" fill="#6B7580">规则与 8、20、75 箱三个点来自 VAST 公司博客，其余按同一规则计算。每箱 22 块盘。</text>
-<text x="24" y="816" font-size="14" font-weight="400" text-anchor="start" fill="#6B7580">两类布局用同一种可修复 4 片的编码。蓝色 = 数据片，青色 = 校验片。</text></svg>
+<text x="24" y="798" font-size="14" font-weight="400" text-anchor="start" fill="#6B7580">规则与 8、20、75 箱三个点来自 VAST 公司博客，其余按同一规则计算。每箱 22 块盘。</text>
+<text x="24" y="818" font-size="14" font-weight="400" text-anchor="start" fill="#6B7580">两类布局用同一种可修复 4 片的编码。每箱放两片，是为了整箱离线时还能再坏两块盘。</text>
+<text x="24" y="838" font-size="14" font-weight="400" text-anchor="start" fill="#6B7580">开销 = 校验片 ÷ 全部片数（VAST 的算法）。若按校验 ÷ 数据计，16+4 是 25%，与 8+2 相同。</text></svg>

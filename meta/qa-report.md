@@ -34,9 +34,9 @@
 | 28 | Platform and software | 2,105 / 2,000 | 8 (5/0/3) / 4 | 4 | 48 | PASS |
 | 29 | Hyperscaler business, ecosystem and financials | 1,967 / 1,800 | 7 (2/2/3) / 3 | 3 | 50 | PASS |
 | 30 | The AI data pipeline end to end | 2,287 / 2,000 | 8 (3/2/3) / 4 | 2 | 32 | PASS |
-| 31 | Training storage | 2,601 / 2,200 | 10 (3/1/6) / 4 | 1 | 22 | PASS |
+| 31 | Training storage | 2,682 / 2,200 | 10 (3/1/6) / 4 | 1 | 22 | PASS |
 | 32 | Inference and KV cache | 2,853 / 2,300 | 8 (3/2/3) / 5 | 0 | 48 | PASS |
-| 33 | RAG, vector databases and AI-native data formats | 2,307 / 2,000 | 9 (5/1/3) / 4 | 2 | 38 | PASS |
+| 33 | RAG, vector databases and AI-native data formats | 2,322 / 2,000 | 9 (5/1/3) / 4 | 2 | 38 | PASS |
 | 34 | NVIDIA's ecosystem and certifications | 2,604 / 2,000 | 6 (4/0/2) / 4 | 4 | 51 | PASS |
 | 35 | AI factories and neoclouds | 2,481 / 1,900 | 6 (1/2/3) / 4 | 3 | 50 | PASS |
 | 36 | How hyperscalers build AI storage | 2,483 / 2,000 | 7 (4/0/3) / 4 | 1 | 35 | PASS |
@@ -65,4 +65,4 @@
 | 59 | Self-test: 279 flashcards | 12,570 / 1,500 | 19 (5/0/14) / 18 | 0 | 0 | PASS |
 | 60 | Cheat sheets | 1,167 / 1,000 | 9 (0/3/6) / 3 | 1 | 40 | PASS |
 
-**Totals (written chapters):** 161,602 words · 502 visuals · 155 VERIFY markers · 0 failing chapter(s)
+**Totals (written chapters):** 161,698 words · 502 visuals · 155 VERIFY markers · 0 failing chapter(s)

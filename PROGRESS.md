@@ -21,7 +21,7 @@ The atlas, first completed on 2026-11-01, was brought up to 2026-12-23 in all fo
 
 | Definition-of-Done item | Target | Result |
 |---|---|---|
-| Substantive prose | ≥ 100,000 words | **161,602** prose words (149,032 excluding the Ch 59 flashcard deck) — counted by `scripts/wordcount.py` (excludes code, Mermaid, tables, footnotes, Sources) |
+| Substantive prose | ≥ 100,000 words | **161,698** prose words (149,128 excluding the Ch 59 flashcard deck) — counted by `scripts/wordcount.py` (excludes code, Mermaid, tables, footnotes, Sources) |
 | Part 3 | ≥ 15,000 | **20,823** |
 | Part 4 | ~10,000 ±10% | **10,940** |
 | Part 6 | ≥ 25,000; VAST/WEKA/DDN ≥ 3,000 each | **35,083**; VAST 4,957 · WEKA 4,303 · DDN 4,281 |
@@ -117,9 +117,9 @@ The atlas, first completed on 2026-11-01, was brought up to 2026-12-23 in all fo
 | 4 | 28 | Platform and software | ✅ drafted | 2,105 / 2,000 | 8 | 4 |
 | 4 | 29 | Hyperscaler business, ecosystem and financials | ✅ drafted | 1,967 / 1,800 | 7 | 3 |
 | 5 | 30 | The AI data pipeline end to end | ✅ drafted | 2,287 / 2,000 | 8 | 2 |
-| 5 | 31 | Training storage | ✅ drafted | 2,601 / 2,200 | 10 | 1 |
+| 5 | 31 | Training storage | ✅ drafted | 2,682 / 2,200 | 10 | 1 |
 | 5 | 32 | Inference and KV cache | ✅ drafted | 2,853 / 2,300 | 8 | 0 |
-| 5 | 33 | RAG, vector databases and AI-native data formats | ✅ drafted | 2,307 / 2,000 | 9 | 2 |
+| 5 | 33 | RAG, vector databases and AI-native data formats | ✅ drafted | 2,322 / 2,000 | 9 | 2 |
 | 5 | 34 | NVIDIA's ecosystem and certifications | ✅ drafted | 2,604 / 2,000 | 6 | 4 |
 | 5 | 35 | AI factories and neoclouds | ✅ drafted | 2,481 / 1,900 | 6 | 3 |
 | 5 | 36 | How hyperscalers build AI storage | ✅ drafted | 2,483 / 2,000 | 7 | 1 |
@@ -147,5 +147,5 @@ The atlas, first completed on 2026-11-01, was brought up to 2026-12-23 in all fo
 | 8 | 58 | Explain it in 30 seconds | ✅ drafted | 1,946 / 1,500 | 6 | 0 |
 | 8 | 59 | Self-test: 279 flashcards | ✅ drafted | 12,570 / 1,500 | 19 | 0 |
 | 8 | 60 | Cheat sheets | ✅ drafted | 1,167 / 1,000 | 9 | 1 |
-| | | **Total** | **62/62** | **161,602** | **502** | **155** |
+| | | **Total** | **62/62** | **161,698** | **502** | **155** |
 <!-- /TRACKER -->

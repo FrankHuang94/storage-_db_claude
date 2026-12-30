@@ -438,7 +438,7 @@
 <text x="228" y="680" font-size="14.8" font-weight="400" text-anchor="start" fill="#46505B">vertical axis: write amplification</text>
 <text x="626" y="694" font-size="17.0" font-weight="650" text-anchor="start" fill="#20262D">The bill for the four steps above</text>
 <text x="626" y="720" font-size="15.9" font-weight="400" text-anchor="start" fill="#20262D">Moved 3 pages for a net gain of 5.</text>
-<text x="626" y="744" font-size="15.9" font-weight="400" text-anchor="start" fill="#20262D">For every 5 pages from the host, flash writes 8:</text>
+<text x="626" y="744" font-size="15.9" font-weight="400" text-anchor="start" fill="#20262D">From now on, 5 pages from the host cost 8:</text>
 <text x="626" y="774" font-size="18" font-weight="700" text-anchor="start" fill="#B45A00">write amplification = 8 ÷ 5 = 1.6</text>
 <text x="626" y="806" font-size="15.4" font-weight="400" text-anchor="start" fill="#46505B">Small random writes are the worst case;</text>
 <text x="626" y="825" font-size="15.4" font-weight="400" text-anchor="start" fill="#46505B">large sequential writes get close to 1.</text>

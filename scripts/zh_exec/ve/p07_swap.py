@@ -32,7 +32,7 @@ def chassis(ox, y, a, b, lift=None):
 
 
 steps = [(tr("起点", "Start"), tr("旧 A 工作，旧 B|待命。", "Old A works; old B|stands by."), (OLDK, 1), (OLDK, 0), None), (tr("拔旧插新", "Replace B"), tr("先动待命的那台，|业务不经过它。", "First the standby one;|no work runs through it."), (OLDK, 1), (NEWK, 0), 1), (tr("切换", "Switch over"), tr("新 B 接过工作，|停顿数秒内。", "New B takes over; a|pause of seconds."), (OLDK, 0), (NEWK, 1), None),
-         (tr("再拔再插", "Replace A"), tr("这时旧 A 已经|没有业务。", "By now old A has|no work left."), (NEWK, 0), (NEWK, 1), 0), (tr("完成", "Done"), tr("两台都是新的，|数据没搬过。", "Both are new, and|no data was moved."), (NEWK, 1), (NEWK, 0), None)]
+         (tr("再拔再插", "Replace A"), tr("这时旧 A 已经|没有业务。", "By now old A has|no work left."), (NEWK, 0), (NEWK, 1), 0), (tr("完成", "Done"), tr("两台都是新的，|数据没搬过。", "Both are new, and|no data was moved."), (NEWK, 0), (NEWK, 1), None)]
 for i, (t, note, a, b, lf) in enumerate(steps):
     ox = 14 + i * 188
     S.text(ox + 6, 32, i + 1, 20, 700, fill="#0b3a5c"); S.text(ox + 26, 32, t, 18, 650)

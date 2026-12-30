@@ -1,10 +1,10 @@
 """图解 9: two sites, one volume. The same link failure with and without a third vote."""
 from common import *
 
-H = tr(800, 818)
+H = tr(842, 858)
 S = new(H, "p8", tr("断网时谁说了算", "Who is in charge when the network breaks"), tr("左右两列对比：没有见证者时，两地在断网后都继续写，同一个账户出现两个余额；有见证者时，先抢到票的一方继续，另一方停止，数据只有一个版本。", "Two columns. Without a witness, both sites keep writing after the network breaks, and one account ends up with two balances. With a witness, the side that gets the vote first continues and the other stops, so there is only one version of the data."))
 S.raw(f'<path d="M480 12V640" stroke="{LINE}" stroke-width="1.3"/>')
-S.text(24, 32, tr("左", "Left"), 20, 700, fill="#0b3a5c"); S.text(tr(56, 72), 32, tr("只有两票：都以为对方死了", "Two votes: each thinks the other died"), 20, 600)
+S.text(24, 32, tr("左", "Left"), 20, 700, fill="#0b3a5c"); S.text(tr(56, 72), 32, tr("没有裁判：各自都以为对方死了", "No tie-breaker: each decides alone"), 20, 600)
 S.text(504, 32, tr("右", "Right"), 20, 700, fill="#0b3a5c"); S.text(tr(536, 566), 32, tr("加第三票：抢到票的才能写", "A third vote: only its winner may write"), 20, 600)
 
 
@@ -77,7 +77,7 @@ for i, n in enumerate((2, 3, 4, 5)):
     for k in range(n):
         R(S, x + k * 25, y0 + 48, 20, 20, C["ctrl"][1] if k < need else C["ctrl"][0], C["ctrl"][2], 1, 3)
     S.text(x, y0 + 92, tr(f"{n} 票：过半要 {need} 票", f"{n} votes: a majority is {need}"), 15, 500); S.text(x, y0 + 114, tr(f"能坏 {n-need} 个", f"can lose {n-need}"), 16, 700, fill=FORCE if n - need == 0 else INK)
-foot(S, tr(H - 14, H - 26), tr("余额数字为示意。见证者不存数据，只投票，应放在两地之外。阵列自身损坏、或见证者也失联时，各家处理方式不同。", "The balances are illustrative. The witness stores no data; it only votes, and it belongs outside both sites.\nWhat happens if an array itself fails, or if the witness is lost as well, differs from vendor to vendor."))
+foot(S, H - tr(54, 66) , tr("余额数字为示意。见证者不存数据，只投票，应放在两地之外。\n左列是最坏的做法。没有见证者时，真实的阵列宁可停掉一边或两边；有了见证者，才敢让一边继续。\n阵列自身损坏、或见证者也失联时，各家处理方式不同。", "The balances are illustrative. The witness stores no data; it only votes, and it belongs outside both sites.\nThe left column is the worst case. Without a witness, real arrays stop one or both sites instead; the witness lets one side carry on.\nWhat happens if an array itself fails, or if the witness is lost as well, differs from vendor to vendor."))
 
 if __name__ == "__main__":
     save(S, "p08")

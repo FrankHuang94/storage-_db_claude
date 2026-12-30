@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 830" role="img" aria-label="两块相同的主板布局：网卡、PCIe 交换芯片、CPU、内存条、四块带 HBM 的 GPU。左边红线从网卡经 CPU 到内存再回来到 GPU；右边红线从网卡经交换芯片直接到 GPU。" font-family="&quot;Noto Sans CJK SC&quot;, sans-serif"><title>服务器里面：数据绕路与直达</title><defs></defs><rect width="960" height="830" fill="#fff"/><rect x="14" y="84" width="442" height="470" rx="8" fill="#F2F7F4" stroke="#6E9C86" stroke-width="1.4" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 850" role="img" aria-label="两块相同的主板布局：网卡、PCIe 交换芯片、CPU、内存条、四块带 HBM 的 GPU。左边红线从网卡经 CPU 到内存再回来到 GPU；右边红线从网卡经交换芯片直接到 GPU。" font-family="&quot;Noto Sans CJK SC&quot;, sans-serif"><title>服务器里面：数据绕路与直达</title><defs></defs><rect width="960" height="850" fill="#fff"/><rect x="14" y="84" width="442" height="470" rx="8" fill="#F2F7F4" stroke="#6E9C86" stroke-width="1.4" />
 <rect x="170" y="104" width="120" height="92" rx="4" fill="#D5DBE1" stroke="#20262D" stroke-width="1.3" />
 <rect x="188" y="118" width="84" height="64" rx="3" fill="#AEB7C0" stroke="#20262D" stroke-width="1" />
 <rect x="118" y="100" width="14" height="100" rx="1.5" fill="#3BAE69" stroke="#1B7040" stroke-width="1" />
@@ -57,7 +57,7 @@
 <path d="M230 196L230 288" stroke="#7B8591" stroke-width="7"/>
 <path d="M114 317L186 317" stroke="#7B8591" stroke-width="7"/>
 <path d="M230 346L230 392" stroke="#7B8591" stroke-width="7"/>
-<path d="M170 150L156 150" stroke="#7B8591" stroke-width="7"/>
+<path d="M170 150L132 150" stroke="#7B8591" stroke-width="7"/>
 <path d="M290 150L328 150" stroke="#7B8591" stroke-width="7"/>
 <path d="M74 392H398" stroke="#7B8591" stroke-width="7"/>
 <path d="M74 392V424" stroke="#7B8591" stroke-width="7"/>
@@ -165,7 +165,7 @@
 <path d="M710 196L710 288" stroke="#7B8591" stroke-width="7"/>
 <path d="M594 317L666 317" stroke="#7B8591" stroke-width="7"/>
 <path d="M710 346L710 392" stroke="#7B8591" stroke-width="7"/>
-<path d="M650 150L636 150" stroke="#7B8591" stroke-width="7"/>
+<path d="M650 150L612 150" stroke="#7B8591" stroke-width="7"/>
 <path d="M770 150L808 150" stroke="#7B8591" stroke-width="7"/>
 <path d="M554 392H878" stroke="#7B8591" stroke-width="7"/>
 <path d="M554 392V424" stroke="#7B8591" stroke-width="7"/>
@@ -219,7 +219,7 @@
 <text x="24" y="58" font-size="14.5" font-weight="400" text-anchor="start" fill="#46505B">数据绕上去一趟，CPU 的线被走了两次。</text>
 <text x="504" y="32" font-size="20" font-weight="700" text-anchor="start" fill="#0b3a5c">右</text>
 <text x="536" y="32" font-size="20" font-weight="600" text-anchor="start" fill="#20262D">GPUDirect：在交换芯片拐弯</text>
-<text x="504" y="58" font-size="14.5" font-weight="400" text-anchor="start" fill="#46505B">CPU 只发命令，数据根本不上去。</text>
+<text x="504" y="58" font-size="14.5" font-weight="400" text-anchor="start" fill="#46505B">CPU 只发命令，数据不进它的内存。</text>
 <path d="M277.1 219.8L252 176" fill="none" stroke="#fff" stroke-width="4" stroke-opacity=".85"/><path class="lead" data-n="26" d="M277.1 219.8L252 176" fill="none" stroke="#20262D" stroke-width="1.3"/>
 <circle cx="252" cy="176" r="3.4" fill="#20262D" stroke="#fff" stroke-width="1.2"/>
 <rect x="270" y="218" width="28" height="28" rx="14" fill="#56606B" stroke="#fff" stroke-width="1.5"/><text x="284" y="237.6" font-size="16" font-weight="700" text-anchor="middle" fill="#fff">26</text>
@@ -235,7 +235,8 @@
 <path d="M67.2 262L84 290" fill="none" stroke="#fff" stroke-width="4" stroke-opacity=".85"/><path class="lead" data-n="2" d="M67.2 262L84 290" fill="none" stroke="#20262D" stroke-width="1.3"/>
 <circle cx="84" cy="290" r="3.4" fill="#20262D" stroke="#fff" stroke-width="1.2"/>
 <rect x="46" y="236" width="28" height="28" rx="14" fill="#56606B" stroke="#fff" stroke-width="1.5"/><text x="60" y="255.6" font-size="16" font-weight="700" text-anchor="middle" fill="#fff">2</text>
-<text x="81" y="255.4" font-size="15" font-weight="500" text-anchor="start" fill="#20262D" stroke="#fff" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">存储网卡</text>
+<text x="81" y="246.6" font-size="15" font-weight="500" text-anchor="start" fill="#20262D" stroke="#fff" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">网卡，与 GPU 挂在</text>
+<text x="81" y="264.2" font-size="15" font-weight="500" text-anchor="start" fill="#20262D" stroke="#fff" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">同一颗交换芯片下</text>
 <path d="M155.7 566.5L182 470" fill="none" stroke="#fff" stroke-width="4" stroke-opacity=".85"/><path class="lead" data-n="23" d="M155.7 566.5L182 470" fill="none" stroke="#20262D" stroke-width="1.3"/>
 <circle cx="182" cy="470" r="3.4" fill="#20262D" stroke="#fff" stroke-width="1.2"/>
 <rect x="138" y="566" width="28" height="28" rx="14" fill="#56606B" stroke="#fff" stroke-width="1.5"/><text x="152" y="585.6" font-size="16" font-weight="700" text-anchor="middle" fill="#fff">23</text>
@@ -256,10 +257,12 @@
 <rect x="330" y="712" width="160" height="21" rx="1" fill="#B9C1CA" stroke="#6B7580" stroke-width="1" />
 <text x="500" y="728" font-size="16" font-weight="700" text-anchor="start" fill="#20262D">2 GB</text>
 <text x="610" y="728" font-size="16" font-weight="700" text-anchor="start" fill="#20262D">0 GB</text>
+<text x="664" y="728" font-size="14.5" font-weight="400" text-anchor="start" fill="#46505B">（共用一颗交换芯片时）</text>
 <text x="310" y="758" font-size="15" font-weight="500" text-anchor="end" fill="#20262D">经过网卡</text>
 <rect x="330" y="742" width="80" height="21" rx="1" fill="#B9C1CA" stroke="#6B7580" stroke-width="1" />
 <text x="420" y="758" font-size="16" font-weight="700" text-anchor="start" fill="#20262D">1 GB</text>
 <rect x="600" y="742" width="80" height="21" rx="1" fill="#B9C1CA" stroke="#6B7580" stroke-width="1" />
 <text x="690" y="758" font-size="16" font-weight="700" text-anchor="start" fill="#20262D">1 GB</text>
-<text x="24" y="798" font-size="15" font-weight="600" text-anchor="start" fill="#20262D">NVIDIA 给的实例：某些 PCIe 4 代服务器，绕 CPU 每组上限 25 GB/s，走交换芯片可达 50 GB/s。</text>
-<text x="24" y="818" font-size="14" font-weight="400" text-anchor="start" fill="#6B7580">只画了半台服务器。哪块网卡挂在哪颗交换芯片下，各机型不同，图中为简化布局。</text></svg>
+<text x="24" y="798" font-size="15" font-weight="600" text-anchor="start" fill="#20262D">NVIDIA 给的实例：某些 PCIe 4 代服务器，每棵 PCIe 树绕 CPU 上限 25 GB/s，走交换芯片可达 50 GB/s。</text>
+<text x="24" y="818" font-size="14" font-weight="400" text-anchor="start" fill="#6B7580">只画了半台服务器，而且是最理想的接法：网卡与 GPU 同在一颗交换芯片下。</text>
+<text x="24" y="838" font-size="14" font-weight="400" text-anchor="start" fill="#6B7580">DGX B200 的存储网卡挂在另一颗上，直达时数据仍要穿过 CPU 芯片，但不进它的内存。</text></svg>
