@@ -1,4 +1,7 @@
-"""Layout and SVG helpers for the Chinese executive overview (scripts/build_zh_exec.py).
+"""Layout and SVG helpers for the executive overview, shared by both editions.
+
+Chinese: scripts/build_zh_exec.py, content in zh_exec/. English: scripts/build_en_exec.py, content in en_exec/.
+The environment variable ATLAS_LANG=en (set by the English builder) switches labels and text measurement.
 
 One Page = one A4 sheet. Figures are inline SVG drawn 712 units wide (4 units = 1 mm).
 Colours: blue = data and flash, orange = metadata and control, grey = clients and network.
@@ -7,7 +10,11 @@ from __future__ import annotations
 
 import html
 import math
+import os
 import re
+from pathlib import Path
+
+EN = os.environ.get("ATLAS_LANG") == "en"
 
 INK, INK2, NAVY = "#1b2430", "#5a6572", "#0b3a5c"
 BLUE, ORANGE, AQUA, RED = "#257de0", "#f47230", "#00b894", "#c62f30"
@@ -21,14 +28,25 @@ W = 712
 
 
 # ---------- text ----------
+TAGS = "公司自述|媒体报道|估算|算例|本图谱判断|厂商自测|推算|待核实|示意"
+if EN:
+    TAGS = "company-stated|reported by press|estimate|worked example|atlas judgment|vendor test|derived|unverified|illustrative"
+TIGHT = []   # English edition: boxes whose text does not fit, reported by the builder
+
+
 def inline(s: str) -> str:
     s = html.escape(s, quote=False)
     s = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", s)
-    s = re.sub(r"\{(公司自述|媒体报道|估算|算例|本图谱判断|厂商自测|推算|待核实|示意)\}", r'<span class="tag">\1</span>', s)
+    s = re.sub(r"\{(" + TAGS + r")\}", r'<span class="tag">\1</span>', s)
+    if EN:   # keep dates, prices and product names on one line
+        s = re.sub(r"\d{4}-\d{2}(?:-\d{2})?|\w*//\w+|AI-native|BlueField-\d|US\$[\d.,]+(?:–[\d.,]+)?[MBK]?|\d+–\d+(?=%|×)", r'<span class="nb">\g<0></span>', s)
     return s.replace("\n", "<br>")
 
 
-def tw(s: str, size: float) -> float:
+def tw(s: str, size: float, weight=400) -> float:
+    if EN:
+        from .latin import width
+        return width(s, size, weight)
     w = 0.0
     for ch in s:
         if ord(ch) > 0x2E7F:
@@ -44,7 +62,9 @@ def tw(s: str, size: float) -> float:
     return w * size
 
 
-def wrap(s: str, maxw: float, size: float) -> list[str]:
+def wrap(s: str, maxw: float, size: float, weight=400) -> list[str]:
+    if EN:
+        return _wrap_words(s, maxw, size, weight)
     out = []
     for para in s.split("\n"):
         toks = re.findall(r"[A-Za-z0-9$%./+\-–&’'×≈<>~]+|.", para)
@@ -59,9 +79,23 @@ def wrap(s: str, maxw: float, size: float) -> list[str]:
     return [x for x in out if x] or [""]
 
 
+def _wrap_words(s, maxw, size, weight):
+    out = []
+    for para in s.split("\n"):
+        cur = ""
+        for word in para.split():
+            if cur and tw(f"{cur} {word}", size, weight) > maxw:
+                out.append(cur)
+                cur = word
+            else:
+                cur = f"{cur} {word}".strip()
+        out.append(cur)
+    return [x for x in out if x] or [""]
+
+
 # ---------- svg ----------
 def T(x, y, s, size=13, fill=INK, anchor="start", weight=400, maxw=None, lh=1.38):
-    lines = wrap(s, maxw, size) if maxw else s.split("\n")
+    lines = wrap(s, maxw, size, weight) if maxw else s.split("\n")
     spans = "".join(f'<tspan x="{x}" dy="{0 if i == 0 else round(size * lh, 1)}">{html.escape(l, quote=False)}</tspan>' for i, l in enumerate(lines))
     return f'<text x="{x}" y="{y}" font-size="{size}" fill="{fill}" text-anchor="{anchor}" font-weight="{weight}">{spans}</text>'
 
@@ -76,10 +110,12 @@ def B(x, y, w, h, title, sub="", kind="plain", size=13, ssize=11, rx=5, dash=Non
     """Box with a centred title and optional sub-text, both wrapped to fit."""
     ink = "#ffffff" if kind == "dark" else INK
     ink2 = "#d6e4f0" if kind == "dark" else INK2
-    tl = wrap(title, w - 2 * pad, size)
+    tl = wrap(title, w - 2 * pad, size, 600)
     sl = wrap(sub, w - 2 * pad, ssize) if sub else []
     th, sh = len(tl) * size * 1.32, len(sl) * ssize * 1.38
     total = th + (3 + sh if sl else 0)
+    if EN and (total > h - 1 or any(tw(a, size, 600) > w - 4 for a in tl) or any(tw(a, ssize) > w - 4 for a in sl)):
+        TIGHT.append(f"{title!r}: text {total:.0f} high in a box of {h}, widest line {max([tw(a, size, 600) for a in tl] + [tw(a, ssize) for a in sl]):.0f} of {w}")
     y0 = y + (h - total) / 2 + size * 0.98
     o = R(x, y, w, h, kind, rx, dash=dash)
     o += T(x + w / 2, round(y0, 1), "\n".join(tl), size, ink, "middle", 600, lh=1.32)
@@ -204,7 +240,7 @@ def OL(items, cls=""): return f'<ol class="{cls}">' + "".join(f"<li>{inline(i)}<
 
 def FIG(s, cap, note=""):
     n = f'<span class="fnote">{inline(note)}</span>' if note else ""
-    return f'<figure>{s}<figcaption><b>图 %%F%%</b>　{inline(cap)}{n}</figcaption></figure>'
+    return f'<figure>{s}<figcaption><b>{"Figure" if EN else "图"} %%F%%</b>{"&ensp;" if EN else "　"}{inline(cap)}{n}</figcaption></figure>'
 
 
 def TBL(head, rows, widths=None, cls=""):
@@ -215,6 +251,8 @@ def TBL(head, rows, widths=None, cls=""):
 
 
 BOXES = {"key": "记住", "semi": "半导体类比", "warn": "注意", "ask": "可以这样问", "ex": "算一算"}
+if EN:
+    BOXES = {"key": "Remember", "semi": "Semiconductor analogy", "warn": "Careful", "ask": "Ask this", "ex": "Do the math"}
 
 
 def BOX(kind, s, title=None):
@@ -235,3 +273,38 @@ class Page:
     def __init__(self, part, title, lead, *blocks, src="", short=None, cls="", key=None):
         self.part, self.title, self.lead, self.blocks = part, title, lead, blocks
         self.src, self.short, self.cls, self.key = src, short or title, cls, key
+
+
+# ---------- explainer drawings: one page each, right after the page they explain ----------
+VE = Path(__file__).parent / "ve" / ("out_en" if EN else "out")
+COL = {"data": "#1E57C4", "ctrl": "#B45A00", "mem": "#1C7A3E", "par": "#176B6E", "host": "#5B6670"}
+ST = {"D": "Documented", "S": "Simplified", "I": "Inferred"} if EN else {"有": "有据可查", "简": "简化示意", "推": "推断"}
+
+
+def plate(part, after, key, name, title, lead, parts, notes, status, links, short):
+    gap, sep, sources = ("&ensp;", "; ", "Sources") if EN else ("　", "；", "出处")
+    drawing = re.sub(r"^<\?xml.*?\?>", "", (VE / f"{name}.svg").read_text()).strip()
+    rows = "".join(f'<tr><td><i{"" if num else " class=\"sq\""} style="background:{COL[role]}">{num}</i></td><td><b>{inline(nm)}</b></td><td>{inline(what)}</td></tr>' for num, role, nm, what in parts)
+    st = "".join(f'<li><span class="st {k}">{ST[k]}</span>{inline(t)}</li>' for k, t in status)
+    nt = "".join(f"<p><b>{inline(a)}</b>{gap}{inline(b)}</p>" for a, b in notes)
+    ln = sep.join(f'<a href="{u}">{inline(t)}</a>' if u else inline(t) for t, u in links)
+    body = (f'<figure class="plate">{drawing}</figure><div class="px"><div><table class="parts"><tbody>{rows}</tbody></table></div>'
+            f'<div>{nt}<ul class="sts">{st}</ul></div></div><p class="lk"><b>{sources}</b>{gap}{ln}</p>')
+    pg = Page(part, title, lead, body, short=short, cls="plate", key=key)
+    pg.after = after
+    return pg
+
+
+def number_plates(plates):
+    for i, p in enumerate(plates, 1):
+        p.title, p.short = (f"Drawing {i}\u2002{p.title}", f"Drawing {i}: {p.short}") if EN else (f"图解 {i}　{p.title}", f"图解 {i}：{p.short}")
+
+
+def insert_plates(pages, plates):
+    """Put each drawing after the page whose title starts with (or whose key equals) its `after`."""
+    pages = list(pages)
+    for p in plates:
+        hit = [i for i, g in enumerate(pages) if g.key == p.after or g.title.startswith(p.after)]
+        assert len(hit) == 1, (p.after, len(hit))
+        pages.insert(hit[0] + 1, p)
+    return pages

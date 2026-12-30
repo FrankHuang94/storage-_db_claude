@@ -1,0 +1,212 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 818" role="img" aria-label="Two columns. Without a witness, both sites keep writing after the network breaks, and one account ends up with two balances. With a witness, the side that gets the vote first continues and the other stops, so there is only one version of the data." font-family="&quot;Source Sans 3&quot;, &quot;Noto Sans CJK SC&quot;, sans-serif"><title>Who is in charge when the network breaks</title><defs></defs><rect width="960" height="818" fill="#fff"/><path d="M480 12V640" stroke="#CBD2D9" stroke-width="1.3"/>
+<text x="24" y="32" font-size="20" font-weight="700" text-anchor="start" fill="#0b3a5c">Left</text>
+<text x="72" y="32" font-size="20" font-weight="600" text-anchor="start" fill="#20262D">Two votes: each thinks the other died</text>
+<text x="504" y="32" font-size="20" font-weight="700" text-anchor="start" fill="#0b3a5c">Right</text>
+<text x="566" y="32" font-size="20" font-weight="600" text-anchor="start" fill="#20262D">A third vote: only its winner may write</text>
+<text x="24" y="78" font-size="17.0" font-weight="650" text-anchor="start" fill="#20262D">1  Normal</text>
+<path d="M0 224H480" stroke="#CBD2D9" stroke-width="1"/>
+<text x="24" y="246" font-size="17.0" font-weight="650" text-anchor="start" fill="#20262D">2  The network between the sites breaks</text>
+<path d="M0 410H480" stroke="#CBD2D9" stroke-width="1"/>
+<text x="24" y="432" font-size="17.0" font-weight="650" text-anchor="start" fill="#20262D">3  What happens next</text>
+<rect x="34" y="92" width="128" height="88" rx="5" fill="#F3F5F7" stroke="#20262D" stroke-width="1.5" />
+<rect x="42" y="100" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="56.2" y="100" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="70.4" y="100" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="84.6" y="100" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="98.8" y="100" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="113" y="100" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="127.2" y="100" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="141.4" y="100" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<text x="98" y="142" font-size="14.8" font-weight="500" text-anchor="middle" fill="#46505B">array at site A</text>
+<text x="98" y="168" font-size="20" font-weight="700" text-anchor="middle" fill="#20262D">balance 100</text>
+<rect x="318" y="92" width="128" height="88" rx="5" fill="#F3F5F7" stroke="#20262D" stroke-width="1.5" />
+<rect x="326" y="100" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="340.2" y="100" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="354.4" y="100" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="368.6" y="100" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="382.8" y="100" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="397" y="100" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="411.2" y="100" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="425.4" y="100" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<text x="382" y="142" font-size="14.8" font-weight="500" text-anchor="middle" fill="#46505B">array at site B</text>
+<text x="382" y="168" font-size="20" font-weight="700" text-anchor="middle" fill="#20262D">balance 100</text>
+<path d="M162 154H318" stroke="#6B7580" stroke-width="6"/>
+<rect x="34" y="262" width="128" height="88" rx="5" fill="#F3F5F7" stroke="#20262D" stroke-width="1.5" />
+<rect x="42" y="270" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="56.2" y="270" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="70.4" y="270" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="84.6" y="270" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="98.8" y="270" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="113" y="270" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="127.2" y="270" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="141.4" y="270" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<text x="98" y="312" font-size="14.8" font-weight="500" text-anchor="middle" fill="#46505B">array at site A</text>
+<text x="98" y="338" font-size="20" font-weight="700" text-anchor="middle" fill="#20262D">balance 100</text>
+<rect x="318" y="262" width="128" height="88" rx="5" fill="#F3F5F7" stroke="#20262D" stroke-width="1.5" />
+<rect x="326" y="270" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="340.2" y="270" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="354.4" y="270" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="368.6" y="270" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="382.8" y="270" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="397" y="270" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="411.2" y="270" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="425.4" y="270" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<text x="382" y="312" font-size="14.8" font-weight="500" text-anchor="middle" fill="#46505B">array at site B</text>
+<text x="382" y="338" font-size="20" font-weight="700" text-anchor="middle" fill="#20262D">balance 100</text>
+<path d="M162 332H226.0M254.0 332H318" stroke="#B9C1CA" stroke-width="6"/>
+<path d="M229 321L251 343M251 321L229 343" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M229 321L251 343M251 321L229 343" stroke="#C81E2B" stroke-width="4" stroke-linecap="round"/>
+<rect x="44" y="444" width="108" height="28" rx="3" fill="#DDE3E9" stroke="#20262D" stroke-width="1.1" />
+<text x="98" y="463" font-size="15.4" font-weight="600" text-anchor="middle" fill="#20262D">withdraw 30</text>
+<rect x="328" y="444" width="108" height="28" rx="3" fill="#DDE3E9" stroke="#20262D" stroke-width="1.1" />
+<text x="382" y="463" font-size="15.4" font-weight="600" text-anchor="middle" fill="#20262D">withdraw 50</text>
+<path d="M97 473L97 477.4L94.3 477.4L98 484L101.7 477.4L99 477.4L99 473Z" fill="#20262D" />
+<path d="M381 473L381 477.4L378.3 477.4L382 484L385.7 477.4L383 477.4L383 473Z" fill="#20262D" />
+<rect x="34" y="484" width="128" height="88" rx="5" fill="#F3F5F7" stroke="#20262D" stroke-width="1.5" />
+<rect x="42" y="492" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="56.2" y="492" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="70.4" y="492" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="84.6" y="492" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="98.8" y="492" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="113" y="492" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="127.2" y="492" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="141.4" y="492" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<text x="98" y="534" font-size="14.8" font-weight="500" text-anchor="middle" fill="#46505B">array at site A</text>
+<text x="98" y="560" font-size="20" font-weight="700" text-anchor="middle" fill="#C81E2B">balance 70</text>
+<rect x="318" y="484" width="128" height="88" rx="5" fill="#F3F5F7" stroke="#20262D" stroke-width="1.5" />
+<rect x="326" y="492" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="340.2" y="492" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="354.4" y="492" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="368.6" y="492" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="382.8" y="492" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="397" y="492" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="411.2" y="492" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="425.4" y="492" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<text x="382" y="534" font-size="14.8" font-weight="500" text-anchor="middle" fill="#46505B">array at site B</text>
+<text x="382" y="560" font-size="20" font-weight="700" text-anchor="middle" fill="#C81E2B">balance 50</text>
+<text x="240" y="520" font-size="18" font-weight="700" text-anchor="middle" fill="#C81E2B">two truths</text>
+<text x="240" y="544" font-size="14.8" font-weight="400" text-anchor="middle" fill="#46505B">both replied “done”</text>
+<text x="24" y="600" font-size="15.9" font-weight="600" text-anchor="start" fill="#C81E2B">When the network comes back, no program can know</text>
+<text x="24" y="620" font-size="15.9" font-weight="600" text-anchor="start" fill="#C81E2B">which one to believe. The right answer is 20.</text>
+<text x="504" y="78" font-size="17.0" font-weight="650" text-anchor="start" fill="#20262D">1  Normal</text>
+<path d="M480 224H960" stroke="#CBD2D9" stroke-width="1"/>
+<text x="504" y="246" font-size="17.0" font-weight="650" text-anchor="start" fill="#20262D">2  The network between the sites breaks</text>
+<path d="M480 410H960" stroke="#CBD2D9" stroke-width="1"/>
+<text x="504" y="432" font-size="17.0" font-weight="650" text-anchor="start" fill="#20262D">3  What happens next</text>
+<rect x="514" y="92" width="128" height="88" rx="5" fill="#F3F5F7" stroke="#20262D" stroke-width="1.5" />
+<rect x="522" y="100" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="536.2" y="100" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="550.4" y="100" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="564.6" y="100" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="578.8" y="100" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="593" y="100" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="607.2" y="100" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="621.4" y="100" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<text x="578" y="142" font-size="14.8" font-weight="500" text-anchor="middle" fill="#46505B">array at site A</text>
+<text x="578" y="168" font-size="20" font-weight="700" text-anchor="middle" fill="#20262D">balance 100</text>
+<rect x="798" y="92" width="128" height="88" rx="5" fill="#F3F5F7" stroke="#20262D" stroke-width="1.5" />
+<rect x="806" y="100" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="820.2" y="100" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="834.4" y="100" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="848.6" y="100" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="862.8" y="100" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="877" y="100" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="891.2" y="100" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="905.4" y="100" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<text x="862" y="142" font-size="14.8" font-weight="500" text-anchor="middle" fill="#46505B">array at site B</text>
+<text x="862" y="168" font-size="20" font-weight="700" text-anchor="middle" fill="#20262D">balance 100</text>
+<path d="M642 154H798" stroke="#6B7580" stroke-width="6"/>
+<rect x="514" y="262" width="128" height="88" rx="5" fill="#F3F5F7" stroke="#20262D" stroke-width="1.5" />
+<rect x="522" y="270" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="536.2" y="270" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="550.4" y="270" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="564.6" y="270" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="578.8" y="270" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="593" y="270" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="607.2" y="270" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="621.4" y="270" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<text x="578" y="312" font-size="14.8" font-weight="500" text-anchor="middle" fill="#46505B">array at site A</text>
+<text x="578" y="338" font-size="20" font-weight="700" text-anchor="middle" fill="#20262D">balance 100</text>
+<rect x="798" y="262" width="128" height="88" rx="5" fill="#F3F5F7" stroke="#20262D" stroke-width="1.5" />
+<rect x="806" y="270" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="820.2" y="270" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="834.4" y="270" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="848.6" y="270" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="862.8" y="270" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="877" y="270" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="891.2" y="270" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="905.4" y="270" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<text x="862" y="312" font-size="14.8" font-weight="500" text-anchor="middle" fill="#46505B">array at site B</text>
+<text x="862" y="338" font-size="20" font-weight="700" text-anchor="middle" fill="#20262D">balance 100</text>
+<path d="M642 332H706.0M734.0 332H798" stroke="#B9C1CA" stroke-width="6"/>
+<path d="M709 321L731 343M731 321L709 343" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M709 321L731 343M731 321L709 343" stroke="#C81E2B" stroke-width="4" stroke-linecap="round"/>
+<polygon points="720,100 740.8,112 740.8,136 720,148 699.2,136 699.2,112" fill="#FFD3A1" stroke="#A85400" stroke-width="1.6"/>
+<text x="720" y="130" font-size="17.0" font-weight="700" text-anchor="middle" fill="#B45A00">vote</text>
+<polygon points="720,252 740.8,264 740.8,288 720,300 699.2,288 699.2,264" fill="#FFD3A1" stroke="#A85400" stroke-width="1.6"/>
+<text x="720" y="282" font-size="17.0" font-weight="700" text-anchor="middle" fill="#B45A00">vote</text>
+<path d="M642 276L692 276" fill="none" stroke="#fff" stroke-width="7"/><path d="M692 281.4L701 276L692 270.6Z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M642 276L692 276" fill="none" stroke="#A85400" stroke-width="3"/><path d="M692 281.4L701 276L692 270.6Z" fill="#A85400"/>
+<path d="M798 276L750 276" fill="none" stroke="#fff" stroke-width="7"/><path d="M750 270.6L741 276L750 281.4Z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M798 276L750 276" fill="none" stroke="#FFD3A1" stroke-width="3"/><path d="M750 270.6L741 276L750 281.4Z" fill="#FFD3A1"/>
+<text x="652" y="266" font-size="14.8" font-weight="600" text-anchor="start" fill="#B45A00">first</text>
+<text x="752" y="266" font-size="14.8" font-weight="400" text-anchor="start" fill="#46505B">later</text>
+<rect x="524" y="444" width="108" height="28" rx="3" fill="#DDE3E9" stroke="#20262D" stroke-width="1.1" />
+<text x="578" y="463" font-size="15.4" font-weight="600" text-anchor="middle" fill="#20262D">withdraw 30</text>
+<rect x="808" y="444" width="108" height="28" rx="3" fill="#DDE3E9" stroke="#20262D" stroke-width="1.1" />
+<text x="862" y="463" font-size="15.4" font-weight="600" text-anchor="middle" fill="#20262D">withdraw 50</text>
+<path d="M577 473L577 477.4L574.3 477.4L578 484L581.7 477.4L579 477.4L579 473Z" fill="#20262D" />
+<path d="M855 472L869 486M869 472L855 486" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M855 472L869 486M869 472L855 486" stroke="#C81E2B" stroke-width="3" stroke-linecap="round"/>
+<rect x="514" y="484" width="128" height="88" rx="5" fill="#F3F5F7" stroke="#20262D" stroke-width="1.5" />
+<rect x="522" y="492" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="536.2" y="492" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="550.4" y="492" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="564.6" y="492" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="578.8" y="492" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="593" y="492" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="607.2" y="492" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="621.4" y="492" width="11.6" height="24" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<text x="578" y="534" font-size="14.8" font-weight="500" text-anchor="middle" fill="#46505B">array at site A</text>
+<text x="578" y="560" font-size="20" font-weight="700" text-anchor="middle" fill="#20262D">balance 70</text>
+<rect x="798" y="484" width="128" height="88" rx="5" fill="#F3F5F7" stroke="#9AA4AE" stroke-width="1.5" />
+<rect x="806" y="492" width="11.6" height="24" rx="1.5" fill="#DDE3E9" stroke="#9AA4AE" stroke-width="0.8" />
+<rect x="820.2" y="492" width="11.6" height="24" rx="1.5" fill="#DDE3E9" stroke="#9AA4AE" stroke-width="0.8" />
+<rect x="834.4" y="492" width="11.6" height="24" rx="1.5" fill="#DDE3E9" stroke="#9AA4AE" stroke-width="0.8" />
+<rect x="848.6" y="492" width="11.6" height="24" rx="1.5" fill="#DDE3E9" stroke="#9AA4AE" stroke-width="0.8" />
+<rect x="862.8" y="492" width="11.6" height="24" rx="1.5" fill="#DDE3E9" stroke="#9AA4AE" stroke-width="0.8" />
+<rect x="877" y="492" width="11.6" height="24" rx="1.5" fill="#DDE3E9" stroke="#9AA4AE" stroke-width="0.8" />
+<rect x="891.2" y="492" width="11.6" height="24" rx="1.5" fill="#DDE3E9" stroke="#9AA4AE" stroke-width="0.8" />
+<rect x="905.4" y="492" width="11.6" height="24" rx="1.5" fill="#DDE3E9" stroke="#9AA4AE" stroke-width="0.8" />
+<text x="862" y="534" font-size="14.8" font-weight="500" text-anchor="middle" fill="#46505B">site B: stopped</text>
+<text x="862" y="560" font-size="20" font-weight="700" text-anchor="middle" fill="#20262D">no writes</text>
+<polygon points="720,496 740.8,508 740.8,532 720,544 699.2,532 699.2,508" fill="#F2902F" stroke="#A85400" stroke-width="1.6"/>
+<text x="720" y="526" font-size="17.0" font-weight="700" text-anchor="middle" fill="#fff">vote</text>
+<path d="M692 520L646 520" fill="none" stroke="#fff" stroke-width="7"/><path d="M646 514.6L637 520L646 525.4Z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M692 520L646 520" fill="none" stroke="#A85400" stroke-width="3"/><path d="M646 514.6L637 520L646 525.4Z" fill="#A85400"/>
+<text x="504" y="600" font-size="15.9" font-weight="600" text-anchor="start" fill="#20262D">Work at site B moves over to site A. When the network</text>
+<text x="504" y="620" font-size="15.9" font-weight="600" text-anchor="start" fill="#20262D">comes back, site B only has to catch up.</text>
+<path d="M746.1 94.7L738 112" fill="none" stroke="#fff" stroke-width="4" stroke-opacity=".85"/><path class="lead" data-n="30" d="M746.1 94.7L738 112" fill="none" stroke="#20262D" stroke-width="1.3"/>
+<circle cx="738" cy="112" r="3.4" fill="#20262D" stroke="#fff" stroke-width="1.2"/>
+<rect x="738" y="68" width="28" height="28" rx="14" fill="#B45A00" stroke="#fff" stroke-width="1.5"/><text x="752" y="87.6" font-size="16" font-weight="700" text-anchor="middle" fill="#fff">30</text>
+<text x="773" y="87.6" font-size="16.4" font-weight="500" text-anchor="start" fill="#20262D" stroke="#fff" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">witness</text>
+<path d="M0 640H960" stroke="#CBD2D9" stroke-width="1.3"/>
+<text x="24" y="670" font-size="18" font-weight="650" text-anchor="start" fill="#20262D">Why should the number of votes be odd?</text>
+<rect x="24" y="688" width="20" height="20" rx="3" fill="#F2902F" stroke="#A85400" stroke-width="1" />
+<rect x="49" y="688" width="20" height="20" rx="3" fill="#F2902F" stroke="#A85400" stroke-width="1" />
+<text x="24" y="732" font-size="15.9" font-weight="500" text-anchor="start" fill="#20262D">2 votes: a majority is 2</text>
+<text x="24" y="754" font-size="17.0" font-weight="700" text-anchor="start" fill="#C81E2B">can lose 0</text>
+<rect x="256" y="688" width="20" height="20" rx="3" fill="#F2902F" stroke="#A85400" stroke-width="1" />
+<rect x="281" y="688" width="20" height="20" rx="3" fill="#F2902F" stroke="#A85400" stroke-width="1" />
+<rect x="306" y="688" width="20" height="20" rx="3" fill="#FFD3A1" stroke="#A85400" stroke-width="1" />
+<text x="256" y="732" font-size="15.9" font-weight="500" text-anchor="start" fill="#20262D">3 votes: a majority is 2</text>
+<text x="256" y="754" font-size="17.0" font-weight="700" text-anchor="start" fill="#20262D">can lose 1</text>
+<rect x="488" y="688" width="20" height="20" rx="3" fill="#F2902F" stroke="#A85400" stroke-width="1" />
+<rect x="513" y="688" width="20" height="20" rx="3" fill="#F2902F" stroke="#A85400" stroke-width="1" />
+<rect x="538" y="688" width="20" height="20" rx="3" fill="#F2902F" stroke="#A85400" stroke-width="1" />
+<rect x="563" y="688" width="20" height="20" rx="3" fill="#FFD3A1" stroke="#A85400" stroke-width="1" />
+<text x="488" y="732" font-size="15.9" font-weight="500" text-anchor="start" fill="#20262D">4 votes: a majority is 3</text>
+<text x="488" y="754" font-size="17.0" font-weight="700" text-anchor="start" fill="#20262D">can lose 1</text>
+<rect x="720" y="688" width="20" height="20" rx="3" fill="#F2902F" stroke="#A85400" stroke-width="1" />
+<rect x="745" y="688" width="20" height="20" rx="3" fill="#F2902F" stroke="#A85400" stroke-width="1" />
+<rect x="770" y="688" width="20" height="20" rx="3" fill="#F2902F" stroke="#A85400" stroke-width="1" />
+<rect x="795" y="688" width="20" height="20" rx="3" fill="#FFD3A1" stroke="#A85400" stroke-width="1" />
+<rect x="820" y="688" width="20" height="20" rx="3" fill="#FFD3A1" stroke="#A85400" stroke-width="1" />
+<text x="720" y="732" font-size="15.9" font-weight="500" text-anchor="start" fill="#20262D">5 votes: a majority is 3</text>
+<text x="720" y="754" font-size="17.0" font-weight="700" text-anchor="start" fill="#20262D">can lose 2</text>
+<text x="24" y="792" font-size="14.8" font-weight="400" text-anchor="start" fill="#6B7580">The balances are illustrative. The witness stores no data; it only votes, and it belongs outside both sites.</text>
+<text x="24" y="812" font-size="14.8" font-weight="400" text-anchor="start" fill="#6B7580">What happens if an array itself fails, or if the witness is lost as well, differs from vendor to vendor.</text></svg>

@@ -38,6 +38,9 @@ def f(v):
 
 
 class Svg:
+    font = "&quot;Noto Sans CJK SC&quot;, sans-serif"
+    k = 1          # enlarges small type (the English edition uses a face that looks smaller)
+
     def __init__(self, w, h, pid, title, desc):
         self.w, self.h, self.pid, self.title, self.desc = w, h, pid, title, desc
         self.b, self.defs, self.n = [], [], 0
@@ -191,6 +194,7 @@ class Svg:
     # ---------- text
     def text(self, x, y, s, size=17, weight=500, anchor="start", fill=INK, halo=False, track=True):
         h = ' stroke="#fff" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round"' if halo else ""
+        size = round(size*self.k, 1) if size < 17 else size
         s = str(s).replace('&', '&amp;').replace('<', '&lt;')
         self.b.append(f'<text x="{f(x)}" y="{f(y)}" font-size="{size}" font-weight="{weight}" text-anchor="{anchor}" fill="{fill}"{h}>{s}</text>')
         w = len(s)*size*.54
@@ -234,7 +238,7 @@ class Svg:
 
     def out(self):
         return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {self.w} {self.h}" role="img" aria-label="{self.desc}" '
-                f'font-family="&quot;Noto Sans CJK SC&quot;, sans-serif"><title>{self.title}</title><defs>{"".join(self.defs)}</defs>'
+                f'font-family="{self.font}"><title>{self.title}</title><defs>{"".join(self.defs)}</defs>'
                 f'<rect width="{self.w}" height="{self.h}" fill="#fff"/>' + "\n".join(self.b) + "</svg>")
 
     def check(self):

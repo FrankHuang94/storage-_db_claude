@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 800" role="img" aria-label="Two long bands on the same time axis show the work of sixteen thousand GPUs during one average interval between failures: blue is training, orange is stopping to save, red is what has to be redone after the failure. Below, one save is shown second by second." font-family="&quot;Source Sans 3&quot;, &quot;Noto Sans CJK SC&quot;, sans-serif"><title>How much computing power checkpoints take</title><defs></defs><rect width="960" height="800" fill="#fff"/><text x="24" y="32" font-size="20" font-weight="700" text-anchor="start" fill="#0b3a5c">1</text>
+<text x="46.6" y="32" font-size="20" font-weight="600" text-anchor="start" fill="#20262D">One average interval between failures: 3.1 hours, 16,384 GPUs</text>
+<text x="24" y="56" font-size="15.4" font-weight="400" text-anchor="start" fill="#46505B">Each band stands for all the GPUs. At the far right one piece of hardware fails, and everyone goes back to the last checkpoint.</text>
+<text x="24" y="88" font-size="17.0" font-weight="650" text-anchor="start" fill="#20262D">Synchronous saving</text>
+<text x="179.6" y="88" font-size="15.4" font-weight="400" text-anchor="start" fill="#46505B">stop for 60 s every 19 minutes; everyone waits until it is written</text>
+<rect x="24" y="98" width="898" height="54" rx="2" fill="#B4CFFA" stroke="#1F4F9E" stroke-width="1.2" />
+<rect x="870.6" y="98" width="4.8" height="54" rx="0" fill="#F2902F" />
+<rect x="777.5" y="98" width="4.8" height="54" rx="0" fill="#F2902F" />
+<rect x="684.4" y="98" width="4.8" height="54" rx="0" fill="#F2902F" />
+<rect x="591.3" y="98" width="4.8" height="54" rx="0" fill="#F2902F" />
+<rect x="498.1" y="98" width="4.8" height="54" rx="0" fill="#F2902F" />
+<rect x="405" y="98" width="4.8" height="54" rx="0" fill="#F2902F" />
+<rect x="311.9" y="98" width="4.8" height="54" rx="0" fill="#F2902F" />
+<rect x="218.8" y="98" width="4.8" height="54" rx="0" fill="#F2902F" />
+<rect x="125.7" y="98" width="4.8" height="54" rx="0" fill="#F2902F" />
+<rect x="32.5" y="98" width="4.8" height="54" rx="0" fill="#F2902F" />
+<rect x="875.4" y="98" width="46.6" height="54" rx="1" fill="#F2A3A8" stroke="#C81E2B" stroke-width="1.2" />
+<text x="24" y="186" font-size="17.0" font-weight="650" text-anchor="start" fill="#20262D">Asynchronous saving</text>
+<text x="187" y="186" font-size="15.4" font-weight="400" text-anchor="start" fill="#46505B">stop for 2 s every 3.5 minutes; the background writes at leisure</text>
+<rect x="24" y="196" width="898" height="54" rx="2" fill="#B4CFFA" stroke="#1F4F9E" stroke-width="1.2" />
+<rect x="913.3" y="196" width="0.9" height="54" rx="0" fill="#F2902F" />
+<rect x="896.3" y="196" width="0.9" height="54" rx="0" fill="#F2902F" />
+<rect x="879.3" y="196" width="0.9" height="54" rx="0" fill="#F2902F" />
+<rect x="862.3" y="196" width="0.9" height="54" rx="0" fill="#F2902F" />
+<rect x="845.3" y="196" width="0.9" height="54" rx="0" fill="#F2902F" />
+<rect x="828.3" y="196" width="0.9" height="54" rx="0" fill="#F2902F" />
+<rect x="811.3" y="196" width="0.9" height="54" rx="0" fill="#F2902F" />
+<rect x="794.3" y="196" width="0.9" height="54" rx="0" fill="#F2902F" />
+<rect x="777.3" y="196" width="0.9" height="54" rx="0" fill="#F2902F" />
+<rect x="760.3" y="196" width="0.9" height="54" rx="0" fill="#F2902F" />
+<rect x="743.3" y="196" width="0.9" height="54" rx="0" fill="#F2902F" />
+<rect x="726.3" y="196" width="0.9" height="54" rx="0" fill="#F2902F" />
+<rect x="709.3" y="196" width="0.9" height="54" rx="0" fill="#F2902F" />
+<rect x="692.3" y="196" width="0.9" height="54" rx="0" fill="#F2902F" />
+<rect x="675.3" y="196" width="0.9" height="54" rx="0" fill="#F2902F" />
+<rect x="658.3" y="196" width="0.9" height="54" rx="0" fill="#F2902F" />
+<rect x="641.3" y="196" width="0.9" height="54" rx="0" fill="#F2902F" />
+<rect x="624.3" y="196" width="0.9" height="54" rx="0" fill="#F2902F" />
+<rect x="607.3" y="196" width="0.9" height="54" rx="0" fill="#F2902F" />
+<rect x="590.3" y="196" width="0.9" height="54" rx="0" fill="#F2902F" />
+<rect x="573.3" y="196" width="0.9" height="54" rx="0" fill="#F2902F" />
+<rect x="556.3" y="196" width="0.9" height="54" rx="0" fill="#F2902F" />
+<rect x="539.3" y="196" width="0.9" height="54" rx="0" fill="#F2902F" />
+<rect x="522.3" y="196" width="0.9" height="54" rx="0" fill="#F2902F" />
+<rect x="505.3" y="196" width="0.9" height="54" rx="0" fill="#F2902F" />
+<rect x="488.3" y="196" width="0.9" height="54" rx="0" fill="#F2902F" />
+<rect x="471.3" y="196" width="0.9" height="54" rx="0" fill="#F2902F" />
+<rect x="454.3" y="196" width="0.9" height="54" rx="0" fill="#F2902F" />
+<rect x="437.3" y="196" width="0.9" height="54" rx="0" fill="#F2902F" />
+<rect x="420.3" y="196" width="0.9" height="54" rx="0" fill="#F2902F" />
+<rect x="403.3" y="196" width="0.9" height="54" rx="0" fill="#F2902F" />
+<rect x="386.3" y="196" width="0.9" height="54" rx="0" fill="#F2902F" />
+<rect x="369.3" y="196" width="0.9" height="54" rx="0" fill="#F2902F" />
+<rect x="352.3" y="196" width="0.9" height="54" rx="0" fill="#F2902F" />
+<rect x="335.3" y="196" width="0.9" height="54" rx="0" fill="#F2902F" />
+<rect x="318.3" y="196" width="0.9" height="54" rx="0" fill="#F2902F" />
+<rect x="301.3" y="196" width="0.9" height="54" rx="0" fill="#F2902F" />
+<rect x="284.3" y="196" width="0.9" height="54" rx="0" fill="#F2902F" />
+<rect x="267.3" y="196" width="0.9" height="54" rx="0" fill="#F2902F" />
+<rect x="250.3" y="196" width="0.9" height="54" rx="0" fill="#F2902F" />
+<rect x="233.3" y="196" width="0.9" height="54" rx="0" fill="#F2902F" />
+<rect x="216.3" y="196" width="0.9" height="54" rx="0" fill="#F2902F" />
+<rect x="199.3" y="196" width="0.9" height="54" rx="0" fill="#F2902F" />
+<rect x="182.3" y="196" width="0.9" height="54" rx="0" fill="#F2902F" />
+<rect x="165.3" y="196" width="0.9" height="54" rx="0" fill="#F2902F" />
+<rect x="148.3" y="196" width="0.9" height="54" rx="0" fill="#F2902F" />
+<rect x="131.3" y="196" width="0.9" height="54" rx="0" fill="#F2902F" />
+<rect x="114.3" y="196" width="0.9" height="54" rx="0" fill="#F2902F" />
+<rect x="97.3" y="196" width="0.9" height="54" rx="0" fill="#F2902F" />
+<rect x="80.3" y="196" width="0.9" height="54" rx="0" fill="#F2902F" />
+<rect x="63.3" y="196" width="0.9" height="54" rx="0" fill="#F2902F" />
+<rect x="46.3" y="196" width="0.9" height="54" rx="0" fill="#F2902F" />
+<rect x="29.3" y="196" width="0.9" height="54" rx="0" fill="#F2902F" />
+<rect x="913.5" y="196" width="8.5" height="54" rx="1" fill="#F2A3A8" stroke="#C81E2B" stroke-width="1.2" />
+<text x="922" y="88" font-size="15.9" font-weight="650" text-anchor="end" fill="#C81E2B">redo 9.6 min</text>
+<text x="922" y="186" font-size="15.9" font-weight="650" text-anchor="end" fill="#C81E2B">redo 1.8 min</text>
+<path d="M919 116L937 134M937 116L919 134" stroke="#fff" stroke-width="6.4" stroke-linecap="round"/><path d="M919 116L937 134M937 116L919 134" stroke="#C81E2B" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M919 214L937 232M937 214L919 232" stroke="#fff" stroke-width="6.4" stroke-linecap="round"/><path d="M919 214L937 232M937 214L919 232" stroke="#C81E2B" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M24 254v7" stroke="#20262D" stroke-width="1.2"/>
+<text x="28" y="280" font-size="14.8" font-weight="400" text-anchor="start" fill="#46505B">0 h</text>
+<path d="M313.7 254v7" stroke="#20262D" stroke-width="1.2"/>
+<text x="313.7" y="280" font-size="14.8" font-weight="400" text-anchor="middle" fill="#46505B">1 h</text>
+<path d="M603.4 254v7" stroke="#20262D" stroke-width="1.2"/>
+<text x="603.4" y="280" font-size="14.8" font-weight="400" text-anchor="middle" fill="#46505B">2 h</text>
+<path d="M893 254v7" stroke="#20262D" stroke-width="1.2"/>
+<text x="893" y="280" font-size="14.8" font-weight="400" text-anchor="middle" fill="#46505B">3 h</text>
+<path d="M0 300H960" stroke="#CBD2D9" stroke-width="1.3"/>
+<text x="24" y="332" font-size="20" font-weight="700" text-anchor="start" fill="#0b3a5c">2</text>
+<text x="46.6" y="332" font-size="20" font-weight="600" text-anchor="start" fill="#20262D">One save, second by second</text>
+<text x="24" y="356" font-size="15.4" font-weight="400" text-anchor="start" fill="#46505B">The same 6.5 TB of state has to reach shared storage.</text>
+<path d="M130 374V522" stroke="#E3E7EB" stroke-width="1"/>
+<text x="130" y="540" font-size="14.8" font-weight="400" text-anchor="middle" fill="#46505B">0 s</text>
+<path d="M228.8 374V522" stroke="#E3E7EB" stroke-width="1"/>
+<text x="228.8" y="540" font-size="14.8" font-weight="400" text-anchor="middle" fill="#46505B">30 s</text>
+<path d="M327.5 374V522" stroke="#E3E7EB" stroke-width="1"/>
+<text x="327.5" y="540" font-size="14.8" font-weight="400" text-anchor="middle" fill="#46505B">60 s</text>
+<path d="M426.2 374V522" stroke="#E3E7EB" stroke-width="1"/>
+<text x="426.2" y="540" font-size="14.8" font-weight="400" text-anchor="middle" fill="#46505B">90 s</text>
+<path d="M525 374V522" stroke="#E3E7EB" stroke-width="1"/>
+<text x="525" y="540" font-size="14.8" font-weight="400" text-anchor="middle" fill="#46505B">120 s</text>
+<path d="M623.8 374V522" stroke="#E3E7EB" stroke-width="1"/>
+<text x="623.8" y="540" font-size="14.8" font-weight="400" text-anchor="middle" fill="#46505B">150 s</text>
+<path d="M722.5 374V522" stroke="#E3E7EB" stroke-width="1"/>
+<text x="722.5" y="540" font-size="14.8" font-weight="400" text-anchor="middle" fill="#46505B">180 s</text>
+<path d="M821.2 374V522" stroke="#E3E7EB" stroke-width="1"/>
+<text x="821.2" y="540" font-size="14.8" font-weight="400" text-anchor="middle" fill="#46505B">210 s</text>
+<path d="M920 374V522" stroke="#E3E7EB" stroke-width="1"/>
+<text x="920" y="540" font-size="14.8" font-weight="400" text-anchor="middle" fill="#46505B">240 s</text>
+<text x="118" y="398" font-size="15.4" font-weight="500" text-anchor="end" fill="#20262D">sync, GPUs</text>
+<rect x="130" y="380" width="197.5" height="26" rx="2" fill="#F2902F" stroke="#20262D" stroke-width="1" />
+<text x="228.8" y="398" font-size="15.4" font-weight="600" text-anchor="middle" fill="#fff">all stop for 60 s</text>
+<rect x="327.5" y="380" width="592.5" height="26" rx="2" fill="#B4CFFA" stroke="#20262D" stroke-width="1" />
+<text x="623.8" y="398" font-size="15.4" font-weight="600" text-anchor="middle" fill="#20262D">training goes on</text>
+<text x="118" y="428" font-size="15.4" font-weight="500" text-anchor="end" fill="#20262D">sync, storage</text>
+<rect x="130" y="410" width="197.5" height="26" rx="2" fill="#3BAE69" stroke="#20262D" stroke-width="1" />
+<text x="228.8" y="428" font-size="15.4" font-weight="600" text-anchor="middle" fill="#fff">108 GB/s</text>
+<rect x="327.5" y="410" width="592.5" height="26" rx="2" fill="#F4F6F8" stroke="#9AA4AE" stroke-width="1" />
+<text x="623.8" y="428" font-size="15.4" font-weight="600" text-anchor="middle" fill="#46505B">idle</text>
+<text x="118" y="474" font-size="15.4" font-weight="500" text-anchor="end" fill="#20262D">async, GPUs</text>
+<rect x="130" y="456" width="6.6" height="26" rx="2" fill="#F2902F" stroke="#20262D" stroke-width="1" />
+<rect x="136.6" y="456" width="783.4" height="26" rx="2" fill="#B4CFFA" stroke="#20262D" stroke-width="1" />
+<text x="528.3" y="474" font-size="15.4" font-weight="600" text-anchor="middle" fill="#20262D">stop 2 s, dump the state into local memory, and carry on at once</text>
+<text x="118" y="504" font-size="15.4" font-weight="500" text-anchor="end" fill="#20262D">async, storage</text>
+<rect x="136.6" y="486" width="688" height="26" rx="2" fill="#3BAE69" stroke="#20262D" stroke-width="1" />
+<text x="480.6" y="504" font-size="15.4" font-weight="600" text-anchor="middle" fill="#fff">moved in the background for 209 s, at only 31 GB/s</text>
+<rect x="824.5" y="486" width="95.5" height="26" rx="2" fill="#F4F6F8" stroke="#9AA4AE" stroke-width="1" />
+<path d="M0 566H960" stroke="#CBD2D9" stroke-width="1.3"/>
+<text x="24" y="598" font-size="20" font-weight="700" text-anchor="start" fill="#0b3a5c">3</text>
+<text x="46.6" y="598" font-size="20" font-weight="600" text-anchor="start" fill="#20262D">The bill: how much GPU time does not go into training</text>
+<text x="240" y="637" font-size="15.9" font-weight="500" text-anchor="end" fill="#20262D">16,000 GPUs, sync</text>
+<rect x="250" y="620" width="111.5" height="23" rx="1" fill="#F2902F" stroke="#A85400" stroke-width="1" />
+<rect x="361.5" y="620" width="111.5" height="23" rx="1" fill="#F2A3A8" stroke="#C81E2B" stroke-width="1" />
+<text x="482.9" y="637" font-size="17" font-weight="700" text-anchor="start" fill="#20262D">10.4%</text>
+<text x="240" y="669" font-size="15.9" font-weight="500" text-anchor="end" fill="#20262D">16,000 GPUs, async</text>
+<rect x="250" y="652" width="20.4" height="23" rx="1" fill="#F2902F" stroke="#A85400" stroke-width="1" />
+<rect x="270.4" y="652" width="20.4" height="23" rx="1" fill="#F2A3A8" stroke="#C81E2B" stroke-width="1" />
+<text x="300.7" y="669" font-size="17" font-weight="700" text-anchor="start" fill="#20262D">1.9%</text>
+<text x="240" y="701" font-size="15.9" font-weight="500" text-anchor="end" fill="#20262D">100,000 GPUs, sync</text>
+<rect x="250" y="684" width="275.4" height="23" rx="1" fill="#F2902F" stroke="#A85400" stroke-width="1" />
+<rect x="525.4" y="684" width="275.4" height="23" rx="1" fill="#F2A3A8" stroke="#C81E2B" stroke-width="1" />
+<text x="810.8" y="701" font-size="17" font-weight="700" text-anchor="start" fill="#20262D">25.6%</text>
+<text x="240" y="733" font-size="15.9" font-weight="500" text-anchor="end" fill="#20262D">100,000 GPUs, async</text>
+<rect x="250" y="716" width="50.3" height="23" rx="1" fill="#F2902F" stroke="#A85400" stroke-width="1" />
+<rect x="300.3" y="716" width="50.3" height="23" rx="1" fill="#F2A3A8" stroke="#C81E2B" stroke-width="1" />
+<text x="360.6" y="733" font-size="17" font-weight="700" text-anchor="start" fill="#20262D">4.7%</text>
+<rect x="560" y="722" width="14" height="14" rx="2" fill="#F2902F" stroke="#A85400" stroke-width="1" />
+<text x="581" y="734" font-size="15.4" font-weight="400" text-anchor="start" fill="#46505B">stopped to save</text>
+<rect x="699.1" y="722" width="14" height="14" rx="2" fill="#F2A3A8" stroke="#C81E2B" stroke-width="1" />
+<text x="720.1" y="734" font-size="15.4" font-weight="400" text-anchor="start" fill="#46505B">redone after a failure</text>
+<text x="24" y="766" font-size="14.8" font-weight="400" text-anchor="start" fill="#6B7580">Young/Daly formula: best interval = √(2 × pause per save × mean time between failures).</text>
+<text x="24" y="786" font-size="14.8" font-weight="400" text-anchor="start" fill="#6B7580">The failure rate is assumed to rise in proportion to the number of GPUs; restarting and loading are not included.</text></svg>

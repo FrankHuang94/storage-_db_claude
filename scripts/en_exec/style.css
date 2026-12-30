@@ -1,0 +1,63 @@
+/* English edition. Same page geometry as zh_exec/style.css; sizes tuned for Latin text. */
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: "Source Serif 4", "Noto Serif CJK SC", serif; font-size: 10.7pt; line-height: 1.5; color: #1b2430;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; font-variant-numeric: lining-nums; }
+.pg { position: relative; width: 210mm; height: 297mm; padding: 22mm 18mm 18mm; break-after: page; overflow: hidden; }
+.top { position: absolute; top: 10mm; left: 18mm; right: 18mm; display: flex; justify-content: space-between;
+  font: 500 8.2pt "Source Sans 3", "Noto Sans CJK SC", sans-serif; color: #7a8592; border-bottom: .3mm solid #d9dfe6; padding-bottom: 1.6mm; }
+.foot { position: absolute; bottom: 8.5mm; left: 18mm; right: 18mm; display: flex; justify-content: space-between; gap: 8mm; align-items: flex-end;
+  font: 400 8.2pt/1.35 "Source Sans 3", "Noto Sans CJK SC", sans-serif; color: #7a8592; }
+.foot .pn { white-space: nowrap; font-weight: 600; color: #0b3a5c; font-size: 8pt; }
+h1.bm { position: absolute; width: 1px; height: 1px; overflow: hidden; font-size: 1px; margin: 0; color: transparent; }
+h2, h3, th, .tile, .box .bt, figcaption, .tag, .lead, .toc, .cover, svg text { font-family: "Source Sans 3", "Noto Sans CJK SC", sans-serif; }
+h2 { font-size: 20.5pt; line-height: 1.16; letter-spacing: -.1pt; font-weight: 700; color: #0b3a5c; margin: 0 0 2.6mm; }
+h3 { font-size: 12.6pt; line-height: 1.25; font-weight: 700; color: #0b3a5c; margin: 4.4mm 0 1.4mm; }
+.lead { font-size: 12.3pt; line-height: 1.42; font-weight: 500; color: #2c3946; margin: 0 0 3.6mm; padding-left: 3.2mm; border-left: 1mm solid #257de0; }
+p { margin: 0 0 2.7mm; text-align: left; text-wrap: pretty; }
+b { font-weight: 700; color: #0f2e47; }
+ul, ol { margin: 0 0 2.8mm; padding-left: 5mm; } li { margin-bottom: 1.2mm; text-wrap: pretty; }
+figure { margin: 3mm 0 4mm; } figure svg { width: 100%; height: auto; display: block; }
+figcaption { font-size: 9.6pt; line-height: 1.4; color: #46525f; margin-top: 1.4mm; }
+.fnote { display: block; font-size: 8.6pt; color: #7a8592; }
+table { width: 100%; border-collapse: collapse; margin: 2mm 0 3mm; font-size: 9.9pt; line-height: 1.36; font-family: "Source Sans 3", "Noto Sans CJK SC", sans-serif; }
+th { text-align: left; background: #0b3a5c; color: #fff; font-weight: 600; padding: 1.3mm 2mm; font-size: 9.4pt; line-height: 1.25; vertical-align: bottom; }
+td { padding: 1.35mm 2mm; border-bottom: .25mm solid #d9dfe6; vertical-align: top; }
+tbody tr:nth-child(even) td { background: #f7f9fb; }
+td b { color: #0b3a5c; }
+table.big { font-size: 10.1pt; } table.big td { padding: 1.7mm 2mm; } table.small { font-size: 9.3pt; line-height: 1.32; } table.small td { padding: 1.05mm 1.6mm; }
+ol.ten { font-size: 11.6pt; line-height: 1.5; padding-left: 7.5mm; } ol.ten li { margin-bottom: 3.2mm; }
+.nb { white-space: nowrap; } .sy { font-family: "Noto Sans CJK SC"; }
+.box { font-size: 10.2pt; line-height: 1.46; padding: 2.4mm 3.6mm; margin: 2.8mm 0; text-wrap: pretty; border-radius: 1.2mm; background: #f3f6f9; }
+.box .bt { font-weight: 700; font-size: 9.9pt; margin-right: 2.2mm; color: #0b3a5c; }
+.box.key { background: #e3effc; } .box.semi { background: #eef1f4; } .box.warn { background: #fdeadd; } .box.warn .bt { color: #a6430c; }
+.box.ask { background: #dcf5ef; } .box.ask .bt { color: #006b56; }
+.tag { font-family: "Source Sans 3", "Noto Sans CJK SC", sans-serif; font-size: 8pt; font-weight: 500; color: #5a6572; background: #e9edf1; border-radius: .7mm; padding: .1mm 1mm; margin: 0 .2mm; white-space: nowrap; }
+.tiles { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 3mm; margin: 2.4mm 0 3.2mm; }
+.tile { background: #f3f6f9; border-radius: 1.2mm; padding: 2.2mm 2.8mm; }
+.tile .n { font-size: 16.5pt; font-weight: 700; color: #0b3a5c; line-height: 1.25; } .tile .l { font-size: 9.7pt; font-weight: 600; line-height: 1.3; }
+.tile .s { font-size: 8.8pt; color: #5a6572; line-height: 1.3; margin-top: .6mm; }
+.cols { display: grid; gap: 6mm; } .cols > div > :first-child { margin-top: 0; }
+.dots { letter-spacing: .4mm; color: #257de0; white-space: nowrap; } .dots i { color: #cfd7df; font-style: normal; }
+.cover { padding: 0; background: #0b3a5c; color: #fff; }
+.toc .tgs { column-count: 3; column-gap: 7mm; margin-top: 2mm; }
+.tg { margin-bottom: 3mm; } .tp { break-after: avoid; } .ti { break-inside: avoid; } .tp { font-weight: 700; font-size: 10.2pt; color: #0b3a5c; border-bottom: .3mm solid #0b3a5c; padding-bottom: .7mm; margin-bottom: .9mm; }
+.ti { display: flex; justify-content: space-between; gap: 3mm; font: 400 9.4pt/1.5 "Source Sans 3", "Noto Sans CJK SC", sans-serif; color: #1b2430; text-decoration: none; }
+.ti .tn { color: #5a6572; }
+
+/* the densest pages: a touch smaller, same look */
+.dense { font-size: 10.3pt; line-height: 1.44; } .dense .lead { font-size: 11.8pt; margin-bottom: 2.8mm; } .dense h3 { margin-top: 3.4mm; } .dense .box { font-size: 9.9pt; line-height: 1.42; margin: 2.4mm 0; }
+.dense li { margin-bottom: .8mm; } .dense p { margin-bottom: 2.2mm; } .dense .tile { padding: 1.7mm 2.4mm; } .dense .tile .n { font-size: 15pt; } .dense .tile .l { font-size: 9.3pt; } .dense .tile .s { font-size: 8.5pt; } .dense table.small td { padding: .85mm 1.6mm; } .dense figure { margin: 2mm 0 2.8mm; }
+
+/* explainer drawings */
+.plate .lead { margin-bottom: 1.5mm; } figure.plate { margin: 1mm 0 2.5mm; } figure.plate svg { width: 100%; }
+.px { display: grid; grid-template-columns: 1fr 1.12fr; gap: 6mm; font-family: "Source Sans 3", "Noto Sans CJK SC", sans-serif; font-size: 9.6pt; line-height: 1.38; }
+.px p { margin: 0 0 1.2mm; font-size: 9.6pt; line-height: 1.38; text-align: left; text-indent: 0; }
+.parts { margin: 0; font-size: 9.6pt; line-height: 1.34; } .parts td { padding: .7mm 1mm; border-bottom: .2mm solid #dfe5ea; vertical-align: top; border-top: 0; }
+.parts td:first-child { width: 6mm; } .parts td:nth-child(2) { width: 25mm; }
+.parts i { display: inline-block; min-width: 4.4mm; height: 4.4mm; border-radius: 2.2mm; color: #fff; font: 700 7.6pt/4.4mm "Source Sans 3", "Noto Sans CJK SC", sans-serif; text-align: center; } .parts i.sq { min-width: 3.4mm; height: 3.4mm; border-radius: .6mm; margin: .5mm; }
+ul.sts { list-style: none; margin: 0; padding: 0; } ul.sts li { margin: 0 0 .8mm; font-size: 9.6pt; line-height: 1.38; padding-left: 0; } ul.sts li::before { content: none; }
+.st { font-weight: 700; font-size: 7.6pt; padding: .2mm 1.2mm; border-radius: .7mm; margin-right: 1.4mm; } .st.D { background: #d8f0e2; color: #155c30; } .st.S { background: #e6ebf0; color: #42505d; } .st.I { background: #fde3cc; color: #8a4200; }
+.lk { font: 8.9pt/1.4 "Source Sans 3", "Noto Sans CJK SC", sans-serif; color: #5a6572; margin: 1.5mm 0 0; text-indent: 0; text-align: left; } .lk a { color: #1e57c4; text-decoration: none; border-bottom: .15mm solid #b5c9ee; }
+.tg.pt .tp { color: #b45a00; border-color: #b45a00; }

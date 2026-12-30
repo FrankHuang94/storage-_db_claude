@@ -4,7 +4,7 @@ from models import stripe
 import random
 
 H = 830
-S = new(H, "p10", "条带多宽，和丢不丢得起一整箱", "十个闪存机箱各装二十二块盘。上图按盘摆放：一百五十片的条带每箱十五片，丢一箱就丢十五片，超过能修复的四片。下图每箱最多两片：条带只有二十片宽，丢一箱丢两片，仍可读。")
+S = new(H, "p10", tr("条带多宽，和丢不丢得起一整箱", "How wide the stripe is, and whether a whole enclosure can be lost"), tr("十个闪存机箱各装二十二块盘。上图按盘摆放：一百五十片的条带每箱十五片，丢一箱就丢十五片，超过能修复的四片。下图每箱最多两片：条带只有二十片宽，丢一箱丢两片，仍可读。", "Ten flash enclosures with twenty-two drives each. Top, placed drive by drive: a stripe of 150 pieces puts fifteen in every enclosure, so losing one enclosure loses fifteen, more than the four that can be repaired. Bottom, at most two per enclosure: the stripe is only twenty pieces wide, losing one enclosure loses two, and the data can still be read."))
 NB, NS = 10, 22
 
 
@@ -31,17 +31,17 @@ def layout(y, per, dead, seed):
     return d, p, ov, lost
 
 
-frame(S, 0, "一", "按盘摆放（经典布局）：越宽越省", "一条 146+4 的条带共 150 片，散在 220 块盘上，不管哪块盘属于哪个机箱。")
+frame(S, 0, "一", tr("按盘摆放（经典布局）：越宽越省", "Placed drive by drive (classic layout): the wider, the cheaper"), tr("一条 146+4 的条带共 150 片，散在 220 块盘上，不管哪块盘属于哪个机箱。", "One 146+4 stripe has 150 pieces, spread over 220 drives, no matter which enclosure each drive is in."))
 a = layout(74, None, 6, 4)
-S.text(24, 182, f"开销只有 {a[2]:.1%}，十个机箱就能做到。", 17, 650)
-S.text(24, 208, f"但第 7 箱掉线，一次丢 {a[3]} 片，最多只能补 {a[1]} 片：整个集群停止服务，直到机箱恢复。", 15, 600, fill=FORCE)
-frame(S, 230, "二", "每箱最多两片（DBox-HA 布局）：丢得起一整箱", "十个机箱 × 2 片 = 20 片，条带只能做到 16+4。")
+S.text(24, 182, tr(f"开销只有 {a[2]:.1%}，十个机箱就能做到。", f"The overhead is only {a[2]:.1%}, and ten enclosures are enough for it."), 17, 650)
+S.text(24, 208, tr(f"但第 7 箱掉线，一次丢 {a[3]} 片，最多只能补 {a[1]} 片：整个集群停止服务，直到机箱恢复。", f"But if enclosure 7 goes offline, {a[3]} pieces are gone and only {a[1]} can be repaired: the whole cluster stops until it is back."), 15, 600, fill=FORCE)
+frame(S, 230, "二", tr("每箱最多两片（DBox-HA 布局）：丢得起一整箱", "At most two pieces per enclosure (DBox-HA layout): survives losing one"), tr("十个机箱 × 2 片 = 20 片，条带只能做到 16+4。", "Ten enclosures × 2 pieces = 20 pieces, so the stripe can only be 16+4."))
 b = layout(304, 2, 6, 9)
-S.text(24, 412, f"第 7 箱掉线只丢 {b[3]} 片，还在 {b[1]} 片以内：照常读写。", 17, 650)
-S.text(24, 438, f"代价是开销从 {a[2]:.1%} 升到 {b[2]:.0%}。", 15, 600, fill=C["par"][3])
+S.text(24, 412, tr(f"第 7 箱掉线只丢 {b[3]} 片，还在 {b[1]} 片以内：照常读写。", f"If enclosure 7 goes offline, only {b[3]} pieces are gone, within the limit of {b[1]}: reads and writes carry on."), 17, 650)
+S.text(24, 438, tr(f"代价是开销从 {a[2]:.1%} 升到 {b[2]:.0%}。", f"The price: overhead goes up from {a[2]:.1%} to {b[2]:.0%}."), 15, 600, fill=C["par"][3])
 
 y0 = 462
-frame(S, y0, "三", "要两样都占，得有多少机箱？")
+frame(S, y0, "三", tr("要两样都占，得有多少机箱？", "How many enclosures does it take to have both?"))
 X0, X1, Y0, Y1 = 90, 900, y0 + 270, y0 + 70
 px = lambda n: X0 + (n - 8) / 82 * (X1 - X0)
 py = lambda v: Y0 - v / .27 * (Y0 - Y1)
@@ -52,13 +52,13 @@ S.raw(f'<path d="M{f(px(8))} {f(py(stripe(8, None)[2]))}H{f(px(90))}" stroke="{C
 for n in (8, 10, 20, 40, 75):
     v = stripe(n, 2)
     S.raw(f'<circle cx="{f(px(n))}" cy="{f(py(v[2]))}" r="5.5" fill="{C["par"][1]}" stroke="#fff" stroke-width="1.6"/>')
-    S.text(px(n) + (9 if n < 75 else 0), py(v[2]) - 11, f"{v[0]}+4，{v[2]*100:.3g}%", 15, 650, "start" if n < 75 else "middle", halo=True)
+    S.text(px(n) + (9 if n < 75 else 0), py(v[2]) - 11, tr(f"{v[0]}+4，{v[2]*100:.3g}%", f"{v[0]}+4, {v[2]*100:.3g}%"), 15, 650, "start" if n < 75 else "middle", halo=True)
     S.text(px(n), Y0 + 20, n, 14, 400, "middle", SOFT)
-S.text(X1, Y0 + 42, "机箱数量", 14, 400, "end", SOFT)
-S.text(px(43), py(0) - 4, "按盘摆放：一直是 2.7%，但丢不起一整箱", 15, 600, fill=C["data"][3], halo=True)
-S.text(px(24), py(.155), "每箱最多两片：75 箱才降到 2.7%", 15, 600, fill=C["par"][3])
-S.text(24, Y1 - 6, "校验开销", 14, 400, fill=SOFT)
-foot(S, H - 34, "规则与 8、20、75 箱三个点来自 VAST 公司博客，其余按同一规则计算。每箱 22 块盘。\n两类布局用同一种可修复 4 片的编码。蓝色 = 数据片，青色 = 校验片。")
+S.text(X1, Y0 + 42, tr("机箱数量", "number of enclosures"), 14, 400, "end", SOFT)
+S.text(px(43), py(0) - 4, tr("按盘摆放：一直是 2.7%，但丢不起一整箱", "drive by drive: always 2.7%, but one lost enclosure stops the cluster"), 15, 600, fill=C["data"][3], halo=True)
+S.text(px(24), py(.155), tr("每箱最多两片：75 箱才降到 2.7%", "at most two per enclosure: down to 2.7% only at 75 enclosures"), 15, 600, fill=C["par"][3])
+S.text(24, Y1 - tr(6, 14), tr("校验开销", "parity overhead"), 14, 400, fill=SOFT)
+foot(S, H - 34, tr("规则与 8、20、75 箱三个点来自 VAST 公司博客，其余按同一规则计算。每箱 22 块盘。\n两类布局用同一种可修复 4 片的编码。蓝色 = 数据片，青色 = 校验片。", "The rule and the points for 8, 20 and 75 enclosures are from VAST’s blog; the others follow the same rule. 22 drives per enclosure.\nBoth layouts use the same code, which can repair 4 pieces. Blue = data, teal = parity."))
 
 if __name__ == "__main__":
     print(a, b)

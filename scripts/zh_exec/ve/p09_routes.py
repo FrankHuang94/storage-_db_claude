@@ -2,7 +2,7 @@
 from common import *
 
 H = 806
-S = new(H, "p9", "同一次读取，走四条路", "四个并排的机房示意图：双控制器阵列、无共享集群、DASE、pNFS 并行文件系统。红线画出 1 MB 数据从闪存到 GPU 服务器经过的每一台设备，并标出跨越网络的次数。")
+S = new(H, "p9", tr("同一次读取，走四条路", "The same read, four routes"), tr("四个并排的机房示意图：双控制器阵列、无共享集群、DASE、pNFS 并行文件系统。红线画出 1 MB 数据从闪存到 GPU 服务器经过的每一台设备，并标出跨越网络的次数。", "Four machine rooms side by side: a dual-controller array, a shared-nothing cluster, DASE and a pNFS parallel file system. The red line shows every device that 1 MB of data passes on its way from flash to the GPU server, with a count of the network crossings."))
 PW = 240
 TOPS = dict(cl=92, sw=196, a=282, b=422)
 
@@ -49,7 +49,7 @@ def hop(x, y, n):
     S.text(x, y + 5.2, n, 15, 700, "middle", FORCE)
 
 
-names = [("甲", "双控制器阵列"), ("乙", "无共享集群"), ("丙", "DASE（VAST）"), ("丁", "并行文件系统")]
+names = [(tr("甲", "A"), tr("双控制器阵列", "Dual controller")), (tr("乙", "B"), tr("无共享集群", "Shared nothing")), (tr("丙", "C"), tr("DASE（VAST）", "DASE (VAST)")), (tr("丁", "D"), tr("并行文件系统", "Parallel file system"))]
 for i, (a, b) in enumerate(names):
     x0 = i * PW
     if i:
@@ -62,7 +62,7 @@ x = 0
 R(S, x + 22, 282, 196, 178, "#F3F5F7", INK, 1.4, 5)
 for k, cx in enumerate((x + 34, x + 124)):
     R(S, cx, 294, 82, 48, C["ctrl"][0] if k else C["ctrl"][1], C["ctrl"][2], 1.1, 3)
-    S.text(cx + 41, 323, "控制器 " + "AB"[k], 14, 600, "middle", "#fff" if not k else C["ctrl"][3])
+    S.text(cx + 41, 323, tr("控制器 ", "Contr. ") + "AB"[k], 14, 600, "middle", "#fff" if not k else C["ctrl"][3])
 drives(x + 34, 376, 172, 70, 12, (4,))
 path([(x + 34 + 4.5 * 14.1, 384), (x + 34 + 4.5 * 14.1, 344)]); 
 path([(x + 74, 292), (x + 74, 208), (x + 110, 208), (x + 110, 118)])
@@ -98,37 +98,38 @@ for k in range(5):
 for k in range(3):
     server(x + 110, 282 + k * 62, 108, 54, 7, (2 + k,))
 path([(x + 58, 280), (x + 58, 134), (x + 78, 116)], C["ctrl"][2], 2.4, "6 4")
-S.text(x + 50, 168, "先问路", 14, 600, "end", C["ctrl"][3])
+S.text(x + 50, 168, tr("先问路", "ask"), 14, 600, "end", C["ctrl"][3])
+if EN:
+    S.text(x + 50, 184, "first", 14, 600, "end", C["ctrl"][3])
 for k, (ex, lane, xx) in enumerate(((x + 152, None, x + 152), (x + 112, x + 104, x + 136), (x + 112, x + 98, x + 120))):
     yy = 309 + k * 62
     path([(ex, 284), (ex, 208), (xx, 208), (xx, 118)] if lane is None else [(ex, yy), (lane, yy), (lane, 262 - (k - 1) * 12), (xx, 262 - (k - 1) * 12), (xx, 118)], w=3)
 hop(x + 186, 250, 1); S.raw(f'<path d="M{x+175} 250H{x+156}" stroke="{FORCE}" stroke-width="1.6"/>')
 
-lab(S, 1, (66, 90), (30, 74), "b", "GPU|服务器"); lab(S, 3, (26, 208), (26, 244), "b")
-lab(S, 6, (190, 420), (150, 490), "l", "闪存"); lab(S, 21, (2 * PW + 214, 302), (2 * PW + 222, 250), "t", "计算|节点") if False else None
-S.label(21, "计算节点", (2 * PW + 196, 302), (2 * PW + 224, 254), "host", "r", px=True, size=15)
-S.label(22, "闪存机箱", (2 * PW + 150, 458), (2 * PW + 96, 490), "host", "l", px=True, size=15)
-S.label(20, "元数据|服务", (3 * PW + 50, 332), (3 * PW + 44, 376), "ctrl", "b", px=True, size=15)
-S.label(4, "一对控制器", (165, 340), (106, 360), "ctrl", "l", px=True, size=15) if False else None
+lab(S, 1, (66, 90), (30, 74), "b", tr("GPU|服务器", "GPU|server")); lab(S, 3, (26, 208), (tr(26, 34), 244), "b")
+lab(S, 6, (190, 420), (150, 490), "l", tr("闪存", "flash"))
+S.label(21, tr("计算节点", "compute|node"), (2 * PW + 196, 302), (2 * PW + 224, 254), "host", "r", px=True, size=15)
+S.label(22, tr("闪存机箱", "flash enclosure"), (2 * PW + 150, 458), (2 * PW + 96, 490), "host", "l", px=True, size=15)
+S.label(20, tr("元数据|服务", "metadata|service"), (3 * PW + 50, 332), (3 * PW + 44, 376), "ctrl", "b", px=True, size=15)
 
 # --- result table under each panel
 y0 = 520
 S.raw(f'<path d="M0 {y0-8}H{W}" stroke="{LINE}" stroke-width="1.3"/>')
 MB, NET, FL = 1e6, 50e9, 130.0          # 1 MB, 400 Gb/s, one QLC page-group read
-rows = [(1, "一对控制器的 CPU", "伙伴接管，暂停数秒", "全部读写都挤过这里"), (2, "节点之间的网络", "其余节点重建它的数据", "16 个节点时 94% 的读取要转手"),
-        (2, "后端网络", "计算节点：几乎无感", "换一个计算节点就行，不搬数据"), (1, "元数据服务（只在开头）", "伙伴接手，或重建那台", "大块数据不经过它")]
+rows = [(1, tr("一对控制器的 CPU", "CPUs of one controller pair"), tr("伙伴接管，暂停数秒", "Partner takes over in seconds"), tr("全部读写都挤过这里", "All reads and writes squeeze in here")), (2, tr("节点之间的网络", "The network between nodes"), tr("其余节点重建它的数据", "The other nodes rebuild its data"), tr("16 个节点时 94% 的读取要转手", "16 nodes: 94% of reads are relayed")),
+        (2, tr("后端网络", "The back-end network"), tr("计算节点：几乎无感", "Compute node: hardly noticed"), tr("换一个计算节点就行，不搬数据", "Just use another; no data is moved")), (1, tr("元数据服务（只在开头）", "Metadata service (at the start)"), tr("伙伴接手，或重建那台", "A partner steps in, or a rebuild"), tr("大块数据不经过它", "Bulk data does not pass through it"))]
 for i, (h, neck, dead, why) in enumerate(rows):
     x = i * PW + 14
     t = FL + h * MB / NET * 1e6
-    S.text(x, y0 + 26, f"跨网 {h} 次", 20, 700, fill=FORCE)
-    S.text(x, y0 + 52, f"约 {t:.0f} 微秒", 16, 600)
-    for k, (a, b) in enumerate((("必经之路", neck), ("坏一台会怎样", dead))):
+    S.text(x, y0 + 26, tr(f"跨网 {h} 次", f"network hops: {h}"), 20, 700, fill=FORCE)
+    S.text(x, y0 + 52, tr(f"约 {t:.0f} 微秒", f"about {t:.0f} µs"), 16, 600)
+    for k, (a, b) in enumerate(((tr("必经之路", "The unavoidable stop"), neck), (tr("坏一台会怎样", "If one of them fails"), dead))):
         S.text(x, y0 + 84 + k * 50, a, 14, 400, fill="#6B7580"); S.text(x, y0 + 105 + k * 50, b, 15, 600)
     S.text(x, y0 + 184, why, 14, 400, fill=SOFT)
 y = H - 78
 S.raw(f'<path d="M0 {y}H{W}" stroke="{LINE}" stroke-width="1.3"/>')
-S.text(24, y + 28, "多走一跳，1 MB 读取只慢约一成。四种架构真正的差别，在于谁挡在路上、坏了谁跟着停。", 17, 650)
-foot(S, y + 54, "示意计算：闪存读取 130 微秒，400 Gb/s 网络每次搬运 1 MB 约 20 微秒，未计排队与软件开销。乙为普通客户端，智能客户端路径不同。")
+S.text(24, y + 28, tr("多走一跳，1 MB 读取只慢约一成。四种架构真正的差别，在于谁挡在路上、坏了谁跟着停。", "One more hop makes a 1 MB read only ~10% slower. What matters is who is in the way, and who stops when it fails."), 17, 650)
+foot(S, y + 54, tr("示意计算：闪存读取 130 微秒，400 Gb/s 网络每次搬运 1 MB 约 20 微秒，未计排队与软件开销。乙为普通客户端，智能客户端路径不同。", "Illustrative: flash read 130 µs; 1 MB takes about 20 µs per hop at 400 Gb/s; no queueing or software. B is an ordinary client; smart ones differ."))
 
 if __name__ == "__main__":
     save(S, "p09")

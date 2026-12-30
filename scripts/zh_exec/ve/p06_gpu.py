@@ -2,7 +2,7 @@
 from common import *
 
 H = 830
-S = new(H, "p6", "服务器里面：数据绕路与直达", "两块相同的主板布局：网卡、PCIe 交换芯片、CPU、内存条、四块带 HBM 的 GPU。左边红线从网卡经 CPU 到内存再回来到 GPU；右边红线从网卡经交换芯片直接到 GPU。")
+S = new(H, "p6", tr("服务器里面：数据绕路与直达", "Inside the server: the detour and the direct way"), tr("两块相同的主板布局：网卡、PCIe 交换芯片、CPU、内存条、四块带 HBM 的 GPU。左边红线从网卡经 CPU 到内存再回来到 GPU；右边红线从网卡经交换芯片直接到 GPU。", "Two identical boards with a NIC, a PCIe switch, a CPU, memory modules and four GPUs with HBM. Left, the red line runs from the NIC through the CPU to memory and back to the GPU. Right, it runs from the NIC through the switch straight to the GPU."))
 
 
 def board(ox, gds):
@@ -40,24 +40,22 @@ def board(ox, gds):
 
 board(0, False); board(480, True)
 S.raw(f'<path d="M480 12V566" stroke="{LINE}" stroke-width="1.3"/>')
-S.text(24, 32, "左", 20, 700, fill="#0b3a5c"); S.text(56, 32, "传统路径：先进内存，再出内存", 20, 600)
-S.text(24, 58, "数据绕上去一趟，CPU 的线被走了两次。", 14.5, 400, fill=SOFT)
-S.text(504, 32, "右", 20, 700, fill="#0b3a5c"); S.text(536, 32, "GPUDirect：在交换芯片拐弯", 20, 600)
-S.text(504, 58, "CPU 只发命令，数据根本不上去。", 14.5, 400, fill=SOFT)
-lab(S, 26, (252, 176), (284, 232), "l", "CPU"); lab(S, 25, (359, 190), (356, 232), "l", "内存 DRAM")
-lab(S, 27, (258, 330), (316, 344), "l", "PCIe 交换芯片"); lab(S, 2, (70, 344), (70, 378), "l", "存储网卡") if False else None
-lab(S, 2, (84, 290), (60, 250), "l", "存储网卡")
-lab(S, 23, (180, 508), (190, 552), "l", "GPU 芯片") if False else None
-lab(S, 23, (182, 470), (152, 580), "l", "GPU"); lab(S, 24, (320, 490), (262, 580), "l", "显存 HBM")
-lab(S, 1, (440, 540), (396, 580), "l", "主板")  if False else None
+S.text(24, 32, tr("左", "Left"), 20, 700, fill="#0b3a5c"); S.text(tr(56, 72), 32, tr("传统路径：先进内存，再出内存", "Traditional: into memory, then out again"), 20, 600)
+S.text(24, 58, tr("数据绕上去一趟，CPU 的线被走了两次。", "The data makes a trip up and back; the CPU’s link is used twice."), 14.5, 400, fill=SOFT)
+S.text(504, 32, tr("右", "Right"), 20, 700, fill="#0b3a5c"); S.text(tr(536, 566), 32, tr("GPUDirect：在交换芯片拐弯", "GPUDirect: turn off at the switch"), 20, 600)
+S.text(504, 58, tr("CPU 只发命令，数据根本不上去。", "The CPU only gives the orders; the data never goes up there."), 14.5, 400, fill=SOFT)
+lab(S, 26, (252, 176), (284, 232), "l", "CPU"); lab(S, 25, (359, 190), (356, 232), "l", tr("内存 DRAM", "DRAM"))
+lab(S, 27, (258, 330), (316, 344), "l", tr("PCIe 交换芯片", "PCIe switch"))
+lab(S, 2, (84, 290), (60, 250), "l", tr("存储网卡", "storage NIC"))
+lab(S, 23, (182, 470), (152, 580), "l", "GPU"); lab(S, 24, (320, 490), (262, 580), "l", tr("显存 HBM", "GPU memory (HBM)"))
 
 y0 = 606
 S.raw(f'<path d="M0 {y0}H{W}" stroke="{LINE}" stroke-width="1.3"/>')
-S.text(24, y0 + 32, "同一个 GPU 收 1 GB 数据，各处要搬多少？", 20, 650)
-hd = [(330, "传统路径"), (600, "GPUDirect")]
+S.text(24, y0 + 32, tr("同一个 GPU 收 1 GB 数据，各处要搬多少？", "One GPU receives 1 GB. How much has to be moved in each place?"), 20, 650)
+hd = [tr((330, "传统路径"), (330, "Traditional path")), (600, "GPUDirect")]
 for x, t in hd:
     S.text(x, y0 + 64, t, 15, 650, fill=SOFT)
-rows = [("进出内存条", 2, 0), ("经过 CPU 的 PCIe 口", 2, 0), ("经过网卡", 1, 1)]
+rows = [(tr("进出内存条", "in and out of DRAM"), 2, 0), (tr("经过 CPU 的 PCIe 口", "through the CPU’s PCIe port"), 2, 0), (tr("经过网卡", "through the NIC"), 1, 1)]
 for i, (n, a, b) in enumerate(rows):
     y = y0 + 76 + i * 30
     S.text(310, y + 16, n, 15, 500, "end")
@@ -65,8 +63,8 @@ for i, (n, a, b) in enumerate(rows):
         if v:
             R(S, x, y, v * 80, 21, C["mem"][1] if i == 0 else C["host"][1], C["mem"][2] if i == 0 else C["host"][2], 1, 1)
         S.text(x + v * 80 + 10, y + 16, f"{v} GB", 16, 700)
-S.text(24, y0 + 192, "NVIDIA 给的实例：某些 PCIe 4 代服务器，绕 CPU 每组上限 25 GB/s，走交换芯片可达 50 GB/s。", 15, 600)
-foot(S, H - 12, "只画了半台服务器。哪块网卡挂在哪颗交换芯片下，各机型不同，图中为简化布局。")
+S.text(24, y0 + 192, tr("NVIDIA 给的实例：某些 PCIe 4 代服务器，绕 CPU 每组上限 25 GB/s，走交换芯片可达 50 GB/s。", "NVIDIA’s own example: on some PCIe Gen 4 servers, 25 GB/s per group through the CPU, up to 50 GB/s through a switch."), 15, 600)
+foot(S, H - 12, tr("只画了半台服务器。哪块网卡挂在哪颗交换芯片下，各机型不同，图中为简化布局。", "Only half of the server is drawn. Which NIC hangs on which switch differs from model to model; this layout is simplified."))
 
 if __name__ == "__main__":
     save(S, "p06")

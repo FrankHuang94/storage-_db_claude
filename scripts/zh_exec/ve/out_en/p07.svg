@@ -1,0 +1,253 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 910" role="img" aria-label="Five steps in one chassis with two controller slots. The old standby controller is pulled out and a new one inserted, work is switched over, and then the other one is replaced. The flash modules and NVRAM never move. Below: the performance available during the swap under two ways of running." font-family="&quot;Source Sans 3&quot;, &quot;Noto Sans CJK SC&quot;, sans-serif"><title>Replacing the controllers without stopping</title><defs></defs><rect width="960" height="910" fill="#fff"/><text x="20" y="32" font-size="20" font-weight="700" text-anchor="start" fill="#0b3a5c">1</text>
+<text x="40" y="32" font-size="18" font-weight="650" text-anchor="start" fill="#20262D">Start</text>
+<text x="20" y="56" font-size="15.4" font-weight="400" text-anchor="start" fill="#46505B">Old A works; old B</text>
+<text x="20" y="76" font-size="15.4" font-weight="400" text-anchor="start" fill="#46505B">stands by.</text>
+<rect x="20" y="96" width="164" height="186" rx="5" fill="#F3F5F7" stroke="#20262D" stroke-width="1.5" />
+<rect x="28" y="106" width="12.4" height="62" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="31" y="110" width="6.4" height="7" rx="1" fill="#fff" opacity=".55"/>
+<rect x="42.9" y="106" width="12.4" height="62" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="45.9" y="110" width="6.4" height="7" rx="1" fill="#fff" opacity=".55"/>
+<rect x="57.8" y="106" width="12.4" height="62" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="60.8" y="110" width="6.4" height="7" rx="1" fill="#fff" opacity=".55"/>
+<rect x="72.7" y="106" width="12.4" height="62" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="75.7" y="110" width="6.4" height="7" rx="1" fill="#fff" opacity=".55"/>
+<rect x="87.6" y="106" width="12.4" height="62" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="90.6" y="110" width="6.4" height="7" rx="1" fill="#fff" opacity=".55"/>
+<rect x="102.5" y="106" width="12.4" height="62" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="105.5" y="110" width="6.4" height="7" rx="1" fill="#fff" opacity=".55"/>
+<rect x="117.4" y="106" width="12.4" height="62" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="120.4" y="110" width="6.4" height="7" rx="1" fill="#fff" opacity=".55"/>
+<rect x="132.3" y="106" width="12.4" height="62" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="135.3" y="110" width="6.4" height="7" rx="1" fill="#fff" opacity=".55"/>
+<rect x="147.2" y="106" width="12.4" height="62" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="150.2" y="110" width="6.4" height="7" rx="1" fill="#fff" opacity=".55"/>
+<rect x="162.1" y="106" width="12.4" height="62" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="165.1" y="110" width="6.4" height="7" rx="1" fill="#fff" opacity=".55"/>
+<rect x="28" y="174" width="71" height="16" rx="2" fill="#3BAE69" stroke="#1B7040" stroke-width="0.9" />
+<rect x="103" y="174" width="71" height="16" rx="2" fill="#3BAE69" stroke="#1B7040" stroke-width="0.9" />
+<rect x="28" y="197" width="148" height="35" rx="2" fill="#fff" stroke="#9AA4AE" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="28" y="197" width="148" height="35" rx="3" fill="#FFD3A1" stroke="#A85400" stroke-width="1.4" />
+<rect x="36" y="204" width="19" height="21" rx="1.5" fill="#fff" stroke="#A85400" stroke-width="0.8" opacity=".6"/>
+<rect x="60" y="204" width="19" height="21" rx="1.5" fill="#fff" stroke="#A85400" stroke-width="0.8" opacity=".6"/>
+<text x="127" y="220" font-size="14.1" font-weight="700" text-anchor="middle" fill="#B45A00">old, active</text>
+<rect x="28" y="237" width="148" height="35" rx="2" fill="#fff" stroke="#9AA4AE" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="28" y="237" width="148" height="35" rx="3" fill="#FFD3A1" stroke="#A85400" stroke-width="1.4" />
+<rect x="36" y="244" width="19" height="21" rx="1.5" fill="#fff" stroke="#A85400" stroke-width="0.8" opacity=".6"/>
+<rect x="60" y="244" width="19" height="21" rx="1.5" fill="#fff" stroke="#A85400" stroke-width="0.8" opacity=".6"/>
+<text x="127" y="260" font-size="14.1" font-weight="700" text-anchor="middle" fill="#B45A00">old, standby</text>
+<text x="208" y="32" font-size="20" font-weight="700" text-anchor="start" fill="#0b3a5c">2</text>
+<text x="228" y="32" font-size="18" font-weight="650" text-anchor="start" fill="#20262D">Replace B</text>
+<text x="208" y="56" font-size="15.4" font-weight="400" text-anchor="start" fill="#46505B">First the standby one;</text>
+<text x="208" y="76" font-size="15.4" font-weight="400" text-anchor="start" fill="#46505B">no work runs through it.</text>
+<rect x="208" y="96" width="164" height="186" rx="5" fill="#F3F5F7" stroke="#20262D" stroke-width="1.5" />
+<rect x="216" y="106" width="12.4" height="62" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="219" y="110" width="6.4" height="7" rx="1" fill="#fff" opacity=".55"/>
+<rect x="230.9" y="106" width="12.4" height="62" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="233.9" y="110" width="6.4" height="7" rx="1" fill="#fff" opacity=".55"/>
+<rect x="245.8" y="106" width="12.4" height="62" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="248.8" y="110" width="6.4" height="7" rx="1" fill="#fff" opacity=".55"/>
+<rect x="260.7" y="106" width="12.4" height="62" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="263.7" y="110" width="6.4" height="7" rx="1" fill="#fff" opacity=".55"/>
+<rect x="275.6" y="106" width="12.4" height="62" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="278.6" y="110" width="6.4" height="7" rx="1" fill="#fff" opacity=".55"/>
+<rect x="290.5" y="106" width="12.4" height="62" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="293.5" y="110" width="6.4" height="7" rx="1" fill="#fff" opacity=".55"/>
+<rect x="305.4" y="106" width="12.4" height="62" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="308.4" y="110" width="6.4" height="7" rx="1" fill="#fff" opacity=".55"/>
+<rect x="320.3" y="106" width="12.4" height="62" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="323.3" y="110" width="6.4" height="7" rx="1" fill="#fff" opacity=".55"/>
+<rect x="335.2" y="106" width="12.4" height="62" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="338.2" y="110" width="6.4" height="7" rx="1" fill="#fff" opacity=".55"/>
+<rect x="350.1" y="106" width="12.4" height="62" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="353.1" y="110" width="6.4" height="7" rx="1" fill="#fff" opacity=".55"/>
+<rect x="216" y="174" width="71" height="16" rx="2" fill="#3BAE69" stroke="#1B7040" stroke-width="0.9" />
+<rect x="291" y="174" width="71" height="16" rx="2" fill="#3BAE69" stroke="#1B7040" stroke-width="0.9" />
+<rect x="216" y="197" width="148" height="35" rx="2" fill="#fff" stroke="#9AA4AE" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="216" y="197" width="148" height="35" rx="3" fill="#FFD3A1" stroke="#A85400" stroke-width="1.4" />
+<rect x="224" y="204" width="19" height="21" rx="1.5" fill="#fff" stroke="#A85400" stroke-width="0.8" opacity=".6"/>
+<rect x="248" y="204" width="19" height="21" rx="1.5" fill="#fff" stroke="#A85400" stroke-width="0.8" opacity=".6"/>
+<text x="315" y="220" font-size="14.1" font-weight="700" text-anchor="middle" fill="#B45A00">old, active</text>
+<rect x="216" y="237" width="148" height="35" rx="2" fill="#fff" stroke="#9AA4AE" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="235" y="237" width="148" height="35" rx="3" fill="#F2902F" stroke="#A85400" stroke-width="1.4" />
+<rect x="243" y="244" width="19" height="21" rx="1.5" fill="#fff" stroke="#A85400" stroke-width="0.8" opacity=".6"/>
+<rect x="267" y="244" width="19" height="21" rx="1.5" fill="#fff" stroke="#A85400" stroke-width="0.8" opacity=".6"/>
+<text x="334" y="260" font-size="14.1" font-weight="700" text-anchor="middle" fill="#fff">new, standby</text>
+<text x="396" y="32" font-size="20" font-weight="700" text-anchor="start" fill="#0b3a5c">3</text>
+<text x="416" y="32" font-size="18" font-weight="650" text-anchor="start" fill="#20262D">Switch over</text>
+<text x="396" y="56" font-size="15.4" font-weight="400" text-anchor="start" fill="#46505B">New B takes over; a</text>
+<text x="396" y="76" font-size="15.4" font-weight="400" text-anchor="start" fill="#46505B">pause of seconds.</text>
+<rect x="396" y="96" width="164" height="186" rx="5" fill="#F3F5F7" stroke="#20262D" stroke-width="1.5" />
+<rect x="404" y="106" width="12.4" height="62" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="407" y="110" width="6.4" height="7" rx="1" fill="#fff" opacity=".55"/>
+<rect x="418.9" y="106" width="12.4" height="62" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="421.9" y="110" width="6.4" height="7" rx="1" fill="#fff" opacity=".55"/>
+<rect x="433.8" y="106" width="12.4" height="62" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="436.8" y="110" width="6.4" height="7" rx="1" fill="#fff" opacity=".55"/>
+<rect x="448.7" y="106" width="12.4" height="62" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="451.7" y="110" width="6.4" height="7" rx="1" fill="#fff" opacity=".55"/>
+<rect x="463.6" y="106" width="12.4" height="62" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="466.6" y="110" width="6.4" height="7" rx="1" fill="#fff" opacity=".55"/>
+<rect x="478.5" y="106" width="12.4" height="62" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="481.5" y="110" width="6.4" height="7" rx="1" fill="#fff" opacity=".55"/>
+<rect x="493.4" y="106" width="12.4" height="62" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="496.4" y="110" width="6.4" height="7" rx="1" fill="#fff" opacity=".55"/>
+<rect x="508.3" y="106" width="12.4" height="62" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="511.3" y="110" width="6.4" height="7" rx="1" fill="#fff" opacity=".55"/>
+<rect x="523.2" y="106" width="12.4" height="62" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="526.2" y="110" width="6.4" height="7" rx="1" fill="#fff" opacity=".55"/>
+<rect x="538.1" y="106" width="12.4" height="62" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="541.1" y="110" width="6.4" height="7" rx="1" fill="#fff" opacity=".55"/>
+<rect x="404" y="174" width="71" height="16" rx="2" fill="#3BAE69" stroke="#1B7040" stroke-width="0.9" />
+<rect x="479" y="174" width="71" height="16" rx="2" fill="#3BAE69" stroke="#1B7040" stroke-width="0.9" />
+<rect x="404" y="197" width="148" height="35" rx="2" fill="#fff" stroke="#9AA4AE" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="404" y="197" width="148" height="35" rx="3" fill="#FFD3A1" stroke="#A85400" stroke-width="1.4" />
+<rect x="412" y="204" width="19" height="21" rx="1.5" fill="#fff" stroke="#A85400" stroke-width="0.8" opacity=".6"/>
+<rect x="436" y="204" width="19" height="21" rx="1.5" fill="#fff" stroke="#A85400" stroke-width="0.8" opacity=".6"/>
+<text x="503" y="220" font-size="14.1" font-weight="700" text-anchor="middle" fill="#B45A00">old, standby</text>
+<rect x="404" y="237" width="148" height="35" rx="2" fill="#fff" stroke="#9AA4AE" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="404" y="237" width="148" height="35" rx="3" fill="#F2902F" stroke="#A85400" stroke-width="1.4" />
+<rect x="412" y="244" width="19" height="21" rx="1.5" fill="#fff" stroke="#A85400" stroke-width="0.8" opacity=".6"/>
+<rect x="436" y="244" width="19" height="21" rx="1.5" fill="#fff" stroke="#A85400" stroke-width="0.8" opacity=".6"/>
+<text x="503" y="260" font-size="14.1" font-weight="700" text-anchor="middle" fill="#fff">new, active</text>
+<text x="584" y="32" font-size="20" font-weight="700" text-anchor="start" fill="#0b3a5c">4</text>
+<text x="604" y="32" font-size="18" font-weight="650" text-anchor="start" fill="#20262D">Replace A</text>
+<text x="584" y="56" font-size="15.4" font-weight="400" text-anchor="start" fill="#46505B">By now old A has</text>
+<text x="584" y="76" font-size="15.4" font-weight="400" text-anchor="start" fill="#46505B">no work left.</text>
+<rect x="584" y="96" width="164" height="186" rx="5" fill="#F3F5F7" stroke="#20262D" stroke-width="1.5" />
+<rect x="592" y="106" width="12.4" height="62" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="595" y="110" width="6.4" height="7" rx="1" fill="#fff" opacity=".55"/>
+<rect x="606.9" y="106" width="12.4" height="62" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="609.9" y="110" width="6.4" height="7" rx="1" fill="#fff" opacity=".55"/>
+<rect x="621.8" y="106" width="12.4" height="62" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="624.8" y="110" width="6.4" height="7" rx="1" fill="#fff" opacity=".55"/>
+<rect x="636.7" y="106" width="12.4" height="62" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="639.7" y="110" width="6.4" height="7" rx="1" fill="#fff" opacity=".55"/>
+<rect x="651.6" y="106" width="12.4" height="62" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="654.6" y="110" width="6.4" height="7" rx="1" fill="#fff" opacity=".55"/>
+<rect x="666.5" y="106" width="12.4" height="62" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="669.5" y="110" width="6.4" height="7" rx="1" fill="#fff" opacity=".55"/>
+<rect x="681.4" y="106" width="12.4" height="62" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="684.4" y="110" width="6.4" height="7" rx="1" fill="#fff" opacity=".55"/>
+<rect x="696.3" y="106" width="12.4" height="62" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="699.3" y="110" width="6.4" height="7" rx="1" fill="#fff" opacity=".55"/>
+<rect x="711.2" y="106" width="12.4" height="62" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="714.2" y="110" width="6.4" height="7" rx="1" fill="#fff" opacity=".55"/>
+<rect x="726.1" y="106" width="12.4" height="62" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="729.1" y="110" width="6.4" height="7" rx="1" fill="#fff" opacity=".55"/>
+<rect x="592" y="174" width="71" height="16" rx="2" fill="#3BAE69" stroke="#1B7040" stroke-width="0.9" />
+<rect x="667" y="174" width="71" height="16" rx="2" fill="#3BAE69" stroke="#1B7040" stroke-width="0.9" />
+<rect x="592" y="197" width="148" height="35" rx="2" fill="#fff" stroke="#9AA4AE" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="611" y="197" width="148" height="35" rx="3" fill="#F2902F" stroke="#A85400" stroke-width="1.4" />
+<rect x="619" y="204" width="19" height="21" rx="1.5" fill="#fff" stroke="#A85400" stroke-width="0.8" opacity=".6"/>
+<rect x="643" y="204" width="19" height="21" rx="1.5" fill="#fff" stroke="#A85400" stroke-width="0.8" opacity=".6"/>
+<text x="710" y="220" font-size="14.1" font-weight="700" text-anchor="middle" fill="#fff">new, standby</text>
+<rect x="592" y="237" width="148" height="35" rx="2" fill="#fff" stroke="#9AA4AE" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="592" y="237" width="148" height="35" rx="3" fill="#F2902F" stroke="#A85400" stroke-width="1.4" />
+<rect x="600" y="244" width="19" height="21" rx="1.5" fill="#fff" stroke="#A85400" stroke-width="0.8" opacity=".6"/>
+<rect x="624" y="244" width="19" height="21" rx="1.5" fill="#fff" stroke="#A85400" stroke-width="0.8" opacity=".6"/>
+<text x="691" y="260" font-size="14.1" font-weight="700" text-anchor="middle" fill="#fff">new, active</text>
+<text x="772" y="32" font-size="20" font-weight="700" text-anchor="start" fill="#0b3a5c">5</text>
+<text x="792" y="32" font-size="18" font-weight="650" text-anchor="start" fill="#20262D">Done</text>
+<text x="772" y="56" font-size="15.4" font-weight="400" text-anchor="start" fill="#46505B">Both are new, and</text>
+<text x="772" y="76" font-size="15.4" font-weight="400" text-anchor="start" fill="#46505B">no data was moved.</text>
+<rect x="772" y="96" width="164" height="186" rx="5" fill="#F3F5F7" stroke="#20262D" stroke-width="1.5" />
+<rect x="780" y="106" width="12.4" height="62" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="783" y="110" width="6.4" height="7" rx="1" fill="#fff" opacity=".55"/>
+<rect x="794.9" y="106" width="12.4" height="62" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="797.9" y="110" width="6.4" height="7" rx="1" fill="#fff" opacity=".55"/>
+<rect x="809.8" y="106" width="12.4" height="62" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="812.8" y="110" width="6.4" height="7" rx="1" fill="#fff" opacity=".55"/>
+<rect x="824.7" y="106" width="12.4" height="62" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="827.7" y="110" width="6.4" height="7" rx="1" fill="#fff" opacity=".55"/>
+<rect x="839.6" y="106" width="12.4" height="62" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="842.6" y="110" width="6.4" height="7" rx="1" fill="#fff" opacity=".55"/>
+<rect x="854.5" y="106" width="12.4" height="62" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="857.5" y="110" width="6.4" height="7" rx="1" fill="#fff" opacity=".55"/>
+<rect x="869.4" y="106" width="12.4" height="62" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="872.4" y="110" width="6.4" height="7" rx="1" fill="#fff" opacity=".55"/>
+<rect x="884.3" y="106" width="12.4" height="62" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="887.3" y="110" width="6.4" height="7" rx="1" fill="#fff" opacity=".55"/>
+<rect x="899.2" y="106" width="12.4" height="62" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="902.2" y="110" width="6.4" height="7" rx="1" fill="#fff" opacity=".55"/>
+<rect x="914.1" y="106" width="12.4" height="62" rx="1.5" fill="#4A86E8" stroke="#1F4F9E" stroke-width="0.8" />
+<rect x="917.1" y="110" width="6.4" height="7" rx="1" fill="#fff" opacity=".55"/>
+<rect x="780" y="174" width="71" height="16" rx="2" fill="#3BAE69" stroke="#1B7040" stroke-width="0.9" />
+<rect x="855" y="174" width="71" height="16" rx="2" fill="#3BAE69" stroke="#1B7040" stroke-width="0.9" />
+<rect x="780" y="197" width="148" height="35" rx="2" fill="#fff" stroke="#9AA4AE" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="780" y="197" width="148" height="35" rx="3" fill="#F2902F" stroke="#A85400" stroke-width="1.4" />
+<rect x="788" y="204" width="19" height="21" rx="1.5" fill="#fff" stroke="#A85400" stroke-width="0.8" opacity=".6"/>
+<rect x="812" y="204" width="19" height="21" rx="1.5" fill="#fff" stroke="#A85400" stroke-width="0.8" opacity=".6"/>
+<text x="879" y="220" font-size="14.1" font-weight="700" text-anchor="middle" fill="#fff">new, active</text>
+<rect x="780" y="237" width="148" height="35" rx="2" fill="#fff" stroke="#9AA4AE" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="780" y="237" width="148" height="35" rx="3" fill="#F2902F" stroke="#A85400" stroke-width="1.4" />
+<rect x="788" y="244" width="19" height="21" rx="1.5" fill="#fff" stroke="#A85400" stroke-width="0.8" opacity=".6"/>
+<rect x="812" y="244" width="19" height="21" rx="1.5" fill="#fff" stroke="#A85400" stroke-width="0.8" opacity=".6"/>
+<text x="879" y="260" font-size="14.1" font-weight="700" text-anchor="middle" fill="#fff">new, standby</text>
+<path d="M434.3 222L434.3 235.7L430.4 235.7L436 246L441.6 235.7L437.7 235.7L437.7 222Z" fill="#C81E2B" stroke="#fff" stroke-width="3.4" paint-order="stroke" stroke-linejoin="round"/>
+<path d="M30.3 292L33 160" fill="none" stroke="#fff" stroke-width="4" stroke-opacity=".85"/><path class="lead" data-n="6" d="M30.3 292L33 160" fill="none" stroke="#20262D" stroke-width="1.3"/>
+<circle cx="33" cy="160" r="3.4" fill="#20262D" stroke="#fff" stroke-width="1.2"/>
+<rect x="16" y="292" width="28" height="28" rx="14" fill="#1F57B8" stroke="#fff" stroke-width="1.5"/><text x="30" y="311.6" font-size="16" font-weight="700" text-anchor="middle" fill="#fff">6</text>
+<text x="51" y="311.6" font-size="16.4" font-weight="500" text-anchor="start" fill="#20262D" stroke="#fff" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">flash modules</text>
+<path d="M168.5 292L172 186" fill="none" stroke="#fff" stroke-width="4" stroke-opacity=".85"/><path class="lead" data-n="5" d="M168.5 292L172 186" fill="none" stroke="#20262D" stroke-width="1.3"/>
+<circle cx="172" cy="186" r="3.4" fill="#20262D" stroke="#fff" stroke-width="1.2"/>
+<rect x="154" y="292" width="28" height="28" rx="14" fill="#1D7A41" stroke="#fff" stroke-width="1.5"/><text x="168" y="311.6" font-size="16" font-weight="700" text-anchor="middle" fill="#fff">5</text>
+<text x="189" y="311.6" font-size="16.4" font-weight="500" text-anchor="start" fill="#20262D" stroke="#fff" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">NVRAM</text>
+<path d="M351.9 296.1L378 270" fill="none" stroke="#fff" stroke-width="4" stroke-opacity=".85"/><path class="lead" data-n="4" d="M351.9 296.1L378 270" fill="none" stroke="#20262D" stroke-width="1.3"/>
+<circle cx="378" cy="270" r="3.4" fill="#20262D" stroke="#fff" stroke-width="1.2"/>
+<rect x="328" y="292" width="28" height="28" rx="14" fill="#B45A00" stroke="#fff" stroke-width="1.5"/><text x="342" y="311.6" font-size="16" font-weight="700" text-anchor="middle" fill="#fff">4</text>
+<text x="363" y="311.6" font-size="16.4" font-weight="500" text-anchor="start" fill="#20262D" stroke="#fff" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">controller (slides out)</text>
+<text x="560" y="311" font-size="15.9" font-weight="650" text-anchor="start" fill="#C81E2B">Blue and green never move, from step 1 to step 5</text>
+<path d="M0 332H960" stroke="#CBD2D9" stroke-width="1.3"/>
+<text x="24" y="364" font-size="20" font-weight="700" text-anchor="start" fill="#0b3a5c">2</text>
+<text x="46.6" y="364" font-size="20" font-weight="600" text-anchor="start" fill="#20262D">Do users notice anything while this happens?</text>
+<text x="24" y="388" font-size="15.4" font-weight="400" text-anchor="start" fill="#46505B">Call the capacity for work of one controller 100. Both ways of running are fine day to day; the difference shows when one is taken away.</text>
+<text x="24" y="424" font-size="17" font-weight="650" text-anchor="start" fill="#20262D">Sized for one controller (FlashArray’s way)</text>
+<text x="24" y="446" font-size="14.8" font-weight="400" text-anchor="start" fill="#46505B">The other stands by; the datasheet number is for one</text>
+<path d="M76.0 662H446.0" stroke="#E3E7EB"/>
+<text x="68" y="667" font-size="14.8" font-weight="400" text-anchor="end" fill="#46505B">0</text>
+<path d="M76.0 564H446.0" stroke="#E3E7EB"/>
+<text x="68" y="569" font-size="14.8" font-weight="400" text-anchor="end" fill="#46505B">100</text>
+<path d="M76.0 466H446.0" stroke="#E3E7EB"/>
+<text x="68" y="471" font-size="14.8" font-weight="400" text-anchor="end" fill="#46505B">200</text>
+<path d="M76 662L76 593.4L153.1 593.4L153.1 593.4L245.6 593.4L245.6 593.4L276.4 593.4L276.4 593.4L368.9 593.4L368.9 593.4L446 593.4L446 662Z" fill="#B4CFFA" stroke="none"/>
+<path d="M76 564L153.1 564L153.1 564L245.6 564L245.6 564L276.4 564L276.4 564L368.9 564L368.9 564L446 564" fill="none" stroke="#A85400" stroke-width="2.6"/>
+<path d="M76.0 593.4H446.0" stroke="#20262D" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="82.2" y="585.4" font-size="15.9" font-weight="650" text-anchor="start" fill="#20262D">need 70</text>
+<text x="76" y="682" font-size="14.8" font-weight="400" text-anchor="middle" fill="#46505B">0 min</text>
+<text x="261" y="682" font-size="14.8" font-weight="400" text-anchor="middle" fill="#46505B">60 min</text>
+<text x="446" y="682" font-size="14.8" font-weight="400" text-anchor="middle" fill="#46505B">120 min</text>
+<text x="199.3" y="652" font-size="14.8" font-weight="600" text-anchor="middle" fill="#1F57B8">B swapped</text>
+<text x="322.7" y="652" font-size="14.8" font-weight="600" text-anchor="middle" fill="#1F57B8">A swapped</text>
+<text x="504" y="424" font-size="17" font-weight="650" text-anchor="start" fill="#20262D">Both work, together at 70%</text>
+<text x="504" y="446" font-size="14.8" font-weight="400" text-anchor="start" fill="#46505B">Faster day to day: 200 available, 140 in use</text>
+<path d="M556.0 662H926.0" stroke="#E3E7EB"/>
+<text x="548" y="667" font-size="14.8" font-weight="400" text-anchor="end" fill="#46505B">0</text>
+<path d="M556.0 564H926.0" stroke="#E3E7EB"/>
+<text x="548" y="569" font-size="14.8" font-weight="400" text-anchor="end" fill="#46505B">100</text>
+<path d="M556.0 466H926.0" stroke="#E3E7EB"/>
+<text x="548" y="471" font-size="14.8" font-weight="400" text-anchor="end" fill="#46505B">200</text>
+<path d="M556 662L556 524.8L633.1 524.8L633.1 564L725.6 564L725.6 524.8L756.4 524.8L756.4 564L848.9 564L848.9 524.8L926 524.8L926 662Z" fill="#B4CFFA" stroke="none"/>
+<rect x="633.1" y="524.8" width="92.5" height="39.2" rx="0" fill="#F2A3A8" stroke="#C81E2B" stroke-width="1.2" />
+<text x="679.3" y="549.4" font-size="15.9" font-weight="700" text-anchor="middle" fill="#8E1420">29% short</text>
+<rect x="756.4" y="524.8" width="92.5" height="39.2" rx="0" fill="#F2A3A8" stroke="#C81E2B" stroke-width="1.2" />
+<text x="802.7" y="549.4" font-size="15.9" font-weight="700" text-anchor="middle" fill="#8E1420">29% short</text>
+<path d="M556 466L633.1 466L633.1 564L725.6 564L725.6 466L756.4 466L756.4 564L848.9 564L848.9 466L926 466" fill="none" stroke="#A85400" stroke-width="2.6"/>
+<path d="M556.0 524.8H926.0" stroke="#20262D" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="562.2" y="516.8" font-size="15.9" font-weight="650" text-anchor="start" fill="#20262D">need 140</text>
+<text x="556" y="682" font-size="14.8" font-weight="400" text-anchor="middle" fill="#46505B">0 min</text>
+<text x="741" y="682" font-size="14.8" font-weight="400" text-anchor="middle" fill="#46505B">60 min</text>
+<text x="926" y="682" font-size="14.8" font-weight="400" text-anchor="middle" fill="#46505B">120 min</text>
+<text x="679.3" y="652" font-size="14.8" font-weight="600" text-anchor="middle" fill="#1F57B8">B swapped</text>
+<text x="802.7" y="652" font-size="14.8" font-weight="600" text-anchor="middle" fill="#1F57B8">A swapped</text>
+<path d="M0 700H960" stroke="#CBD2D9" stroke-width="1.3"/>
+<rect x="24" y="716" width="14" height="14" rx="2" fill="#fff" stroke="#A85400" stroke-width="1" />
+<text x="45" y="728" font-size="15.4" font-weight="400" text-anchor="start" fill="#46505B">available (orange line)</text>
+<rect x="201.5" y="716" width="14" height="14" rx="2" fill="#B4CFFA" stroke="#1F4F9E" stroke-width="1" />
+<text x="222.5" y="728" font-size="15.4" font-weight="400" text-anchor="start" fill="#46505B">work actually done</text>
+<rect x="360" y="716" width="14" height="14" rx="2" fill="#F2A3A8" stroke="#C81E2B" stroke-width="1" />
+<text x="381" y="728" font-size="15.4" font-weight="400" text-anchor="start" fill="#46505B">work left waiting, so everything slows</text>
+<text x="24" y="766" font-size="18" font-weight="650" text-anchor="start" fill="#20262D">So ask first whether a datasheet number is for one controller or for the two together.</text>
+<text x="24" y="794" font-size="15.9" font-weight="400" text-anchor="start" fill="#20262D">If the two together stay under 50%, the way on the right does not slow down either. The price: someone has to keep watching that line.</text>
+<text x="24" y="830" font-size="14.8" font-weight="400" text-anchor="start" fill="#6B7580">The order of steps is from Everpure’s blog, which says the job takes about 1–2 hours without affecting performance. Minutes are illustrative.</text>
+<text x="24" y="850" font-size="14.8" font-weight="400" text-anchor="start" fill="#6B7580">Drawn: controllers replaced in place. Going from //X to //XL also changes the chassis, and the flash modules have to be moved over.</text>
+<text x="24" y="870" font-size="14.8" font-weight="400" text-anchor="start" fill="#6B7580">The right-hand chart is a worked example for a generic active-active array, not a measurement of any vendor.</text></svg>

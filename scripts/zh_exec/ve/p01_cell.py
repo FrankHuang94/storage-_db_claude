@@ -3,9 +3,9 @@ from common import *
 from models import cell
 import math
 
-H = 900
-S = new(H, "p1", "NAND 单元与电压窗口", "上半部是三维 NAND 的剖面：一个垂直的孔穿过交替堆叠的字线和绝缘层，孔壁由外到内是阻挡层、电荷捕获层、隧道层和沟道。下半部是同一电压窗口里 SLC、TLC、QLC 的电压分布，以及 QLC 磨损后的分布。")
-frame(S, 0, "一", "把芯片竖着切开：一个孔，串起上百个单元")
+H = tr(900, 916)
+S = new(H, "p1", tr("NAND 单元与电压窗口", "NAND cells and the voltage window"), tr("上半部是三维 NAND 的剖面：一个垂直的孔穿过交替堆叠的字线和绝缘层，孔壁由外到内是阻挡层、电荷捕获层、隧道层和沟道。下半部是同一电压窗口里 SLC、TLC、QLC 的电压分布，以及 QLC 磨损后的分布。", "Top: a cross-section of 3D NAND. A vertical hole passes through alternating word lines and insulators; its wall is made of a blocking layer, a charge-trap layer, a tunnel layer and the channel. Bottom: the voltage states of SLC, TLC and QLC in the same window, and of QLC after wear."))
+frame(S, 0, "一", tr("把芯片竖着切开：一个孔，串起上百个单元", "Cut the chip open: one hole strings together over a hundred cells"))
 # --- cut block: front face through the axis of the hole
 x0, x1, yT, cx = 40, 400, 104, 220
 r = dict(block=74, trap=62, tun=48, chan=40, core=24)
@@ -35,21 +35,23 @@ for side in (-1, 1):
     for _ in range(7):
         S.raw(f'<circle cx="{f(cx + side * (55 + rnd.uniform(-4, 4)))}" cy="{f(yc + rnd.uniform(4, LH - 4))}" r="2.3" fill="#fff" stroke="{C["data"][3]}" stroke-width=".9"/>')
 S.raw(f'<rect x="{cx-r["block"]-10}" y="{yc-5}" width="{2*r["block"]+20}" height="{LH+10}" rx="6" fill="none" stroke="{FORCE}" stroke-width="2.6"/>')
-lab(S, 15, (426, yT + 6), (490, 128), "l", "字线：选中一层")
-lab(S, 14, (cx + r["block"] + 10, yc + 6), (490, yc + 14), "l", "一个存储单元|（红框，绕孔一圈）")
-lab(S, 34, (376, yB - 5), (490, yB - 14), "l", "绝缘层：隔开上下两层")
-lab(S, 16, (cx - 55, yT + 7 * (LH + GH) + 6), (40, yB + 24), "l", "电荷捕获层：电子停在这里")
-lab(S, 17, (cx + 32, yT + 7.6 * (LH + GH)), (300, yB + 24), "l", "沟道：读电流的路")
-S.text(650, 100, "一层字线 × 一个孔 = 一个单元", 17, 650)
-for i, t in enumerate(("写入：加高压，把电子推进捕获层。", "擦除：反向加压，整块的电子一起赶走。", "读取：在字线上试不同电压，看沟道通不通，", "从而推断里面关了多少电子。", "磨损：电子每进出一次，中间的薄隔层就受伤，", "电子越来越容易漏，电压越来越不准。")):
-    S.text(650, 130 + i * 26, t, 15, 400, fill=INK)
-S.text(650, 304, "图中只画 9 层，实物约 200 层以上。", 14, 400, fill=SOFT)
+lab(S, 15, (426, yT + 6), (490, 128), "l", tr("字线：选中一层", "word line: selects|one layer"))
+lab(S, 14, (cx + r["block"] + 10, yc + 6), (490, yc + 14), "l", tr("一个存储单元|（红框，绕孔一圈）", "one memory cell|(red box: a ring|round the hole)"))
+lab(S, 34, (376, yB - 5), (490, yB - 14), "l", tr("绝缘层：隔开上下两层", "insulator: separates|the layers"))
+lab(S, 16, (cx - 55, yT + 7 * (LH + GH) + 6), (40, yB + 24), "l", tr("电荷捕获层：电子停在这里", "charge-trap layer: electrons stay here"))
+lab(S, 17, (cx + 32, yT + 7.6 * (LH + GH)), (tr(300, 342), yB + 24), "l", tr("沟道：读电流的路", "channel: the path of the read current"))
+S.text(tr(650, 646), 100, tr("一层字线 × 一个孔 = 一个单元", "One word line × one hole = one cell"), 17, 650)
+LINES = (("Write: a high voltage pushes electrons into", "the charge-trap layer.", "Erase: a reversed voltage drives the electrons", "out of a whole block together.", "Read: try different voltages on the word line", "and see whether the channel conducts.", "Wear: every passage hurts the thin layer in", "between; more electrons leak, voltages drift.") if EN else
+         ("写入：加高压，把电子推进捕获层。", "擦除：反向加压，整块的电子一起赶走。", "读取：在字线上试不同电压，看沟道通不通，", "从而推断里面关了多少电子。", "磨损：电子每进出一次，薄隔层就受伤，", "电子越来越容易漏，电压越来越不准。"))
+for i, line in enumerate(LINES):
+    S.text(tr(650, 646), 130 + i * tr(26, 23), line, tr(15, 15.5), 400, fill=INK)
+S.text(tr(650, 646), tr(304, 328), tr("图中只画 9 层，实物约 200 层以上。", "9 layers drawn; real chips have about 200 or more."), 14, 400, fill=SOFT)
 
 # ---- voltage windows, computed
 y0 = 500
-frame(S, y0, "二", "同一个电压窗口，要塞进多少种状态？", "横轴是单元电压，每座小山是一种状态。山与山之间的空隙，就是出错前的余量。")
+frame(S, y0, "二", tr("同一个电压窗口，要塞进多少种状态？", "How many states have to fit into the same voltage window?"), tr("横轴是单元电压，每座小山是一种状态。山与山之间的空隙，就是出错前的余量。", "From left to right is the voltage of the cell; each hill is one state. The gap between two hills is the margin before errors begin."))
 X0, X1 = 250, 720
-rows = [(1, .075, "SLC", "2 种状态"), (3, .075, "TLC", "8 种状态"), (4, .075, "QLC", "16 种状态"), (4, .12, "QLC 磨损后", "山变胖，开始重叠")]
+rows = [(1, .075, "SLC", tr("2 种状态", "2 states")), (3, .075, "TLC", tr("8 种状态", "8 states")), (4, .075, "QLC", tr("16 种状态", "16 states")), (4, .12, tr("QLC 磨损后", "QLC, worn"), tr("山变胖，开始重叠", "the hills widen and overlap"))]
 for i, (b, sg, nm, note) in enumerate(rows):
     n, gap, err = cell(b, sigma=sg)
     yb = y0 + 142 + i * 74
@@ -66,9 +68,9 @@ for i, (b, sg, nm, note) in enumerate(rows):
             pts = [(vx(m + d * gap / 12), yb - pk * math.exp(-.5 * ((abs(d) * gap / 12 + gap / 2) / sg) ** 2)) for d in range(-6, 7)]
             S.raw(f'<path d="M{f(pts[0][0])} {yb}L' + "L".join(f"{f(a)} {f(c)}" for a, c in pts) + f'L{f(pts[-1][0])} {yb}Z" fill="{FORCE}"/>')
     S.text(232, yb - 24, nm, 17, 700, "end"); S.text(232, yb - 4, note, 14, 400, "end", SOFT)
-    S.text(740, yb - 24, f"间隔 {gap/6*100:.0f}% 窗口" if n > 2 else "间隔 = 整个窗口", 15, 650)
-    S.text(740, yb - 4, "几乎不会读错" if err < 1e-5 else f"约 {err:.1%} 的单元会被读错", 14, 400, fill=FORCE if err > .001 else SOFT)
-foot(S, H - 14, "示意模型：窗口 6 V，新单元离散度 0.075 V，磨损后 0.12 V。真实数值为厂商机密；纠错码会把这些读错改回来，代价是更慢。")
+    S.text(740, yb - 24, tr(f"间隔 {gap/6*100:.0f}% 窗口", f"gap = {gap/6*100:.0f}% of the window") if n > 2 else tr("间隔 = 整个窗口", "gap = the whole window"), 15, 650)
+    S.text(740, yb - 4, tr("几乎不会读错", "almost never misread") if err < 1e-5 else tr(f"约 {err:.1%} 的单元会被读错", f"about {err:.1%} of cells are misread"), 14, 400, fill=FORCE if err > .001 else SOFT)
+foot(S, tr(H - 14, H - 27), tr("示意模型：窗口 6 V，新单元离散度 0.075 V，磨损后 0.12 V。真实数值为厂商机密；纠错码会把这些读错改回来，代价是更慢。", "Illustrative model: a 6 V window, with a spread of 0.075 V when new and 0.12 V when worn. Real values are trade secrets.\nError correction repairs these misreads, at the price of being slower."))
 
 if __name__ == "__main__":
     save(S, "p01")
