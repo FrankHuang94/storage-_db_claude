@@ -1,7 +1,7 @@
 """图解 9: the same 1 MB read through four architectures, drawn on the actual boxes."""
 from common import *
 
-H = 834
+H = 854
 S = new(H, "p9", tr("同一次读取，走四条路", "The same read, four routes"), tr("四个并排的机房示意图：双控制器阵列、无共享集群、DASE、pNFS 并行文件系统。红线画出 1 MB 数据从闪存到 GPU 服务器经过的每一台设备，并标出跨越网络的次数。", "Four machine rooms side by side: a dual-controller array, a shared-nothing cluster, DASE and a pNFS parallel file system. The red line shows every device that 1 MB of data passes on its way from flash to the GPU server, with a count of the network crossings."))
 PW = 240
 TOPS = dict(cl=92, sw=196, a=282, b=422)
@@ -53,7 +53,7 @@ names = [(tr("甲", "A"), tr("双控制器阵列", "Dual controller")), (tr("乙
 for i, (a, b) in enumerate(names):
     x0 = i * PW
     if i:
-        S.raw(f'<path d="M{x0} 12V{H-106}" stroke="{LINE}" stroke-width="1.3"/>')
+        S.raw(f'<path d="M{x0} 12V{H-126}" stroke="{LINE}" stroke-width="1.3"/>')
     S.text(x0 + 14, 32, a, 20, 700, fill="#0b3a5c"); S.text(x0 + 42, 32, b, 18, 600)
     gpu(x0 + 62, TOPS["cl"] - 24); switch(x0 + 22, TOPS["sw"])
 
@@ -126,11 +126,11 @@ for i, (h, neck, dead, why) in enumerate(rows):
     for k, (a, b) in enumerate(((tr("必经之路", "The unavoidable stop"), neck), (tr("坏一台会怎样", "If one machine fails"), dead))):
         S.text(x, y0 + 84 + k * 50, a, 14, 400, fill="#6B7580"); S.text(x, y0 + 105 + k * 50, b, 15, 600)
     S.text(x, y0 + 184, why, 14, 400, fill=SOFT)
-y = H - 106
+y = H - 126
 S.raw(f'<path d="M0 {y}H{W}" stroke="{LINE}" stroke-width="1.3"/>')
 S.text(24, y + 28, tr("多走一跳，1 MB 读取只慢约 7%；真正的代价，是同一份数据要在网络上走两遍。", "One more hop makes a 1 MB read only ~7% slower. The real cost: the data crosses the network twice."), 17, 650)
 S.text(24, y + 53, tr("四种架构最该比的，是谁站在必经之路上、坏了谁跟着停。", "What to compare above all: which part everything has to pass, and who stops when it fails."), 15, 400)
-foot(S, y + 80, tr("示意计算：闪存读取 130 微秒，从一块盘搬出 1 MB 约 140 微秒，400 Gb/s 网络每跳约 20 微秒，未计排队与软件开销。乙为普通客户端。", "Illustrative: flash read 130 µs, 1 MB off one drive 140 µs, 20 µs per hop at 400 Gb/s; no queueing or software. B: an ordinary client."))
+foot(S, y + 80, tr("示意计算：闪存读取 130 微秒，从一块盘搬出 1 MB 约 140 微秒，400 Gb/s 网络每跳约 20 微秒，未计排队与软件开销。乙为普通客户端。\n四种都按一块盘的时间计。像丁那样同时读几块盘会更快，任何架构都可以这么做。", "Illustrative: flash read 130 µs, 1 MB off one drive 140 µs, 20 µs per hop at 400 Gb/s; no queueing or software. B: an ordinary client.\nAll four are charged one drive’s time. Reading several drives at once, as drawn in D, is faster in any design."))
 
 if __name__ == "__main__":
     save(S, "p09")

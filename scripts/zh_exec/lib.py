@@ -39,7 +39,7 @@ def inline(s: str) -> str:
     s = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", s)
     s = re.sub(r"\{(" + TAGS + r")\}", r'<span class="tag">\1</span>', s)
     if EN:   # keep dates, prices and product names on one line
-        s = re.sub(r"\d{4}-\d{2}(?:-\d{2})?|\w*//\w+|AI-native|BlueField-\d|US\$[\d.,]+(?:–[\d.,]+)?[MBK]?|\d+–\d+(?=%|×)", r'<span class="nb">\g<0></span>', s)
+        s = re.sub(r"\d{4}-\d{2}(?:-\d{2})?|\w*//\w+|AI-native|BlueField-\d|US\$[\d.,]+(?:–[\d.,]+)?[MBK]?|\d[\d.]*–\d[\d.]*(?:%|×|[ \u00a0](?:GB/s|TB|PB|kW|ms|MB|µs)\b)", r'<span class="nb">\g<0></span>', s)
     return s.replace("\n", "<br>")
 
 

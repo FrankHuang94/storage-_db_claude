@@ -36,9 +36,9 @@
 | 28 | Platform and software | 2,105 / 2,000 | 8 (5/0/3) / 4 | 4 | 48 | 通过 |
 | 29 | Hyperscaler business, ecosystem and financials | 1,967 / 1,800 | 7 (2/2/3) / 3 | 3 | 50 | 通过 |
 | 30 | The AI data pipeline end to end | 2,287 / 2,000 | 8 (3/2/3) / 4 | 2 | 32 | 通过 |
-| 31 | Training storage | 2,601 / 2,200 | 10 (3/1/6) / 4 | 1 | 22 | 通过 |
+| 31 | Training storage | 2,682 / 2,200 | 10 (3/1/6) / 4 | 1 | 22 | 通过 |
 | 32 | Inference and KV cache | 2,853 / 2,300 | 8 (3/2/3) / 5 | 0 | 48 | 通过 |
-| 33 | RAG, vector databases and AI-native data formats | 2,307 / 2,000 | 9 (5/1/3) / 4 | 2 | 38 | 通过 |
+| 33 | RAG, vector databases and AI-native data formats | 2,322 / 2,000 | 9 (5/1/3) / 4 | 2 | 38 | 通过 |
 | 34 | NVIDIA's ecosystem and certifications | 2,604 / 2,000 | 6 (4/0/2) / 4 | 4 | 51 | 通过 |
 | 35 | AI factories and neoclouds | 2,481 / 1,900 | 6 (1/2/3) / 4 | 3 | 50 | 通过 |
 | 36 | How hyperscalers build AI storage | 2,483 / 2,000 | 7 (4/0/3) / 4 | 1 | 35 | 通过 |
@@ -67,4 +67,4 @@
 | 59 | Self-test: 279 flashcards | 12,570 / 1,500 | 19 (5/0/14) / 18 | 0 | 0 | 通过 |
 | 60 | Cheat sheets | 1,167 / 1,000 | 9 (0/3/6) / 3 | 1 | 40 | 通过 |
 
-**合计（已撰写章节）：** 161,602 词 · 502 个图表 · 155 个 VERIFY 标记 · 0 个未通过章节
+**合计（已撰写章节）：** 161,698 词 · 502 个图表 · 155 个 VERIFY 标记 · 0 个未通过章节

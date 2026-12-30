@@ -73,7 +73,7 @@ lab(S, 33, L.p((0, 50, 3.2)), (tr(440, 434), 262), "b")
 lab(S, 4, Rt.p((-13, 30, 5.6)), (548, 104), "t", tr("阵列控制器", "array controller"))
 lab(S, 25, Rt.p((25, -4, 9.6)), (tr(796, 784), 262), "l", tr("控制器内存：缓存|全系统统一的映射", "controller memory:|caches the one map"))
 lab(S, 7, Rr.p((24, -23, 4.2)), (876, 512), "b", tr("NAND 封装", "NAND package"))
-lab(S, 8, Rr.p((-21, 7, 9)), (tr(556, 566), 500), "b", tr("散热片下的小控制器|（内部未公布）", "small controller under a|heat sink (not public)"))
+lab(S, 8, Rr.p((-21, 7, 9)), (tr(556, 566), 500), "b", tr("散热片下的精简控制器|（内部未公布）", "lean controller under a|heat sink (not public)"))
 S.text(tr(740, 716), tr(586, 588), tr("没有部件 9：映射由阵列统一保管", "There is no part 9: the array keeps the one map"), 15, 600, "middle", FORCE)
 S.text(tr(740, 716), tr(610, 611), tr("也没有部件 11：备用空间全系统共用一池", "Nor a part 11: one pool of spare space for all"), 15, 600, "middle", FORCE)
 

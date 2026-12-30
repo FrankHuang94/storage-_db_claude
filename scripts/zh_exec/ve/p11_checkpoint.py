@@ -20,11 +20,13 @@ def strip(y, C_, title, note, background=False):
         R(S, px(t - C_), y, max(px(C_) - X0, .9), 54, C["ctrl"][1], None, 0, 0); n += 1
         t -= tau
     R(S, px(last), y, px(M) - px(last), 54, S.hatch("host", 7, 45, "#F6C9CC", 1.2) if False else "#F2A3A8", FORCE, 1.2, 1)
+    if background:                             # the newest save, cut off by the failure while still being written
+        R(S, px(M - tau / 2 - C_), y, 2, 54, C["ctrl"][1], None, 0, 0)
     return tau, sv, rd, n
 
 
 a = strip(98, 60, tr("同步存档", "Synchronous saving"), tr("每 {tau:.0f} 分钟停 60 秒，全体等着写完", "stop for 60 s every {tau:.0f} minutes; everyone waits until it is written"))
-b = strip(196, 2, tr("异步存档", "Asynchronous saving"), tr("每 {tau:.1f} 分钟停 2 秒，后台慢慢写", "stop for 2 s every {tau:.1f} minutes; the background writes at leisure"), True)
+b = strip(196, 2, tr("异步存档", "Asynchronous saving"), tr("每 {tau:.1f} 分钟停 2 秒；最新一份还在写", "stop for 2 s every {tau:.1f} minutes; the newest save is still being written"), True)
 for y, r in ((98, a), (196, b)):
     lost = r[2] * M / 60
     S.text(X1, y - 10, tr(f"重做 {lost:.1f} 分钟", f"redo {lost:.1f} min"), 15, 650, "end", FORCE)

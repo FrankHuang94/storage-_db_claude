@@ -50,8 +50,8 @@ for i, (nm, t, role, note) in enumerate(rows):
         S.text(348 + t * 180 + (64 if i == 0 else 76), yy + 17, note if i == 0 else tr(f"比重算快 {rec/t:.2g} 倍", f"{rec/t:.2g}× faster than recomputing"), 15, 600, fill=FORCE if i in (0, 5) else SOFT)
 y2 = y1 + 72 + 6 * 32 + 14
 S.raw(f'<path d="M0 {y2}H{W}" stroke="{LINE}" stroke-width="1.3"/>')
-S.text(24, y2 + 30, tr("“快 20 倍”要看走哪张网。走存储网：按 NVIDIA 的下限只有 2.4 倍，两个网口跑满约 5 倍。", "“20× faster” depends on the network. Over the storage network it is 2.4× to about 5×."), 18, 650)
-S.text(24, y2 + 56, tr("40 GB/s 是 NVIDIA 参考架构对每台服务器的最低要求；80 GB/s 是两个存储网口都跑满时。", "40 GB/s is the least that NVIDIA’s reference design asks per server; 80 GB/s is both storage ports running flat out."), 15, 400)
+S.text(24, y2 + 30, tr("“快 20 倍”要看走哪张网。走存储网：按 NVIDIA 的下限只有 2.4 倍，两个网口都用上约 5 倍。", "“20× faster” depends on the network. Over the storage network it is 2.4× to about 5×."), 18, 650)
+S.text(24, y2 + 56, tr("40 GB/s 是 NVIDIA 参考架构对每台服务器的最低要求；80 GB/s 是两个存储网口各跑到线速的八成。", "40 GB/s is the least that NVIDIA’s reference design asks per server; 80 GB/s is both storage ports at 80% of line rate."), 15, 400)
 S.text(24, y2 + 80, tr("320 GB/s 要占用 GPU 之间互联的 8 个网口。", "320 GB/s takes the 8 ports that link the GPUs to each other."), 15, 400)
 foot(S, H - 34, tr("70B 级模型，每个词元 320 KB，16 位精度的 KV。2.6 秒假设整机实际算力 16 PFLOPS。\n80 与 320 GB/s 按线速的八成计。均为单台、单请求的理论时间，未计排队、查找和软件开销。", "70B-class model, 320 KB per token, KV at 16-bit. The 2.6 s assumes that the whole machine really delivers 16 PFLOPS.\n80 and 320 GB/s are 80% of line rate. All times are theoretical: one server, one request, no queueing, lookup or software."))
 

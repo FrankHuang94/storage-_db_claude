@@ -841,7 +841,7 @@
 <text x="617.3" y="747.5" font-size="15.9" font-weight="600" text-anchor="start" fill="#C81E2B">2.4× faster than recomputing</text>
 <path d="M0 776.5H960" stroke="#CBD2D9" stroke-width="1.3"/>
 <text x="24" y="806.5" font-size="18" font-weight="650" text-anchor="start" fill="#20262D">“20× faster” depends on the network. Over the storage network it is 2.4× to about 5×.</text>
-<text x="24" y="832.5" font-size="15.9" font-weight="400" text-anchor="start" fill="#20262D">40 GB/s is the least that NVIDIA’s reference design asks per server; 80 GB/s is both storage ports running flat out.</text>
+<text x="24" y="832.5" font-size="15.9" font-weight="400" text-anchor="start" fill="#20262D">40 GB/s is the least that NVIDIA’s reference design asks per server; 80 GB/s is both storage ports at 80% of line rate.</text>
 <text x="24" y="856.5" font-size="15.9" font-weight="400" text-anchor="start" fill="#20262D">320 GB/s takes the 8 ports that link the GPUs to each other.</text>
 <text x="24" y="910" font-size="14.8" font-weight="400" text-anchor="start" fill="#6B7580">70B-class model, 320 KB per token, KV at 16-bit. The 2.6 s assumes that the whole machine really delivers 16 PFLOPS.</text>
 <text x="24" y="930" font-size="14.8" font-weight="400" text-anchor="start" fill="#6B7580">80 and 320 GB/s are 80% of line rate. All times are theoretical: one server, one request, no queueing, lookup or software.</text></svg>
