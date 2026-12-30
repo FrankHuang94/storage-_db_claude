@@ -8,7 +8,9 @@ It is written for a corporate-development / strategy professional with a semicon
 >
 > **Interactive learning guide (EN / 中文):** [`learning/everpure-storage-learning-guide.html`](learning/everpure-storage-learning-guide.html) is a single offline HTML file with architecture walkthroughs, calculators and a competitor explorer, focused on architectures, Everpure's technology and its competitors. Download it and open it in a browser (see [`learning/README.md`](learning/README.md)).
 >
-> **中文高管速读 / Chinese executive overview (PDF, 69 pages, 14 explainer drawings):** [`Everpure-Executive-Overview-zh-CN.pdf`](Chinese%20translation/pdf/Everpure-Executive-Overview-zh-CN.pdf) condenses the whole atlas to one takeaway per page, with Chinese-labelled diagrams and chapter references. Built by `scripts/build_zh_exec.py`.
+> **Executive overview, English (PDF, 69 pages, 14 explainer drawings):** [`Everpure-Executive-Overview-EN.pdf`](pdf/Everpure-Executive-Overview-EN.pdf) condenses the whole atlas to one takeaway per page, with diagrams and chapter references. Start here if you have an hour. Built by `scripts/build_en_exec.py`.
+>
+> **中文高管速读 / the same overview in Chinese:** [`Everpure-Executive-Overview-zh-CN.pdf`](Chinese%20translation/pdf/Everpure-Executive-Overview-zh-CN.pdf), page for page the same content and drawings. Built by `scripts/build_zh_exec.py`; `scripts/check_exec_parity.py` checks that the numbers match on every page.
 >
 > **简体中文参考译本 / Simplified Chinese reference edition:** the whole atlas (all 62 chapters, glossary, README/PROGRESS/CLAUDE and the `meta/` documents) is mirrored in Simplified Chinese under [`Chinese translation/`](Chinese%20translation/README.md). It is for reference; the English text is authoritative.
 >

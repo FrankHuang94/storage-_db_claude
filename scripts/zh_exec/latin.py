@@ -5,9 +5,12 @@ widths, otherwise labels overflow their boxes. Fonts are open source (SIL OFL). 
 
   npm i -g source-sans source-serif
   mkdir -p ~/.local/share/fonts/atlas && R=$(npm root -g)
-  cp $R/source-sans/OTF/SourceSans3-{Regular,Medium,Semibold,Bold,It}.otf ~/.local/share/fonts/atlas/
-  cp $R/source-serif/OTF/SourceSerif4-{Regular,Semibold,Bold,It}.otf ~/.local/share/fonts/atlas/
+  cp $R/source-sans/TTF/SourceSans3-{Regular,Medium,Semibold,Bold,It,SemiboldIt}.ttf ~/.local/share/fonts/atlas/
+  cp $R/source-serif/TTF/SourceSerif4-{Regular,Semibold,Bold,It}.ttf ~/.local/share/fonts/atlas/
   fc-cache -f ~/.local/share/fonts/atlas
+
+Use the TTF files, not the OTF ones: Chromium embeds OTF outlines as Type 3 fonts, and then searching or
+copying the PDF loses the spaces between words.
 """
 import functools
 import subprocess

@@ -29,7 +29,7 @@ def values(text):
     text = re.sub(r"(?<=\d)\n(?=[万亿%])", "", text).replace("−", "-").replace("\n", " ")
     for name, n in MONTHS.items():
         text = re.sub(rf"(?<![A-Za-z]){name}(?![a-z])", f" {n} ", text)
-    unit = r"(?:\s?(万亿|亿|万|(?:trillion|billion|million)\b)|([BMK])(?![A-Z/]))"
+    unit = r"(?:\s?(万亿|亿|万|(?:trillion|billion|million)\b)|([BMK])(?![A-Z]))"
     found = []
 
     def take(m):

@@ -14,7 +14,7 @@ def cover():
             f'<div style="font-size:37pt;line-height:1.16;font-weight:700;margin-top:7mm">Everpure<br>and AI storage</div>'
             f'<div style="font-size:15pt;line-height:1.5;margin-top:6mm;color:#dbe7f1">Storage technology, Everpure’s moat, its competitors and what it all<br>means for strategy, in about seventy pages and fourteen drawings</div>'
             f'<div style="margin-top:20mm;width:170mm">{svg(y, s)}</div>'
-            f'<div style="font-size:9.4pt;color:#a9c4dc;margin-top:3.5mm">The eight layers of the storage value stack. The two bright layers, array software and flash management, are the core Everpure truly owns.</div>'
+            f'<div style="font-size:9.4pt;color:#a9c4dc;margin-top:3.5mm">The eight layers of the storage value stack. The two highlighted layers, array software and flash management, are the core Everpure truly owns.</div>'
             f'<div style="position:absolute;bottom:17mm;left:20mm;right:20mm;font-size:9.4pt;line-height:1.55;color:#a9c4dc;border-top:.25mm solid #3c6485;padding-top:3.5mm">'
             f'Content as of December 23, 2026, from public information only. Everpure was Pure Storage until February 2026 and trades as NYSE: P (formerly PSTG).<br>'
             f'Condensed from the 62 chapters of the Everpure Tech Atlas; each page footer names its chapters and main sources. Not investment advice.</div></div>')
@@ -56,19 +56,19 @@ PAGES = [
          COLS(P("Written for a reader who knows chips, NAND basics, data-center economics and deals, but not storage systems. You will not learn to build anything. You will be able to **explain a mechanism on a whiteboard, name the trade-offs and ask good questions**.") +
               P("Each page title is its conclusion; the footer gives the source. The fourteen **drawings** show the mechanisms that words explain badly, and mark what is documented, what is simplified and what is inferred."),
               TBL(["Time", "What to read"], [["10 minutes", "Pages @@ten@@–@@nums@@: ten sentences, one map, ten numbers"], ["1 hour", "Add Parts 2 and 3: architecture and Everpure"], ["Half a day", "Read it all, then test yourself on pages @@dont@@–@@glos@@"], ["The night before", "Pages @@ask@@–@@dont@@: questions to ask, things not to say"]], [26, 74]), "1.05fr 1fr"),
-         P("**Number labels.** {company-stated} comes from the vendor and is not independently verified; {reported by press} comes from the media; {worked example} is calculated from stated assumptions; {atlas judgment} is analysis. {derived} means calculated from public figures, and {illustrative} is for explanation only. For numbers without a label, see the page footer; order-of-magnitude ranges are the atlas’s own synthesis. When you quote a number, quote its date and label too."),
+         P("**Number labels.** {company-stated} comes from the vendor and is not independently verified; {reported by press} comes from the media; {worked example} is calculated from stated assumptions; {atlas judgment} is analysis. {derived} means calculated from public figures, and {illustrative} is for explanation only. For numbers without a label, see the page footer; order-of-magnitude ranges are the atlas’s own estimates. When you quote a number, quote its date and label too."),
          '<div class="tgs">%%TOC%%</div>', src="Atlas Ch 0.1", cls="toc"),
     Page(0, "If you remember only ten sentences", "The conclusions of the whole document. Each later part explains two or three of them.",
          OL([
              "**Storage design hides a cliff.** Memory answers in about 100 nanoseconds and flash in about 100 microseconds, a gap of roughly 1,000×. Caches, logs and parallelism all exist so that applications never feel the drop.",
-             "**Every architecture debate is one question: where do the data and metadata live, and who owns them?** There are six mainstream architectures. Each has its home ground, and each has a wall it cannot scale past.",
+             "**Every architecture debate comes down to one question: where do the data and metadata live, and who owns them?** There are six mainstream architectures. Each has its home turf, and each has a wall it cannot scale past.",
              "**What is truly distinctive about Everpure is flash management.** One global software layer manages raw NAND directly; everyone else lets each SSD manage itself. The result is larger modules, less waste and IP that can be licensed on its own.",
-             "**Evergreen turned the architecture into a business model.** Controllers can be replaced in place only because they hold no state, and only replaceable controllers make it safe to sell a subscription to permanent upgrades. Subscription ARR has reached US$2.2B.",
-             "**Arrays are still most of the revenue.** Q3 FY27 revenue was US$1.46B, up 51%, with product up 77%. Hyperscale licensing has high margins, but the company does not disclose the amount.",
+             "**Evergreen turned the architecture into a business model.** Controllers can be replaced in place only because they hold no state, and only replaceable controllers make it safe to sell a subscription to perpetual upgrades. Subscription ARR has reached US$2.2B.",
+             "**Arrays are still most of the revenue.** Q3 FY27 revenue was US$1.46B, up 51%, with product up 77%. Hyperscale licensing has high margins, but the company does not disclose the revenue.",
              "**“AI storage” is at least eight workloads.** What really strains storage is saving and restoring checkpoints, and the KV cache in inference. Reading training text is light work.",
-             "**NVIDIA is the gatekeeper of AI deals.** A product that is not on its certified list often cannot get through the door. FlashBlade//EXA has only the entry-level certification, for up to 256 GPUs.",
+             "**NVIDIA is the gatekeeper of AI deals.** A product that is not on its certified list often cannot get through the door. FlashBlade//EXA so far has only the entry-level certification, for up to 256 GPUs.",
              "**There are two kinds of rival.** VAST, WEKA and DDN hold the customers with the largest GPU clusters. Dell, NetApp and HPE defend the enterprise with installed base, channel and bundling.",
-             "**The NAND cycle is the variable everyone shares.** Compounding the forecasts, contract prices rose to about 4.4× in a year and a half. Whether they fall back in 2027 is disputed. Everpure has committed to buy US$5.8–6.7B of components in 2028.",
+             "**The NAND cycle is the variable everyone shares.** Compounded forecasts put contract prices at about 4.4× their level a year and a half earlier. Whether they fall back in 2027 is disputed. Everpure has committed to buy US$5.8–6.7B of components in 2028.",
              "**Value is moving to both ends.** Up, to data catalogs and governance; down, to networks and DPUs. The “storage box” in the middle has to prove it will not become a commodity.",
          ], "ten"),
          BOX("key", "If you can explain sentences 2, 3 and 7 clearly, you can hold a good conversation with a product manager or an engineering lead."),
@@ -82,7 +82,7 @@ PAGES = [
     Page(0, "Ten numbers to know by heart", "Every number carries a date. Numbers with different definitions cannot be compared directly, least of all a private company’s commitments or ARR with a public company’s revenue.",
          TBL(["Number", "What it is", "Why it matters", "Source"], [
              ["**US$1.46B**, +51%", "Everpure Q3 FY27 revenue (quarter ended 2026-11-01)", "Product +77%, subscription +19%; FY27 guidance US$5.20–5.21B, about +42%", "Company, 2026-11-18"],
-             ["**US$2.2B / 4.2B**", "Subscription ARR / contracted revenue not yet recognized (RPO)", "Up 20% / 44% on the year. ARR is the recurring base; RPO is business already signed", "Company, 2026-11-18"],
+             ["**US$2.2B / 4.2B**", "Subscription ARR / contracted revenue not yet recognized (RPO)", "Up 20% / 44% year over year. ARR is the recurring base; RPO is business already signed", "Company, 2026-11-18"],
              ["**67.3% / 72.6%**", "Product / subscription gross margin (non-GAAP)", "NAND costs and pricing strategy show up directly here", "Company, 2026-11-18"],
              ["**8.8%, No. 4**", "Share of external enterprise storage, 3Q26", "7.9% a year earlier; Dell leads with 23.9%", "IDC, 2026-12-10"],
              ["**300 TB**", "Largest DirectFlash Module", "The largest standard SSD shipping is 245.76 TB", "10-K FY26; Micron, 2026-05"],
