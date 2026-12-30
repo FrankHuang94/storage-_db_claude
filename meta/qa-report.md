@@ -8,7 +8,7 @@
 | 2 | Media physics for a semis person | 3,328 / 2,500 | 10 (2/4/4) / 5 | 2 | 49 | PASS |
 | 3 | Inside an SSD | 2,868 / 2,400 | 7 (2/2/3) / 5 | 2 | 21 | PASS |
 | 4 | Performance and economics metrics | 2,932 / 2,400 | 9 (3/2/4) / 5 | 3 | 34 | PASS |
-| 5 | Data reduction | 2,494 / 2,100 | 9 (5/0/4) / 4 | 4 | 34 | PASS |
+| 5 | Data reduction | 2,494 / 2,100 | 9 (5/0/4) / 4 | 3 | 36 | PASS |
 | 6 | Data protection and resilience | 3,046 / 2,400 | 12 (4/4/4) / 5 | 2 | 36 | PASS |
 | 7 | Block protocols | 2,493 / 2,100 | 9 (6/0/3) / 4 | 2 | 29 | PASS |
 | 8 | File protocols | 2,216 / 1,900 | 7 (3/1/3) / 4 | 3 | 32 | PASS |
@@ -65,4 +65,4 @@
 | 59 | Self-test: 279 flashcards | 12,570 / 1,500 | 19 (5/0/14) / 18 | 0 | 0 | PASS |
 | 60 | Cheat sheets | 1,167 / 1,000 | 9 (0/3/6) / 3 | 1 | 40 | PASS |
 
-**Totals (written chapters):** 161,602 words · 502 visuals · 156 VERIFY markers · 0 failing chapter(s)
+**Totals (written chapters):** 161,602 words · 502 visuals · 155 VERIFY markers · 0 failing chapter(s)

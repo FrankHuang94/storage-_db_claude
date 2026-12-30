@@ -64,7 +64,7 @@ PAGES = [
          'IDC：全球企业存储季度追踪（2026-03-12、2026-09-10、2026-12-10）；AI 基础设施追踪（2026-07-21）。TrendForce：NAND 合约价与营收（2026-09-30、2026-11-19、2026-12-02）。'
          'MLCommons：MLPerf Storage v3.0 原始结果（2026-09-01）。NVIDIA：认证存储名单（2026-12 读取）、SuperPOD 与 NCP 参考架构。IO500：SC26 生产榜。'
          'Dell（2026-11-24）、NetApp（2026-12-01）、HPE（2026-11-23）、Micron（2026-12-17）财报。Blocks &amp; Files、StorageReview、CNBC、Reuters、Bloomberg、Forbes 相关报道。'
-         'Meta《Llama 3》论文（2024-07）。逐条脚注、网址与检索日期见 Everpure Tech Atlas 各章“资料来源”，去重后来源共 1,322 个。</div>',
+         'Meta《Llama 3》论文（2024-07）。逐条脚注、网址与检索日期见 Everpure Tech Atlas 各章“资料来源”，去重后来源共 1,325 个。</div>',
          P("**关于本册：** 内容截至 2026 年 12 月 23 日，仅使用公开信息。标为“算例”的数字基于书中注明的假设，标为“判断”的是分析意见。中文为参考译写，如与英文图谱有出入，以英文为准。"),
          src="图谱第 48、54 章；meta/open-questions.md", short="未决问题与主要来源", key="open"),
 ]

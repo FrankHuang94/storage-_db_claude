@@ -184,11 +184,11 @@ The guarantee changes the answer. If X's 5:1 guarantee covered the 800 TB of dat
 |---|---|---|---|---|
 | Everpure FlashArray (Purity Reduce) | Inline, global; variable 4–32 KB, 512 B scan | Inline plus post-process deep reduction; pattern removal; copy reduction[^4] | Hybrid | Right-Size Guarantee: workload-based effective capacity, 12 months, //X and //XL, signed agreement[^22] |
 | Everpure FlashBlade | Not in DeepReduce materials | DeepReduce similarity, cluster-wide[^12] | Asynchronous, off the write path | None found [VERIFY: any FlashBlade data-reduction guarantee] |
-| VAST Data | Global | Compression *or* similarity, whichever saves more[^9] | During SCM→QLC migration | No formal program found [VERIFY: any VAST data-reduction guarantee] |
+| VAST Data | Global | Compression *or* similarity, whichever saves more[^9] | During SCM→QLC migration | Relative, with no ratio: the white paper guarantees better reduction than any commercially available system on any unencrypted dataset. It states no remedy[^35] |
 | Dell PowerStore | Always-on inline | Always-on inline | Inline | 6:1 on Gen 3 (PowerStoreOS 5.0+); 5:1 on Gen 2 and PowerMax; reducible data only[^23][^24] |
 | NetApp AFF (ONTAP) | Inline plus background, cross-volume | Inline compression and compaction; TSSE for cold data[^15] | Hybrid | 4:1 SAN, 3:1 virtualization on NAS, 1.5:1 NAS[^25][^26] |
 | HPE Alletra MP | Yes | Yes | Inline | StoreMore: ≥4:1 effective vs usable on reducible data, for the support term[^27] |
-| WEKA (NeuralMesh) | Cluster-wide, at 4 KB block level | Similarity grouping plus delta compression[^16] | Post-process, per file system, licensed option | None found |
+| WEKA (NeuralMesh) | Cluster-wide, at 4 KB block level | Similarity grouping plus delta compression[^16] | Post-process, per file system, licensed option | Contractual, announced with NeuralMesh 6: covers the ratio (up to 6x on AI training data) and the write overhead (under 5%). General availability is planned for 2H 2026, with no confirmation found by 2026-12-23[^36] |
 
 *Table 5.3 — Everyone reduces data. The real differences are scope (per volume versus global), similarity versus exact matching, and how carefully each guarantee is written.*
 
@@ -212,7 +212,7 @@ timeline
 
 *Figure 5.5 — Reduction moved from backup (2000s) to primary flash (2010s) to unstructured and AI data (2020s), and the guarantees followed it.*
 
-Deduplication grew up in backup, where Data Domain showed it could run at disk speed[^5]; flash's raw $/TB then made it a primary-storage feature. Guarantees followed in 2016 from Pure Storage[^30] and NetApp[^31]. Pure bought StorReduce in 2018 for US$20.5 million in cash, net of cash acquired, to bring deduplication to cloud object storage[^32]. VAST launched in 2019 with similarity reduction[^33]. WEKA added post-process similarity reduction in its 4.2 release in 2023[^16] and featured data reduction again in NeuralMesh 6, launched in July 2026[^34]. In 2026 Everpure followed on unstructured and AI data with DeepReduce on FlashBlade[^13]. Next is format awareness: codecs that understand tensors, token streams and KV-cache blocks[^20].
+Deduplication grew up in backup, where Data Domain showed it could run at disk speed[^5]; flash's raw $/TB then made it a primary-storage feature. Guarantees followed in 2016 from Pure Storage[^30] and NetApp[^31]. Pure bought StorReduce in 2018 for US$20.5 million in cash, net of cash acquired, to bring deduplication to cloud object storage[^32]. VAST launched in 2019 with similarity reduction[^33]. WEKA added post-process similarity reduction in its 4.2 release in 2023[^16] and featured data reduction again in NeuralMesh 6, announced in July 2026[^34]. In 2026 Everpure followed on unstructured and AI data with DeepReduce on FlashBlade[^13]. Next is format awareness: codecs that understand tensors, token streams and KV-cache blocks[^20].
 
 ## Numbers that matter
 
@@ -303,3 +303,5 @@ Deduplication grew up in backup, where Data Domain showed it could run at disk s
 [^32]: Pure Storage, "Form 10-K for fiscal year 2020," 2020-03. https://www.sec.gov/Archives/edgar/data/1474432/000162828020004133/pstg-20200202.htm (retrieved 2026-11-01).
 [^33]: Blocks & Files, "VAST Data reduction," 2019-02-26. https://blocksandfiles.com/2019/02/26/vast-data-reduction/ (retrieved 2026-11-01).
 [^34]: HPCwire, "WEKA Launches NeuralMesh 6 and WEKApod as AI Inference Pushes Infrastructure Limits," 2026-07-22. https://www.hpcwire.com/2026/07/22/weka-launches-neuralmesh-6-and-wekapod-as-ai-inference-pushes-infrastructure-limit (retrieved 2026-11-01).
+[^35]: VAST Data, "The VAST AI Operating System White Paper," n.d. (© 2026). https://www.vastdata.com/whitepaper (retrieved 2026-12-30).
+[^36]: WEKA, "WEKA Debuts NeuralMesh 6 to Power Enterprise and Agentic AI Workloads at Production Scale," 2026-07-21. https://www.weka.io/news/neuralmesh-6-enterprise-agentic-ai (retrieved 2026-12-30).

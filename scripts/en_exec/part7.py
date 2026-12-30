@@ -64,7 +64,7 @@ PAGES = [
          'IDC: Worldwide Quarterly Enterprise Storage Systems Tracker (2026-03-12, 2026-09-10, 2026-12-10); AI infrastructure tracker (2026-07-21). TrendForce: NAND contract prices and revenue (2026-09-30, 2026-11-19, 2026-12-02). '
          'MLCommons: raw results of MLPerf Storage v3.0 (2026-09-01). NVIDIA: list of certified storage (read 2026-12), reference architectures for SuperPOD and NCP. IO500: SC26 production list. '
          'Results of Dell (2026-11-24), NetApp (2026-12-01), HPE (2026-11-23) and Micron (2026-12-17). Reports by Blocks & Files, StorageReview, CNBC, Reuters, Bloomberg and Forbes. '
-         'Meta, Llama 3 paper (2024-07). Footnotes, URLs and retrieval dates for each item are under “Sources” in the chapters of the Everpure Tech Atlas; after removing duplicates there are 1,322 sources.') + '</div>',
+         'Meta, Llama 3 paper (2024-07). Footnotes, URLs and retrieval dates for each item are under “Sources” in the chapters of the Everpure Tech Atlas; after removing duplicates there are 1,325 sources.') + '</div>',
          P("**About this edition.** Content as of December 23, 2026, from public information only. Numbers marked “worked example” rest on the assumptions given; what is marked “judgment” is analysis. This is the English edition of the Chinese executive overview: same content, same pictures, same page numbers. If it differs from a chapter of the atlas, the chapter prevails."),
          src="Atlas Ch 48, 54; meta/open-questions.md", short="Open questions, main sources", key="open"),
 ]

@@ -21,19 +21,19 @@ The atlas, first completed on 2026-11-01, was brought up to 2026-12-23 in all fo
 
 | Definition-of-Done item | Target | Result |
 |---|---|---|
-| Substantive prose | ≥ 100,000 words | **161,449** prose words (148,889 excluding the Ch 59 flashcard deck) — counted by `scripts/wordcount.py` (excludes code, Mermaid, tables, footnotes, Sources) |
+| Substantive prose | ≥ 100,000 words | **161,602** prose words (149,032 excluding the Ch 59 flashcard deck) — counted by `scripts/wordcount.py` (excludes code, Mermaid, tables, footnotes, Sources) |
 | Part 3 | ≥ 15,000 | **20,823** |
 | Part 4 | ~10,000 ±10% | **10,940** |
 | Part 6 | ≥ 25,000; VAST/WEKA/DDN ≥ 3,000 each | **35,083**; VAST 4,957 · WEKA 4,303 · DDN 4,281 |
 | Visuals | ≥ 150; every chapter ≥ 3; Mermaid renders | **502** (189 Mermaid, 75 images = 31 hand-authored SVG diagrams + 40 generated charts + reused embeds, 238 comparison tables); minimum per chapter 5; full `lint_mermaid.sh` pass |
 | Template incl. Conversation Playbook | every chapter | `qa_report.py`: 62/62 PASS |
-| Sourcing | every number sourced/dated; private figures labelled; VERIFY listed | 1,322 unique sources in `meta/sources.md`; 156 inline `[VERIFY]` markers listed in `meta/open-questions.md` |
+| Sourcing | every number sourced/dated; private figures labelled; VERIFY listed | 1,325 unique sources in `meta/sources.md`; 155 inline `[VERIFY]` markers listed in `meta/open-questions.md` |
 | Glossary / question bank / flashcards | ≥ 300 / ≥ 150 / ≥ 200 | **870** terms / **150** questions / **279** flashcards (+66 one-liners in Ch 58) |
 | Independent review | all Parts | 12 reviewer passes (`meta/reviews/part0…part8.md`), ~390 fixes applied |
 | github.com + MkDocs | both | GitHub renders Markdown/Mermaid natively; `mkdocs build` completes with zero warnings; `deploy.yml` publishes to `gh-pages` |
 | Learning paths | README 2-hour / 2-day / 2-week | README + Ch 0.1 |
 
-### Remaining `[VERIFY]` items (156) — where they cluster
+### Remaining `[VERIFY]` items (155) — where they cluster
 - **Older search-summary facts (decision D13).** The first build could not open many primary sites, so some figures still rest on search summaries and carry `[VERIFY: search-summary only]`. The December refresh read most of its sources directly, and open markers fell from 175 to 156. The remaining ones are mostly older facts that the refresh did not revisit.
 - **Everpure product status:** which arrays support the 300 TB module; DFM-based EXA data nodes (none seen shipping); which FlashBlade//S models support S3 over RDMA. Resolved in December: EXA's certification level, PureKVA general availability, S3 over RDMA on EXA.
 - **Private-company financials:** how much of VAST's US$10B-plus of commitments becomes orders and revenue; DDN 2025 revenue base (press figures conflict); WEKA ARR (company-stated vs estimated).
@@ -91,7 +91,7 @@ The atlas, first completed on 2026-11-01, was brought up to 2026-12-23 in all fo
 | 1 | 2 | Media physics for a semis person | ✅ drafted | 3,328 / 2,500 | 10 | 2 |
 | 1 | 3 | Inside an SSD | ✅ drafted | 2,868 / 2,400 | 7 | 2 |
 | 1 | 4 | Performance and economics metrics | ✅ drafted | 2,932 / 2,400 | 9 | 3 |
-| 1 | 5 | Data reduction | ✅ drafted | 2,494 / 2,100 | 9 | 4 |
+| 1 | 5 | Data reduction | ✅ drafted | 2,494 / 2,100 | 9 | 3 |
 | 1 | 6 | Data protection and resilience | ✅ drafted | 3,046 / 2,400 | 12 | 2 |
 | 2 | 7 | Block protocols | ✅ drafted | 2,493 / 2,100 | 9 | 2 |
 | 2 | 8 | File protocols | ✅ drafted | 2,216 / 1,900 | 7 | 3 |
@@ -102,7 +102,7 @@ The atlas, first completed on 2026-11-01, was brought up to 2026-12-23 in all fo
 | 3 | 13 | The storage stack, layer by layer | ✅ drafted | 1,692 / 1,500 | 6 | 0 |
 | 3 | 14 | Scale-up dual-controller arrays | ✅ drafted | 2,012 / 1,700 | 11 | 2 |
 | 3 | 15 | Scale-out shared-nothing clusters | ✅ drafted | 2,024 / 1,700 | 11 | 2 |
-| 3 | 16 | Disaggregated shared-everything architectures | ✅ drafted | 2,338 / 2,000 | 9 | 1 |
+| 3 | 16 | Disaggregated shared-everything architectures | ✅ drafted | 2,406 / 2,000 | 9 | 1 |
 | 3 | 17 | Parallel and distributed file systems | ✅ drafted | 1,851 / 1,600 | 9 | 3 |
 | 3 | 18 | Object storage architecture | ✅ drafted | 1,747 / 1,500 | 11 | 3 |
 | 3 | 19 | Software-defined storage and HCI | ✅ drafted | 1,638 / 1,400 | 9 | 1 |
@@ -118,7 +118,7 @@ The atlas, first completed on 2026-11-01, was brought up to 2026-12-23 in all fo
 | 4 | 29 | Hyperscaler business, ecosystem and financials | ✅ drafted | 1,967 / 1,800 | 7 | 3 |
 | 5 | 30 | The AI data pipeline end to end | ✅ drafted | 2,287 / 2,000 | 8 | 2 |
 | 5 | 31 | Training storage | ✅ drafted | 2,601 / 2,200 | 10 | 1 |
-| 5 | 32 | Inference and KV cache | ✅ drafted | 2,794 / 2,300 | 8 | 0 |
+| 5 | 32 | Inference and KV cache | ✅ drafted | 2,853 / 2,300 | 8 | 0 |
 | 5 | 33 | RAG, vector databases and AI-native data formats | ✅ drafted | 2,307 / 2,000 | 9 | 2 |
 | 5 | 34 | NVIDIA's ecosystem and certifications | ✅ drafted | 2,604 / 2,000 | 6 | 4 |
 | 5 | 35 | AI factories and neoclouds | ✅ drafted | 2,481 / 1,900 | 6 | 3 |
@@ -128,7 +128,7 @@ The atlas, first completed on 2026-11-01, was brought up to 2026-12-23 in all fo
 | 5 | 39 | Agentic AI and data intelligence | ✅ drafted | 2,114 / 1,800 | 6 | 2 |
 | 6 | 40 | Market structure and sizing | ✅ drafted | 2,496 / 2,000 | 9 | 6 |
 | 6 | 41 | Why AI-native storage vendors gained traction | ✅ drafted | 3,124 / 2,500 | 8 | 2 |
-| 6 | 42 | VAST Data deep dive | ✅ drafted | 4,957 / 4,000 | 12 | 8 |
+| 6 | 42 | VAST Data deep dive | ✅ drafted | 4,973 / 4,000 | 12 | 8 |
 | 6 | 43 | WEKA deep dive | ✅ drafted | 4,303 / 3,500 | 9 | 6 |
 | 6 | 44 | DDN deep dive | ✅ drafted | 4,281 / 3,500 | 8 | 5 |
 | 6 | 45 | Head-to-head: FlashBlade//EXA vs. VAST vs. WEKA vs. DDN | ✅ drafted | 2,895 / 2,500 | 8 | 3 |
@@ -145,7 +145,7 @@ The atlas, first completed on 2026-11-01, was brought up to 2026-12-23 in all fo
 | 8 | 56 | Talking with engineering leaders and the CTO office | ✅ drafted | 1,999 / 1,600 | 6 | 1 |
 | 8 | 57 | Question bank: 150 questions | ✅ drafted | 2,658 / 1,800 | 6 | 0 |
 | 8 | 58 | Explain it in 30 seconds | ✅ drafted | 1,946 / 1,500 | 6 | 0 |
-| 8 | 59 | Self-test: 279 flashcards | ✅ drafted | 12,560 / 1,500 | 19 | 0 |
+| 8 | 59 | Self-test: 279 flashcards | ✅ drafted | 12,570 / 1,500 | 19 | 0 |
 | 8 | 60 | Cheat sheets | ✅ drafted | 1,167 / 1,000 | 9 | 1 |
-| | | **Total** | **62/62** | **161,449** | **502** | **156** |
+| | | **Total** | **62/62** | **161,602** | **502** | **155** |
 <!-- /TRACKER -->

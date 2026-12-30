@@ -21,7 +21,7 @@
 | 13 | The storage stack, layer by layer | 1,692 / 1,500 | 6 (2/1/3) / 3 | 0 | 34 | 通过 |
 | 14 | Scale-up dual-controller arrays | 2,012 / 1,700 | 11 (5/1/5) / 3 | 2 | 35 | 通过 |
 | 15 | Scale-out shared-nothing clusters | 2,024 / 1,700 | 11 (4/3/4) / 3 | 2 | 26 | 通过 |
-| 16 | Disaggregated shared-everything architectures | 2,338 / 2,000 | 9 (3/2/4) / 4 | 1 | 27 | 通过 |
+| 16 | Disaggregated shared-everything architectures | 2,406 / 2,000 | 9 (3/2/4) / 4 | 1 | 28 | 通过 |
 | 17 | Parallel and distributed file systems | 1,851 / 1,600 | 9 (4/1/4) / 3 | 3 | 29 | 通过 |
 | 18 | Object storage architecture | 1,747 / 1,500 | 11 (4/1/6) / 3 | 3 | 27 | 通过 |
 | 19 | Software-defined storage and HCI | 1,638 / 1,400 | 9 (4/1/4) / 3 | 1 | 32 | 通过 |
@@ -37,7 +37,7 @@
 | 29 | Hyperscaler business, ecosystem and financials | 1,967 / 1,800 | 7 (2/2/3) / 3 | 3 | 50 | 通过 |
 | 30 | The AI data pipeline end to end | 2,287 / 2,000 | 8 (3/2/3) / 4 | 2 | 32 | 通过 |
 | 31 | Training storage | 2,601 / 2,200 | 10 (3/1/6) / 4 | 1 | 22 | 通过 |
-| 32 | Inference and KV cache | 2,794 / 2,300 | 8 (3/2/3) / 4 | 0 | 46 | 通过 |
+| 32 | Inference and KV cache | 2,853 / 2,300 | 8 (3/2/3) / 5 | 0 | 48 | 通过 |
 | 33 | RAG, vector databases and AI-native data formats | 2,307 / 2,000 | 9 (5/1/3) / 4 | 2 | 38 | 通过 |
 | 34 | NVIDIA's ecosystem and certifications | 2,604 / 2,000 | 6 (4/0/2) / 4 | 4 | 51 | 通过 |
 | 35 | AI factories and neoclouds | 2,481 / 1,900 | 6 (1/2/3) / 4 | 3 | 50 | 通过 |
@@ -47,10 +47,10 @@
 | 39 | Agentic AI and data intelligence | 2,114 / 1,800 | 6 (4/0/2) / 4 | 2 | 28 | 通过 |
 | 40 | Market structure and sizing | 2,496 / 2,000 | 9 (3/2/4) / 4 | 6 | 39 | 通过 |
 | 41 | Why AI-native storage vendors gained traction | 3,124 / 2,500 | 8 (3/1/4) / 5 | 2 | 56 | 通过 |
-| 42 | VAST Data deep dive | 4,957 / 4,000 | 12 (4/2/6) / 8 | 8 | 94 | 通过 |
+| 42 | VAST Data deep dive | 4,973 / 4,000 | 12 (4/2/6) / 8 | 8 | 95 | 通过 |
 | 43 | WEKA deep dive | 4,303 / 3,500 | 9 (3/2/4) / 7 | 6 | 67 | 通过 |
 | 44 | DDN deep dive | 4,281 / 3,500 | 8 (3/2/3) / 7 | 5 | 67 | 通过 |
-| 45 | Head-to-head: FlashBlade//EXA vs. VAST vs. WEKA vs. DDN | 2,895 / 2,500 | 8 (2/2/4) / 5 | 3 | 73 | 通过 |
+| 45 | Head-to-head: FlashBlade//EXA vs. VAST vs. WEKA vs. DDN | 2,895 / 2,500 | 8 (2/2/4) / 5 | 3 | 74 | 通过 |
 | 46 | Incumbents | 3,566 / 3,000 | 8 (4/1/3) / 6 | 2 | 63 | 通过 |
 | 47 | Other challengers and software-defined players | 2,433 / 2,000 | 5 (3/0/2) / 4 | 5 | 58 | 通过 |
 | 48 | Media suppliers and the NAND cycle | 2,716 / 2,000 | 8 (2/2/4) / 4 | 7 | 63 | 通过 |
@@ -64,7 +64,7 @@
 | 56 | Talking with engineering leaders and the CTO office | 1,999 / 1,600 | 6 (2/0/4) / 3 | 1 | 24 | 通过 |
 | 57 | Question bank: 150 questions | 2,658 / 1,800 | 6 (2/0/4) / 4 | 0 | 14 | 通过 |
 | 58 | Explain it in 30 seconds | 1,946 / 1,500 | 6 (2/0/4) / 3 | 0 | 43 | 通过 |
-| 59 | Self-test: 279 flashcards | 12,560 / 1,500 | 19 (5/0/14) / 18 | 0 | 0 | 通过 |
+| 59 | Self-test: 279 flashcards | 12,570 / 1,500 | 19 (5/0/14) / 18 | 0 | 0 | 通过 |
 | 60 | Cheat sheets | 1,167 / 1,000 | 9 (0/3/6) / 3 | 1 | 40 | 通过 |
 
-**合计（已撰写章节）：** 161,449 词 · 502 个图表 · 156 个 VERIFY 标记 · 0 个未通过章节
+**合计（已撰写章节）：** 161,602 词 · 502 个图表 · 156 个 VERIFY 标记 · 0 个未通过章节

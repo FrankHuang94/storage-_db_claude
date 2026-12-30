@@ -71,13 +71,13 @@ flowchart LR
 | Part 0 — Start Here | 2/2 | 3,928 / 3,000 | 21 |
 | Part 1 — Storage Fundamentals | 6/6 | 17,188 / 14,000 | 54 |
 | Part 2 — Protocols and Networking | 6/6 | 14,412 / 12,000 | 50 |
-| Part 3 — Storage System Architecture | 12/12 | 20,823 / 17,500 | 97 |
+| Part 3 — Storage System Architecture | 12/12 | 20,891 / 17,500 | 97 |
 | Part 4 — Everpure | 5/5 | 10,940 / 10,000 | 36 |
-| Part 5 — AI Storage | 10/10 | 24,552 / 20,000 | 75 |
-| Part 6 — Industry and Competition | 11/11 | 35,083 / 28,500 | 90 |
+| Part 5 — AI Storage | 10/10 | 24,611 / 20,000 | 75 |
+| Part 6 — Industry and Competition | 11/11 | 35,099 / 28,500 | 90 |
 | Part 7 — History and Future | 4/4 | 12,174 / 10,000 | 27 |
-| Part 8 — Conversation Toolkit | 6/6 | 22,349 / 9,000 | 52 |
-| **Total** | **62/62** | **161,449 / 124,000** | **502** |
+| Part 8 — Conversation Toolkit | 6/6 | 22,359 / 9,000 | 52 |
+| **Total** | **62/62** | **161,602 / 124,000** | **502** |
 <!-- /README-TABLE -->
 
 Detailed per-chapter status, visual counts and VERIFY counts are in [`PROGRESS.md`](https://github.com/FrankHuang94/storage-_db_claude/blob/claude/affectionate-gates-srw7gi/PROGRESS.md). QA results are in [`meta/qa-report.md`](https://github.com/FrankHuang94/storage-_db_claude/blob/claude/affectionate-gates-srw7gi/meta/qa-report.md), and independent reviewer reports in [`meta/reviews/`](https://github.com/FrankHuang94/storage-_db_claude/blob/claude/affectionate-gates-srw7gi/meta/reviews/).

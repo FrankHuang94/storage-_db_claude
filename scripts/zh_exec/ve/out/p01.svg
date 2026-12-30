@@ -110,7 +110,7 @@
 <text x="650" y="156" font-size="15" font-weight="400" text-anchor="start" fill="#20262D">擦除：反向加压，整块的电子一起赶走。</text>
 <text x="650" y="182" font-size="15" font-weight="400" text-anchor="start" fill="#20262D">读取：在字线上试不同电压，看沟道通不通，</text>
 <text x="650" y="208" font-size="15" font-weight="400" text-anchor="start" fill="#20262D">从而推断里面关了多少电子。</text>
-<text x="650" y="234" font-size="15" font-weight="400" text-anchor="start" fill="#20262D">磨损：电子每进出一次，中间的薄隔层就受伤，</text>
+<text x="650" y="234" font-size="15" font-weight="400" text-anchor="start" fill="#20262D">磨损：电子每进出一次，薄隔层就受伤，</text>
 <text x="650" y="260" font-size="15" font-weight="400" text-anchor="start" fill="#20262D">电子越来越容易漏，电压越来越不准。</text>
 <text x="650" y="304" font-size="14" font-weight="400" text-anchor="start" fill="#46505B">图中只画 9 层，实物约 200 层以上。</text>
 <path d="M0 500H960" stroke="#CBD2D9" stroke-width="1.3"/>

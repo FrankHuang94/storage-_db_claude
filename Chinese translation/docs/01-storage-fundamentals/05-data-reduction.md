@@ -186,11 +186,11 @@ flowchart TD
 |---|---|---|---|---|
 | Everpure FlashArray（Purity Reduce） | 内联、全局；4–32 KB 变长，512 B 扫描 | 内联加后处理深度缩减；模式消除；副本缩减[^4] | 混合 | Right-Size Guarantee：基于工作负载的有效容量，12 个月，适用于 //X 和 //XL，需签署协议[^22] |
 | Everpure FlashBlade | DeepReduce 资料中未提及 | DeepReduce 相似性缩减，覆盖全集群[^12] | 异步，不在写入路径上 | 未找到 [VERIFY: 是否存在 FlashBlade 数据缩减保证] |
-| VAST Data | 全局 | 压缩*或*相似性缩减，取节省更多者[^9] | 在 SCM→QLC 迁移期间 | 未找到正式计划 [VERIFY: 是否存在 VAST 数据缩减保证] |
+| VAST Data | 全局 | 压缩*或*相似性缩减，取节省更多者[^9] | 在 SCM→QLC 迁移期间 | 相对保证，不承诺倍数：白皮书保证对任何未加密数据集的缩减都优于市面上任何商用系统，未写明赔付方式[^35] |
 | Dell PowerStore | 始终开启的内联 | 始终开启的内联 | 内联 | Gen 3（PowerStoreOS 5.0+）为 6:1；Gen 2 和 PowerMax 为 5:1；仅限可缩减数据[^23][^24] |
 | NetApp AFF（ONTAP） | 内联加后台，跨卷 | 内联压缩与数据压紧（compaction）；冷数据采用 TSSE[^15] | 混合 | SAN 4:1，NAS 上虚拟化 3:1，NAS 1.5:1[^25][^26] |
 | HPE Alletra MP | 有 | 有 | 内联 | StoreMore：对可缩减数据，有效容量相对可用容量 ≥4:1，在支持期内有效[^27] |
-| WEKA（NeuralMesh） | 全集群，4 KB 块级 | 相似性分组加差量压缩[^16] | 后处理，按文件系统，需单独许可 | 未找到 |
+| WEKA（NeuralMesh） | 全集群，4 KB 块级 | 相似性分组加差量压缩[^16] | 后处理，按文件系统，需单独许可 | 合同保证，随 NeuralMesh 6 公布：同时覆盖缩减比（AI 训练数据最高 6 倍）和写入开销（低于 5%）。计划 2026 年下半年正式发布，截至 2026-12-23 未见确认[^36] |
 
 *表 5.3 — 人人都做数据缩减。真正的差别在于作用范围（按卷还是全局）、相似性匹配还是精确匹配，以及各家保证条款的措辞有多严谨。*
 
@@ -305,3 +305,5 @@ timeline
 [^32]: Pure Storage, "Form 10-K for fiscal year 2020," 2020-03. https://www.sec.gov/Archives/edgar/data/1474432/000162828020004133/pstg-20200202.htm (retrieved 2026-11-01).
 [^33]: Blocks & Files, "VAST Data reduction," 2019-02-26. https://blocksandfiles.com/2019/02/26/vast-data-reduction/ (retrieved 2026-11-01).
 [^34]: HPCwire, "WEKA Launches NeuralMesh 6 and WEKApod as AI Inference Pushes Infrastructure Limits," 2026-07-22. https://www.hpcwire.com/2026/07/22/weka-launches-neuralmesh-6-and-wekapod-as-ai-inference-pushes-infrastructure-limit (retrieved 2026-11-01).
+[^35]: VAST Data, "The VAST AI Operating System White Paper," n.d. (© 2026). https://www.vastdata.com/whitepaper (retrieved 2026-12-30).
+[^36]: WEKA, "WEKA Debuts NeuralMesh 6 to Power Enterprise and Agentic AI Workloads at Production Scale," 2026-07-21. https://www.weka.io/news/neuralmesh-6-enterprise-agentic-ai (retrieved 2026-12-30).
