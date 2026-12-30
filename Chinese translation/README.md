@@ -8,7 +8,7 @@
 >
 > **高管速读 PDF（69 页，含 14 张图解，建议先读）：** [`pdf/Everpure-Executive-Overview-zh-CN.pdf`](pdf/Everpure-Executive-Overview-zh-CN.pdf)。一页一个结论，配中文图表，涵盖存储基础、六种架构、Everpure、AI 存储、竞争格局、战略与对话工具；每页页脚注明对应章节。由 `scripts/build_zh_exec.py` 生成。英文版页码、内容与图解完全对应：[`Everpure-Executive-Overview-EN.pdf`](../pdf/Everpure-Executive-Overview-EN.pdf)。
 >
-> **可打印 PDF：** [`pdf/Everpure-Tech-Atlas-zh-CN.pdf`](pdf/Everpure-Tech-Atlas-zh-CN.pdf)（A4，918 页，含封面、带页码的目录、各部分扉页、全部 62 章与术语表；图表已嵌入，闪卡答案展开显示）。由 `scripts/build_zh_pdf.py` 生成。
+> **可打印 PDF：** [`pdf/Everpure-Tech-Atlas-zh-CN.pdf`](pdf/Everpure-Tech-Atlas-zh-CN.pdf)（A4，约 920 页，含封面、带页码的目录、各部分扉页、全部 62 章与术语表；图表已嵌入，闪卡答案展开显示）。由 `scripts/build_zh_pdf.py` 生成。
 
 - 本文件夹（`Chinese translation/`）是整部图谱的简体中文**参考译本**，目录结构与英文仓库完全镜像：`docs/` 下的全部章节与术语表，根目录的 `README`、`PROGRESS`、`CLAUDE` 文件，以及 `meta/` 下的各类文档。
 - 每个译文文件顶部都注明了对应的英文原文出处，并附有返回英文原文的链接。

@@ -77,7 +77,7 @@ tbody tr:nth-child(even) td { background: #fafbfc; }
 img { max-width: 100%; max-height: 210mm; display: block; margin: 3mm auto 1.5mm auto; break-inside: avoid; }
 p:has(> img) { text-align: center; margin: 0; }
 em { font-style: normal; color: #444; }
-p > em:only-child { display: block; font-size: 8.8pt; color: #555; text-align: center; margin: 0 0 3mm 0; }
+p.cap > em { display: block; font-size: 8.8pt; color: #555; text-align: center; margin: 0 0 3mm 0; }
 strong { font-weight: 700; color: #111; }
 hr { border: none; border-top: 1px solid #ccc; margin: 5mm 0; }
 section.footnotes, .footnotes { font-size: 7.6pt; line-height: 1.45; color: #444; word-break: break-all; }
@@ -164,6 +164,8 @@ def md_to_html(md_text: str, prefix: str) -> str:
     out = run(["pandoc", "-f", "gfm-tex_math_dollars+footnotes", "-t", "html5",
                "--wrap=none", f"--id-prefix={prefix}-"], input=md_text)
     out = out.replace("<details>", "<details open>")
+    # a paragraph that is nothing but one emphasis is a figure or table caption
+    out = re.sub(r"<p>(\s*<em>(?:(?!</em>|</p>).)*</em>\s*)</p>", r'<p class="cap">\1</p>', out, flags=re.S)
     return out
 
 
