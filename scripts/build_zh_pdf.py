@@ -21,6 +21,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -187,7 +188,7 @@ def build_html(workdir: Path, page_map: dict[str, int] | None) -> str:
     body.append("""<div class="cover"><div class="kicker">简体中文参考译本</div>
 <div class="title">Everpure 技术图谱</div><div class="subtitle">Everpure Tech Atlas · 存储与 AI 存储战略知识库</div>
 <div class="meta">面向企业发展 / 战略团队的存储与 AI 存储读本<br>英文原版与本译本均位于 GitHub 仓库 FrankHuang94/storage-_db_claude<br>
-内容截至 2026-12-23 · 本译本仅供参考，如有出入以英文原文为准</div></div>""")
+内容截至 2026-12-23，更正截至 2026-12-30 · 本译本仅供参考，如有出入以英文原文为准</div></div>""")
     # preface: the "关于本中文译本" section of the Chinese README
     readme = (ZH / "README.md").read_text()
     m = re.search(r"^##\s*关于本中文译本.*?(?=^##\s)", readme, flags=re.S | re.M)
@@ -209,6 +210,10 @@ def build_html(workdir: Path, page_map: dict[str, int] | None) -> str:
     toc.append(f'<div class="tp">附录</div><div class="tc"><a href="#ch-glossary">术语表（Glossary）</a>'
                f'<span class="dots"></span><span class="pg">{pg}</span></div></div>')
     body.append("\n".join(toc))
+    # convert the chapters four at a time (mmdc starts a browser for each); chapter_html caches the results
+    jobs = [(zp, chapter_files[zp]) for _, _, zp in chapters] + [(gloss, "ch-glossary")]
+    with ThreadPoolExecutor(max_workers=min(4, os.cpu_count() or 1)) as pool:
+        list(pool.map(lambda j: chapter_html(j[0], j[1], chapter_files, workdir), jobs))
     # parts + chapters
     for part in parts:
         items = "".join(f"<li>{html.escape(title_of((ZH / c['path'].relative_to(ROOT)).resolve()))}</li>"
